@@ -1,5 +1,5 @@
 package Entidades;
 
-public class Enemigo {
-
+public abstract class Enemigo extends Entidad {
+	protected int PuntosAsociados;
 }

@@ -1,5 +1,5 @@
 package Plataformas;
 
-public class LadrilloSolido {
-
+public class LadrilloSolido extends BloqueSolido {
+	
 }

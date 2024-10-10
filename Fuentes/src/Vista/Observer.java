@@ -1,5 +1,5 @@
 package Vista;
 
-public class Observer {
+public interface Observer {
 
 }

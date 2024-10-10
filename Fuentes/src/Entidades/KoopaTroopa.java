@@ -1,5 +1,5 @@
 package Entidades;
 
-public class KoopaTroopa {
-
+public class KoopaTroopa extends Enemigo {
+	private EstadoKoopaTroopa MiEstado;
 }

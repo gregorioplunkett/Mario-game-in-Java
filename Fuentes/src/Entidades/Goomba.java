@@ -1,5 +1,5 @@
 package Entidades;
 
-public class Goomba {
+public class Goomba extends Enemigo {
 
 }

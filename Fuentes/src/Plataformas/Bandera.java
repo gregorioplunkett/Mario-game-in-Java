@@ -1,5 +1,6 @@
 package Plataformas;
 
-public class Bandera {
+public class Bandera extends Plataforma {
+	private int checkpoint;
 
 }

@@ -1,5 +1,5 @@
 package Entidades;
 
-public class PiranjaPlant {
-
+public class PiranhaPlant extendsEnemigo {
+	private static TiempoSalida = 5;
 }

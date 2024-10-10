@@ -1,5 +1,5 @@
 package Entidades;
 
-public class Lakitu {
-
+public class Lakitu extends Enemigo {
+	private Spiny[] ColeccionSpiny;
 }

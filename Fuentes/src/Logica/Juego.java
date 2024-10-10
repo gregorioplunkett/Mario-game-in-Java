@@ -1,5 +1,6 @@
 package Logica;
 
+
 public class Juego {
 	private Menu MenuJuego;
 	private Mapa miMapa; 

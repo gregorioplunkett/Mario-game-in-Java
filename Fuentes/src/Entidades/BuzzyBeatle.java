@@ -1,5 +1,5 @@
 package Entidades;
 
-public class BuzzyBeatle {
-
+public class BuzzyBeetle extends Enemigo{
+	pruivate EstadoBuzzyBeetle MiEstado;
 }

@@ -1,5 +1,5 @@
 package Vista;
 
-public class EntidadGrafica {
-
+public abstract class EntidadGrafica {
+	protected Observer obs;
 }

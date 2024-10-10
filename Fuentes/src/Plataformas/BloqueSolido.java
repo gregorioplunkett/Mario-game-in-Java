@@ -1,5 +1,5 @@
 package Plataformas;
 
-public class BloqueSolido {
-
+public class BloqueSolido extends Plataforma {
+	protected boolean PuedenRomperme;
 }

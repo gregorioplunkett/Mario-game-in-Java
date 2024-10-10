@@ -1,5 +1,6 @@
 package Estados;
 
-public class EstadoBuzzyBeatle {
+public class EstadoBuzzyBeetle {
+	protected BuzzyBeetle buzzybeetle;
 
 }

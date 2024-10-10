@@ -1,5 +1,5 @@
 package Entidades;
 
-public class Spiny {
+public class Spiny extends Enemigo {
 
 }
