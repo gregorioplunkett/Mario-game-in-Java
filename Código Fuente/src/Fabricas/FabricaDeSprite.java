@@ -7,58 +7,58 @@ public class FabricaDeSprite {
 		this.RutaDeCarpeta = RutaDeCarpeta;
 	}
 	
-	public Sprite get_PersonajeJugable() {
+	public Sprite getPersonajeJugable() {
 		
 	}
-	public Sprite get_KoopaTroopa() {
+	public Sprite getKoopaTroopa() {
 		
 	}
-	public Sprite get_Goomba() {
+	public Sprite getGoomba() {
 		
 	}
-	public Sprite get_BuzzyBeetle() {
+	public Sprite getBuzzyBeetle() {
 		
 	}
-	public Sprite get_Lakitu() {
+	public Sprite getLakitu() {
 		
 	}
-	public Sprite get_Spiny() {
+	public Sprite getSpiny() {
 		
 	}
-	public Sprite get_PiranahaPlant() {
+	public Sprite getPiranhaPlant() {
 		
 	}
-	public Sprite get_BloqueDePregunta() {
+	public Sprite getBloqueDePregunta() {
 		
 	}
-	public Sprite get_BloqueSolido() {
+	public Sprite getBloqueSolido() {
 		
 	}
-	public Sprite get_Tuberia() {
+	public Sprite getTuberia() {
 		
 	}
-	public Sprite get_LadrilloSolido() {
+	public Sprite getLadrilloSolido() {
 		
 	}
-	public Sprite get_Bandera() {
+	public Sprite getBandera() {
 		
 	}
-	public Sprite get_Vacio() {
+	public Sprite getVacio() {
 		
 	}
-	public Sprite get_Estrella() {
+	public Sprite getEstrella() {
 		
 	}
-	public Sprite get_Hongo() {
+	public Sprite getHongo() {
 		
 	}
-	public Sprite get_FlorDeFuego() {
+	public Sprite getFlorDeFuego() {
 		
 	}
-	public Sprite get_HongoDeVida() {
+	public Sprite getHongoDeVida() {
 		
 	}
-	public Sprite get_Moneda() {
+	public Sprite getMoneda() {
 		
 	}
 	
