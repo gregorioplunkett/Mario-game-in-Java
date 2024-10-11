@@ -1,5 +1,7 @@
 package Fabricas;
 
 public class FabricaDeEntidad {
-	private FabricaDeSprite MiFabricaSprite
+	private FabricaDeSprite MiFabricaSprite;
+	
+	
 }

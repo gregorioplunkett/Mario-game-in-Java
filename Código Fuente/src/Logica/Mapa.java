@@ -2,6 +2,8 @@ package Logica;
 
 import Entidades.Enemigo;
 import Plataformas.Plataforma;
+import Entidades.PersonajeJugable;
+
 
 public class Mapa {
 	private Enemigo[] MisEnemigos;

@@ -1,7 +1,10 @@
 package Plataformas;
 
+import Logica.HitBox;
+import Fabricas.Sprite;
+
 public abstract class Plataforma {
-	protected Hitbox hitbox;
+	protected HitBox hitbox;
 	protected int Ancho;
 	protected int Largo;
 	protected int X;

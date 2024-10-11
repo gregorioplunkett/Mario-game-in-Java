@@ -1,4 +1,5 @@
 package Vista;
+import Logica.Juego;
 
 public class ControladorDeVistas {
 	private PantallaDeRanking pRanking;

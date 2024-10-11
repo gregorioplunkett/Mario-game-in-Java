@@ -2,6 +2,7 @@ package Vista;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import Entidades.PersonajeJugable;
 
 public class Input {
 	private PersonajeJugable Mario;
@@ -12,16 +13,16 @@ public class Input {
 	
 	public void TeclaPresionada(KeyEvent tecla) {
 		if(tecla.getKeyCode() == KeyEvent.VK_D) {
-			Mario.moverDerecha() = true;
+			Mario.moverDerecha();
 		}
 		if(tecla.getKeyCode() == KeyEvent.VK_A) {
-			Mario.moverIzquierda() = true;
+			Mario.moverIzquierda();
 		}
 	}
 	
 	public void TeclaSoltada(KeyEvent tecla) {
 		if(tecla.getKeyCode() == KeyEvent.VK_D || tecla.getKeyCode() == KeyEvent.VK_A) {
-			Mario.detenerMovimiento() = false;
+			Mario.detenerMovimiento();
 		}
 	}
 	

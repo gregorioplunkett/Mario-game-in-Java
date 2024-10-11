@@ -1,5 +1,8 @@
 package Entidades;
 
+import Estados.EstadoPersonaje;
+import Fabricas.Sprite;
+
 public class PersonajeJugable extends Entidad {
 	private int Vidas;
 	private int PuntosAsociados;
@@ -15,7 +18,7 @@ public class PersonajeJugable extends Entidad {
 		this.PuntosAsociados =  Puntos;
 		this.EstadoMario = EstadoMario;
 		this.X = X;
-		this.Y = Y
+		this.Y = Y;
 		this.spriteMario = spriteMario;
 	}
 	

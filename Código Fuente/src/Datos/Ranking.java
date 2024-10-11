@@ -1,7 +1,8 @@
 package Datos;
 
+import java.io.File;
+
 public class Ranking {
-	//private .txt MiArchivoDeTexto   hay que ver el tipo si es asi
-	private Jugador MiJugador;
+	private File MiArchivoDeTexto;
 	
 }
