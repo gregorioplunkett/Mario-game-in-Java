@@ -20,9 +20,9 @@ public class FabricaDeEntidad {
 		   miFabricaSprite = fabricaSprite;
 	}
 	
-	public PersonajeJugable getPersonajeJugable(int x, int y, int vida, HitBox hitbox, EstadoPersonaje estadopersonaje, int puntosDePersonajeJugable) {
+	public PersonajeJugable getPersonajeJugable(int x, int y, int vida, HitBox hitbox, int puntosDePersonajeJugable) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugable();
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y, vida, hitbox, estadopersonaje, puntosDePersonajeJugable);
+		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y, vida, hitbox, puntosDePersonajeJugable);
 		   return personajejugable;
 	}
 	

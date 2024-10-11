@@ -7,9 +7,12 @@ import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 
 public class GeneradorDeMapa {
+	
 	private FabricaDeEntidad MiFabricaEntidad;
 	private FabricaDePlataforma MiFabricaPlataforma;
 	private FabricaDePowerUp MiFabricaPowerUp;
+	
+	
 	
 	public GeneradorDeMapa(FabricaDeEntidad FabricaEntidades, FabricaDePlataforma FabricaPlataformas, FabricaDePowerUp FabricaPowerUp) {	
 		this.MiFabricaEntidad = FabricaEntidades;
@@ -27,6 +30,7 @@ public class GeneradorDeMapa {
             int TipoEntidad = Integer.parseInt(PartesDeLaLinea[0]);
             int posX = Integer.parseInt(PartesDeLaLinea[1]);
             int posY = Integer.parseInt(PartesDeLaLinea[2]);
+            
 
             if (TipoEntidad > 200) { 
             	boolean TienePowerUp = Boolean.parseBoolean(PartesDeLaLinea[3]);
@@ -34,7 +38,7 @@ public class GeneradorDeMapa {
             } else {
             	switch (TipoEntidad) {
             		case 1: 
-            			MiFabricaEntidad.getMario();
+            			MiFabricaEntidad.getPersonajeJugable(posX, posY, 
             			break;
             	    case 2:
             			break;
