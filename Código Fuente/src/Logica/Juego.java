@@ -1,10 +1,15 @@
 package Logica;
 
+import Datos.Ranking;
+import Vista.Input;
 
 public class Juego {
-	private Menu MenuJuego;
 	private Mapa miMapa; 
 	private Input miInput;
 	private Juego miJuego;
 	private Ranking MiRanking;
+	
+	public Juego() {
+	
+	}
 }
