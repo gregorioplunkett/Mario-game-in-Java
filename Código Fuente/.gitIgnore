@@ -1,0 +1,13 @@
+# Ignorar archivos de compilación
+*.class
+*.jar
+*.war
+
+# Ignorar directorios de compilación
+bin/
+target/
+
+# Ignorar archivos específicos de Eclipse
+.project
+.classpath
+.settings/
