@@ -1,5 +1,7 @@
 package Entidades;
 
+import Estados.EstadoPersonaje;
+import Estados.MarioPequeño;
 import Fabricas.Sprite;
 
 public class PersonajeJugable extends Entidad {
@@ -10,15 +12,15 @@ public class PersonajeJugable extends Entidad {
 	private int velocidadX; 
 	private final int VelocidadMaxima = 5;
 	private Sprite spriteMario;
-	
+	private EstadoPersonaje estadoPersonajeJugable;
 
-	public PersonajeJugable(Sprite spriteMario,int X, int Y,int CantVidas,int Puntos) {
+	public PersonajeJugable(Sprite spriteMario,int X, int Y,int CantVidas) {
 		this.Vidas = CantVidas;
-		this.PuntosAsociados =  Puntos;
 		this.X = X;
 		this.Y = Y;
 		this.spriteMario = spriteMario;
-		
+		PuntosAsociados = 0;
+		estadoPersonajeJugable = new MarioPequeño();
 	}
 	
 	public void moverDerecha() {

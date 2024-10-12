@@ -1,5 +1,8 @@
 package Estados;
 
-public class MarioPequeño {
+public class MarioPequeño extends EstadoPersonaje  {
 
+    public MarioPequeño(){
+
+    }
 }
