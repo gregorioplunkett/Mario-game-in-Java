@@ -1,7 +1,6 @@
 package Entidades;
 
-import Estados.EstadoPersonaje;
-import Estados.MarioPequeño;
+import Estados.*;
 import Fabricas.Sprite;
 
 public class PersonajeJugable extends Entidad {
@@ -20,7 +19,7 @@ public class PersonajeJugable extends Entidad {
 		this.Y = Y;
 		this.spriteMario = spriteMario;
 		PuntosAsociados = 0;
-		estadoPersonajeJugable = new MarioPequeño();
+		estadoPersonajeJugable = new PersonajePequeño();
 	}
 	
 	public void moverDerecha() {
