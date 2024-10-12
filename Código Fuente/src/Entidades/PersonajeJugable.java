@@ -6,7 +6,10 @@ import Fabricas.Sprite;
 public class PersonajeJugable extends Entidad {
 	private int Vidas;
 	private int PuntosAsociados;
+<<<<<<< HEAD
 	private EstadoPersonaje EstadoMario;
+=======
+>>>>>>> 04ce607219360eeaad8e154dad7240be06cf3ddd
 	private int X;
 	private int Y;
 	private int velocidadX; 
