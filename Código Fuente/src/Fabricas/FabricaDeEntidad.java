@@ -20,45 +20,45 @@ public class FabricaDeEntidad {
 		   miFabricaSprite = fabricaSprite;
 	}
 	
-	public PersonajeJugable getPersonajeJugable(int x, int y, int vida, int puntosDePersonajeJugable) {
+	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugable();
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y, vida, puntosDePersonajeJugable);
+		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y, vida);
 		   return personajejugable;
 	}
 	
-	public KoopaTroopa getKoopaTroopa(int x, int y, int puntosAsociados, EstadoKoopaTroopa estadoKoopa) {
+	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite.getKoopaTroopa();
-		   KoopaTroopa koopatroopa = new KoopaTroopa(spriteKoopaTroopa, x, y,puntosAsociados, estadoKoopa);
+		   KoopaTroopa koopatroopa = new KoopaTroopa(spriteKoopaTroopa, x, y);
 		   return koopatroopa;
 	}
 	
-	public Goomba getGoomba (int x, int y,int puntosAsociados) {
+	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite. getGoomba();
 		   Goomba goomba = new Goomba(spriteGoomba, x, y,puntosAsociados);
 		   return goomba;
 	}
 	
-	public BuzzyBeetle getBuzzyBeetle(int x, int y,int puntosAsociados, EstadoBuzzyBeetle estadobuzzy) {
+	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetle();
-		   BuzzyBeetle buzzybeetle = new BuzzyBeetle(spriteBuzzyBeetle, x, y, puntosAsociados, estadobuzzy);
+		   BuzzyBeetle buzzybeetle = new BuzzyBeetle(spriteBuzzyBeetle, x, y);
 		   return buzzybeetle;
 	}
 	
-	public Lakitu getLakitu (int x, int y,int puntosAsociados) {
+	public Lakitu getLakitu (int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakitu();
-		   Lakitu lakitu = new Lakitu(spriteLakitu, x, y,puntosAsociados);
+		   Lakitu lakitu = new Lakitu(spriteLakitu, x, y);
 		   return lakitu;
 	}
 	
-	public Spiny getSpiny(int x, int y, int puntosAsociados) {
+	public Spiny getSpiny(int x, int y) {
 		   Sprite spriteSpiny = miFabricaSprite. getSpiny();
-		   Spiny spiny = new Spiny (spriteSpiny, x, y,puntosAsociados);
+		   Spiny spiny = new Spiny (spriteSpiny, x, y);
 		   return spiny;
 	}
 	
-	public PiranhaPlant getPiranhaPlant(int x, int y,int puntosAsociados) {
+	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
-		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y, puntosAsociados);
+		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y);
 		   return piranhaplant;
 	}
 	
