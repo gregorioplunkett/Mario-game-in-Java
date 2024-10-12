@@ -1,5 +1,5 @@
 package PowerUps;
 
-public class Estrella {
+public class Estrella extends PowerUp {
 	
 }

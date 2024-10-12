@@ -17,39 +17,39 @@ public class FabricaDePlataforma {
 		   miFabricaSprite = fabricaSprite;
 	}
 	
-	public BloqueDePregunta getBloqueDePregunta(int x, int y,int largo, int ancho, PowerUp powerup) {
+	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
 		   Sprite spriteDeBloqueDePregunta = miFabricaSprite.getBloqueDePregunta();
-		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,largo, ancho, powerup);
+		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y, powerup);
 		   return bloquepregunta;
 	}
 	
-	public BloqueSolido getBloqueSolido(int x, int y, int largo, int ancho) {
+	public BloqueSolido getBloqueSolido(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloqueSolido();
-		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y,largo, ancho);
+		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y);
 		   return bloquesolido;
 	}
 	
-	public Tuberia getTuberia(int x, int y,int largo, int ancho, PiranhaPlant piranhaplant) {
+	public Tuberia getTuberia(int x, int y,PiranhaPlant piranhaplant) {
 		   Sprite spriteTuberia = miFabricaSprite.getTuberia();
-		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,largo, ancho, piranhaplant);
+		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y, piranhaplant);
 		   return tuberia;
 	}
 	
-	public LadrilloSolido getLadrilloSolido(int x, int y,int largo, int ancho) {
+	public LadrilloSolido getLadrilloSolido(int x, int y) {
 		   Sprite spriteDeLadrilloSolido = miFabricaSprite.getLadrilloSolido();
-		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y,largo, ancho);
+		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y);
 		   return ladrilloSolido;
 	}
 	
-	public Bandera getBandera(int x, int y,int largo, int ancho) {
+	public Bandera getBandera(int x, int y) {
 		   Sprite spriteDeBandera = miFabricaSprite.getBandera();
-		   Bandera bandera = new Bandera(spriteDeBandera, x, y,largo, ancho);
+		   Bandera bandera = new Bandera(spriteDeBandera, x, y);
 		   return bandera;
 	}
 	
-	public Vacio getVacio(int x, int y, int largo, int ancho) {
+	public Vacio getVacio(int x, int y) {
 		   Sprite spriteDeVacio = miFabricaSprite.getVacio();
-		   Vacio vacio = new Vacio(spriteDeVacio, x, y,largo, ancho);
+		   Vacio vacio = new Vacio(spriteDeVacio, x, y);
 		   return vacio;
 	}
 	

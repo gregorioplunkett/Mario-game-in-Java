@@ -3,7 +3,7 @@ package PowerUps;
 import Logica.HitBox;
 import Fabricas.Sprite;
 
-public class PowerUp {
+public abstract class PowerUp {
 	protected HitBox hitbox;
 	protected int X;
 	protected int Y;

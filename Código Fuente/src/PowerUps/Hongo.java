@@ -1,5 +1,5 @@
 package PowerUps;
 
-public class Hongo {
+public class Hongo extends PowerUp{
 
 }

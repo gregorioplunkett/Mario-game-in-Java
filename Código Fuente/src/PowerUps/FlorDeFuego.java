@@ -1,5 +1,5 @@
 package PowerUps;
 
-public class FlorDeFuego {
+public class FlorDeFuego extends PowerUp {
 
 }
