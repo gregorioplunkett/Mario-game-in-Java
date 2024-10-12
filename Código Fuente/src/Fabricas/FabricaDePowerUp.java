@@ -8,6 +8,7 @@ import PowerUps.Moneda;
 import Logica.HitBox;
 
 public class FabricaDePowerUp {
+	/*
 	private FabricaDeSprite MiFabricaSprite;
 	
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
@@ -38,5 +39,5 @@ public class FabricaDePowerUp {
 		Moneda moneda = new Moneda(x,y,spriteDeMoneda);
 		return moneda;
 	}
-	
+	*/
 }
