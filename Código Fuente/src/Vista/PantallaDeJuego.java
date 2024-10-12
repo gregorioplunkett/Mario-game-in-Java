@@ -24,24 +24,24 @@ public class PantallaDeJuego extends JPanel{
     	
     	addKeyListener(new KeyListener() {
 
-            @Override
+          
             public void keyTyped(KeyEvent e) {
                 System.out.println("Tecla tipeada: " + e.getKeyChar());
             }
 
-            @Override
+            
             public void keyPressed(KeyEvent e) {
                 System.out.println("Tecla presionada: " + KeyEvent.getKeyText(e.getKeyCode()));
             }
 
-            @Override
+           
             public void keyReleased(KeyEvent e) {
                 System.out.println("Tecla liberada: " + KeyEvent.getKeyText(e.getKeyCode()));
             }
         });
     	
     }
-    
+   
     public void paintComponent(Graphics g) {
     	super.paintComponent(g);
     }

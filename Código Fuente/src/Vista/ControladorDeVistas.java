@@ -1,4 +1,5 @@
 package Vista;
+import Logica.Juego;
 
 import java.awt.Dimension;
 
