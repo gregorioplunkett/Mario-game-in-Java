@@ -15,6 +15,6 @@ public class Camara {
 	
 	public void CentrarCamaraEnJugador() {
 		this.X = Mario.getX() - (1500 / 2); 
-        this.Y = Mario.getY() - (900 / 2);
+        this.Y = Mario.getY() - (700 / 2);
 	}
 }

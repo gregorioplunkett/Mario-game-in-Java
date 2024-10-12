@@ -11,12 +11,14 @@ public class PersonajeJugable extends Entidad {
 	private final int VelocidadMaxima = 5;
 	private Sprite spriteMario;
 	
-	public PersonajeJugable(int CantVidas, int Puntos, int X, int Y, Sprite spriteMario) {
+
+	public PersonajeJugable(Sprite spriteMario,int X, int Y,int CantVidas,int Puntos) {
 		this.Vidas = CantVidas;
-		this.PuntosAsociados =  Puntos;
+		this.PuntosAsociados =  Puntos;;
 		this.X = X;
 		this.Y = Y;
 		this.spriteMario = spriteMario;
+		
 	}
 	
 	public void moverDerecha() {

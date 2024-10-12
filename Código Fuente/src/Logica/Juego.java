@@ -4,7 +4,6 @@ package Logica;
 import Datos.Ranking;
 import Vista.Input;
 
-
 public class Juego {
 	private Mapa miMapa; 
 	private Input miInput;

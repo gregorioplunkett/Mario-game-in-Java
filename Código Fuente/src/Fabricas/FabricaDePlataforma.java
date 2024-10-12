@@ -53,8 +53,4 @@ public class FabricaDePlataforma {
 		   return vacio;
 	}
 	
-	
-	
-	
-
 }
