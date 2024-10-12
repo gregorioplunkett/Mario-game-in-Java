@@ -34,7 +34,7 @@ public class FabricaDeEntidad {
 	
 	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite. getGoomba();
-		   Goomba goomba = new Goomba(spriteGoomba, x, y,puntosAsociados);
+		   Goomba goomba = new Goomba(spriteGoomba, x, y);
 		   return goomba;
 	}
 	

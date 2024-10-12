@@ -12,7 +12,6 @@ public class FabricaDePowerUp {
 	
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
 		this.MiFabricaSprite = FabricaDeSprite;
-		Estrella estrella = new Estrella();
 	}
 	public Estrella getEstrella(int x, int y) {
 		Sprite spriteDeEstrella = MiFabricaSprite.get_Estrella();
