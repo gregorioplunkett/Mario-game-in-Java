@@ -1,6 +1,6 @@
 package Estados;
 
-public class MarioFuego {
+public class PersonajeFuego {
 	private BolaFuego MiBolaFuego;
 
 }

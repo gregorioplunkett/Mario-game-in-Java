@@ -9,7 +9,8 @@ public class Juego {
 	private Input miInput;
 	private Juego miJuego;
 	private Ranking MiRanking;
-	
+	private Thread hiloEnemigo;
+	private Thread hiloJugador;
 	public Juego() {
 	
 	}
