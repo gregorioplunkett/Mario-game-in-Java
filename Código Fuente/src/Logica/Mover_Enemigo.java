@@ -1,5 +1,7 @@
 package Logica;
 
-public class Mover_Enemigo {
-
+public class Mover_Enemigo extends Thread {
+	public void run() {
+		
+	}
 }
