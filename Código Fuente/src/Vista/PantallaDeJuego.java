@@ -1,5 +1,5 @@
 package Vista;
-
+import Logica.Juego;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -14,14 +14,21 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Entidades.PersonajeJugable;
+
 public class PantallaDeJuego extends JPanel{
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
     private BufferedImage mario, subMario;
     private int Xposicion = 0;
     private int Yposicion= 0;
+    private int spriteX;  
+    private int spriteY;  
+    private int spriteWidth;  
+    private int spriteHeight;
    
-    
+   
+
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
     	
@@ -44,12 +51,17 @@ public class PantallaDeJuego extends JPanel{
         
         // Verifica que la imagen de Mario esté cargada antes de dibujarla
         if (mario != null) {
-            // Coordenadas del sprite de Mario en la hoja de sprites
-            int spriteX = 50;  // Coordenada X del sprite dentro del sprite sheet
-            int spriteY = 45;  // Coordenada Y del sprite dentro del sprite sheet
-            int spriteWidth = 40;  // Ancho del sprite
-            int spriteHeight = 50;  // Alto del sprite
-          
+            if (false/*pj.getOrientacion == 0 */){ //PersonajeJugable se mueve a la izquierda     A CHEQUEAR
+               
+                spriteX = 0;  // Coordenada X del sprite dentro del sprite sheet
+            } else{ //PersonajeJugable se mueve a la derecha
+                
+                spriteX = 50;  // Coordenada X del sprite dentro del sprite sheet
+            }
+            spriteY = 45;  // Coordenada Y del sprite dentro del sprite sheet
+            spriteWidth = 40;  // Ancho del sprite
+            spriteHeight = 50;  // Alto del sprite
+
             try {
             	
                 subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
