@@ -34,7 +34,7 @@ public class GeneradorDeMapa {
 
             if (TipoEntidad > 200) { 
             	boolean TienePowerUp = Boolean.parseBoolean(PartesDeLaLinea[3]);
-                //Faltaria Crear el bloque de preguntas con la fabrica pq es un caso especial
+              
             } else {
             	switch (TipoEntidad) {
             		case 1: 
