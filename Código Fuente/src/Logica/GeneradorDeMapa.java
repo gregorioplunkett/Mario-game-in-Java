@@ -38,7 +38,7 @@ public class GeneradorDeMapa {
             } else {
             	switch (TipoEntidad) {
             		case 1: 
-            			MiFabricaEntidad.getPersonajeJugable(posX, posY, 
+            			MiFabricaEntidad.getPersonajeJugable(posX, posY,3,0); 
             			break;
             	    case 2:
             			break;
