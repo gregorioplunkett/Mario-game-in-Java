@@ -52,7 +52,7 @@ public class PantallaDeJuego extends JPanel{
         super.paintComponent(g);
         
      // Actualiza la cámara para seguir a Mario
-        camara.seguir(Xposicion, Yposicion);
+        camara.seguirPersonajeJugable(Xposicion, Yposicion);
    
         if (FondoDelJuego != null) {
         	g.drawImage(FondoDelJuego, -camara.getX(), -camara.getY(), this);

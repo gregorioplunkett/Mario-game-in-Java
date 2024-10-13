@@ -12,7 +12,7 @@ public class Camara {
         this.y = 0;
     }
 
-    public void seguir(int objetivoX, int objetivoY) {
+    public void seguirPersonajeJugable(int objetivoX, int objetivoY) {
         // Centrar la cámara en el objetivo (Mario)
         x = objetivoX - (ancho / 2);
         y = objetivoY - (alto / 2);
