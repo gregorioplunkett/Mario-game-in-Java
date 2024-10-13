@@ -7,7 +7,7 @@ public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;
 	public KoopaTroopa(Sprite sprite, int x, int y, int PuntosAsociados) {
 		super(sprite, x, y, PuntosAsociados);
-		this.MiEstado = new KTNormal();
+		this.MiEstado = new KTNormal(this);
 	}
 	
 }

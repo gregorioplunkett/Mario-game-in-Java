@@ -1,5 +1,9 @@
 package Estados;
 
-public class BBNormal extends EstadoBuzzyBeetle {
+import Entidades.BuzzyBeetle;
 
+public class BBNormal extends EstadoBuzzyBeetle {
+	public BBNormal(BuzzyBeetle buzzybeetle) {
+		super(buzzybeetle);
+	}
 }

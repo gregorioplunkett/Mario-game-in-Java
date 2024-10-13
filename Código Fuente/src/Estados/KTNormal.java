@@ -1,5 +1,11 @@
 package Estados;
 
+import Entidades.KoopaTroopa;
+
 public class KTNormal extends EstadoKoopaTroopa{
+	
+	public KTNormal(KoopaTroopa koopatroopa) {
+		super(koopatroopa);
+	}
 
 }

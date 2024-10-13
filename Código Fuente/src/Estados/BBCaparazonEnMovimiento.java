@@ -1,5 +1,9 @@
 package Estados;
 
-public class BBCaparazonEnMovimiento extends EstadoBuzzyBeetle {
+import Entidades.BuzzyBeetle;
 
+public class BBCaparazonEnMovimiento extends EstadoBuzzyBeetle {
+	public BBCaparazonEnMovimiento(BuzzyBeetle buzzybeetle) {
+		super(buzzybeetle);
+	}
 }

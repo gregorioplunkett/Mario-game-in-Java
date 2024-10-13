@@ -1,9 +1,12 @@
 package Estados;
+import Entidades.PersonajeJugable;
+
 
 public class PersonajePequeño extends EstadoPersonaje{
 	
-	public PersonajePequeño() {
-		
+	
+	public PersonajePequeño(PersonajeJugable Mario) {
+		super(Mario);
 	}
 
 }
