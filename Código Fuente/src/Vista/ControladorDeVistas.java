@@ -29,9 +29,6 @@ public class ControladorDeVistas{
 		sonidoAsociado = new Sonido();
 		juegoAsociado = miJuego;
 		configurarVentanaJuego();
-		
-		///////////////////////////////
-		
 		//confifuracion de teclado
 		pantallaJuegoAsociada.requestFocus();
 		 

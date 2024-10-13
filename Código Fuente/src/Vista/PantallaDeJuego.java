@@ -20,39 +20,35 @@ public class PantallaDeJuego extends JPanel{
     private BufferedImage mario, subMario;
     private int Xposicion = 0;
     private int Yposicion= 0;
-   
+    
+    int CoordenadaDespriteX = 50;  
+    int CoordenadaspriteY = 45;  
+    int spriteAncho = 40;  
+    int spriteLargo = 50;  
+  
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
-    	
-    	
     	setLayout(null);
     	agregar_imagen_fondo();
     	addKeyListener(new Input(this));
     	importarImagen();
-    	  Xposicion = 50; // Cerca del borde izquierdo
+    	  Xposicion = 50; 
     	  Yposicion = getHeight() + 555;
     }
  
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
    
-        // Dibuja el fondo si está disponible
         if (FondoDelJuego != null) {
             g.drawImage(FondoDelJuego, 0, 0, this);
         }
         
-        // Verifica que la imagen de Mario esté cargada antes de dibujarla
         if (mario != null) {
-            // Coordenadas del sprite de Mario en la hoja de sprites
-            int spriteX = 50;  // Coordenada X del sprite dentro del sprite sheet
-            int spriteY = 45;  // Coordenada Y del sprite dentro del sprite sheet
-            int spriteWidth = 40;  // Ancho del sprite
-            int spriteHeight = 50;  // Alto del sprite
-          
+           
             try {
             	
-                subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
+                subMario = mario.getSubimage(CoordenadaDespriteX, CoordenadaspriteY, spriteAncho, spriteLargo);
                 g.drawImage(subMario, Xposicion, Yposicion, 40, 50, null);
                 
             } catch (RasterFormatException e) {
