@@ -9,7 +9,7 @@ import Estados.PersonajeInvencible;
 import Estados.PersonajePequeño;
 import Logica.VisitorEstadosPersonaje;
 
-public class PersonajeJugable extends Entidad implements VisitorEstadosPersonaje{
+public class PersonajeJugable extends Entidad {
 	private int Vidas;
 	private int PuntosAsociados;
 	private int X;
@@ -60,25 +60,5 @@ public class PersonajeJugable extends Entidad implements VisitorEstadosPersonaje
 		return orientacion;
 	}
 		
-	public void visitarPersonajePequeño(PersonajePequeño estado) {
-			
-	}
-
-	public void visitarPersonajeGrande(PersonajeGrande estado) {
-			
-	}
-
-	public void visitarPersonajeFuego(PersonajeFuego estado) {
-
-	}
-
-
-	public void visitarPersonajeInvencible(PersonajeInvencible estado) {
-			
-	}
-
-	public void visitarPersonajeEstrella(PersonajeEstrella estado) {
-			
-	}
 	
 }
