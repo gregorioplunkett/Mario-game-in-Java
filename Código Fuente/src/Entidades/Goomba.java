@@ -1,10 +1,5 @@
 package Entidades;
 import Fabricas.Sprite;
-import Estados.PersonajeEstrella;
-import Estados.PersonajeFuego;
-import Estados.PersonajeGrande;
-import Estados.PersonajeInvencible;
-import Estados.PersonajePequeño;
 
 public class Goomba extends Enemigo {
 	
@@ -12,32 +7,5 @@ public class Goomba extends Enemigo {
 		super(sprite, x, y, PuntosAsociados);
 	}
 
-	@Override
-	public void visitarPersonajePequeño(PersonajePequeño estado) {
-		// TODO Auto-generated method stub
-		
-	}
 
-	@Override
-	public void visitarPersonajeGrande(PersonajeGrande estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeFuego(PersonajeFuego estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeInvencible(PersonajeInvencible estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeEstrella(PersonajeEstrella estado) {
-		// TODO Auto-generated method stub
-	}
 }

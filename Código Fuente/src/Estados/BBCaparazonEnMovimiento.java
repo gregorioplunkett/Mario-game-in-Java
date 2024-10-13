@@ -1,5 +1,5 @@
 package Estados;
 
-public class BBCaparazonEnMovimiento {
+public class BBCaparazonEnMovimiento extends EstadoBuzzyBeetle {
 
 }

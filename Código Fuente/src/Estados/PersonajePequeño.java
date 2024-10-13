@@ -1,8 +1,9 @@
 package Estados;
 
-public class PersonajePequeño extends EstadoPersonaje  {
+public class PersonajePequeño extends EstadoPersonaje{
+	
+	public PersonajePequeño() {
+		
+	}
 
-    public PersonajePequeño(){
-
-    }
 }

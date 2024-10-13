@@ -11,5 +11,7 @@ public abstract class Plataforma {
 	protected int Y;
 	protected Sprite MiSprite;
 	
+	
+	
 
 }

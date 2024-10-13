@@ -1,5 +1,5 @@
 package Estados;
 
-public class PersonajeInvencible {
+public class PersonajeInvencible extends EstadoPersonaje{
 
 }

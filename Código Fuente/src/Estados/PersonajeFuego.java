@@ -1,6 +1,5 @@
 package Estados;
 
-public class PersonajeFuego {
-	private BolaFuego MiBolaFuego;
+public class PersonajeFuego extends EstadoPersonaje {
 
 }

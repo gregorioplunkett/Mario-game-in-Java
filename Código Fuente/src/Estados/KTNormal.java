@@ -1,5 +1,5 @@
 package Estados;
 
-public class KTNormal extends EstadoKoopaTroopa {
+public class KTNormal extends EstadoKoopaTroopa{
 
 }

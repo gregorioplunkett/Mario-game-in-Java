@@ -1,5 +1,5 @@
 package Estados;
 
-public class BBEstadoCaparazon {
+public class BBEstadoCaparazon extends EstadoBuzzyBeetle {
 
 }
