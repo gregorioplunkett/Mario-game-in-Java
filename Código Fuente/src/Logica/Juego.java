@@ -15,7 +15,7 @@ public class Juego {
 
 	
 	
-	private Juego() {
+	public Juego() {
 		//this.ControladorDeVistas = new ControladorDeVistas();
 		JuegoEnPausa = false;
 	}

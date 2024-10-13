@@ -18,10 +18,11 @@ public class PersonajeJugable extends Entidad {
 
 
 	public PersonajeJugable(Sprite spriteMario,int X, int Y,int CantVidas) {
-		this.Vidas = CantVidas;
-		this.X = X;
-		this.Y = Y;
-		this.spriteMario = spriteMario;
+		super(spriteMario, X, Y);
+		this.Vidas = CantVidas; 
+		//this.X = X;
+		//this.Y = Y;                         //quitar esto?  El constructor se hace con super 
+		//this.spriteMario = spriteMario;
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new MarioPequeño();
 		orientacion = 1;
