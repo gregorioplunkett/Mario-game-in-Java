@@ -55,4 +55,5 @@ public class ControladorDeVistas{
         pantallaJuegoAsociada.setPreferredSize(new Dimension(12000, 9000));
         ventanaPrincipal.setVisible(true); 
 	}
+
 }

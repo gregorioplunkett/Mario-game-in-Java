@@ -33,6 +33,8 @@ public class PantallaDeJuego extends JPanel{
     private int spriteHeight;
     private Camara camara;
 
+    private int orientacionPJ;
+
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
     	setLayout(null);
@@ -42,6 +44,8 @@ public class PantallaDeJuego extends JPanel{
     	  Xposicion = 50; 
     	  Yposicion = 557;
     	camara = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
+
+        orientacionPJ = 1;
     }
  
     public void paintComponent(Graphics g) {
@@ -56,10 +60,9 @@ public class PantallaDeJuego extends JPanel{
         
         if (mario != null) {
 
-            if (false/*pj.getOrientacion == 0 */){ //PersonajeJugable se mueve a la izquierda     A CHEQUEAR               
+            if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
                 spriteX = 0;  
             } else{ 
-                
                 spriteX = 50; 
             }
             spriteY = 45; 
@@ -91,11 +94,13 @@ public class PantallaDeJuego extends JPanel{
     
     public void moverADerecha(int movimientoX) {
     	Xposicion += movimientoX;
+        orientacionPJ = 1;
     	repaint();
     }
     
     public void moverAIzquierda(int movimientoX) {
     	Xposicion -= movimientoX;
+        orientacionPJ = 0;
     	repaint();
     }
     
