@@ -21,15 +21,15 @@ public class Input implements KeyListener{
         switch(e.getKeyCode()) {
         	
         	case KeyEvent.VK_A:
-        		panelDeJuegoAsociada.moverAIzquierda(20);
+        		panelDeJuegoAsociada.moverAIzquierda(5);
         		break;
         		
         	case KeyEvent.VK_D:
-        		panelDeJuegoAsociada.moverADerecha(20);
+        		panelDeJuegoAsociada.moverADerecha(5);
         		break;
         		
         	case KeyEvent.VK_W:
-        		panelDeJuegoAsociada.moverHaciaArriba(20);
+        		panelDeJuegoAsociada.moverHaciaArriba(5);
         		break;
         	}
         }

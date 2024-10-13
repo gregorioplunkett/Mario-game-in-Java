@@ -31,6 +31,7 @@ public class PantallaDeJuego extends JPanel{
     private int spriteY;  
     private int spriteWidth;  
     private int spriteHeight;
+    private Camara camara;
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
@@ -39,20 +40,23 @@ public class PantallaDeJuego extends JPanel{
     	addKeyListener(new Input(this));
     	importarImagen();
     	  Xposicion = 50; 
-    	  Yposicion = getHeight() + 555;
+    	  Yposicion = 557;
+    	camara = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
     }
  
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        
+     // Actualiza la cámara para seguir a Mario
+        camara.seguir(Xposicion, Yposicion);
    
         if (FondoDelJuego != null) {
-            g.drawImage(FondoDelJuego, 0, 0, this);
+        	g.drawImage(FondoDelJuego, -camara.getX(), -camara.getY(), this);
         }
         
         if (mario != null) {
 
-            if (false/*pj.getOrientacion == 0 */){ //PersonajeJugable se mueve a la izquierda     A CHEQUEAR
-               
+            if (false/*pj.getOrientacion == 0 */){ //PersonajeJugable se mueve a la izquierda     A CHEQUEAR               
                 spriteX = 0;  
             } else{ 
                 
@@ -64,8 +68,8 @@ public class PantallaDeJuego extends JPanel{
 
             try {
             	
-                subMario = mario.getSubimage(CoordenadaDespriteX, CoordenadaspriteY, spriteAncho, spriteLargo);
-                g.drawImage(subMario, Xposicion, Yposicion, 40, 50, null);
+            	subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
+                g.drawImage(subMario, Xposicion - camara.getX(), Yposicion - camara.getY(), 40, 50, null);
                 
             } catch (RasterFormatException e) {
                 System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");

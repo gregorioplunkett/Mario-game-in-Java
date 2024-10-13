@@ -42,7 +42,7 @@ public class ControladorDeVistas{
         ventanaPrincipal.add(pantallaJuegoAsociada); 
         ventanaPrincipal.setVisible(true); 
         
-        configurarScrollBar();
+        //configurarScrollBar();
         ventanaPrincipal.setResizable(false);
         ventanaPrincipal.setVisible(true);
         
