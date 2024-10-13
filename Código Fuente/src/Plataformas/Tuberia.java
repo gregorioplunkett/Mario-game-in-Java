@@ -2,6 +2,6 @@ package Plataformas;
 
 import Entidades.PiranhaPlant;
 
-public class Tuberia {
+public class Tuberia extends Plataforma{
 	private PiranhaPlant MiPiranha;
 }
