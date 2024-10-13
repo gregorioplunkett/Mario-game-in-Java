@@ -14,11 +14,15 @@ public class Mapa {
 	private PersonajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
 
-	public Mapa(PersonajeJugable m){
+	public Mapa(){
 		MisEnemigos = new ArrayList<>();
 		MisPlataformas = new ArrayList<>();
-		personajeJugable = m;
 		PowerUps = new ArrayList<>();
+		personajeJugable = null;
+	}
+	
+	public void AgregarPersonajeJugable(PersonajeJugable p){
+		personajeJugable = p;
 	}
 
 	public void AgregarEnemigo(Enemigo e){

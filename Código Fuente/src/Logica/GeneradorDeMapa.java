@@ -14,6 +14,9 @@ import PowerUps.FlorDeFuego;
 import PowerUps.Moneda;
 import PowerUps.HongoDeVida;
 import Entidades.PiranhaPlant;
+import Plataformas.*;
+import Entidades.*;
+import PowerUps.*;
 
 public class GeneradorDeMapa {
 	
@@ -30,8 +33,8 @@ public class GeneradorDeMapa {
 	}
 	
 	
-	public void Parser(String RutaArchivo) {
-		
+	public Mapa generadorMapa(String RutaArchivo) {
+		Mapa mapa = new Mapa();
 		BufferedReader LectorDeArchivo = null;
 		try {
 			LectorDeArchivo = new BufferedReader(new FileReader(RutaArchivo));
@@ -45,83 +48,119 @@ public class GeneradorDeMapa {
 			    int TipoEntidad = Integer.parseInt(PartesDeLaLinea[0]);
 			    int posX = Integer.parseInt(PartesDeLaLinea[1]);
 			    int posY = Integer.parseInt(PartesDeLaLinea[2]);
+			    Plataforma plataformaDeMapa;
+			    Enemigo enemigoDeMapa;
+			    PowerUp powerUpSueltoEnMapa;
+			    PersonajeJugable personajeJugableDeMapa;
+			    
 			    
 
 			    if (TipoEntidad == 20) { 
 			    	int TipoPowerUp = Integer.parseInt(PartesDeLaLinea[3]);
 			    	switch(TipoPowerUp) {
 			    	case 0:
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 1:
 			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY);
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongo);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongo);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 2:
 			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY);
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 3:
 			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY);
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongodevida);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongodevida);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 4:
 			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY);
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Moneda);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Moneda);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 5: 
 			    		Estrella Estrella = MiFabricaPowerUp.getEstrella(posX, posY);
-			    		MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Estrella);
-			    		break;
-			    	
-			    	
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Estrella);
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		break;			    	
 			    	}            	
 			    	
 			    } else {
-			    	switch (TipoEntidad) {
+			    	switch (TipoEntidad) {		    	
 			    		case 1: 
-			    			MiFabricaEntidad.getPersonajeJugable(posX, posY,3); 
+			    			personajeJugableDeMapa = MiFabricaEntidad.getPersonajeJugable(posX, posY,3); 
+			    			mapa.AgregarPersonajeJugable(personajeJugableDeMapa);
 			    			break;
 			    	    case 2:
-			    	    	MiFabricaEntidad.getKoopaTroopa(posX, posY);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getKoopaTroopa(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 			    			break;
 			    	    case 3:
-			    	    	MiFabricaEntidad.getGoomba(posX, posY);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getGoomba(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 			    	    	break;
 			    	    case 4:
-			    	    	MiFabricaEntidad.getBuzzyBeetle(posX, posY);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getBuzzyBeetle(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 			    	    	break;
 			    	    case 5:
-			    	    	MiFabricaEntidad.getLakitu(posX, posY);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getLakitu(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 			    	    	break;
 			    	    case 6:
-			    	    	MiFabricaEntidad.getSpiny(posX, posY);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getSpiny(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 			    	    	break;
 			    	    case 7:
-			    	    	MiFabricaEntidad.getPiranhaPlant(posX, posY);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 8:
-			    	    	MiFabricaPlataforma.getBloqueSolido(posX, posY);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 9:
-			    	    	MiFabricaPlataforma.getTuberia(posX, posY, null);
+			    	    	enemigoDeMapa = MiFabricaEntidad.getPiranhaPlant(posX, posY);
+			    	    	mapa.AgregarEnemigo(enemigoDeMapa);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, enemigoDeMapa);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 10:
-			    	    	PiranhaPlant piranhaplant = MiFabricaEntidad.getPiranhaPlant(posX, posY);
-			    	    	MiFabricaPlataforma.getTuberia(posX, posY, piranhaplant);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getLadrilloSolido(posX, posY);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 11:
-			    	    	MiFabricaPlataforma.getLadrilloSolido(posX, posY);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getBandera(posX, posY);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 12:
-			    	    	MiFabricaPlataforma.getBandera(posX, posY);
+			    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
+			    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 			    	    	break;
 			    	    case 13:
-			    	    	MiFabricaPlataforma.getVacio(posX, posY);
+			    	    	powerUpSueltoEnMapa= MiFabricaPowerUp.getMoneda(posX, posY);
+			    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
 			    	    	break;
-			    	    
-			    	    			
-			                
+			    	    case 14:
+			    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getHongo(posX, posY);
+			    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+			    	    	break;
+			    	    case 15:
+			    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getFlorDeFuego(posX, posY);
+			    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+			    	    	break;
+			    	    case 16:
+			    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getHongoDeVida(posX, posY);
+			    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+			    	    	break;
+			    	    case 17:
+			    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY);
+			    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+			    	    	break;					                
 			            }
 			        }
 			    }
@@ -135,5 +174,6 @@ public class GeneradorDeMapa {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+        return mapa;
 	}
 }
