@@ -16,7 +16,7 @@ import PowerUps.HongoDeVida;
 import Entidades.PiranhaPlant;
 
 public class GeneradorDeMapa {
-	
+/*
 	private FabricaDeEntidad MiFabricaEntidad;
 	private FabricaDePlataforma MiFabricaPlataforma;
 	private FabricaDePowerUp MiFabricaPowerUp;
@@ -136,4 +136,5 @@ public class GeneradorDeMapa {
 			e.printStackTrace();
 		}
 	}
+	*/
 }

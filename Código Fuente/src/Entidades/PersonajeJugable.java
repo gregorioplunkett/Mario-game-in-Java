@@ -13,6 +13,9 @@ public class PersonajeJugable extends Entidad {
 	private final int VelocidadMaxima = 5;
 	private Sprite spriteMario;
 	private EstadoPersonaje estadoPersonajeJugable;
+	private int orientacion; //0 si el personaje mira a la izquierda, 1 si mira a la derecha
+	
+
 
 	public PersonajeJugable(Sprite spriteMario,int X, int Y,int CantVidas) {
 		this.Vidas = CantVidas;
@@ -21,16 +24,19 @@ public class PersonajeJugable extends Entidad {
 		this.spriteMario = spriteMario;
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new MarioPequeño();
+		orientacion = 1;
 	}
 	
 	public void moverDerecha() {
         velocidadX = VelocidadMaxima; 
         X += velocidadX;
+		orientacion = 1;
     }
 
     public void moverIzquierda() {
         velocidadX = -VelocidadMaxima; 
         X += velocidadX; 
+		orientacion = 0;
     }
 
     public void detenerMovimiento() {
@@ -44,5 +50,7 @@ public class PersonajeJugable extends Entidad {
     public int getY() {
     	return Y;
     }
-	
+	public int getOrientacion(){
+		return orientacion;
+	}
 }
