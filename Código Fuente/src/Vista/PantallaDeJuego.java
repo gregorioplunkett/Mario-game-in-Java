@@ -1,5 +1,8 @@
 package Vista;
 
+import Logica.Juego;
+import java.awt.Color;
+
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
@@ -12,19 +15,23 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Entidades.PersonajeJugable;
+
 public class PantallaDeJuego extends JPanel{
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
     private BufferedImage mario, subMario;
     private int Xposicion = 0;
     private int Yposicion= 0;
-    
     int CoordenadaDespriteX = 50;  
     int CoordenadaspriteY = 45;  
     int spriteAncho = 40;  
     int spriteLargo = 50;  
-  
-    
+    private int spriteX;  
+    private int spriteY;  
+    private int spriteWidth;  
+    private int spriteHeight;
+
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
     	setLayout(null);
@@ -43,7 +50,18 @@ public class PantallaDeJuego extends JPanel{
         }
         
         if (mario != null) {
-           
+
+            if (false/*pj.getOrientacion == 0 */){ //PersonajeJugable se mueve a la izquierda     A CHEQUEAR
+               
+                spriteX = 0;  
+            } else{ 
+                
+                spriteX = 50; 
+            }
+            spriteY = 45; 
+            spriteWidth = 40;  
+            spriteHeight = 50;  
+
             try {
             	
                 subMario = mario.getSubimage(CoordenadaDespriteX, CoordenadaspriteY, spriteAncho, spriteLargo);
