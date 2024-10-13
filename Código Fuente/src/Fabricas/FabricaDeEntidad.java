@@ -14,6 +14,8 @@ import Estados.EstadoBuzzyBeetle;
 
 
 public class FabricaDeEntidad {
+
+/*
 	private FabricaDeSprite miFabricaSprite;
 	
 	public FabricaDeEntidad(FabricaDeSprite fabricaSprite) {
@@ -61,5 +63,7 @@ public class FabricaDeEntidad {
 		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y);
 		   return piranhaplant;
 	}
+	*/
 	
 }
+

@@ -11,6 +11,7 @@ import Logica.HitBox;
 import PowerUps.PowerUp;
 
 public class FabricaDePlataforma {
+	/*
 	private FabricaDeSprite miFabricaSprite;
 	
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite) {
@@ -52,5 +53,5 @@ public class FabricaDePlataforma {
 		   Vacio vacio = new Vacio(spriteDeVacio, x, y);
 		   return vacio;
 	}
-	
+	*/
 }

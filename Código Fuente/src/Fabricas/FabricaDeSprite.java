@@ -1,6 +1,7 @@
 package Fabricas;
 
 public class FabricaDeSprite {
+	/*
 	private String RutaDeCarpeta;
 	
 	public  FabricaDeSprite(String RutaDeCarpeta) {
@@ -63,6 +64,6 @@ public class FabricaDeSprite {
 	}
 	
 	
-	
+	*/
 	
 }

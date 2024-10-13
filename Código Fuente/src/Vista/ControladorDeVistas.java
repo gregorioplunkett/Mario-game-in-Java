@@ -29,18 +29,22 @@ public class ControladorDeVistas{
 		sonidoAsociado = new Sonido();
 		juegoAsociado = miJuego;
 		configurarVentanaJuego();
-		
+		//confifuracion de teclado
+		pantallaJuegoAsociada.requestFocus();
+		 
 	}
 	
 	public void configurarVentanaJuego() {
 		ventanaPrincipal = new JFrame();
-    	ventanaPrincipal.setSize(1500, 700);
+    	ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventanaPrincipal.setLocationRelativeTo(null);
-        ventanaPrincipal.setVisible(true);
         ventanaPrincipal.add(pantallaJuegoAsociada); 
         ventanaPrincipal.setVisible(true); 
-        configurarScrollBar();
+        
+        //configurarScrollBar();
+        ventanaPrincipal.setResizable(false);
+        ventanaPrincipal.setVisible(true);
         
 	}
 	public void configurarScrollBar() {
