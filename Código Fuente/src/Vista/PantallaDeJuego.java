@@ -41,8 +41,8 @@ public class PantallaDeJuego extends JPanel{
     	agregar_imagen_fondo();
     	addKeyListener(new Input(this));
     	importarImagen();
-    	  Xposicion = 50; 
-    	  Yposicion = 557;
+    	Xposicion = 50; 
+    	Yposicion = 557;
     	camara = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
 
         orientacionPJ = 1;
