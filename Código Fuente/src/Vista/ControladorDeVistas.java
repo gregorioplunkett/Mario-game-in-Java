@@ -21,10 +21,10 @@ public class ControladorDeVistas{
 	private JFrame ventanaPrincipal;
 	
 	public ControladorDeVistas(Juego miJuego) {
-		pantallaRankingAsociada = new PantallaDeRanking();
-		pantallaInicioAsociada = new PantallaDeInicio();
-		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo();
-		pantallaGameOverAsociada = new PantallaGameOver();
+		pantallaRankingAsociada = new PantallaDeRanking(this);
+		pantallaInicioAsociada = new PantallaDeInicio(this);
+		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
+		pantallaGameOverAsociada = new PantallaGameOver(this);
 		pantallaJuegoAsociada = new PantallaDeJuego(this);
 		sonidoAsociado = new Sonido();
 		juegoAsociado = miJuego;
