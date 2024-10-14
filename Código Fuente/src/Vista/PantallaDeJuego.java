@@ -5,6 +5,8 @@ import java.awt.Color;
 
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.awt.image.RasterFormatException;
 import java.io.IOException;
@@ -14,6 +16,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 
 import Entidades.PersonajeJugable;
 
@@ -21,12 +24,8 @@ public class PantallaDeJuego extends JPanel{
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
     private BufferedImage mario, subMario;
-    private int Xposicion = 0;
-    private int Yposicion= 0;
-    int CoordenadaDespriteX = 50;  
-    int CoordenadaspriteY = 45;  
-    int spriteAncho = 40;  
-    int spriteLargo = 50;  
+    private int Xposicion;
+    private int Yposicion;
     private int spriteX;  
     private int spriteY;  
     private int spriteWidth;  
@@ -34,7 +33,8 @@ public class PantallaDeJuego extends JPanel{
     private Camara camaraAsociadaAlJugador;
     private int orientacionPJ;
     private Sonido reproductor;
-    
+    private int movimientoY;
+    private int posicionDeVuelta;
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
@@ -50,6 +50,7 @@ public class PantallaDeJuego extends JPanel{
     	
         super.paintComponent(g);
         g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), -camaraAsociadaAlJugador.getY(), this);
+        
         SetVistaDeMarioEnMovimiento();
         
             try {
@@ -65,6 +66,8 @@ public class PantallaDeJuego extends JPanel{
     private void seteoDePosicionDelJugador() {
     	Xposicion = 50; 
     	Yposicion = 557;
+    	spriteX = 50;  
+    	spriteY = 45;  
     	camaraAsociadaAlJugador = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
         orientacionPJ = 1;
     }
@@ -112,10 +115,37 @@ public class PantallaDeJuego extends JPanel{
     	repaint();
     }
     
-    public void moverHaciaArriba(int movimientoY) {
-    	Yposicion -= movimientoY;
-    	reproductor.SonidoDeSalto();
-    	repaint();
+    public void moverHaciaArriba(int movimientoDeSaltoY) {
+        movimientoY = movimientoDeSaltoY;
+        posicionDeVuelta = Yposicion;
+        reproductor.SonidoDeSalto();
+        Timer subirTimer = new Timer(5, new ActionListener() { 
+            public void actionPerformed(ActionEvent eventoDeSaltoSubida) {
+                if (movimientoY > 0) {
+                    Yposicion--; // Sube al mario
+                    repaint(); // Redibujar el personaje
+                    movimientoY--; // Reducir el valor del movimiento
+                } else {
+                    ((Timer) eventoDeSaltoSubida.getSource()).stop(); // Detener temporizador
+                    bajarPersonaje(posicionDeVuelta); // Comenzar la bajada
+                }
+            }
+        });
+        subirTimer.start(); // Iniciar el temporizador de subida
+    }
+
+    public void bajarPersonaje(int posicionDeVuelta) {
+        Timer bajarTimer = new Timer(5, new ActionListener() {
+            public void actionPerformed(ActionEvent eventoDeSaltoBajada) {
+                if (Yposicion < posicionDeVuelta) {
+                    Yposicion++; // Baja al mario
+                    repaint(); // Redibujar el personaje
+                } else {
+                    ((Timer) eventoDeSaltoBajada.getSource()).stop(); // Detener temporizador
+                }
+            }
+        });
+        bajarTimer.start(); // Iniciar el temporizador de bajada
     }
     
     protected void agregar_imagen_fondo() {

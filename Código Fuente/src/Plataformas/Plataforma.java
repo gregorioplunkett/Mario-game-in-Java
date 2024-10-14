@@ -24,6 +24,6 @@ public abstract class Plataforma {
 	}	
 	
 	public boolean hayColision(HitBox hb){
-		return true;		//Incompleto
+		return true;
 	}
 }
