@@ -6,40 +6,87 @@ import java.io.File;
 import java.io.IOException;
 
 
+
 public class Sonido {
 	
-	private Clip clip;
+	private Clip reproducirSonido;
+    private Clip musicaDelJuego; 
 	
-	public Sonido() {
+    public Sonido() {
 		
 	}
-	//Constructor vacio a chequear
-	//Metodo ReproducirSonido a chequear 
-	public void ReproducirSonido(String RutaDelArchivo) {
-		try {
-            AudioInputStream AudioAReproducir = AudioSystem.getAudioInputStream(new File(RutaDelArchivo));
-            clip = AudioSystem.getClip();
-            clip.open(AudioAReproducir);
-            clip.start();
+	
+    public void ReproducirSonidoDeAccion(String RutaDelArchivoDelSonido) {
+    	
+        try {
+            AudioInputStream AudioAReproducir = AudioSystem.getAudioInputStream(new File(RutaDelArchivoDelSonido));
+            reproducirSonido = AudioSystem.getClip();
+            reproducirSonido.open(AudioAReproducir);
+            reproducirSonido.start(); 
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
         }
-		
-	}
-	
-	public void reproducirSalto() {
-		ReproducirSonido("src/Sonido/SonidoSalto.wav");
-	}
-	
-	//Agregar Todos Los Sonidos
-	
-	public void DetenerSonido() {
-        if (clip != null && clip.isRunning()) {
-            clip.stop();
-            clip.close();
+    }
+
+
+    public void reproducirMusicaDelJuegoEnBucle(String RutaDelArchivoDelSonido) {
+        try {
+            AudioInputStream AudioAReproducir = AudioSystem.getAudioInputStream(new File(RutaDelArchivoDelSonido));
+            musicaDelJuego = AudioSystem.getClip();
+            musicaDelJuego.open(AudioAReproducir);
+            musicaDelJuego.loop(Clip.LOOP_CONTINUOUSLY);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
         }
     }
-	
-	
+    
+    public void SonidoDeAumentarUnaVida() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoAumentarVida.wav");
+    }
+    
+    public void SonidoDeLanzarBolaDeFuego() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoDeBolaDeFuego.wav");
+    }
+    
+    public void SonidoDeGameOver() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoGameOver.wav");
+    }
+    
+    public void SonidoDeRecoleccionDeMoneda() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoMoneda.wav");
+    }
+    
+    public void SonidoDePisarEntidad() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoPisotonAentidad.wav");
+    }
+    
+    public void SonidoDeMarioMuere() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoMarioMuere.wav");
+    }
+    
+    public void SonidoDeSalto() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoSalto.wav");
+    }
+    
+    public void SonidoDeRecoleccionDePowerUp() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoRecoleccionDePowerUp.wav");
+    }
+    
+    public void IniciarReproducirCancionDelJuego() {
+    	reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
+	}
+    
+    public void detenerMusicaDelJuego() {
+        if (musicaDelJuego != null && musicaDelJuego.isRunning()) {
+            musicaDelJuego.stop();
+            musicaDelJuego.close();
+        }
+    }
 
+    public void DetenerSonidoDeAccion() {
+        if (reproducirSonido != null && reproducirSonido.isRunning()) {
+            reproducirSonido.stop();
+            reproducirSonido.close();
+        }
+    }
 }

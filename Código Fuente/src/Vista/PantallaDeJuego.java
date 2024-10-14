@@ -31,34 +31,52 @@ public class PantallaDeJuego extends JPanel{
     private int spriteY;  
     private int spriteWidth;  
     private int spriteHeight;
-    private Camara camara;
-
+    private Camara camaraAsociadaAlJugador;
     private int orientacionPJ;
+    private Sonido reproductor;
+    
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
-    	setLayout(null);
-    	setFocusable(true);
     	agregar_imagen_fondo();
     	addKeyListener(new Input(this));
     	importarImagen();
-    	Xposicion = 50; 
-    	Yposicion = 557;
-    	camara = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
-
-        orientacionPJ = 1;
+    	seteoDePosicionDelJugador();
+        SetVistaDeMarioEnMovimiento();
+        ReproducirMusicaDelJuego();
     }
  
     public void paintComponent(Graphics g) {
+    	
         super.paintComponent(g);
+        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), -camaraAsociadaAlJugador.getY(), this);
+        SetVistaDeMarioEnMovimiento();
         
-        camara.seguirPersonajeJugable(Xposicion, Yposicion);
-   
-        if (FondoDelJuego != null) {
-        	g.drawImage(FondoDelJuego, -camara.getX(), -camara.getY(), this);
+            try {
+            	
+            	subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
+                g.drawImage(subMario, Xposicion - camaraAsociadaAlJugador.getX(), Yposicion - camaraAsociadaAlJugador.getY(), 40, 50, null);
+                
+            } catch (RasterFormatException e) {
+                System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
+            }
         }
-        
-        if (mario != null) {
+    
+    private void seteoDePosicionDelJugador() {
+    	Xposicion = 50; 
+    	Yposicion = 557;
+    	camaraAsociadaAlJugador = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
+        orientacionPJ = 1;
+    }
+    
+    private void ReproducirMusicaDelJuego() {
+    	reproductor = new Sonido();
+        reproductor.IniciarReproducirCancionDelJuego();
+    }
+    
+    private void SetVistaDeMarioEnMovimiento() {
+    	camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion, Yposicion);
+    	if (mario != null) {
 
             if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
                 spriteX = 0;  
@@ -67,20 +85,10 @@ public class PantallaDeJuego extends JPanel{
             }
             spriteY = 45; 
             spriteWidth = 40;  
-            spriteHeight = 50;  
-
-            try {
-            	
-            	subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
-                g.drawImage(subMario, Xposicion - camara.getX(), Yposicion - camara.getY(), 40, 50, null);
-                
-            } catch (RasterFormatException e) {
-                System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
-            }
-            
-        }
+            spriteHeight = 50; 
+    	}
     }
-   
+    
     public void importarImagen() {
         InputStream spriteDeMario = getClass().getResourceAsStream("/Imagenes/MarioBros-Sprite.png");
         
@@ -106,10 +114,13 @@ public class PantallaDeJuego extends JPanel{
     
     public void moverHaciaArriba(int movimientoY) {
     	Yposicion -= movimientoY;
+    	reproductor.SonidoDeSalto();
     	repaint();
     }
     
     protected void agregar_imagen_fondo() {
+    	setLayout(null);
+    	setFocusable(true);
     	ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
         repaint();

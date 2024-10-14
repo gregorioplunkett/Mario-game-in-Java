@@ -83,8 +83,6 @@ public class PantallaDeInicio extends JPanel {
 				ControladorDeVistasAsociado.SeAccionoElBotonDeIniciarJuego();
 			}
 		});
-		
-		
 	}
 	
 	protected void hacerBotonInvisible(JButton boton) {
