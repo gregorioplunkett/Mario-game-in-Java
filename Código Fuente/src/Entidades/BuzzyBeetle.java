@@ -16,7 +16,9 @@ public class BuzzyBeetle extends Enemigo{
 	}
 
 
-	
+	public void setEstado(EstadoBuzzyBeetle estado){
+		MiEstado = estado;
+	}
 	
 	
 }

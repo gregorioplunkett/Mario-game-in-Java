@@ -11,7 +11,13 @@ public class Lakitu extends Enemigo {
 	}
 	
 
-	
+	public Spiny LanzarSpiny(){
+		//Aqui en esta implementacion el Spiny se pierde luego de lanzarlo
+		Spiny aux;
+		aux = miSpiny;
+		miSpiny = null;
+		return aux;
+	}
 	
 
 }

@@ -10,4 +10,7 @@ public class PiranhaPlant extends Enemigo {
 		super(sprite, x, y, PuntosAsociados);
 	}
 
+	public boolean Aparicion(){
+		return true;		//falta
+	}
 }

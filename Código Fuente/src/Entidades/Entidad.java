@@ -16,7 +16,13 @@ public abstract class Entidad {
 		this.Y = y;
 	}
 	
-	
+	public boolean MeMataron(){
+		return true; //falta
+	}
+
+	public boolean MeChocaron(HitBox hb1, HitBox hb2){
+		return true; //falta
+	}
 	
 	
 }

@@ -10,4 +10,9 @@ public class KoopaTroopa extends Enemigo {
 		this.MiEstado = new KTNormal(this);
 	}
 	
+	public void SetEstado(EstadoKoopaTroopa estado){
+		MiEstado = estado;
+	}
+
+
 }
