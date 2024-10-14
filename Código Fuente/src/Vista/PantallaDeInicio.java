@@ -38,7 +38,7 @@ public class PantallaDeInicio extends JPanel {
 		BotonIniciarRanking = new JButton();
 		decorarBotonRanking();
 		registrarOyenteDelBotonRanking();
-		add(BotonIniciarJuego);
+		add(BotonIniciarRanking);
 	}
 
 	private void agregarBotonDeIniciar() {
@@ -48,15 +48,6 @@ public class PantallaDeInicio extends JPanel {
 		add(BotonIniciarJuego);
 	}
 
-	private void agregarImagenDeMenuComoFondo() {
-		ImagenDeFondo = new JLabel();
-		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/Imagenes/MenuDelJuego.png"));
-		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
-		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
-		ImagenDeFondo.setIcon(IconoDeimagenEscalado);
-		ImagenDeFondo.setBounds(0,0,1200, 700);
-		add(ImagenDeFondo);
-	}
 	
 	private void decorarBotonIniciar() {
 		hacerBotonInvisible(BotonIniciarJuego);										
@@ -65,8 +56,8 @@ public class PantallaDeInicio extends JPanel {
 	}
 	
 	private void decorarBotonRanking() {
-		//hacerBotonInvisible(BotonIniciarRanking);
-		BotonIniciarRanking.setBounds(300, 300, 100, 200);
+		hacerBotonInvisible(BotonIniciarRanking);
+		BotonIniciarRanking.setBounds(250, 507, 730, 50);
 	}
 	
 	private void registrarOyenteDelBotonRanking() {
@@ -85,6 +76,16 @@ public class PantallaDeInicio extends JPanel {
 		});
 	}
 	
+	private void agregarImagenDeMenuComoFondo() {
+		ImagenDeFondo = new JLabel();
+		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/Imagenes/MenuDelJuego.png"));
+		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
+		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
+		ImagenDeFondo.setIcon(IconoDeimagenEscalado);
+		ImagenDeFondo.setBounds(0,0,1200, 700);
+		add(ImagenDeFondo);
+	}
+	
 	protected void hacerBotonInvisible(JButton boton) {
 		boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
@@ -92,3 +93,4 @@ public class PantallaDeInicio extends JPanel {
 	}
 	
 }
+

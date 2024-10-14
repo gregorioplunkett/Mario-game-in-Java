@@ -21,5 +21,6 @@ public class PantallaGameOver extends JPanel{
 		ControladorDeVistasAsociado = controladorDeVistasRecibido;
 		setLayout(null);
 		//agregar_imagen_Fondo();
+		
 	}
 }

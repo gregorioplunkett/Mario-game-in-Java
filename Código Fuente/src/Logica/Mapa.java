@@ -25,27 +25,31 @@ public class Mapa {
 		personajeJugable = p;
 	}
 
-	public void AgregarEnemigo(Enemigo e){
-		MisEnemigos.add(e);
+	public void AgregarEnemigo(Enemigo EnemigoObtenido){
+		MisEnemigos.add(EnemigoObtenido);
 	}
 
-	public void QuitarEnemigo(Enemigo e){
-		MisEnemigos.remove(e);
-	}
-
-	public void AgregarPlataforma(Plataforma p){
-		MisPlataformas.add(p);
-	}
-
-	public void EliminarPlataforma(Plataforma p){
-		MisPlataformas.remove(p);
-	}
-
-	public void AgregarPowerUp(PowerUp pw){
-		PowerUps.add(pw);
+	public void AgregarPlataforma(Plataforma PlataformaObtenida){
+		MisPlataformas.add(PlataformaObtenida);
 	}
 	
-	public void EliminarPowerUp(PowerUp pw){
-		PowerUps.remove(pw);
+	public void AgregarPowerUp(PowerUp PowerUpObtenido){
+		PowerUps.add(PowerUpObtenido);
+	}
+	
+	public void QuitarEnemigo(Enemigo EnemigoObtenido){
+		MisEnemigos.remove(EnemigoObtenido);
+	}
+
+	public void EliminarPlataforma(Plataforma PlataformaObtenida){
+		MisPlataformas.remove(PlataformaObtenida);
+	}
+
+	public void EliminarPowerUp(PowerUp PowerUpObtenido){
+		PowerUps.remove(PowerUpObtenido);
+	}
+	
+	public PersonajeJugable getPersonajeJugable() {
+		return personajeJugable;
 	}
 }

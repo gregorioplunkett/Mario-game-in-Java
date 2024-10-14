@@ -40,6 +40,10 @@ public class Juego {
 		JuegoEnPausa = !JuegoEnPausa; //cambia entre pausar/reanudar
 	}
 	
+	public Mapa getMapaDelJuego() {
+		return miMapa;
+	}
+	
 	private void loopJuego() {
 		while(JuegoCorriendo) {
 			if(JuegoEnPausa == false) {
@@ -48,4 +52,7 @@ public class Juego {
 			//ControladorDeVistas.renderizar();
 		}
 	}
+	
+
 }
+

@@ -19,7 +19,6 @@ public class ControladorDeVistas{
 	private Sonido sonidoAsociado;
 	private Juego juegoAsociado;
 	private JFrame ventanaPrincipal;
-	private CardLayout layoutDePantallas;
 	
 	public ControladorDeVistas(Juego miJuego) {
 		juegoAsociado = miJuego;
@@ -48,10 +47,18 @@ public class ControladorDeVistas{
         ventanaPrincipal.add(pantallaRankingAsociada); 
         ventanaPrincipal.revalidate(); 
         ventanaPrincipal.repaint(); 
-        
+        pantallaJuegoAsociada.requestFocusInWindow();
     }
     
-    public void configurarVentanaJuego() {
+    public void  configurarPantallaGameOver() {
+		boolean marioSeQuedoSinVidas = ChequearVidasDeMario();
+		if(marioSeQuedoSinVidas) {
+			configurarVentanaGameOver();
+		}
+	}
+	
+    
+    private void configurarVentanaJuego() {
         ventanaPrincipal = new JFrame();
         ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -63,13 +70,22 @@ public class ControladorDeVistas{
         ventanaPrincipal.setResizable(false);
     }
     
-	public void configurarScrollBar() {
-        JScrollPane scrollPane = new JScrollPane(pantallaJuegoAsociada);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER); 
-        ventanaPrincipal.add(scrollPane);
-        pantallaJuegoAsociada.setPreferredSize(new Dimension(12000, 9000));
-        ventanaPrincipal.setVisible(true); 
+    private void configurarVentanaGameOver() {
+        ventanaPrincipal = new JFrame();
+        ventanaPrincipal.setSize(1200, 700);
+        ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ventanaPrincipal.setLocationRelativeTo(null);
+        ventanaPrincipal.add(pantallaGameOverAsociada);
+        ventanaPrincipal.setVisible(true);
+        ventanaPrincipal.setResizable(false);
+        juegoAsociado.TerminarJuego();
+    }
+	
+	private Boolean ChequearVidasDeMario() {
+		boolean meQuedeSinVidas = ((juegoAsociado.getMapaDelJuego()).getPersonajeJugable().getVidasDelPersonajeJugable() == 0);
+		return meQuedeSinVidas;
 	}
-
+	
+	
 }
+
