@@ -5,10 +5,15 @@ import Fabricas.Sprite;
 import Logica.HitBox;
 
 public class Tuberia extends Plataforma{
-	public Tuberia(HitBox hb, int an, int la, int x, int y, Sprite spr, boolean puedenRomperme) {
+	private PiranhaPlant MiPiranha;
+	boolean TengoPiranha;
+
+	public Tuberia(HitBox hb, int an, int la, int x, int y, Sprite spr, boolean puedenRomperme, PiranhaPlant piranhaPlantAsociada) {
 		super(hb, an, la, x, y, spr, puedenRomperme);
-		// TODO Auto-generated constructor stub
+		MiPiranha = piranhaPlantAsociada;
 	}
 
-	private PiranhaPlant MiPiranha;
+	public boolean TengoPiranha(){
+		return MiPiranha != null;
+	}
 }
