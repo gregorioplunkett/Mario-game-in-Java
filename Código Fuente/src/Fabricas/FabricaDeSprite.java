@@ -119,5 +119,13 @@ public class FabricaDeSprite {
 		BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
 		return new Sprite(sprite,1,0);
 	}
+	public Sprite getBloquePiso() {
+		BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
+		return new Sprite(sprite,1,0);
+	}	
+	public Sprite getBloqueEscalera() {
+		BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
+		return new Sprite(sprite,1,0);
+	}
 		
 }
