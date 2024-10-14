@@ -1,6 +1,7 @@
 package Vista;
 import Logica.Juego;
 
+import java.awt.CardLayout;
 import java.awt.Dimension;
 
 import javax.swing.JFrame;
@@ -17,36 +18,51 @@ public class ControladorDeVistas{
 	private PantallaDeJuego pantallaJuegoAsociada;
 	private Sonido sonidoAsociado;
 	private Juego juegoAsociado;
-	
 	private JFrame ventanaPrincipal;
+	private CardLayout layoutDePantallas;
 	
 	public ControladorDeVistas(Juego miJuego) {
+		juegoAsociado = miJuego;
+		
 		pantallaRankingAsociada = new PantallaDeRanking(this);
 		pantallaInicioAsociada = new PantallaDeInicio(this);
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
 		pantallaGameOverAsociada = new PantallaGameOver(this);
 		pantallaJuegoAsociada = new PantallaDeJuego(this);
 		sonidoAsociado = new Sonido();
-		juegoAsociado = miJuego;
 		configurarVentanaJuego();
-		//confifuracion de teclado
 		pantallaJuegoAsociada.requestFocus();
 		 
 	}
 	
-	public void configurarVentanaJuego() {
-		ventanaPrincipal = new JFrame();
-    	ventanaPrincipal.setSize(1200, 700);
+	public void SeAccionoElBotonDeIniciarJuego() {
+        ventanaPrincipal.getContentPane().removeAll(); 
+        ventanaPrincipal.add(pantallaJuegoAsociada); 
+        ventanaPrincipal.revalidate(); 
+        ventanaPrincipal.repaint(); 
+        pantallaJuegoAsociada.requestFocusInWindow();
+    }
+
+    public void SeAccionoElBotonDelRanking() {
+        ventanaPrincipal.getContentPane().removeAll(); 
+        ventanaPrincipal.add(pantallaRankingAsociada); 
+        ventanaPrincipal.revalidate(); 
+        ventanaPrincipal.repaint(); 
+        
+    }
+    
+    public void configurarVentanaJuego() {
+        ventanaPrincipal = new JFrame();
+        ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventanaPrincipal.setLocationRelativeTo(null);
-        ventanaPrincipal.add(pantallaJuegoAsociada); 
-        ventanaPrincipal.setVisible(true); 
-        
-        //configurarScrollBar();
-        ventanaPrincipal.setResizable(false);
+
+        // Muestra primero la pantalla de inicio
+        ventanaPrincipal.add(pantallaInicioAsociada);
         ventanaPrincipal.setVisible(true);
-        
-	}
+        ventanaPrincipal.setResizable(false);
+    }
+    
 	public void configurarScrollBar() {
         JScrollPane scrollPane = new JScrollPane(pantallaJuegoAsociada);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);

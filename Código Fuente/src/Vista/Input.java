@@ -31,7 +31,10 @@ public class Input implements KeyListener{
         	case KeyEvent.VK_W:
         		panelDeJuegoAsociada.moverHaciaArriba(5);
         		break;
+        		
         	}
+        
+        	
         }
 
        

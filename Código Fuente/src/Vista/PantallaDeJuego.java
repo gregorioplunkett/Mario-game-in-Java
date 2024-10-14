@@ -38,6 +38,7 @@ public class PantallaDeJuego extends JPanel{
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	ControladorDeVistasAsociado = controladorDeVistasRecibido;
     	setLayout(null);
+    	setFocusable(true);
     	agregar_imagen_fondo();
     	addKeyListener(new Input(this));
     	importarImagen();
@@ -51,7 +52,6 @@ public class PantallaDeJuego extends JPanel{
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         
-     // Actualiza la cámara para seguir a Mario
         camara.seguirPersonajeJugable(Xposicion, Yposicion);
    
         if (FondoDelJuego != null) {
@@ -114,4 +114,6 @@ public class PantallaDeJuego extends JPanel{
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
         repaint();
 	}
+    
+    
 }
