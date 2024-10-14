@@ -52,4 +52,14 @@ public class Mapa {
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;
 	}
+	
+	public ArrayList<Enemigo> getEnemigos(){
+		return MisEnemigos;
+	}	
+	public ArrayList<Plataforma> getPlataformas(){
+		return MisPlataformas;
+	}
+	public ArrayList<PowerUp> getPowerUps(){
+		return PowerUps;
+	}
 }
