@@ -15,4 +15,14 @@ public abstract class PowerUp implements VisitorEstadosPersonaje {
 		X = x;
 		Y = y;
 	}
+	
+	public Sprite getSprite() {
+		return MiSprite;
+	}
+	public int getX() {
+		return X;
+	}
+	public int getY() {
+		return Y;
+	}
 }

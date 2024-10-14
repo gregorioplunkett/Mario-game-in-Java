@@ -21,4 +21,14 @@ public abstract class Plataforma {
 	public boolean hayColision(HitBox hb){
 		return true;
 	}
+	
+	public Sprite getSprite() {
+		return MiSprite;
+	}
+	public int getX() {
+		return X;
+	}
+	public int getY() {
+		return Y;
+	}
 }

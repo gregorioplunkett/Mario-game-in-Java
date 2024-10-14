@@ -24,5 +24,14 @@ public abstract class Entidad {
 		return true; //falta
 	}
 	
+	public Sprite getSprite() {
+		return MiSprite;
+	}
+	public int getX() {
+		return X;
+	}
+	public int getY() {
+		return Y;
+	}
 	
 }
