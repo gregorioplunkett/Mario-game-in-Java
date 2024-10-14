@@ -2,25 +2,36 @@
 package Vista;
 
 public class Camara {
-    private int ancho, alto;
-    private int x, y; // Posición de la cámara
+    private int anchoCamara, altoCamara;
+    private int x, y;
+    private int limiteIzquierdoCamara;
+    private int limiteDerechoCamara;
 
     public Camara(int ancho, int alto) {
-        this.ancho = ancho;
-        this.alto = alto;
+        anchoCamara = ancho;
+        altoCamara = alto;
         this.x = 0;
         this.y = 0;
+        limiteIzquierdoCamara = 0;
+        limiteDerechoCamara = 10152;
     }
 
-    public void seguirPersonajeJugable(int objetivoX, int objetivoY) {
-        // Centrar la cámara en el objetivo (Mario)
-        x = objetivoX - (ancho / 2);
-        y = objetivoY - (alto / 2);
-        
-        // Evitar que la cámara salga de los límites del mapa (opcional)
-        // Aquí puedes establecer límites basados en el tamaño del mapa
-        x = Math.max(0, x); // No permitir que x sea menor que 0
-        y = Math.max(0, y); // No permitir que y sea menor que 0
+    public void seguirPersonajeJugable(int posicionPersonajeX) {
+        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);       
+        x = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
+        x = verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(x);
+    }
+    
+    public int centraLaCamaraEnPersonajeJugable(int posicionPersonajeX) {
+    	return posicionPersonajeX - (anchoCamara / 2);
+    }
+    
+    public int verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(int x) {
+    	return Math.max(limiteIzquierdoCamara,x);
+    }
+    
+    public int verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(int x) {
+    	return Math.min(x,limiteDerechoCamara);
     }
 
     public int getX() {

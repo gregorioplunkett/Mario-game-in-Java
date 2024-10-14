@@ -24,6 +24,8 @@ public class PantallaDeJuego extends JPanel{
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
     private BufferedImage mario, subMario;
+    private int LimiteMapIzquierdo;
+    private int LimiteMapDerecho;
     private int Xposicion;
     private int Yposicion;
     private int spriteX;  
@@ -49,7 +51,7 @@ public class PantallaDeJuego extends JPanel{
     public void paintComponent(Graphics g) {
     	
         super.paintComponent(g);
-        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), -camaraAsociadaAlJugador.getY(), this);
+        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
         
         SetVistaDeMarioEnMovimiento();
         
@@ -68,7 +70,7 @@ public class PantallaDeJuego extends JPanel{
     	Yposicion = 557;
     	spriteX = 50;  
     	spriteY = 45;  
-    	camaraAsociadaAlJugador = new Camara(1200, 1100); // Tamaño de la ventana de la cámara
+    	camaraAsociadaAlJugador = new Camara(1200, 700); // Tamaño de la ventana de la cámara
         orientacionPJ = 1;
     }
     
@@ -78,7 +80,7 @@ public class PantallaDeJuego extends JPanel{
     }
     
     private void SetVistaDeMarioEnMovimiento() {
-    	camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion, Yposicion);
+    	camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion);
     	if (mario != null) {
 
             if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
@@ -104,13 +106,19 @@ public class PantallaDeJuego extends JPanel{
     }
     
     public void moverADerecha(int movimientoX) {
-    	Xposicion += movimientoX;
+    	int nuevaPosicionX = Xposicion + movimientoX;
+    	if (nuevaPosicionX < LimiteMapDerecho) {
+            Xposicion = nuevaPosicionX;
+        }       
         orientacionPJ = 1;
     	repaint();
     }
     
     public void moverAIzquierda(int movimientoX) {
-    	Xposicion -= movimientoX;
+        int nuevaPosicionX = Xposicion - movimientoX;       
+        if (nuevaPosicionX > LimiteMapIzquierdo) {
+            Xposicion = nuevaPosicionX;
+        }
         orientacionPJ = 0;
     	repaint();
     }
@@ -153,6 +161,8 @@ public class PantallaDeJuego extends JPanel{
     	setFocusable(true);
     	ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
+        LimiteMapIzquierdo = 0;
+        LimiteMapDerecho = 11312;
         repaint();
 	}
     
