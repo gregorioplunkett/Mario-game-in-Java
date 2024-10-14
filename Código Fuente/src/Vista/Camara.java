@@ -17,13 +17,17 @@ public class Camara {
     }
 
     public void seguirPersonajeJugable(int posicionPersonajeX) {
-        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);       
+        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);  
         x = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
         x = verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(x);
     }
     
-    public int centraLaCamaraEnPersonajeJugable(int posicionPersonajeX) {
-    	return posicionPersonajeX - (anchoCamara / 2);
+    public int centraLaCamaraEnPersonajeJugable(int posicionPersonajeX) {  
+    	int retornarX = x;
+    	if (posicionPersonajeX > x + (anchoCamara / 2)) {
+            return posicionPersonajeX - (anchoCamara / 2);
+        }
+    	return retornarX;
     }
     
     public int verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(int x) {

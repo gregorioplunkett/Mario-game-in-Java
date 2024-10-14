@@ -63,7 +63,7 @@ public class PantallaDeJuego extends JPanel{
             } catch (RasterFormatException e) {
                 System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
             }
-        }
+     }
     
     private void seteoDePosicionDelJugador() {
     	Xposicion = 50; 
@@ -116,7 +116,7 @@ public class PantallaDeJuego extends JPanel{
     
     public void moverAIzquierda(int movimientoX) {
         int nuevaPosicionX = Xposicion - movimientoX;       
-        if (nuevaPosicionX > LimiteMapIzquierdo) {
+        if (nuevaPosicionX > camaraAsociadaAlJugador.getX()) {
             Xposicion = nuevaPosicionX;
         }
         orientacionPJ = 0;
