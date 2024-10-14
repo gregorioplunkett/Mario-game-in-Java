@@ -13,14 +13,9 @@ public abstract class Plataforma {
 	boolean PuedenRomperme;
 	
 
-	public Plataforma(HitBox hb, int an, int la, int x, int y, Sprite spr, boolean puedenRomperme){
-		hitbox = hb;
-		Ancho = an;
-		Largo = la;
-		X = x;
+	public Plataforma(Sprite sprite, int x, int y){
 		Y = y;
-		MiSprite = spr;
-		this.PuedenRomperme = puedenRomperme;
+		MiSprite = sprite;
 	}	
 	
 	public boolean hayColision(HitBox hb){

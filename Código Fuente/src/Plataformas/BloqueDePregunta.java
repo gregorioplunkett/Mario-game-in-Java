@@ -8,10 +8,9 @@ public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp PowerUpAsociado;
 	private boolean EsGolpeado;
 	
-	public BloqueDePregunta(HitBox HitboxPlataforma, int MiLargo, int MiAncho, boolean PuedoRomperPlataforma, int x, int y, Sprite SpriteAsociado, PowerUp MiPowerUp, boolean fueGolpeado){
-		super(HitboxPlataforma, MiAncho, MiLargo, x, y, SpriteAsociado, fueGolpeado);
-		PowerUpAsociado = MiPowerUp;
-		EsGolpeado = fueGolpeado;
+	public BloqueDePregunta(Sprite sprite, int x, int y, PowerUp pu){
+		super(sprite,x,y);
+		PowerUpAsociado = pu;
 	}
 	
 	public void PasarASolido(){

@@ -3,8 +3,8 @@ import Logica.HitBox;
 import Fabricas.Sprite;
 public class Vacio extends Plataforma {
     
-    public Vacio(HitBox hb, int an, int la, int x, int y, Sprite spr){
-        super(hb, an, la, x, y, spr, false);
+    public Vacio(Sprite sprite, int x, int y){
+        super(sprite, x,y);
     }
 
     

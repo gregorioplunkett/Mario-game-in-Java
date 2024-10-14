@@ -52,7 +52,8 @@ public class GeneradorDeMapa {
 	    Enemigo enemigoDeMapa;
 	    PowerUp powerUpSueltoEnMapa;
 	    PersonajeJugable personajeJugableDeMapa;
-	    /*
+	    PiranhaPlant piranhaDeTuberia;
+	    
 	    if (TipoEntidad == 20) { 
 	    	switch(TipoPowerUp) {
 			    	case 0:
@@ -121,9 +122,9 @@ public class GeneradorDeMapa {
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 9:
-		    	    	enemigoDeMapa = MiFabricaEntidad.getPiranhaPlant(posX, posY);
-		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, enemigoDeMapa);
+		    	    	piranhaDeTuberia = MiFabricaEntidad.getPiranhaPlant(posX, posY);
+		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 10:
@@ -160,7 +161,7 @@ public class GeneradorDeMapa {
 		    	    	break;					                
 	            }
 	        }
-	        */
+	        
 	}
 	
 	

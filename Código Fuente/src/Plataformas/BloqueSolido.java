@@ -6,8 +6,9 @@ import Logica.HitBox;
 public class BloqueSolido extends Plataforma {
 	protected boolean PuedenRomperme;
 
-	public BloqueSolido(HitBox hb, int an, int la, int x, int y, Sprite spr, boolean puedenRomperme){
-		super(hb, an, la, x, y, spr, puedenRomperme);
+	public BloqueSolido(Sprite sprite, int x, int y){
+		super(sprite, x, y);
+		
 	}
 	
 }

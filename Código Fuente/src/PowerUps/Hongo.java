@@ -1,9 +1,14 @@
 package PowerUps;
 
 import Estados.*;
+import Fabricas.Sprite;
 
 public class Hongo extends PowerUp{
 
+	
+	public Hongo(Sprite sprite, int x, int y) {
+		super(sprite,x,y);
+	}
 	@Override
 	public void visitarPersonajePequeño(PersonajePequeño estado) {
 		// TODO Auto-generated method stub

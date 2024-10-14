@@ -1,37 +1,32 @@
 package PowerUps;
 
 import Estados.*;
-
+import Fabricas.Sprite;
 
 public class FlorDeFuego extends PowerUp {
+	
+	public FlorDeFuego(Sprite sprite, int x, int y) {
+		super(sprite,x,y);
+	}
 
-	@Override
+
 	public void visitarPersonajePequeño(PersonajePequeño estado) {
-		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void visitarPersonajeGrande(PersonajeGrande estado) {
-		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void visitarPersonajeFuego(PersonajeFuego estado) {
-		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void visitarPersonajeInvencible(PersonajeInvencible estado) {
-		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void visitarPersonajeEstrella(PersonajeEstrella estado) {
-		// TODO Auto-generated method stub
 		
 	}
 

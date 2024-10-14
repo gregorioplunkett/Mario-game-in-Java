@@ -9,4 +9,10 @@ public abstract class PowerUp implements VisitorEstadosPersonaje {
 	protected int X;
 	protected int Y;
 	protected Sprite MiSprite;
+
+	public PowerUp(Sprite sprite, int x, int y) {
+		MiSprite = sprite;
+		X = x;
+		Y = y;
+	}
 }

@@ -8,36 +8,38 @@ import PowerUps.Moneda;
 import Logica.HitBox;
 
 public class FabricaDePowerUp {
-	/*
+	
 	private FabricaDeSprite MiFabricaSprite;
 	
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
 		this.MiFabricaSprite = FabricaDeSprite;
 	}
+	
+	
 	public Estrella getEstrella(int x, int y) {
-		Sprite spriteDeEstrella = MiFabricaSprite.get_Estrella();
-		Estrella estrella = new Estrella(x,y,spriteDeEstrella);
+		Sprite spriteDeEstrella = MiFabricaSprite.getEstrella();
+		Estrella estrella = new Estrella(spriteDeEstrella,x,y);
 		return estrella;
 	}
 	public Hongo getHongo(int x, int y) {
-		Sprite spriteDeHongo = MiFabricaSprite.get_Hongo();
-		Hongo hongo = new Hongo(x,y,spriteDeHongo);
+		Sprite spriteDeHongo = MiFabricaSprite.getHongo();
+		Hongo hongo = new Hongo(spriteDeHongo,x,y);
 		return hongo;
 	}
 	public FlorDeFuego getFlorDeFuego(int x, int y) {
-		Sprite spriteDeFlorDeFuego = MiFabricaSprite.get_FlorDeFuego();
-		FlorDeFuego flordefuego = new FlorDeFuego(x,y,spriteDeFlorDeFuego);
+		Sprite spriteDeFlorDeFuego = MiFabricaSprite.getFlorDeFuego();
+		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y);
 		return flordefuego;
 	}
 	public HongoDeVida getHongoDeVida(int x, int y) {
-		Sprite spriteDeHongoDeVida = MiFabricaSprite.get_HongoDeVida();
-		HongoDeVida hongodevida = new HongoDeVida(x,y,spriteDeHongoDeVida);
+		Sprite spriteDeHongoDeVida = MiFabricaSprite.getHongoDeVida();
+		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y);
 		return hongodevida;
 	}
 	public Moneda getMoneda(int x, int y) {
-		Sprite spriteDeMoneda = MiFabricaSprite.get_Moneda();
-		Moneda moneda = new Moneda(x,y,spriteDeMoneda);
+		Sprite spriteDeMoneda = MiFabricaSprite.getMoneda();
+		Moneda moneda = new Moneda(spriteDeMoneda,x,y);
 		return moneda;
 	}
-	*/
+	
 }

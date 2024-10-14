@@ -8,8 +8,8 @@ public class Tuberia extends Plataforma{
 	private PiranhaPlant MiPiranha;
 	boolean TengoPiranha;
 
-	public Tuberia(HitBox hb, int an, int la, int x, int y, Sprite spr, boolean puedenRomperme, PiranhaPlant piranhaPlantAsociada) {
-		super(hb, an, la, x, y, spr, puedenRomperme);
+	public Tuberia(Sprite sprite, int x, int y, PiranhaPlant piranhaPlantAsociada) {
+		super(sprite,x,y);
 		MiPiranha = piranhaPlantAsociada;
 	}
 
