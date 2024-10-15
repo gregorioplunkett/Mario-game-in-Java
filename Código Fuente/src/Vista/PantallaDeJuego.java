@@ -1,29 +1,29 @@
 package Vista;
 
-import Logica.Juego;
-import java.awt.Color;
-
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.awt.image.RasterFormatException;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import Entidades.PersonajeJugable;
+import java.util.ArrayList;
 
-public class PantallaDeJuego extends JPanel{
+public class PantallaDeJuego extends JPanel {
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
     private BufferedImage mario, subMario;
+    private BufferedImage imagenRecortadaPlataforma,imagenPlataforma,imagenEnemigo,imagenRecortadaEnemigo;
+    private ArrayList<BufferedImage> imagenesOriginales;
+    private ArrayList<Integer> posicionesX; 
+    private ArrayList<Integer> posicionesY; 
     private int LimiteMapIzquierdo;
     private int LimiteMapDerecho;
     private int Xposicion;
@@ -39,50 +39,55 @@ public class PantallaDeJuego extends JPanel{
     private int posicionDeVuelta;
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
-    	ControladorDeVistasAsociado = controladorDeVistasRecibido;
-    	agregar_imagen_fondo();
-    	addKeyListener(new Input(this));
-    	importarImagen();
-    	seteoDePosicionDelJugador();
+        ControladorDeVistasAsociado = controladorDeVistasRecibido;
+        agregar_imagen_fondo();
+        addKeyListener(new Input(this));
+        importarImagen();
+        seteoDePosicionDelJugador();
         SetVistaDeMarioEnMovimiento();
         ReproducirMusicaDelJuego();
+        iniciarEntidadesYenemigos();
     }
- 
+
     public void paintComponent(Graphics g) {
-    	
-        super.paintComponent(g);
+        super.paintComponent(g); 
+
         g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
-        
+
+        // Dibujar todas las imágenes desde la lista
+        for (int i = 0; i < imagenesOriginales.size(); i++) {
+            BufferedImage imagen = imagenesOriginales.get(i);
+            int x = posicionesX.get(i);
+            int y = posicionesY.get(i);
+            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
+        }
+
         SetVistaDeMarioEnMovimiento();
-        
-            try {
-            	
-            	subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
-                g.drawImage(subMario, Xposicion - camaraAsociadaAlJugador.getX(), Yposicion - camaraAsociadaAlJugador.getY(), 40, 50, null);
-                
-            } catch (RasterFormatException e) {
-                System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
-            }
-     }
-    
+        try {
+            subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
+            g.drawImage(subMario, Xposicion - camaraAsociadaAlJugador.getX(), Yposicion - camaraAsociadaAlJugador.getY(), 40, 50, null);
+        } catch (RasterFormatException e) {
+            System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
+        }
+    }
+
     private void seteoDePosicionDelJugador() {
-    	Xposicion = 50; 
-    	Yposicion = 557;
-    	spriteX = 50;  
-    	spriteY = 45;  
-    	camaraAsociadaAlJugador = new Camara(1200, 700); // Tamaño de la ventana de la cámara
+        Xposicion = 50; 
+        Yposicion = 557;
+        spriteX = 52;  
+        spriteY = 45;  
+        camaraAsociadaAlJugador = new Camara(1200, 700); // Tamaño de la ventana de la cámara
         orientacionPJ = 1;
     }
-    
+
     private void ReproducirMusicaDelJuego() {
-    	reproductor = new Sonido();
+        reproductor = new Sonido();
         reproductor.IniciarReproducirCancionDelJuego();
     }
-    
-    private void SetVistaDeMarioEnMovimiento() {
-    	camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion);
-    	if (mario != null) {
 
+    private void SetVistaDeMarioEnMovimiento() {
+        camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion);
+        if (mario != null) {
             if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
                 spriteX = 0;  
             } else{ 
@@ -91,43 +96,41 @@ public class PantallaDeJuego extends JPanel{
             spriteY = 45; 
             spriteWidth = 40;  
             spriteHeight = 50; 
-    	}
+        }
     }
-    
+
     public void importarImagen() {
         InputStream spriteDeMario = getClass().getResourceAsStream("/Imagenes/MarioBros-Sprite.png");
-        
         try {
             mario = ImageIO.read(spriteDeMario);
-       
-        } catch (NullPointerException  | IOException e) {
+        } catch (NullPointerException | IOException e) {
             System.out.println("La imagen no fue encontrada en la ruta especificada.");
         }
     }
-    
+
     public void moverADerecha(int movimientoX) {
-    	int nuevaPosicionX = Xposicion + movimientoX;
-    	if (nuevaPosicionX < LimiteMapDerecho) {
+        int nuevaPosicionX = Xposicion + movimientoX;
+        if (nuevaPosicionX < LimiteMapDerecho) {
             Xposicion = nuevaPosicionX;
         }       
         orientacionPJ = 1;
-    	repaint();
+        repaint();
     }
-    
+
     public void moverAIzquierda(int movimientoX) {
         int nuevaPosicionX = Xposicion - movimientoX;       
         if (nuevaPosicionX > camaraAsociadaAlJugador.getX()) {
             Xposicion = nuevaPosicionX;
         }
         orientacionPJ = 0;
-    	repaint();
+        repaint();
     }
-    
+
     public void moverHaciaArriba(int movimientoDeSaltoY) {
         movimientoY = movimientoDeSaltoY;
         posicionDeVuelta = Yposicion;
         reproductor.SonidoDeSalto();
-        Timer subirTimer = new Timer(5, new ActionListener() { 
+        Timer subirTimer = new Timer(-100, new ActionListener() { 
             public void actionPerformed(ActionEvent eventoDeSaltoSubida) {
                 if (movimientoY > 0) {
                     Yposicion--; // Sube al mario
@@ -156,15 +159,43 @@ public class PantallaDeJuego extends JPanel{
         bajarTimer.start(); // Iniciar el temporizador de bajada
     }
     
-    protected void agregar_imagen_fondo() {
-    	setLayout(null);
-    	setFocusable(true);
-    	ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
+    private void iniciarEntidadesYenemigos() {
+    imagenesOriginales = new ArrayList<BufferedImage>();
+    posicionesX = new ArrayList<Integer>();
+    posicionesY = new ArrayList<Integer>();
+
+    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", 1038, 381);
+    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", 1088, 381);
+    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png",1139, 381);
+    
+    
+    
+    
+    }
+    
+    
+    private void agregar_imagen_fondo() {
+        setLayout(null);
+        setFocusable(true);
+        ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
         LimiteMapIzquierdo = 0;
         LimiteMapDerecho = 11312;
         repaint();
-	}
+    }
     
+    
+    private void agregarImagenDeBloqueDeLadrillo(String rutaImagen, int x, int y) {
+        try {
+            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 0, 51, 45); 
+            imagenesOriginales.add(imagenRecortadaPlataforma); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
     
 }
+

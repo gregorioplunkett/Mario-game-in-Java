@@ -19,10 +19,10 @@ public class Ranking {
 		LeerRanking(); //tenes que cargar el ranking
 	}
 	
-	public void AgregarJugador(JugadorRanking personajejugable) {
+	public void AgregarJugador(JugadorRanking Personajejugable) {
 		//String nombre = personajejugable.getNombreJugador();
 		//int puntosdelPersonajeJugable = personajejugable.getPuntos();  No es necesario
-		listaDeJugadores.add(personajejugable);
+		listaDeJugadores.add(Personajejugable);
 		
 		OrdenarRanking();
 		

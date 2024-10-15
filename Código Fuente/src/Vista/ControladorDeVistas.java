@@ -86,6 +86,5 @@ public class ControladorDeVistas{
 		return meQuedeSinVidas;
 	}
 	
-	
 }
 
