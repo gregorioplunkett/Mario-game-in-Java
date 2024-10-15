@@ -170,11 +170,11 @@ public class PantallaDeJuego extends JPanel {
     }
     
     private void iniciarEntidadesYenemigos() {
-    imagenesOriginales = new ArrayList<BufferedImage>();
-    posicionesX = new ArrayList<Integer>();
-    posicionesY = new ArrayList<Integer>();
-    Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
-		    try {
+    	imagenesOriginales = new ArrayList<BufferedImage>();
+    	posicionesX = new ArrayList<Integer>();
+    	posicionesY = new ArrayList<Integer>();
+    	Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
+			try {
 				for (LadrilloSolido elemento : mapaActualJuego.getPlataformasLadrillos()) {
 					agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
 				}
