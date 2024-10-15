@@ -14,6 +14,7 @@ public abstract class Plataforma {
 	
 
 	public Plataforma(Sprite sprite, int x, int y){
+		X = x;
 		Y = y;
 		MiSprite = sprite;
 	}	

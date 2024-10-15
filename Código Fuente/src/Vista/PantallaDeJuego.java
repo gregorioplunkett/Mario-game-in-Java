@@ -14,6 +14,16 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
+import Entidades.Enemigo;
+import Entidades.Goomba;
+import Entidades.KoopaTroopa;
+import Logica.Mapa;
+import Plataformas.BloqueDePregunta;
+import Plataformas.BloqueSolido;
+import Plataformas.LadrilloSolido;
+import Plataformas.Plataforma;
+import Plataformas.Tuberia;
+
 import java.util.ArrayList;
 
 public class PantallaDeJuego extends JPanel {
@@ -163,16 +173,37 @@ public class PantallaDeJuego extends JPanel {
     imagenesOriginales = new ArrayList<BufferedImage>();
     posicionesX = new ArrayList<Integer>();
     posicionesY = new ArrayList<Integer>();
-
-    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", 1038, 381);
-    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", 1088, 381);
-    agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png",1139, 381);
-    
-    
-    
-    
-    }
-    
+    Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
+		    try {
+				for (LadrilloSolido elemento : mapaActualJuego.getPlataformasLadrillos()) {
+					agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+				
+				for (BloqueDePregunta elemento : mapaActualJuego.getPlataformasBloquePregunta()) {
+					agregarImagenDeBloqueBloqueDePregunta("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+								
+				for (Goomba elemento : mapaActualJuego.getEnemigosGoomba()) {
+					agregarImagenDeGoomba("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+				
+				for (KoopaTroopa elemento : mapaActualJuego.getEnemigosKoopa()) {
+					agregarImagenKoopaTroopa("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+				
+				for (BloqueSolido elemento : mapaActualJuego.getPlataformasBloqueSolido()) {
+					agregarImagenDeBloqueBloqueSolido("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+				
+				for (Tuberia elemento : mapaActualJuego.getPlataformasTuberia()) {
+					agregarTuberia("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+				}
+				
+				
+			} catch (Exception e) {
+				e.printStackTrace();
+			}           
+    }    
     
     private void agregar_imagen_fondo() {
         setLayout(null);
@@ -184,11 +215,70 @@ public class PantallaDeJuego extends JPanel {
         repaint();
     }
     
-    
     private void agregarImagenDeBloqueDeLadrillo(String rutaImagen, int x, int y) {
         try {
             imagenPlataforma = ImageIO.read(new File(rutaImagen));
-            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 0, 51, 45); 
+            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 0, 50, 45); 
+            imagenesOriginales.add(imagenRecortadaPlataforma); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
+    
+    private void agregarImagenDeGoomba(String rutaImagen, int x, int y) {
+        try {
+            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(48, 145, 47, 47); 
+            imagenesOriginales.add(imagenRecortadaEnemigo); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
+    
+    private void agregarImagenKoopaTroopa(String rutaImagen, int x, int y) {
+        try {
+            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+            imagenesOriginales.add(imagenRecortadaEnemigo); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
+    
+    private void agregarImagenDeBloqueBloqueDePregunta(String rutaImagen, int x, int y) {
+        try {
+            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(47, 0, 50, 45); 
+            imagenesOriginales.add(imagenRecortadaPlataforma); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
+    
+    private void agregarImagenDeBloqueBloqueSolido(String rutaImagen, int x, int y) {
+        try {
+            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 49, 50, 45); 
+            imagenesOriginales.add(imagenRecortadaPlataforma); 
+            posicionesX.add(x); 
+            posicionesY.add(y); 
+        } catch (IOException e) {
+            System.out.println("Error al cargar la imagen: " + e.getMessage());
+        }
+    }
+    
+    private void agregarTuberia(String rutaImagen, int x, int y) {
+        try {
+            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(96, 0, 96, 100); 
             imagenesOriginales.add(imagenRecortadaPlataforma); 
             posicionesX.add(x); 
             posicionesY.add(y); 

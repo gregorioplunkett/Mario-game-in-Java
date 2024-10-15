@@ -2,6 +2,10 @@ package Logica;
 
 
 import Datos.Ranking;
+import Fabricas.FabricaDeEntidad;
+import Fabricas.FabricaDePlataforma;
+import Fabricas.FabricaDePowerUp;
+import Fabricas.FabricaDeSprite;
 import Vista.ControladorDeVistas;
 import Vista.Input;
 
@@ -14,10 +18,17 @@ public class Juego {
 	private Thread hiloJugador;
 	private boolean JuegoCorriendo;
 	private boolean JuegoEnPausa;
+	private GeneradorDeMapa GeneradorMapaAsociado;
 
 	public Juego() {
 		//this.ControladorDeVistas = new ControladorDeVistas();
-		JuegoEnPausa = false;
+		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
+		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
+		miMapa = GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt"); 
+	
 	}
 	
 	public static Juego getInstancia() {

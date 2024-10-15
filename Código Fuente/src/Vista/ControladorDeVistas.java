@@ -86,5 +86,9 @@ public class ControladorDeVistas{
 		return meQuedeSinVidas;
 	}
 	
+	public Juego getJuego() {
+		return juegoAsociado;
+	}
+	
 }
 
