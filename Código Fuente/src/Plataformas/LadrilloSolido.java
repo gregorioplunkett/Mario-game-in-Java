@@ -1,7 +1,9 @@
 package Plataformas;
 
 import Fabricas.Sprite;
+
 import Logica.HitBox;
+import Logica.VisitorPersonaje;
 
 public class LadrilloSolido extends BloqueSolido {
 	
@@ -12,4 +14,9 @@ public class LadrilloSolido extends BloqueSolido {
     public void Destruirse(){
         
     }
+    
+	public void accept(VisitorPersonaje visitor) {
+
+		
+	}
 }

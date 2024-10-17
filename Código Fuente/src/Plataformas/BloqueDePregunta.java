@@ -2,6 +2,7 @@ package Plataformas;
 
 import Fabricas.Sprite;
 import Logica.HitBox;
+import Logica.VisitorPersonaje;
 import PowerUps.PowerUp;
 
 public class BloqueDePregunta extends BloqueSolido{
@@ -24,4 +25,10 @@ public class BloqueDePregunta extends BloqueSolido{
 		PowerUpAsociado = null;
 		return aux;
 	}
+	
+	public void accept(VisitorPersonaje visitor) {
+
+	}
+	
+	
 }

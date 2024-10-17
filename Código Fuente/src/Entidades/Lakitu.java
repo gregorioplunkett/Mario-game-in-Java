@@ -1,6 +1,8 @@
 package Entidades;
 
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
+
 
 public class Lakitu extends Enemigo {
 	private Spiny[] ColeccionSpiny; //probablemente no tenga sentido una coleccion de spiny
@@ -17,6 +19,11 @@ public class Lakitu extends Enemigo {
 		aux = miSpiny;
 		miSpiny = null;
 		return aux;
+	}
+
+
+	public void accept(VisitorPersonaje visitor) {
+		
 	}
 	
 

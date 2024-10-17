@@ -1,4 +1,5 @@
 package Plataformas;
+
 import Fabricas.Sprite;
 import Logica.*;
 
@@ -10,6 +11,11 @@ public class Bandera extends Plataforma {
 	}
 	
 	public void TransicionMarioEntraAlCastillo() {
+		
+	}
+
+	public void accept(VisitorPersonaje visitor) {
+
 		
 	}
 	

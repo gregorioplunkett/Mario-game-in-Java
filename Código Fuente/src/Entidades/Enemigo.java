@@ -1,7 +1,9 @@
 package Entidades;
 import Fabricas.Sprite;
+import Logica.ObjetoColisionable;
 
-public abstract class Enemigo extends Entidad {
+
+public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 	protected int PuntosAsociados;
 	
 	public Enemigo(Sprite sprite, int x, int y, int PuntosAsociados) {
@@ -17,5 +19,7 @@ public abstract class Enemigo extends Entidad {
 	public int obtenerPuntos(){
 		return PuntosAsociados;
 	}
+	
+	
 	
 }

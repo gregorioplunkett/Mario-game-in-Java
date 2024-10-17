@@ -2,6 +2,7 @@ package PowerUps;
 
 import Estados.*;
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
 
 public class Hongo extends PowerUp{
 
@@ -9,33 +10,9 @@ public class Hongo extends PowerUp{
 	public Hongo(Sprite sprite, int x, int y) {
 		super(sprite,x,y);
 	}
-	@Override
-	public void visitarPersonajePequeño(PersonajePequeño estado) {
-		// TODO Auto-generated method stub
-		
-	}
+	
+	public void accept(VisitorPersonaje visitor) {
 
-	@Override
-	public void visitarPersonajeGrande(PersonajeGrande estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeFuego(PersonajeFuego estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeInvencible(PersonajeInvencible estado) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitarPersonajeEstrella(PersonajeEstrella estado) {
-		// TODO Auto-generated method stub
 		
 	}
 

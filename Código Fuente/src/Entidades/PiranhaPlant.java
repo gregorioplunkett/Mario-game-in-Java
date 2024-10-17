@@ -1,6 +1,7 @@
 package Entidades;
 
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
 
 public class PiranhaPlant extends Enemigo {
 	
@@ -12,5 +13,9 @@ public class PiranhaPlant extends Enemigo {
 
 	public boolean Aparicion(){
 		return true;		//falta
+	}
+
+	public void accept(VisitorPersonaje visitor) {
+		
 	}
 }

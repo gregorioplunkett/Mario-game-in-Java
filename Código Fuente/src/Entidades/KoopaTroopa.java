@@ -2,6 +2,7 @@ package Entidades;
 import Estados.EstadoKoopaTroopa;
 import Estados.KTNormal;
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
 
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;
@@ -12,6 +13,10 @@ public class KoopaTroopa extends Enemigo {
 	
 	public void SetEstado(EstadoKoopaTroopa estado){
 		MiEstado = estado;
+	}
+
+	public void accept(VisitorPersonaje visitor) {
+		
 	}
 
 

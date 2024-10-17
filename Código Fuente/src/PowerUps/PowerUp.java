@@ -1,10 +1,10 @@
 package PowerUps;
 
 import Logica.HitBox;
-import Logica.VisitorEstadosPersonaje;
+import Logica.ObjetoColisionable;
 import Fabricas.Sprite;
 
-public abstract class PowerUp implements VisitorEstadosPersonaje {
+public abstract class PowerUp implements ObjetoColisionable{
 	protected HitBox hitbox;
 	protected int X;
 	protected int Y;

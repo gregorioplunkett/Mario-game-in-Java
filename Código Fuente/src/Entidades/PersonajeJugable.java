@@ -1,14 +1,13 @@
 package Entidades;
 
 import Estados.*;
+
 import Fabricas.Sprite;
 import Estados.PersonajeEstrella;
 import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
 import Estados.PersonajeInvencible;
 import Estados.PersonajePequeño;
-import Logica.VisitorEstadosPersonaje;
-
 public class PersonajeJugable extends Entidad {
 	private int Vidas, PuntosAsociados,X, Y;
 	private Sprite spriteMario;

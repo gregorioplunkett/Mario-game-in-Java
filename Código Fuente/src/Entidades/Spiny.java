@@ -2,11 +2,17 @@ package Entidades;
 
 
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
 
 public class Spiny extends Enemigo {
 	
 	public Spiny(Sprite sprite, int x, int y, int PuntosAsociados) {
 		super(sprite, x, y, PuntosAsociados);
+	}
+
+	public void accept(VisitorPersonaje visitor) {
+
+		
 	}
 
 }

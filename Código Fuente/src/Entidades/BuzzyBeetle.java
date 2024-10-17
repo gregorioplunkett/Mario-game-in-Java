@@ -2,6 +2,7 @@ package Entidades;
 
 import Estados.EstadoBuzzyBeetle;
 import Fabricas.Sprite;
+import Logica.VisitorPersonaje;
 import Estados.BBCaparazonEnMovimiento;	
 import Estados.BBEstadoCaparazon;
 import Estados.BBNormal;
@@ -18,6 +19,11 @@ public class BuzzyBeetle extends Enemigo{
 
 	public void setEstado(EstadoBuzzyBeetle estado){
 		MiEstado = estado;
+	}
+
+
+	public void accept(VisitorPersonaje visitor) {
+		
 	}
 	
 	

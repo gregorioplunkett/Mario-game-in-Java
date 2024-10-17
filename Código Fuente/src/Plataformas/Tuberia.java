@@ -1,8 +1,10 @@
 package Plataformas;
 
 import Entidades.PiranhaPlant;
+
 import Fabricas.Sprite;
 import Logica.HitBox;
+import Logica.VisitorPersonaje;
 
 public class Tuberia extends Plataforma{
 	private PiranhaPlant MiPiranha;
@@ -15,5 +17,10 @@ public class Tuberia extends Plataforma{
 
 	public boolean TengoPiranha(){
 		return MiPiranha != null;
+	}
+	
+	public void accept(VisitorPersonaje visitor) {
+
+		
 	}
 }

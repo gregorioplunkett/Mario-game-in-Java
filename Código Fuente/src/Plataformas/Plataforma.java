@@ -1,9 +1,11 @@
 package Plataformas;
 
+
 import Logica.HitBox;
+import Logica.ObjetoColisionable;
 import Fabricas.Sprite;
 
-public abstract class Plataforma {
+public abstract class Plataforma implements ObjetoColisionable{
 	protected HitBox hitbox;
 	protected int Ancho;
 	protected int Largo;
