@@ -16,6 +16,6 @@ public class PiranhaPlant extends Enemigo {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-		
+		visitor.visitarPiranhaPlant(this);
 	}
 }

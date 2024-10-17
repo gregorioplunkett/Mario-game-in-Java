@@ -16,7 +16,6 @@ public class LadrilloSolido extends BloqueSolido {
     }
     
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarLadrilloSolido(this);
 	}
 }

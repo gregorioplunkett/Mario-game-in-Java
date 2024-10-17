@@ -9,6 +9,6 @@ public class BloqueEscalera extends Plataforma{
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-	
+		visitor.visitarBloqueEscalera(this);
 	}
 }

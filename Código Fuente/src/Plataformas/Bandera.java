@@ -15,8 +15,7 @@ public class Bandera extends Plataforma {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarBandera(this);
 	}
 	
 }

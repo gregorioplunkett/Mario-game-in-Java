@@ -12,8 +12,7 @@ public class Estrella extends PowerUp {
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarEstrella(this);
 	}
 
 }

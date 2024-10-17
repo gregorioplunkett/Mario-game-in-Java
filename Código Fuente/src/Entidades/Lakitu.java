@@ -23,7 +23,7 @@ public class Lakitu extends Enemigo {
 
 
 	public void accept(VisitorPersonaje visitor) {
-		
+		visitor.visitarLakitu(this);
 	}
 	
 

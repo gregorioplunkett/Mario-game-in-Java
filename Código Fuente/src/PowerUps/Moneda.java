@@ -12,8 +12,7 @@ public class Moneda extends PowerUp {
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarMoneda(this);
 	}
 
 	

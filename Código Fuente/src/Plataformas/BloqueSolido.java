@@ -14,8 +14,7 @@ public class BloqueSolido extends Plataforma {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarBloqueSolido(this);
 	}
 	
 }
