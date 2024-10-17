@@ -1,0 +1,12 @@
+package Vista;
+
+public interface ControladorEntreJuegoVista {
+    public Observer registraEntidad(EntidadGrafica entidadRecibida);
+    public Observer registrarPowerUp(EntidadGrafica powerUpRecibido);
+    public Observer registrarBloque(EntidadGrafica bloqueRecibido);
+    public void mostrarPantallaDeJuego();
+    public void mostrarPantallaDeInicio();
+    public void mostrarPantallaDeSeleccionDeModo();
+    public void mostrarPantallaGameOver();
+    public void mostrarPantallaDeRanking();
+}

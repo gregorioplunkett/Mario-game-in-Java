@@ -48,11 +48,8 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private int movimientoY;
     private int posicionDeVuelta;
-    private KeyAdapter oyenteFlechasLateralesPresionadas;
-    private KeyAdapter oyenteFlechasLateralesSostenidas;
-    private KeyAdapter oyenteFlechaSaltoPresionada;
-    private MovimientoEntidad controladorMovimientosPersonaje;
-
+    private ObserverGrafico observerGraficoAsociado;
+    
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
@@ -86,6 +83,24 @@ public class PantallaDeJuego extends JPanel {
         }
     }
 
+    public Observer incorporarEntidad(EntidadGrafica EntidadRecibida) {
+		ObserverGrafico observerEntidad = new ObserverGrafico(EntidadRecibida);
+		imagenDeEntidad.add(observerEntidad);	
+		return observerEntidad;
+	}
+	
+	public Observer incorporarPowerUP(EntidadGrafica PowerUpRecibido) {
+		ObserverGrafico observerPowerUP = new ObserverGrafico(PowerUpRecibido);
+		imagenDePowerUp.add(observerPowerUP);	
+		return observerPowerUP;
+	}
+	
+	public Observer incorporar_silueta(EntidadGrafica BloqueRecibido) {
+		ObserverGrafico observerBloque = new ObserverGrafico(BloqueRecibido);
+		imagenDeBloque.add(observerBloque);	
+		return observerBloque;
+	}
+    
     private void seteoDePosicionDelJugador() {
         Xposicion = 50; 
         Yposicion = 557;

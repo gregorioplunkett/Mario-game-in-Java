@@ -22,7 +22,6 @@ public class ControladorDeVistas{
 	
 	public ControladorDeVistas(Juego miJuego) {
 		juegoAsociado = miJuego;
-		
 		pantallaRankingAsociada = new PantallaDeRanking(this);
 		pantallaInicioAsociada = new PantallaDeInicio(this);
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
@@ -34,7 +33,53 @@ public class ControladorDeVistas{
 		 
 	}
 	
-	public void SeAccionoElBotonDeIniciarJuego() {
+	public Juego getJuego() {
+		return juegoAsociado;
+	}
+	
+	public Observer registraEntidad(EntidadGrafica entidadRecibida) {
+		Observer observerEntidad = pantallaDeJuego.incorporarEntidad(entidadRecibida);
+		refrescar();
+		return observerEntidad;
+	}
+	
+    public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
+    	Observer observerPowerUP = pantallaDeJuego.incorporarEntidad(powerUpRecibido);
+		refrescar();
+		return observerPowerUP;
+    }
+    public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
+    	Observer observerBloque = pantallaDeJuego.incorporarEntidad(bloqueRecibido);
+		refrescar();
+		return observerBloque;
+    }
+	
+
+    public void mostrarPantallaDeJuego() {
+    	ventanaPrincipal.setContentPane(pantallaJuegoAsociada);
+    	refrescar();
+    }
+    
+    public void mostrarPantallaDeInicio() {
+    	ventanaPrincipal.setContentPane(pantallaInicioAsociada);
+    	refrescar();
+    }
+    public void mostrarPantallaDeSeleccionDeModo() {
+    	ventanaPrincipal.setContentPane(pantallaModoSeleccionAsociada);
+    	refrescar();
+    }
+    public void mostrarPantallaGameOver() {
+    	ventanaPrincipal.setContentPane(pantallaGameOverAsociada);
+    	refrescar();
+    }
+    
+    public void mostrarPantallaDeRanking() {
+    	ventanaPrincipal.setContentPane(pantallaRankingAsociada);
+    	refrescar();
+    }
+	
+    
+	private void SeAccionoElBotonDeIniciarJuego() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaJuegoAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -42,7 +87,7 @@ public class ControladorDeVistas{
         pantallaJuegoAsociada.requestFocusInWindow();
     }
 
-    public void SeAccionoElBotonDelRanking() {
+    private void SeAccionoElBotonDelRanking() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaRankingAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -50,7 +95,7 @@ public class ControladorDeVistas{
         pantallaJuegoAsociada.requestFocusInWindow();
     }
     
-    public void  configurarPantallaGameOver() {
+    private void configurarPantallaGameOver() {
 		boolean marioSeQuedoSinVidas = ChequearVidasDeMario();
 		if(marioSeQuedoSinVidas) {
 			configurarVentanaGameOver();
@@ -63,8 +108,6 @@ public class ControladorDeVistas{
         ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventanaPrincipal.setLocationRelativeTo(null);
-
-        // Muestra primero la pantalla de inicio
         ventanaPrincipal.add(pantallaInicioAsociada);
         ventanaPrincipal.setVisible(true);
         ventanaPrincipal.setResizable(false);
@@ -85,10 +128,10 @@ public class ControladorDeVistas{
 		boolean meQuedeSinVidas = ((juegoAsociado.getMapaDelJuego()).getPersonajeJugable().getVidasDelPersonajeJugable() == 0);
 		return meQuedeSinVidas;
 	}
-	
-	public Juego getJuego() {
-		return juegoAsociado;
+
+    private void refrescar() {
+		ventanaPrincipal.revalidate();
+		ventanaPrincipal.repaint();
 	}
-	
 }
 
