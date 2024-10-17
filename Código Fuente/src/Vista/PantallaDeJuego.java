@@ -4,6 +4,7 @@ import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
 import java.awt.image.BufferedImage;
 import java.awt.image.RasterFormatException;
 import java.io.File;
@@ -47,6 +48,10 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private int movimientoY;
     private int posicionDeVuelta;
+    private KeyAdapter oyenteFlechasLateralesPresionadas;
+    private KeyAdapter oyenteFlechasLateralesSostenidas;
+    private KeyAdapter oyenteFlechaSaltoPresionada;
+    private MovimientoEntidad controladorMovimientosPersonaje;
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
@@ -287,5 +292,34 @@ public class PantallaDeJuego extends JPanel {
         }
     }
     
+    public int getPosXPersonaje() {
+    	return Xposicion;
+    }
+    
+    public int getPosYPersonaje() {
+    	return Yposicion;
+    }
+    
+    public void setPosXPersonaje(int x) {
+    	Xposicion = x;
+    }
+    
+    public void setPosYPersonaje(int y) {
+    	Yposicion = y;
+    }
+    
+    public int getLimiteMapaDerecho() {
+    	return LimiteMapDerecho;
+    }
+    
+    public int getLimiteMapaIzquierdo() {
+    	return LimiteMapIzquierdo;
+    }
+    
+    public Camara getCamara() {
+    	return camaraAsociadaAlJugador;
+    }
+
+	
 }
 
