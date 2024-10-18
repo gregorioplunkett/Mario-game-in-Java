@@ -18,10 +18,7 @@ public class Mover_Jugador implements Runnable {
 			}
 			pantallaAsociada.getControladorDeMovimientoPersonaje().mover();
 			pantallaAsociada.getControladorDeMovimientoPersonaje().aplicarGravedad();
-			//System.out.println("se movio");
-			//pantallaAsociada.getControladorDeMovimientoPersonaje().aplicarGravedad();
 			pantallaAsociada.repaint();
-			pantallaAsociada.getCamara().seguirPersonajeJugable(pantallaAsociada.getPosXPersonaje());
 			try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {

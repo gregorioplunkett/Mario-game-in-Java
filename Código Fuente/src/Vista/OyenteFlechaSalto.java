@@ -13,7 +13,8 @@ public class OyenteFlechaSalto extends KeyAdapter {
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 		if (key == KeyEvent.VK_W) {
-			System.out.println("se presiono la flecha de arriba");
+			//System.out.println("se presiono la flecha de arriba");
+			panelDeJuegoAsociado.getReproductorSonido().SonidoDeSalto();
 			panelDeJuegoAsociado.getControladorDeMovimientoPersonaje().setVelocidadVertical(-22);
 			panelDeJuegoAsociado.removeKeyListener(this);
 		}

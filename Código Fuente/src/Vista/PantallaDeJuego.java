@@ -38,8 +38,6 @@ public class PantallaDeJuego extends JPanel {
     private ArrayList<Integer> posicionesY; 
     private int LimiteMapIzquierdo;
     private int LimiteMapDerecho;
-    private int Xposicion;
-    private int Yposicion;
     private int spriteX;  
     private int spriteY;  
     private int spriteWidth;  
@@ -47,12 +45,11 @@ public class PantallaDeJuego extends JPanel {
     private Camara camaraAsociadaAlJugador;
     private int orientacionPJ;
     private Sonido reproductor;
-    private int movimientoY;
-    private int posicionDeVuelta;
     private KeyAdapter oyenteFlechasLaterales;
     private KeyAdapter oyenteFlechaSaltoPresionada;
     private MovimientoEntidad controladorMovimientosPersonaje;
     private Rectangle hitboxPersonaje;
+    
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
@@ -62,7 +59,7 @@ public class PantallaDeJuego extends JPanel {
         seteoDePosicionDelJugador();
         controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje);
         SetVistaDeMarioEnMovimiento();
-       // ReproducirMusicaDelJuego();
+        ReproducirMusicaDelJuego();
         iniciarEntidadesYenemigos();
     }
 
@@ -79,7 +76,7 @@ public class PantallaDeJuego extends JPanel {
             g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
         }
 
-       // SetVistaDeMarioEnMovimiento();
+        SetVistaDeMarioEnMovimiento();
         try {
             subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
             g.drawImage(subMario, hitboxPersonaje.x - camaraAsociadaAlJugador.getX(), hitboxPersonaje.y - camaraAsociadaAlJugador.getY(), 40, 50, null);
@@ -251,11 +248,11 @@ public class PantallaDeJuego extends JPanel {
     }
     
     public void setPosXPersonaje(int x) {
-    	Xposicion = x;
+    	hitboxPersonaje.setLocation(x, hitboxPersonaje.y);
     }
     
     public void setPosYPersonaje(int y) {
-    	Yposicion = y;
+    	hitboxPersonaje.setLocation(hitboxPersonaje.x, y);
     }
     
     public int getLimiteMapaDerecho() {
@@ -272,6 +269,14 @@ public class PantallaDeJuego extends JPanel {
     
     public MovimientoEntidad getControladorDeMovimientoPersonaje() {
     	return controladorMovimientosPersonaje;
+    }
+    
+    public Sonido getReproductorSonido() {
+    	return reproductor;
+    }
+    
+    public void setOrientacionPersonaje(int orientacion) {
+    	orientacionPJ = orientacion;
     }
     
     public void setOyenteFlechasLaterales(KeyAdapter oyente) {
