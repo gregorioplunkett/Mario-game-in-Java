@@ -90,5 +90,8 @@ public class ControladorDeVistas{
 		return juegoAsociado;
 	}
 	
+	public PantallaDeJuego getPantallaDeJuego() {
+		return pantallaJuegoAsociada;
+	}
 }
 

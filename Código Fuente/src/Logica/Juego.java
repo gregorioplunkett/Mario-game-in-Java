@@ -7,7 +7,7 @@ import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
 import Vista.ControladorDeVistas;
-import Vista.Input;
+
 
 public class Juego {
 	private Mapa miMapa; 

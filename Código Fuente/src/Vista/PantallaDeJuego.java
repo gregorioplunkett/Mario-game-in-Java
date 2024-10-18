@@ -2,6 +2,7 @@ package Vista;
 
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -48,19 +49,20 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private int movimientoY;
     private int posicionDeVuelta;
-    private KeyAdapter oyenteFlechasLateralesPresionadas;
-    private KeyAdapter oyenteFlechasLateralesSostenidas;
+    private KeyAdapter oyenteFlechasLaterales;
     private KeyAdapter oyenteFlechaSaltoPresionada;
     private MovimientoEntidad controladorMovimientosPersonaje;
+    private Rectangle hitboxPersonaje;
 
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
-        addKeyListener(new Input(this));
         importarImagen();
+        setFocusable(true);
         seteoDePosicionDelJugador();
+        controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje);
         SetVistaDeMarioEnMovimiento();
-        ReproducirMusicaDelJuego();
+       // ReproducirMusicaDelJuego();
         iniciarEntidadesYenemigos();
     }
 
@@ -77,18 +79,17 @@ public class PantallaDeJuego extends JPanel {
             g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
         }
 
-        SetVistaDeMarioEnMovimiento();
+       // SetVistaDeMarioEnMovimiento();
         try {
             subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
-            g.drawImage(subMario, Xposicion - camaraAsociadaAlJugador.getX(), Yposicion - camaraAsociadaAlJugador.getY(), 40, 50, null);
+            g.drawImage(subMario, hitboxPersonaje.x - camaraAsociadaAlJugador.getX(), hitboxPersonaje.y - camaraAsociadaAlJugador.getY(), 40, 50, null);
         } catch (RasterFormatException e) {
             System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
         }
     }
 
     private void seteoDePosicionDelJugador() {
-        Xposicion = 50; 
-        Yposicion = 557;
+    	hitboxPersonaje = new Rectangle(50,557,40,50);
         spriteX = 52;  
         spriteY = 45;  
         camaraAsociadaAlJugador = new Camara(1200, 700); // Tamaño de la ventana de la cámara
@@ -101,7 +102,7 @@ public class PantallaDeJuego extends JPanel {
     }
 
     private void SetVistaDeMarioEnMovimiento() {
-        camaraAsociadaAlJugador.seguirPersonajeJugable(Xposicion);
+        camaraAsociadaAlJugador.seguirPersonajeJugable(hitboxPersonaje.x);
         if (mario != null) {
             if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
                 spriteX = 0;  
@@ -123,57 +124,6 @@ public class PantallaDeJuego extends JPanel {
         }
     }
 
-    public void moverADerecha(int movimientoX) {
-        int nuevaPosicionX = Xposicion + movimientoX;
-        if (nuevaPosicionX < LimiteMapDerecho) {
-            Xposicion = nuevaPosicionX;
-        }       
-        orientacionPJ = 1;
-        repaint();
-    }
-
-    public void moverAIzquierda(int movimientoX) {
-        int nuevaPosicionX = Xposicion - movimientoX;       
-        if (nuevaPosicionX > camaraAsociadaAlJugador.getX()) {
-            Xposicion = nuevaPosicionX;
-        }
-        orientacionPJ = 0;
-        repaint();
-    }
-
-    public void moverHaciaArriba(int movimientoDeSaltoY) {
-        movimientoY = movimientoDeSaltoY;
-        posicionDeVuelta = Yposicion;
-        reproductor.SonidoDeSalto();
-        Timer subirTimer = new Timer(-100, new ActionListener() { 
-            public void actionPerformed(ActionEvent eventoDeSaltoSubida) {
-                if (movimientoY > 0) {
-                    Yposicion--; // Sube al mario
-                    repaint(); // Redibujar el personaje
-                    movimientoY--; // Reducir el valor del movimiento
-                } else {
-                    ((Timer) eventoDeSaltoSubida.getSource()).stop(); // Detener temporizador
-                    bajarPersonaje(posicionDeVuelta); // Comenzar la bajada
-                }
-            }
-        });
-        subirTimer.start(); // Iniciar el temporizador de subida
-    }
-
-    public void bajarPersonaje(int posicionDeVuelta) {
-        Timer bajarTimer = new Timer(5, new ActionListener() {
-            public void actionPerformed(ActionEvent eventoDeSaltoBajada) {
-                if (Yposicion < posicionDeVuelta) {
-                    Yposicion++; // Baja al mario
-                    repaint(); // Redibujar el personaje
-                } else {
-                    ((Timer) eventoDeSaltoBajada.getSource()).stop(); // Detener temporizador
-                }
-            }
-        });
-        bajarTimer.start(); // Iniciar el temporizador de bajada
-    }
-    
     private void iniciarEntidadesYenemigos() {
     	imagenesOriginales = new ArrayList<BufferedImage>();
     	posicionesX = new ArrayList<Integer>();
@@ -293,11 +243,11 @@ public class PantallaDeJuego extends JPanel {
     }
     
     public int getPosXPersonaje() {
-    	return Xposicion;
+    	return hitboxPersonaje.x;
     }
     
     public int getPosYPersonaje() {
-    	return Yposicion;
+    	return hitboxPersonaje.y;
     }
     
     public void setPosXPersonaje(int x) {
@@ -319,7 +269,34 @@ public class PantallaDeJuego extends JPanel {
     public Camara getCamara() {
     	return camaraAsociadaAlJugador;
     }
-
+    
+    public MovimientoEntidad getControladorDeMovimientoPersonaje() {
+    	return controladorMovimientosPersonaje;
+    }
+    
+    public void setOyenteFlechasLaterales(KeyAdapter oyente) {
+		if(oyenteFlechasLaterales==null) {
+			oyenteFlechasLaterales = oyente;
+			this.addKeyListener(oyenteFlechasLaterales);
+		}
+		else {
+			this.removeKeyListener(oyenteFlechasLaterales);
+			oyenteFlechasLaterales = oyente;
+			this.addKeyListener(oyenteFlechasLaterales);
+		}
+	}
+    
+    public void setOyenteFlechasSalto(KeyAdapter oyente) {
+    	if(oyenteFlechaSaltoPresionada==null) {
+    		oyenteFlechaSaltoPresionada = oyente;
+    		addKeyListener(oyente);
+    	}
+    	else {
+    		removeKeyListener(oyenteFlechaSaltoPresionada);
+    		oyenteFlechaSaltoPresionada = oyente;
+    		addKeyListener(oyenteFlechaSaltoPresionada);
+    	}
+    }
 	
 }
 

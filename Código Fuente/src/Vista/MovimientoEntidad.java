@@ -1,20 +1,17 @@
 package Vista;
+import java.awt.Rectangle;
+
 import Datos.Par;
 
 public class MovimientoEntidad {
 	
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
-	public int posXDelObjetoAMover;
-	public int posYDelObjetoAMover;
-	public PantallaDeJuego pantallaDeJuegoAsociada;
+	public Rectangle ObjetoAMover;;
 	
-	
-	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical, int posX,int posY, PantallaDeJuego p ) {
+	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical, Rectangle ob ) {
 		velocidad = new Par<Integer,Integer>(velocidadHorizontal,velocidadVertical);
-		posXDelObjetoAMover = posX;
-		posYDelObjetoAMover = posY;
-		pantallaDeJuegoAsociada = p;
+		ObjetoAMover = ob;
 	}
 	
 	public int getVelocidadHorizontal() {
@@ -39,22 +36,21 @@ public class MovimientoEntidad {
 	}
 	
 	public int getSiguientePosX() {
-		return posXDelObjetoAMover+velocidad.getX();
+		return ObjetoAMover.x+velocidad.getX();
 	}
 	
 	public int getSiguientePosY() {
-		return posYDelObjetoAMover+velocidad.getY();
+		return ObjetoAMover.y+velocidad.getY();
 	}
 	
 	public void mover() { //TO DO: reemplazar los ifs por chequeo de colision correspondiente
-		if(getSiguientePosX()>=pantallaDeJuegoAsociada.getLimiteMapaDerecho()) {
+		/*if(getSiguientePosX()>=1000) {
 			setVelocidadHorizontal(0);
-		}
+		}*/
 		if(getSiguientePosY()>=557) {
 			setVelocidadVertical(0);
 		}
-		pantallaDeJuegoAsociada.setPosXPersonaje(posXDelObjetoAMover+getVelocidadVertical());
-		pantallaDeJuegoAsociada.setPosYPersonaje(posYDelObjetoAMover+getVelocidadHorizontal());
+		ObjetoAMover.setLocation(getSiguientePosX(), getSiguientePosY());
 	}
 	
 	
