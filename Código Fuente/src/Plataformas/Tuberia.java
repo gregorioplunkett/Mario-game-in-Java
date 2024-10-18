@@ -20,7 +20,6 @@ public class Tuberia extends Plataforma{
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarTuberia(this);
 	}
 }

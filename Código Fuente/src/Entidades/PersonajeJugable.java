@@ -3,6 +3,9 @@ package Entidades;
 import Estados.*;
 
 import Fabricas.Sprite;
+import Logica.ObjetoColisionable;
+import Plataformas.BloqueDePregunta;
+import Plataformas.LadrilloSolido;
 import Estados.PersonajeEstrella;
 import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
@@ -48,7 +51,9 @@ public class PersonajeJugable extends Entidad {
 	public EstadoPersonaje getEstadoDelPersonaje() {
 		return estadoPersonajeJugable;
 	}
-	
+	public void AgregarPuntos(int puntos) {
+		PuntosAsociados += puntos;
+	}
 	
 	public int getPuntosDelPersonajeJugable() {
 		return PuntosAsociados;
@@ -58,11 +63,46 @@ public class PersonajeJugable extends Entidad {
 		Vidas++;
 	}
 	
+	public void PerderUnaVidaDelPersonajeJugable() {
+		Vidas--;
+	}
 	
 	private void establecerAtributosPersonajeJugable() {
 		Vidas = 3; 
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
+	}
+
+	public boolean ColisionaAbajo(ObjetoColisionable o) {
+		boolean colision = false;
+		
+		return colision;
+	}
+	
+	public boolean ColisionaCostado(ObjetoColisionable o) {
+		boolean colision = false;
+		
+		return colision;
+	}
+	
+	public boolean ColisionaArriba(ObjetoColisionable o) {
+		boolean colision = false;
+		
+		return colision;
+	}
+
+	public void DetenerMovimiento() {
+		
+	}
+
+	public void CaerAlVacio() {
+		
+	}
+
+	public boolean ColisionBolaFuego(ObjetoColisionable o) {
+		boolean colision = false;
+		
+		return colision;
 	}
 }

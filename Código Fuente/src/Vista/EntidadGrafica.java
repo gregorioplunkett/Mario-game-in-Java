@@ -1,5 +1,6 @@
 package Vista;
 
-public abstract class EntidadGrafica {
-	protected Observer obs;
+import Fabricas.Sprite;
+public interface EntidadGrafica {
+	public Sprite getSprite();
 }

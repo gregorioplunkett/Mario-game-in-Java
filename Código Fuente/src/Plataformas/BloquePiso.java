@@ -10,7 +10,6 @@ public class BloquePiso extends Plataforma {
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarBloquePiso(this);
 	}
 }

@@ -12,8 +12,7 @@ public class Hongo extends PowerUp{
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarHongo(this);
 	}
 
 }

@@ -9,35 +9,41 @@ import javax.imageio.ImageIO;
 
 
 public class Sprite {
-    //private BufferedImage imagen;
-	private String imagen;
-    private int x, y;
-    
-    public Sprite(String imagen, int x, int y) {
-        this.imagen = imagen;
-        this.x = x;
-        this.y = y;
+	
+	private String RutaDeImagen;
+    private int posicionX, posicionY, Ancho, Largo;
+   
+    public Sprite(String imagen, int x, int y, int ancho, int largo) {
+        RutaDeImagen = imagen;
+        posicionX = x;
+        posicionY= y;
+        Ancho = ancho;
+        Largo = largo;
     }
-    
-    public void dibujar(Graphics g) {
-        //g.drawImage(imagen, x, y, null);  // Dibuja la imagen en la posición (x, y)
-    }
-    
-    //public BufferedImage getImagen() {
-        //return imagen;
-    //}
     
     public void setPosicion(int x, int y) {
-        this.x = x;
-        this.y = y;
+    	posicionX = x;
+    	posicionY = y;
     }
     
     public int getX() {
-        return x;
+        return posicionX;
     }
     
     public int getY() {
-        return y;
+        return posicionY;
+    }
+    
+    public int getAncho() {
+    	return Ancho;
+    }
+    
+    public int getLargo() {
+    	return Largo;
+    }
+    
+    public String getRutaDeSprite(){
+    	return RutaDeImagen;
     }
 }
 

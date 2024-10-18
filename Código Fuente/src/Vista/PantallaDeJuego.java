@@ -49,8 +49,8 @@ public class PantallaDeJuego extends JPanel {
     private KeyAdapter oyenteFlechaSaltoPresionada;
     private MovimientoEntidad controladorMovimientosPersonaje;
     private Rectangle hitboxPersonaje;
+    private ObserverGrafico observerGraficoAsociado;
     
-
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
@@ -85,6 +85,24 @@ public class PantallaDeJuego extends JPanel {
         }
     }
 
+    public Observer incorporarEntidad(EntidadGrafica EntidadRecibida) {
+		ObserverGrafico observerEntidad = new ObserverGrafico(EntidadRecibida);
+		imagenDeEntidad.add(observerEntidad);	
+		return observerEntidad;
+	}
+	
+	public Observer incorporarPowerUP(EntidadGrafica PowerUpRecibido) {
+		ObserverGrafico observerPowerUP = new ObserverGrafico(PowerUpRecibido);
+		imagenDePowerUp.add(observerPowerUP);	
+		return observerPowerUP;
+	}
+	
+	public Observer incorporar_silueta(EntidadGrafica BloqueRecibido) {
+		ObserverGrafico observerBloque = new ObserverGrafico(BloqueRecibido);
+		imagenDeBloque.add(observerBloque);	
+		return observerBloque;
+	}
+    
     private void seteoDePosicionDelJugador() {
     	hitboxPersonaje = new Rectangle(50,557,40,50);
         spriteX = 52;  

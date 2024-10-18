@@ -1,10 +1,11 @@
 package Entidades;
 
 import Logica.HitBox;
+import Vista.EntidadGrafica;
 import Fabricas.Sprite;
 import Logica.HitBox;
 
-public abstract class Entidad {
+public abstract class Entidad implements EntidadGrafica{
 	protected HitBox hitbox;
 	protected int X;
 	protected int Y;
@@ -32,6 +33,10 @@ public abstract class Entidad {
 	}
 	public int getY() {
 		return Y;
+	}
+	
+	public Sprite obtenerRutaDeImage() {
+		return MiSprite;
 	}
 	
 }

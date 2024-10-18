@@ -11,8 +11,7 @@ public class FlorDeFuego extends PowerUp {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarFlorDeFuego(this);
 	}
 
 

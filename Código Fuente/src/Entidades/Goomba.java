@@ -9,7 +9,7 @@ public class Goomba extends Enemigo {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-		
+		visitor.visitarGoomba(this);
 	}
 
 

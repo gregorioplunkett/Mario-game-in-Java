@@ -16,6 +16,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	
 	public void PasarASolido(){
 		if(EsGolpeado){
+			this.SoltarPowerUp();
 			//soltar powerup y cambiar la sprite
 		}
 	}
@@ -27,7 +28,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-
+		visitor.visitarBloqueDePregunta(this);
 	}
 	
 	

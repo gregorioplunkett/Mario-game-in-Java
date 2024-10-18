@@ -15,8 +15,7 @@ public class Vacio extends Plataforma {
     }
     
 	public void accept(VisitorPersonaje visitor) {
-
-		
+		visitor.visitarVacio(this);
 	}
 
 
