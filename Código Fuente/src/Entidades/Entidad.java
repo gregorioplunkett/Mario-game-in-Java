@@ -17,8 +17,8 @@ public abstract class Entidad implements EntidadGrafica{
 		this.Y = y;
 	}
 	
-	public boolean MeMataron(){
-		return true; //falta
+	public void MeMataron(){
+		//falta
 	}
 
 	public boolean MeChocaron(HitBox hb1, HitBox hb2){

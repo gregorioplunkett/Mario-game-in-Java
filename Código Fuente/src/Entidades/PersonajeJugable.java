@@ -6,6 +6,7 @@ import Fabricas.Sprite;
 import Logica.ObjetoColisionable;
 import Plataformas.BloqueDePregunta;
 import Plataformas.LadrilloSolido;
+import Plataformas.Plataforma;
 import Estados.PersonajeEstrella;
 import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
@@ -29,6 +30,14 @@ public class PersonajeJugable extends Entidad {
     
     public void setEstadoDelPersonaje(EstadoPersonaje estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
+    }
+    
+    public void setX(int x) {
+    	X =  x;
+    }
+    
+    public void setY(int y) {
+    	Y = y;
     }
     
     public int getX() {
@@ -93,7 +102,11 @@ public class PersonajeJugable extends Entidad {
 	}
 
 	public void DetenerMovimiento() {
-		
+		//prohibir el movimiento a mario
+	}
+	
+	public void CaminarSobrePlataforma(Plataforma p) {
+		this.setY(p.getY());
 	}
 
 	public void CaerAlVacio() {

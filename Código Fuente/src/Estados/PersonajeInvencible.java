@@ -64,6 +64,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		if(Mario.ColisionaAbajo(bloquedepregunta)) {
 			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 		}
+		if(Mario.ColisionaArriba(bloquedepregunta)) {
+			Mario.CaminarSobrePlataforma(bloquedepregunta);
+		}
 	}
 
 	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
@@ -77,16 +80,27 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
 		if(Mario.ColisionaCostado(bloquesolido)) {
 			Mario.DetenerMovimiento();             		//SI COLISIONA DE ARRIBA HABRIA QUE DEJAR QUE SE QUEDE ARRIBA, VER A FUTURO
-		}		
+		}
+		if(Mario.ColisionaArriba(bloquesolido)) {
+			Mario.CaminarSobrePlataforma(bloquesolido);
+		}
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
-		
+		if(Mario.ColisionaCostado(ladrillosolido)) {
+			Mario.DetenerMovimiento();
+		}
+		if(Mario.ColisionaArriba(ladrillosolido)){
+			Mario.CaminarSobrePlataforma(ladrillosolido);
+		}
 	}
 
 	public void visitarTuberia(Tuberia tuberia) {
 		if(Mario.ColisionaCostado(tuberia)) {
 			Mario.DetenerMovimiento();
+		}
+		if(Mario.ColisionaArriba(tuberia)) {
+			Mario.CaminarSobrePlataforma(tuberia);
 		}
 	}
 
@@ -94,31 +108,48 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		Mario.CaerAlVacio();
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+		Mario.AgregarPuntos(-15);
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
-		
+		if (Mario.ColisionaArriba(buzzybeetle)) {
+			buzzybeetle.MeMataron(); //eliminarlo del mapa cuando esto pase
+			Mario.AgregarPuntos(30);
+		}
 	}
 
 	public void visitarGoomba(Goomba goomba) {
-		
+		if (Mario.ColisionaArriba(goomba)) {
+			goomba.MeMataron(); //eliminarlo del mapa cuando esto pase
+			Mario.AgregarPuntos(60);
+		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa) {
-		
+		if (Mario.ColisionaArriba(koopatroopa)) {
+			if(koopatroopa.getVidasKT()==2)
+				koopatroopa.PerderUnaVida();
+			else if (koopatroopa.getVidasKT()==1) {
+				koopatroopa.MeMataron(); //eliminarlo del mapa cuando esto pase
+				Mario.AgregarPuntos(90);
+			}
+		}
 	}
 
 	public void visitarLakitu(Lakitu lakitu) {
-		
+		if (Mario.ColisionaArriba(lakitu)) {
+			lakitu.MeMataron(); //eliminarlo del mapa cuando esto pase
+			Mario.AgregarPuntos(60);
+		}
 	}
 
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant) {
-		
 	}
 
 	public void visitarSpiny(Spiny spiny) {
-		
 	}
+
+
 
 }
 

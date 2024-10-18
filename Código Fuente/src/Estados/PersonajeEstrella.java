@@ -61,6 +61,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		if(Mario.ColisionaAbajo(bloquedepregunta)) {
 			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 		}
+		if(Mario.ColisionaArriba(bloquedepregunta)) {
+			Mario.CaminarSobrePlataforma(bloquedepregunta);
+		}
 	}
 
 	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
@@ -74,12 +77,18 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
 		if(Mario.ColisionaCostado(bloquesolido)) {
 			Mario.DetenerMovimiento();             		//SI COLISIONA DE ARRIBA HABRIA QUE DEJAR QUE SE QUEDE ARRIBA, VER A FUTURO
-		}		
+		}	
+		if(Mario.ColisionaArriba(bloquesolido)) {
+			Mario.CaminarSobrePlataforma(bloquesolido);
+		}
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
 		if(Mario.ColisionaCostado(ladrillosolido)) {
 			Mario.DetenerMovimiento();
+		}
+		if(Mario.ColisionaArriba(ladrillosolido)){
+			Mario.CaminarSobrePlataforma(ladrillosolido);
 		}
 	}
 
@@ -87,35 +96,43 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		if(Mario.ColisionaCostado(tuberia)) {
 			Mario.DetenerMovimiento();
 		}
+		if(Mario.ColisionaArriba(tuberia)) {
+			Mario.CaminarSobrePlataforma(tuberia);
+		}
 	}
 
 	public void visitarVacio(Vacio vacio) {
 		Mario.CaerAlVacio();
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(estadoanterior);
+		Mario.AgregarPuntos(-15);
 	}
-
+																							//CUANDO MATA UN ENEMIGO TOMA SU POSICION
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
 		if(Mario.ColisionaCostado(buzzybeetle) || Mario.ColisionaArriba(buzzybeetle)) {
 			buzzybeetle.MeMataron();
+			Mario.AgregarPuntos(30);
 		}
 	}
 
 	public void visitarGoomba(Goomba goomba) {
 		if(Mario.ColisionaCostado(goomba) || Mario.ColisionaArriba(goomba)) {
 			goomba.MeMataron();
+			Mario.AgregarPuntos(60);
 		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa) {
 		if(Mario.ColisionaCostado(koopatroopa) || Mario.ColisionaArriba(koopatroopa)) {
 			koopatroopa.MeMataron();
+			Mario.AgregarPuntos(90);
 		}
 	}
 
 	public void visitarLakitu(Lakitu lakitu) {
 		if(Mario.ColisionaCostado(lakitu) || Mario.ColisionaArriba(lakitu)) {
 			lakitu.MeMataron();
+			Mario.AgregarPuntos(60);
 		}
 	}
 

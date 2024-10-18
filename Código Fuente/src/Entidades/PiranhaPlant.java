@@ -6,6 +6,7 @@ import Logica.VisitorPersonaje;
 public class PiranhaPlant extends Enemigo {
 	
 	private static int TiempoSalida = 5;
+	private  boolean esInvulnerable;
 	
 	public PiranhaPlant(Sprite sprite, int x, int y, int PuntosAsociados) {
 		super(sprite, x, y, PuntosAsociados);
@@ -17,5 +18,14 @@ public class PiranhaPlant extends Enemigo {
 
 	public void accept(VisitorPersonaje visitor) {
 		visitor.visitarPiranhaPlant(this);
+	}
+	
+	
+	public boolean EsInvulnerable() {
+		if (this.Aparicion()) {
+			esInvulnerable = true;
+		}
+		else esInvulnerable = false;
+		return esInvulnerable;
 	}
 }

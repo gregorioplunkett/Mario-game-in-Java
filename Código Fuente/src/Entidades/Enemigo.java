@@ -20,6 +20,10 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 		return PuntosAsociados;
 	}
 	
+	public void MeMataron() {
+		// Eliminarlo del mapa
+	}
+	
 	
 	
 }
