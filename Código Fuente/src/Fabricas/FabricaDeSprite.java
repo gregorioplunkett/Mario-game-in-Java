@@ -21,18 +21,19 @@ public class FabricaDeSprite {
 		this.RutaDeCarpeta = RutaDeCarpeta;
 	}
 
-	public void importarImagen() {
+	public void importarImagen() {		//a eliminar?
         InputStream spritesgenerales = getClass().getResourceAsStream("/Imagenes/spriteGenerales.png");
         
         try {
-            ImagenSprites = ImageIO.read(spritesgenerales);
+            ImagenSprites = ImageIO.read(spritesgenerales);	
        
         } catch (NullPointerException  | IOException e) {
             System.out.println("La imagen no fue encontrada en la ruta especificada.");
         }
     }
-    
-	private BufferedImage obtenerSprite(int x, int y, int ancho, int alto) {
+	
+/*    
+	private JLabel obtenerSprite(int x, int y, int ancho, int alto) {
 		try {
 			return ImagenSprites.getSubimage(x, y, ancho, alto);
 		} catch (RasterFormatException e) {
@@ -40,85 +41,134 @@ public class FabricaDeSprite {
 			return null;
 		}
 	}
-
-	public Sprite getPersonajeJugable() {
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32);  // Cambia las coordenadas según la hoja de sprites
-        return new Sprite("Sprite",0,0,0,0);
+*/
+	
+	public Sprite getPersonajeJugableDerecha() {
+		String ruta = "/Imagenes/MarioStanding.png";
+        return new Sprite(ruta,0,0,0,0);
 	}
-	public Sprite getKoopaTroopa() {
-		//BufferedImage sprite = obtenerSprite(0, 6, 8, 8); 
-		return new Sprite("Sprite",0,6,0,0);
+	public Sprite getPersonajeJugableIzquierda() {
+		String ruta = "/Imagenes/MarioStandingLeft.png";
+        return new Sprite(ruta,0,0,0,0);
 	}
+	public Sprite getPersonajeJugableDerechaGif() {
+		String ruta = "/Imagenes/Mario.gif";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	public Sprite getPersonajeJugableIzquierdaGif() {
+		String ruta = "/Imagenes/MarioLeft.gif";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	public Sprite getPersonajeJugableSaltoDerecha() {
+		String ruta = "/Imagenes/MarioJumping.png";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	
+	public Sprite getPersonajeJugableSaltoIzquierda() {
+		String ruta = "/Imagenes/MarioJumpingLeft.png";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	
+	
+	public Sprite getKoopaTroopaDerecha() {
+		String ruta = "/Imagenes/KoopaTroopaGreen.gif"; 
+		return new Sprite(ruta,0,6,0,0);
+	}
+	public Sprite getKoopaTroopaIzquierda() {
+		String ruta = "/Imagenes/KoopaTroopaLeft.gif"; 
+		return new Sprite(ruta,0,6,0,0);
+	}
+	
 	public Sprite getGoomba() {
-		//BufferedImage sprite = obtenerSprite(8, 7, 7, 8); 
-        return new Sprite("Sprite",8,7,0,0);
+		String ruta = "/Imagenes/LittleGoomba.gif";
+        return new Sprite(ruta,8,7,0,0);
 	}
-	public Sprite getBuzzyBeetle() {	//no esta en spriteGenerales
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32); 
-        return new Sprite("Sprite",0,0,0,0);
+	
+	public Sprite getBuzzyBeetleDerecha() {
+		String ruta = "/Imagenes/BuzzyBeetle.gif";
+        return new Sprite(ruta,0,0,0,0);
 	}
-	public Sprite getLakitu() {			//no esta en sprite generales
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32); 
-        return new Sprite("Sprite",0,0,0,0);
+	public Sprite getBuzzyBeetleIzquierda() {
+		String ruta = "/Imagenes/BuzzyBeetleLeft.gif";
+        return new Sprite(ruta,0,0,0,0);
 	}
-	public Sprite getSpiny() {			//no esta en spriteGenerales
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32);  
-        return new Sprite("Sprite",0,0,0,0);
+	
+	public Sprite getLakituDerecha() {			
+		String ruta = "/Imagenes/Lakitu.gif";
+        return new Sprite(ruta,0,0,0,0);
 	}
-	public Sprite getPiranhaPlant() {	//no esta en spriteGenerales
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32); 
-        return new Sprite("Sprite",0,0,0,0);
+	public Sprite getLakituIzquierda() {			
+		String ruta = "/Imagenes/lakituLeft.gif";
+        return new Sprite(ruta,0,0,0,0);
 	}
+	
+	public Sprite getSpinyDerecha() {			
+		String ruta = "/Imagenes/Spiny.gif";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	public Sprite getSpinyIzquierda() {			
+		String ruta = "/Imagenes/SpinyLeft.gif";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	
+	public Sprite getPiranhaPlant() {	
+		String ruta = "/Imagenes/PiranhaPlant.gif";
+        return new Sprite(ruta,0,0,0,0);
+	}
+	
 	public Sprite getBloqueDePregunta() {
-		//BufferedImage sprite = obtenerSprite(7, 27, 7, 7);  
-        return new Sprite("Sprite",7,27,0,0);
+		String ruta = "/Imagenes/QuestionBlock.gif";
+        return new Sprite(ruta,7,27,0,0);
 	}
+	
 	public Sprite getBloqueSolido() {
-		//BufferedImage sprite = obtenerSprite(7, 20, 7, 7);  
-        return new Sprite("Sprite",7,20,0,0);
+		String ruta = "/Imagenes/EmptyBlock.png";
+        return new Sprite(ruta,7,20,0,0);
 	}
 	public Sprite getTuberia() {
-		//BufferedImage sprite = obtenerSprite(14, 20, 10, 14); 
-        return new Sprite("Sprite",14,20,0,0);
+		String ruta = "/Imagenes/Pipeline.png";
+        return new Sprite(ruta,14,20,0,0);
 	}
 	public Sprite getLadrilloSolido() {
-		//BufferedImage sprite = obtenerSprite(0, 27, 7, 7);  
-        return new Sprite("Sprite",0,27,0,0);
+		tring ruta = "/Imagenes/BrickBlockBrown.png"; 
+        return new Sprite(ruta,0,27,0,0);
 	}
-	public Sprite getBandera() {	//no esta en spriteGenerales
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32);  
-        return new Sprite("Sprite",0,0,0,0);
+	public Sprite getBandera() {	
+		String ruta = "/Imagenes/FlagFromPole.png";
+        return new Sprite(ruta,0,0,0,0);
 	}
 	public Sprite getVacio() {
-		//BufferedImage sprite = obtenerSprite(0, 0, 32, 32);  
-        return new Sprite("Sprite",0,0,0,0);
+		String ruta = "/Imagenes/nose.png";			//Sprite de vacio?
+        return new Sprite(ruta,0,0,0,0);
 	}
+	
 	public Sprite getEstrella() {
-		//BufferedImage sprite = obtenerSprite(26, 0, 6, 8); 
-        return new Sprite("Sprite",26,0,0,0);
+		String ruta = "/Imagenes/Starman.gif";
+        return new Sprite(ruta,26,0,0,0);
 	}
 	public Sprite getHongo() {
-		//BufferedImage sprite = obtenerSprite(7, 0, 7, 7);  
-        return new Sprite("Sprite",7,0,0,0);
+		String ruta = "/Imagenes/MagicMushroom.png";  
+        return new Sprite(ruta,7,0,0,0);
 	}
 	public Sprite getFlorDeFuego() {
-		//BufferedImage sprite = obtenerSprite(20, 0, 9, 6);  
-        return new Sprite("Sprite",20,0,0,0);
+		String ruta = "/Imagenes/FireFlower.png";
+        return new Sprite(ruta,20,0,0,0);
 	}
 	public Sprite getHongoDeVida() {
-		//BufferedImage sprite = obtenerSprite(14, 0, 7, 7);  
-        return new Sprite("Sprite",14,0,0,0);
+		String ruta = "/Imagenes/1upMushroom.png";
+        return new Sprite(ruta,14,0,0,0);
 	}
 	public Sprite getMoneda() {
-		//BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
-		return new Sprite("Sprite",1,0,0,0);
+		String ruta = "/Imagenes/CoinForBlueBG.gif";
+		return new Sprite(ruta,1,0,0,0);
 	}
+	
 	public Sprite getBloquePiso() {
-		//BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
-		return new Sprite("Sprite",1,0,0,0);
+		String ruta = "/Imagenes/nose.png";		//falta
+		return new Sprite(ruta,1,0,0,0);
 	}	
 	public Sprite getBloqueEscalera() {
-		//BufferedImage sprite = obtenerSprite(1, 0, 4, 6); 
-		return new Sprite("Sprite",1,0,0,0);
+		String ruta = "/Imagenes/nose.png";			//falta
+		return new Sprite(ruta,1,0,0,0);
 	}		
 }
