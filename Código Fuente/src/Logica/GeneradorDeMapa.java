@@ -135,10 +135,10 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBandera(posX, posY);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
-		    	    case 12:
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	break;
+//		    	    case 12:
+//		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
+//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+//		    	    	break;
 		    	    case 13:
 		    	    	powerUpSueltoEnMapa= MiFabricaPowerUp.getMoneda(posX, posY);
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
@@ -159,14 +159,14 @@ public class GeneradorDeMapa {
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY);
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
-		    	    case 18:
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	break;
-		    	    case 19:
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueEscalera(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	break;				    	    
+//		    	    case 18:
+//		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
+//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+//		    	    	break;
+//		    	    case 19:
+//		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueEscalera(posX, posY);
+//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+//		    	    	break;				    	    
 	            }
 	        }	        
 	}		

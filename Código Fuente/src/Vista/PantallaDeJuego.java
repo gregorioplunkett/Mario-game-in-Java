@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -54,7 +55,7 @@ public class PantallaDeJuego extends JPanel {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
-        importarImagen();
+        //importarImagen();
         setFocusable(true);
         seteoDePosicionDelJugador();
         controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje);
@@ -84,24 +85,6 @@ public class PantallaDeJuego extends JPanel {
             System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
         }
     }
-
-    public Observer incorporarEntidad(EntidadGrafica EntidadRecibida) {
-		ObserverGrafico observerEntidad = new ObserverGrafico(EntidadRecibida);
-		imagenDeEntidad.add(observerEntidad);	
-		return observerEntidad;
-	}
-	
-	public Observer incorporarPowerUP(EntidadGrafica PowerUpRecibido) {
-		ObserverGrafico observerPowerUP = new ObserverGrafico(PowerUpRecibido);
-		imagenDePowerUp.add(observerPowerUP);	
-		return observerPowerUP;
-	}
-	
-	public Observer incorporar_silueta(EntidadGrafica BloqueRecibido) {
-		ObserverGrafico observerBloque = new ObserverGrafico(BloqueRecibido);
-		imagenDeBloque.add(observerBloque);	
-		return observerBloque;
-	}
     
     private void seteoDePosicionDelJugador() {
     	hitboxPersonaje = new Rectangle(50,557,40,50);
@@ -130,14 +113,14 @@ public class PantallaDeJuego extends JPanel {
         }
     }
 
-    public void importarImagen() {
-        InputStream spriteDeMario = getClass().getResourceAsStream("/Imagenes/MarioBros-Sprite.png");
-        try {
-            mario = ImageIO.read(spriteDeMario);
-        } catch (NullPointerException | IOException e) {
-            System.out.println("La imagen no fue encontrada en la ruta especificada.");
-        }
-    }
+//    public void importarImagen() {
+//        InputStream spriteDeMario = getClass().getResourceAsStream("/Imagenes/MarioPequeñoCorriendoALaDerecha.png");
+//        try {
+//            mario = ImageIO.read(spriteDeMario);
+//        } catch (NullPointerException | IOException e) {
+//            System.out.println("La imagen no fue encontrada en la ruta especificada.");
+//        }
+//    }
 
     private void iniciarEntidadesYenemigos() {
     	imagenesOriginales = new ArrayList<BufferedImage>();
@@ -322,4 +305,3 @@ public class PantallaDeJuego extends JPanel {
     }
 	
 }
-

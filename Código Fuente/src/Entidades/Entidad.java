@@ -17,8 +17,8 @@ public abstract class Entidad implements EntidadGrafica{
 		this.Y = y;
 	}
 	
-	public void MeMataron(){
-		//falta
+	public boolean MeMataron(){
+		return true; //falta
 	}
 
 	public boolean MeChocaron(HitBox hb1, HitBox hb2){
@@ -35,7 +35,7 @@ public abstract class Entidad implements EntidadGrafica{
 		return Y;
 	}
 	
-	public Sprite obtenerRutaDeImage() {
+	public Sprite obtenerSprite() {
 		return MiSprite;
 	}
 	

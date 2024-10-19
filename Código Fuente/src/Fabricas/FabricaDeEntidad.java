@@ -14,8 +14,6 @@ import Estados.EstadoBuzzyBeetle;
 
 
 public class FabricaDeEntidad {
-
-
 	private FabricaDeSprite miFabricaSprite;
 	
 	public FabricaDeEntidad(FabricaDeSprite fabricaSprite) {
@@ -23,17 +21,18 @@ public class FabricaDeEntidad {
 	}
 	
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
-		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugable();
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y);
-		   return personajejugable;
+		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+		   PersonajeJugable personajejugableDerecha = new PersonajeJugable(spriteDePersonajeJugable, x, y);
+		   return personajejugableDerecha;
 	}
+	
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
-		   Sprite spriteKoopaTroopa = miFabricaSprite.getKoopaTroopa();
-		   KoopaTroopa koopatroopa = new KoopaTroopa(spriteKoopaTroopa, x, y,90);
-		   return koopatroopa;
+		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
+		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,90);
+		   return koopatroopaIzquierda;
 	}
-	
+
 	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite. getGoomba();
 		   Goomba goomba = new Goomba(spriteGoomba, x, y,60);
@@ -41,21 +40,21 @@ public class FabricaDeEntidad {
 	}
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
-		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetle();
-		   BuzzyBeetle buzzybeetle = new BuzzyBeetle(spriteBuzzyBeetle, x, y,60);
-		   return buzzybeetle;
+		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
+		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,60);
+		   return buzzybeetleIzquierda;
 	}
 	
-	public Lakitu getLakitu (int x, int y) {
-		   Sprite spriteLakitu = miFabricaSprite.getLakitu();
-		   Lakitu lakitu = new Lakitu(spriteLakitu, x, y,60);
-		   return lakitu;
+	public Lakitu getLakitu(int x, int y) {
+		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
+		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,60);
+		   return lakituIzquierda;
 	}
 	
 	public Spiny getSpiny(int x, int y) {
-		   Sprite spriteSpiny = miFabricaSprite. getSpiny();
-		   Spiny spiny = new Spiny (spriteSpiny, x, y,60);
-		   return spiny;
+		   Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
+		   Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,60);
+		   return spinyIzquierda;
 	}
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {

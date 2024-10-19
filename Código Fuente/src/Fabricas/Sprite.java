@@ -13,8 +13,8 @@ public class Sprite {
 	private String RutaDeImagen;
     private int posicionX, posicionY, Ancho, Largo;
    
-    public Sprite(String imagen, int x, int y, int ancho, int largo) {
-        RutaDeImagen = imagen;
+    public Sprite(String rutaObtenida, int x, int y, int ancho, int largo) {
+        RutaDeImagen = rutaObtenida;
         posicionX = x;
         posicionY= y;
         Ancho = ancho;

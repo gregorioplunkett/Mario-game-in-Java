@@ -50,22 +50,5 @@ public class FabricaDePlataforma {
 		   return bandera;
 	}
 	
-	public Vacio getVacio(int x, int y) {
-		   Sprite spriteDeVacio = miFabricaSprite.getVacio();
-		   Vacio vacio = new Vacio(spriteDeVacio, x, y);
-		   return vacio;
-	}
-	
-	public BloquePiso getBloquePiso(int x, int y) {
-		   Sprite spriteDeBloquePiso = miFabricaSprite.getBloquePiso();
-		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloquePiso, x, y);
-		   return bloquepiso;
-	}
-	
-	public BloqueEscalera getBloqueEscalera(int x, int y) {
-		   Sprite spriteDeBloqueEscalera = miFabricaSprite.getBloqueEscalera();
-		   BloqueEscalera bloqueescalera = new BloqueEscalera(spriteDeBloqueEscalera, x, y);
-		   return bloqueescalera;
-	}
 
 }

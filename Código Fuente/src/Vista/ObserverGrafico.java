@@ -7,10 +7,12 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
 	private EntidadGrafica EntidadGrafica;
+	private PantallaDeJuego PantallaDeJuegoAsociada;
 	
-	protected ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
+	protected ObserverGrafico(EntidadGrafica entidadObservadaRecibida, PantallaDeJuego PantallaDeJuegoRecibida) {
 		super();
 		EntidadGrafica = entidadObservadaRecibida;
+		PantallaDeJuegoAsociada = PantallaDeJuegoRecibida;
 	}
 	
 	public void actualizar() {
@@ -18,13 +20,13 @@ public class ObserverGrafico extends JLabel implements Observer{
 		actualizarPosicionTamaño();
 	}
 	
-	protected void actualizarImagen(){
-		String ruta_imagen = EntidadGrafica.getSprite().getRutaDeSprite();
-		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(ruta_imagen));
+	private void actualizarImagen(){
+		String rutaImagen = EntidadGrafica.getSprite().getRutaDeSprite();
+		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(rutaImagen));
 		setIcon(icono);
 	}
 	
-	protected void actualizarPosicionTamaño(){
+	private void actualizarPosicionTamaño(){
 		int x = EntidadGrafica.getSprite().getX();
 		int y = EntidadGrafica.getSprite().getY();
 		int ancho = this.getIcon().getIconWidth();

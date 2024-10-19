@@ -36,24 +36,6 @@ public class ControladorDeVistas{
 	public Juego getJuego() {
 		return juegoAsociado;
 	}
-	
-	public Observer registraEntidad(EntidadGrafica entidadRecibida) {
-		Observer observerEntidad = pantallaJuegoAsociada.incorporarEntidad(entidadRecibida);
-		refrescar();
-		return observerEntidad;
-	}
-	
-    public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
-    	Observer observerPowerUP = pantallaJuegoAsociada.incorporarEntidad(powerUpRecibido);
-		refrescar();
-		return observerPowerUP;
-    }
-    public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
-    	Observer observerBloque = pantallaJuegoAsociada.incorporarEntidad(bloqueRecibido);
-		refrescar();
-		return observerBloque;
-    }
-	
 
     public void mostrarPantallaDeJuego() {
     	ventanaPrincipal.setContentPane(pantallaJuegoAsociada);
@@ -79,7 +61,7 @@ public class ControladorDeVistas{
     }
 	
     
-	private void SeAccionoElBotonDeIniciarJuego() {
+	public void SeAccionoElBotonDeIniciarJuego() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaJuegoAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -87,7 +69,7 @@ public class ControladorDeVistas{
         pantallaJuegoAsociada.requestFocusInWindow();
     }
 
-    private void SeAccionoElBotonDelRanking() {
+    public void SeAccionoElBotonDelRanking() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaRankingAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -95,13 +77,16 @@ public class ControladorDeVistas{
         pantallaJuegoAsociada.requestFocusInWindow();
     }
     
-    private void configurarPantallaGameOver() {
+    public void configurarPantallaGameOver() {
 		boolean marioSeQuedoSinVidas = ChequearVidasDeMario();
 		if(marioSeQuedoSinVidas) {
 			configurarVentanaGameOver();
 		}
 	}
-	
+	 
+    public PantallaDeJuego getPantallaDeJuego() {
+    	return pantallaJuegoAsociada;
+    }
     
     private void configurarVentanaJuego() {
         ventanaPrincipal = new JFrame();
@@ -133,11 +118,5 @@ public class ControladorDeVistas{
 		ventanaPrincipal.revalidate();
 		ventanaPrincipal.repaint();
 	}
-
-	
-	public PantallaDeJuego getPantallaDeJuego() {
-		return pantallaJuegoAsociada;
-	}
-
 }
 
