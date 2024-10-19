@@ -9,7 +9,7 @@ import javax.swing.JScrollPane;
 
 import Logica.Juego;
 
-public class ControladorDeVistas{
+public class ControladorDeVistas implements ControladorEntreJuegoVista, ControladorVistas{
 	
 	private PantallaDeRanking pantallaRankingAsociada;
 	private PantallaDeInicio pantallaInicioAsociada;
@@ -117,6 +117,54 @@ public class ControladorDeVistas{
     private void refrescar() {
 		ventanaPrincipal.revalidate();
 		ventanaPrincipal.repaint();
+	}
+
+    
+    //Metodos de controladorentrejuegovista
+	@Override
+	public Observer registrarEntidad(EntidadGrafica entidadRecibida) {
+		Observer observerEntidad = pantallaJuegoAsociada.incorporar_entidad(entidadRecibida);
+		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+		return observerEntidad;
+	}
+
+	@Override
+	public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
+		Observer observerPowerUp = pantallaJuegoAsociada.incorporar_entidad(powerUpRecibido);
+		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+		return observerPowerUp;
+	}
+
+	@Override
+	public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
+		Observer observerBloque = pantallaJuegoAsociada.incorporar_entidad(bloqueRecibido);
+		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+		return observerBloque;
+	}
+
+	//Metodos de la interfaz controladorVistas
+	@Override
+	public void accionarPantallaDeJuego() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void accionarPantallaDeRanking() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void accionarPantallaDeModoJuego() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void accionarCambiarModoJuego(int modo) {
+		// TODO Auto-generated method stub
+		
 	}
 }
 

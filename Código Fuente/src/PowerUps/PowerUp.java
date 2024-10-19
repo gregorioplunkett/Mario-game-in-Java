@@ -2,14 +2,18 @@ package PowerUps;
 
 import Logica.HitBox;
 import Logica.ObjetoColisionable;
+import Vista.EntidadGrafica;
+import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
-public abstract class PowerUp implements ObjetoColisionable{
+public abstract class PowerUp implements ObjetoColisionable, EntidadGrafica{
 	protected HitBox hitbox;
 	protected int X;
 	protected int Y;
 	protected Sprite MiSprite;
 	protected boolean Usado = false;
+	
+	protected ObserverGrafico observer;
 
 	public PowerUp(Sprite sprite, int x, int y) {
 		MiSprite = sprite;
@@ -33,5 +37,10 @@ public abstract class PowerUp implements ObjetoColisionable{
 	
 	public boolean FueUsado() {
 		return Usado;		
+	}
+	
+	
+	public void notificarobserver() {
+		observer.actualizar();
 	}
 }

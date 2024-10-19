@@ -1,7 +1,7 @@
 package Vista;
 
 public interface ControladorEntreJuegoVista {
-    public Observer registraEntidad(EntidadGrafica entidadRecibida);
+    public Observer registrarEntidad(EntidadGrafica entidadRecibida);
     public Observer registrarPowerUp(EntidadGrafica powerUpRecibido);
     public Observer registrarBloque(EntidadGrafica bloqueRecibido);
     public void mostrarPantallaDeJuego();

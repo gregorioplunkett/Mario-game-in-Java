@@ -3,9 +3,11 @@ package Plataformas;
 
 import Logica.HitBox;
 import Logica.ObjetoColisionable;
+import Vista.EntidadGrafica;
+import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
-public abstract class Plataforma implements ObjetoColisionable{
+public abstract class Plataforma implements ObjetoColisionable, EntidadGrafica{
 	protected HitBox hitbox;
 	protected int Ancho;
 	protected int Largo;
@@ -13,6 +15,8 @@ public abstract class Plataforma implements ObjetoColisionable{
 	protected int Y;
 	protected Sprite MiSprite;
 	boolean PuedenRomperme;
+	
+	protected ObserverGrafico observer;
 	
 
 	public Plataforma(Sprite sprite, int x, int y){
@@ -41,4 +45,8 @@ public abstract class Plataforma implements ObjetoColisionable{
 	}
 	
     public abstract boolean EstaRoto();
+    
+    public void notificarObserver() {
+    	observer.actualizar();
+    }
 }
