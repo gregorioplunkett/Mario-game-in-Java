@@ -26,16 +26,28 @@ public class ControladorDeColisiones {
         
         //Verifico Colisiones con Plataformas
         for (Plataforma plataforma : MisPlataformas) {
-            Rectangle hitboxPlataforma = plataforma.getHitbox(); 
+            Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             
             
             // Verifico si hay colision con alguna Plataforma
             if (futuraHitboxDePersonajeJugable.intersects(hitboxPlataforma)) { 
-                if (futuraHitboxDePersonajeJugable.y >= hitboxPlataforma.y + hitboxPlataforma.height - 10) {
+            	
+            	if (esColisionDesdeAbajo(futuraHitboxDePersonajeJugable, hitboxPlataforma)) {
+
+
+            		
+                } else if (esColisionDesdeArriba(futuraHitboxDePersonajeJugable, hitboxPlataforma)) {
+                    
                 	
                 	
-                    //System.out.println("Colision desde abajo con Plataforma, si entra en este if, ocurrio una colision desde abajo asi que aca pondre algo de accept");
-                                
+                } else if (esColisionDesdeIzquierda(futuraHitboxDePersonajeJugable, hitboxPlataforma)) {
+
+
+                	
+                } else if (esColisionDesdeDerecha(futuraHitboxDePersonajeJugable, hitboxPlataforma)) {
+
+
+                	
                 }
                 hayColision = true; 
                 break; 
@@ -44,22 +56,26 @@ public class ControladorDeColisiones {
 
         // Verifico colisiones con Enemigos
         for (Enemigo enemigo : MisEnemigos) {
-            Rectangle hitboxEnemigo = enemigo.getHitbox();      
+            Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(), enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());      
             
             
             // Verifico si hay colisión
             if (futuraHitboxDePersonajeJugable.intersects(hitboxEnemigo)) {               
-                if (futuraHitboxDePersonajeJugable.y + futuraHitboxDePersonajeJugable.height <= hitboxEnemigo.y + 10) {
+            	if (esColisionDesdeAbajo(futuraHitboxDePersonajeJugable, hitboxEnemigo)) {
+                    
+            		
+            		
+                } else if (esColisionDesdeArriba(futuraHitboxDePersonajeJugable, hitboxEnemigo)) {
+                    
                 	
-                    //System.out.println("Colision desde arriba con Enemigo");
                 	
-                }  else if (futuraHitboxDePersonajeJugable.x + futuraHitboxDePersonajeJugable.width <= hitboxEnemigo.x + 10) {
+                } else if (esColisionDesdeIzquierda(futuraHitboxDePersonajeJugable, hitboxEnemigo)) {
+                   
                 	
-                    //System.out.println("Colision desde el lado izquierdo con Enemigo");
+
+                } else if (esColisionDesdeDerecha(futuraHitboxDePersonajeJugable, hitboxEnemigo)) {
+                    
                 	
-                } else if (futuraHitboxDePersonajeJugable.x >= hitboxEnemigo.x + hitboxEnemigo.width - 10) {
-                	
-                    //System.out.println("Colision desde el lado derecho con Obstaculo2");
                 	
                 }
                 
@@ -69,23 +85,26 @@ public class ControladorDeColisiones {
         }
         
         for (PowerUp power : MisPowerUps) {
-            Rectangle hitboxPowerUp = power.getHitbox();      
+            Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());      
             
             
             // Verifico si hay colisión
             if (futuraHitboxDePersonajeJugable.intersects(hitboxPowerUp)) {               
-                if (futuraHitboxDePersonajeJugable.y + futuraHitboxDePersonajeJugable.height <= hitboxPowerUp.y + 10) {
+            	if (esColisionDesdeAbajo(futuraHitboxDePersonajeJugable, hitboxPowerUp)) {
+                 
+            		
+            		
+                } else if (esColisionDesdeArriba(futuraHitboxDePersonajeJugable, hitboxPowerUp)) {
+                   
                 	
-                    //System.out.println("Colision desde arriba con un PowerUp");
-                	//Aca iria algun accept
                 	
-                }  else if (futuraHitboxDePersonajeJugable.x + futuraHitboxDePersonajeJugable.width <= hitboxPowerUp.x + 10) {
+                } else if (esColisionDesdeIzquierda(futuraHitboxDePersonajeJugable, hitboxPowerUp)) {
+                    
                 	
-                    //System.out.println("Colision desde el lado izquierdo con PowerUp");
                 	
-                } else if (futuraHitboxDePersonajeJugable.x >= hitboxPowerUp.x + hitboxPowerUp.width - 10) {
-                	
-                    //System.out.println("Colision desde el lado derecho con PowerUp");
+                } else if (esColisionDesdeDerecha(futuraHitboxDePersonajeJugable, hitboxPowerUp)) {
+
+
                 	
                 }
                 
@@ -95,6 +114,30 @@ public class ControladorDeColisiones {
         }
                                                
         return hayColision; 
+    }
+    
+    
+    private boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
+    	
+        return personaje.y + personaje.height <= objeto.y + 10; 
+        
+    }
+
+    private boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.y >= objeto.y + objeto.height - 10;
+    }
+
+    private boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.x + personaje.width <= objeto.x + 10;
+        
+    }
+
+    private boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.x >= objeto.x + objeto.width - 10;
+        
     }
 
 }

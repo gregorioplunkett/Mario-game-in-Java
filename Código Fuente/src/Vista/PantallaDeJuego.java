@@ -58,7 +58,7 @@ public class PantallaDeJuego extends JPanel {
         //importarImagen();
         setFocusable(true);
         seteoDePosicionDelJugador();
-        controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje);
+        controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje, ControladorDeVistasAsociado.getJuego().getMapaDelJuego());
         SetVistaDeMarioEnMovimiento();
         ReproducirMusicaDelJuego();
         iniciarEntidadesYenemigos();
