@@ -13,6 +13,7 @@ public class Tuberia extends Plataforma{
 	public Tuberia(Sprite sprite, int x, int y, PiranhaPlant piranhaPlantAsociada) {
 		super(sprite,x,y);
 		MiPiranha = piranhaPlantAsociada;
+		PuedenRomperme = false;
 	}
 
 	public boolean TengoPiranha(){
@@ -21,5 +22,10 @@ public class Tuberia extends Plataforma{
 	
 	public void accept(VisitorPersonaje visitor) {
 		visitor.visitarTuberia(this);
+	}
+
+	public boolean EstaRoto() {
+
+		return false;
 	}
 }

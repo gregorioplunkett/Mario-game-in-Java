@@ -5,6 +5,7 @@ import Logica.ObjetoColisionable;
 
 public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 	protected int PuntosAsociados;
+	boolean EstaVivo = true;
 	
 	public Enemigo(Sprite sprite, int x, int y, int PuntosAsociados) {
 		super(sprite, x, y);
@@ -20,9 +21,13 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 		return PuntosAsociados;
 	}
 	
-	public void MeMataron() {
-		// Eliminarlo del mapa
-	}
+	public void morir() {
+        this.EstaVivo = false;
+    }
+
+    public boolean estaVivo() {
+        return EstaVivo;
+    }
 	
 	
 	

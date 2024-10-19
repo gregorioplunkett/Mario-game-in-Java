@@ -9,6 +9,7 @@ public abstract class PowerUp implements ObjetoColisionable{
 	protected int X;
 	protected int Y;
 	protected Sprite MiSprite;
+	protected boolean Usado = false;
 
 	public PowerUp(Sprite sprite, int x, int y) {
 		MiSprite = sprite;
@@ -24,5 +25,13 @@ public abstract class PowerUp implements ObjetoColisionable{
 	}
 	public int getY() {
 		return Y;
+	}
+	
+	public void usarPowerUp() {
+		Usado = true;
+	}
+	
+	public boolean FueUsado() {
+		return Usado;		
 	}
 }

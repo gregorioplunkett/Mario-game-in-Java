@@ -1,6 +1,7 @@
 package Logica;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 import Entidades.Enemigo;
 import Entidades.Goomba;
@@ -85,7 +86,7 @@ public class Mapa {
 	public void AgregarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.add(PowerUpObtenido);
 	}
-	
+	/* NO CREO QUE SEAN NECESARIOS
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.remove(EnemigoObtenido);
 	}
@@ -97,6 +98,38 @@ public class Mapa {
 	public void EliminarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.remove(PowerUpObtenido);
 	}
+	*/
+	
+	public void ActualizarPowerUps() {
+		Iterator<PowerUp> iterador = PowerUps.iterator();
+		while(iterador.hasNext()) {
+			PowerUp powerup = iterador.next();
+			if(powerup.FueUsado()) {
+				iterador.remove();
+			}
+		}
+	}
+	
+	public void ActualizarPlataformas() {
+		Iterator<Plataforma> iterador = MisPlataformas.iterator();
+		while(iterador.hasNext()) {
+			Plataforma plataformas = iterador.next();
+			if(plataformas.EstaRoto()) {
+				iterador.remove();
+			}
+		}
+	}
+	
+	public void ActualizarEnemigos() {
+		Iterator<Enemigo> iterador = MisEnemigos.iterator();
+	    while (iterador.hasNext()) {
+	        Enemigo enemigo = iterador.next();
+	        if (enemigo.estaVivo()==false) {
+	            iterador.remove();
+	        }
+	    }
+	}
+	
 	
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;

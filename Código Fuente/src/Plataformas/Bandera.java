@@ -8,6 +8,7 @@ public class Bandera extends Plataforma {
 	
 	public Bandera(Sprite sprite, int x, int y){
 		super(sprite,x,y);
+		PuedenRomperme = false;
 	}
 	
 	public void TransicionMarioEntraAlCastillo() {
@@ -16,6 +17,11 @@ public class Bandera extends Plataforma {
 
 	public void accept(VisitorPersonaje visitor) {
 		visitor.visitarBandera(this);
+	}
+
+	public boolean EstaRoto() {
+
+		return false;
 	}
 	
 }

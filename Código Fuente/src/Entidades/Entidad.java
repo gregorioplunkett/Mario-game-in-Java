@@ -17,14 +17,6 @@ public abstract class Entidad implements EntidadGrafica{
 		this.Y = y;
 	}
 	
-	public boolean MeMataron(){
-		return true; //falta
-	}
-
-	public boolean MeChocaron(HitBox hb1, HitBox hb2){
-		return true; //falta
-	}
-	
 	public Sprite getSprite() {
 		return MiSprite;
 	}

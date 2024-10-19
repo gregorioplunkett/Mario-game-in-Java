@@ -10,11 +10,16 @@ public class BloqueSolido extends Plataforma {
 
 	public BloqueSolido(Sprite sprite, int x, int y){
 		super(sprite, x, y);
-		
+		PuedenRomperme = false;
 	}
 
 	public void accept(VisitorPersonaje visitor) {
 		visitor.visitarBloqueSolido(this);
+	}
+
+
+	public boolean EstaRoto() {
+		return false;
 	}
 	
 }

@@ -62,9 +62,6 @@ public class PersonajeGrande extends EstadoPersonaje{
 		if(Mario.ColisionaAbajo(bloquedepregunta)) {
 			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 		}
-		if(Mario.ColisionaArriba(bloquedepregunta)) {
-			Mario.CaminarSobrePlataforma(bloquedepregunta);
-		}
 	}
 
 	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
@@ -76,30 +73,15 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
-		if(Mario.ColisionaCostado(bloquesolido)) {
-			Mario.DetenerMovimiento();
-		}
-		if(Mario.ColisionaArriba(bloquesolido)) {
-			Mario.CaminarSobrePlataforma(bloquesolido);
-		}
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
 		if(Mario.ColisionaAbajo(ladrillosolido)) {
 			ladrillosolido.Destruirse();
 		}
-		if(Mario.ColisionaArriba(ladrillosolido)){
-			Mario.CaminarSobrePlataforma(ladrillosolido);
-		}
 	}
 
 	public void visitarTuberia(Tuberia tuberia) {
-		if(Mario.ColisionaCostado(tuberia)) {
-			Mario.DetenerMovimiento();
-		}
-		if(Mario.ColisionaArriba(tuberia)) {
-			Mario.CaminarSobrePlataforma(tuberia);
-		}
 	}
 
 	public void visitarVacio(Vacio vacio) {
@@ -115,7 +97,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			Mario.AgregarPuntos(-15);
 		}
 		else if(Mario.ColisionaArriba(buzzybeetle)) {
-			buzzybeetle.MeMataron();
+			buzzybeetle.morir();
 			Mario.AgregarPuntos(30);
 		}
 	}
@@ -126,7 +108,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			Mario.AgregarPuntos(30);
 		}
 		else if(Mario.ColisionaArriba(goomba)) {
-			goomba.MeMataron();
+			goomba.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
@@ -140,7 +122,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			if(koopatroopa.getVidasKT()==2)
 				koopatroopa.PerderUnaVida(); //hacer que mario rebote
 			else if (koopatroopa.getVidasKT()==1) {
-				koopatroopa.MeMataron(); //eliminarlo del mapa cuando esto pase
+				koopatroopa.morir(); //eliminarlo del mapa cuando esto pase
 				Mario.AgregarPuntos(90);
 			}
 		}
@@ -151,7 +133,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 		}
 		else if (Mario.ColisionaArriba(lakitu)) {
-			lakitu.MeMataron(); //eliminarlo del mapa cuando esto pase
+			lakitu.morir(); //eliminarlo del mapa cuando esto pase
 			Mario.AgregarPuntos(60);
 		}
 	}

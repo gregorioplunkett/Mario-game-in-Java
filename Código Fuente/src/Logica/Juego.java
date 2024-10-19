@@ -59,8 +59,13 @@ public class Juego {
 		while(JuegoCorriendo) {
 			if(JuegoEnPausa == false) {
 			//	ControladorDeVistas.actualizar(); el jugador se actualiza solo cuando no esta en pausa. 
+			//	miMapa.ActualizarEnemigos();
+			//	miMapa.ActualizarPlataformas();
+			//	miMapa.ActualizarPowerUps();
+			//	
 			}
 			//ControladorDeVistas.renderizar();
+			
 		}
 	}
 	

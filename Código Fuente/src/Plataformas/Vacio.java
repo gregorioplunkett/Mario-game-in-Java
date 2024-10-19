@@ -19,4 +19,10 @@ public class Vacio extends Plataforma {
 	}
 
 
+	public boolean EstaRoto() {
+
+		return false;
+	}
+
+
 }

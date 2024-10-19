@@ -34,4 +34,11 @@ public abstract class Plataforma implements ObjetoColisionable{
 	public int getY() {
 		return Y;
 	}
+	
+	public boolean  PuedenRomperme() {
+		
+		return PuedenRomperme;
+	}
+	
+    public abstract boolean EstaRoto();
 }

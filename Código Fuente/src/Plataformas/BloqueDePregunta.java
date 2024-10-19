@@ -12,6 +12,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	public BloqueDePregunta(Sprite sprite, int x, int y, PowerUp pu){
 		super(sprite,x,y);
 		PowerUpAsociado = pu;
+		PuedenRomperme = false;
 	}
 	
 	public void PasarASolido(){

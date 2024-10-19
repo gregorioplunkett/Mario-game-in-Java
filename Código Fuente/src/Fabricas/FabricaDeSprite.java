@@ -20,7 +20,7 @@ public class FabricaDeSprite {
 	public  FabricaDeSprite(String RutaDeCarpeta) {
 		this.RutaDeCarpeta = RutaDeCarpeta;
 	}
-
+/*
 	public void importarImagen() {		//a eliminar?
         InputStream spritesgenerales = getClass().getResourceAsStream("/Imagenes/spriteGenerales.png");
         

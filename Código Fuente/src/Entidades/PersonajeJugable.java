@@ -101,14 +101,6 @@ public class PersonajeJugable extends Entidad {
 		return colision;
 	}
 
-	public void DetenerMovimiento() {
-		//prohibir el movimiento a mario
-	}
-	
-	public void CaminarSobrePlataforma(Plataforma p) {
-		this.setY(p.getY());
-	}
-
 	public void CaerAlVacio() {
 		
 	}

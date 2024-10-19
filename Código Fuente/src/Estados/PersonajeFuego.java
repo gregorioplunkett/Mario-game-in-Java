@@ -62,9 +62,6 @@ public class PersonajeFuego extends EstadoPersonaje {
 		if(Mario.ColisionaAbajo(bloquedepregunta)) {
 			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 		}
-		if(Mario.ColisionaArriba(bloquedepregunta)) {
-			Mario.CaminarSobrePlataforma(bloquedepregunta);
-		}
 	}
 
 	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
@@ -76,33 +73,15 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 
 	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
-		if(Mario.ColisionaCostado(bloquesolido)) {
-			Mario.DetenerMovimiento();             		//SI COLISIONA DE ARRIBA HABRIA QUE DEJAR QUE SE QUEDE ARRIBA, VER A FUTURO
-		}
-		if(Mario.ColisionaArriba(bloquesolido)) {
-			Mario.CaminarSobrePlataforma(bloquesolido);
-		}
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
-		if(Mario.ColisionaArriba(ladrillosolido)){
-			Mario.CaminarSobrePlataforma(ladrillosolido);
-		}
-		if(Mario.ColisionaCostado(ladrillosolido)) {
-			Mario.DetenerMovimiento();  //si choca por el costado de alguna forma hay que detener el movimiento de mario
-		}
 		if(Mario.ColisionBolaFuego(ladrillosolido))
 			ladrillosolido.Destruirse();
 			
 	}
 
 	public void visitarTuberia(Tuberia tuberia) {
-		if(Mario.ColisionaCostado(tuberia)) {
-			Mario.DetenerMovimiento();
-		}
-		if(Mario.ColisionaArriba(tuberia)) {
-			Mario.CaminarSobrePlataforma(tuberia);
-		}
 	}
 
 	public void visitarVacio(Vacio vacio) {
@@ -118,7 +97,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			Mario.AgregarPuntos(-15);
 		}
 		else if(Mario.ColisionaArriba(buzzybeetle) || Mario.ColisionBolaFuego(buzzybeetle))  {
-			buzzybeetle.MeMataron();
+			buzzybeetle.morir();
 			Mario.AgregarPuntos(30);
 		}
 	}
@@ -129,7 +108,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			Mario.AgregarPuntos(-30);
 		}
 		else if(Mario.ColisionaArriba(goomba) || Mario.ColisionBolaFuego(goomba)) {
-			goomba.MeMataron();
+			goomba.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
@@ -143,7 +122,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			if(koopatroopa.getVidasKT()==2)
 				koopatroopa.PerderUnaVida(); //hacer que mario rebote
 			else if (koopatroopa.getVidasKT()==1) {
-				koopatroopa.MeMataron(); //eliminarlo del mapa cuando esto pase
+				koopatroopa.morir(); //eliminarlo del mapa cuando esto pase
 				Mario.AgregarPuntos(-90);
 			}
 		}
@@ -154,7 +133,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 		}
 		else if (Mario.ColisionaArriba(lakitu) || Mario.ColisionBolaFuego(lakitu)) {
-			lakitu.MeMataron(); //eliminarlo del mapa cuando esto pase
+			lakitu.morir(); //eliminarlo del mapa cuando esto pase
 			Mario.AgregarPuntos(60);
 		}
 	}
@@ -165,7 +144,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			Mario.AgregarPuntos(-30);
 		}
 		else if(Mario.ColisionBolaFuego(piranhaplant)) {
-			piranhaplant.MeMataron();
+			piranhaplant.morir();
 			Mario.AgregarPuntos(30);
 		}
 	}
@@ -176,7 +155,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			Mario.AgregarPuntos(-30);
 		}
 		else if(Mario.ColisionBolaFuego(spiny)) {
-			spiny.MeMataron();
+			spiny.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
