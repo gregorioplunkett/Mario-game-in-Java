@@ -6,14 +6,13 @@ import Vista.EntidadGrafica;
 import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
-public abstract class PowerUp implements ObjetoColisionable, EntidadGrafica{
+public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionable{
 	protected HitBox hitbox;
 	protected int X;
 	protected int Y;
 	protected Sprite MiSprite;
 	protected boolean Usado = false;
-	
-	protected ObserverGrafico observer;
+	protected ObserverGrafico MiObserver;
 
 	public PowerUp(Sprite sprite, int x, int y) {
 		MiSprite = sprite;
@@ -21,9 +20,6 @@ public abstract class PowerUp implements ObjetoColisionable, EntidadGrafica{
 		Y = y;
 	}
 	
-	public Sprite getSprite() {
-		return MiSprite;
-	}
 	public int getX() {
 		return X;
 	}
@@ -38,9 +34,5 @@ public abstract class PowerUp implements ObjetoColisionable, EntidadGrafica{
 	public boolean FueUsado() {
 		return Usado;		
 	}
-	
-	
-	public void notificarobserver() {
-		observer.actualizar();
-	}
+
 }

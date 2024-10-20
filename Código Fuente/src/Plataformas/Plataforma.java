@@ -7,7 +7,7 @@ import Vista.EntidadGrafica;
 import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
-public abstract class Plataforma implements ObjetoColisionable, EntidadGrafica{
+public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
 	protected HitBox hitbox;
 	protected int Ancho;
 	protected int Largo;
@@ -46,7 +46,4 @@ public abstract class Plataforma implements ObjetoColisionable, EntidadGrafica{
 	
     public abstract boolean EstaRoto();
     
-    public void notificarObserver() {
-    	observer.actualizar();
-    }
 }

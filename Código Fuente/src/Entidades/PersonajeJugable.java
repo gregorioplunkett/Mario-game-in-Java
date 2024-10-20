@@ -17,7 +17,11 @@ public class PersonajeJugable extends Entidad {
 	private Sprite spriteMario;
 	private EstadoPersonaje estadoPersonajeJugable;
 	private String nombreJugador;
-
+	
+	private int Orientacion; // 0 si el personaje mira a la izquierda
+							// 1 si mira a la derecha
+	private boolean estaSaltando;
+	
 
 	public PersonajeJugable(Sprite spriteMario,int X, int Y) {
 		super(spriteMario, X, Y);
@@ -76,12 +80,6 @@ public class PersonajeJugable extends Entidad {
 		Vidas--;
 	}
 	
-	private void establecerAtributosPersonajeJugable() {
-		Vidas = 3; 
-		PuntosAsociados = 0;
-		estadoPersonajeJugable = new PersonajePequeño(this);
-		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
-	}
 
 	public boolean ColisionaAbajo(ObjetoColisionable o) {
 		boolean colision = false;
@@ -110,4 +108,27 @@ public class PersonajeJugable extends Entidad {
 		
 		return colision;
 	}
+	
+	public void cambiarOrientacion(int nuevaOrientacion) {
+		Orientacion = nuevaOrientacion;
+	}
+	
+	public void elPersonajeSalto() {
+		estaSaltando = true;
+	}
+	
+	public void estaEnElsuelo() {
+		estaSaltando = false;
+	}
+	
+	
+	private void establecerAtributosPersonajeJugable() {
+		Vidas = 3; 
+		PuntosAsociados = 0;
+		estadoPersonajeJugable = new PersonajePequeño(this);
+		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
+		Orientacion = 1; //jugador arranca mirando a la derecha
+		estaSaltando = false;
+	}
+	
 }

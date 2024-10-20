@@ -26,5 +26,8 @@ public class Lakitu extends Enemigo {
 		visitor.visitarLakitu(this);
 	}
 	
+	public void notificarObserver() {
+		super.notificarObserver();
+	}
 
 }

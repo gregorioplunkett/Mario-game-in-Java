@@ -26,5 +26,4 @@ public class BuzzyBeetle extends Enemigo{
 		visitor.visitarBuzzyBeetle(this);
 	}
 	
-	
 }

@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ObserverGrafico;
 
 public class Hongo extends PowerUp{
 
@@ -12,7 +13,7 @@ public class Hongo extends PowerUp{
 	}
 	
 	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarHongo(this);
 	}
+
 
 }

@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ObserverGrafico;
 
 public class FlorDeFuego extends PowerUp {
 	
@@ -11,7 +12,7 @@ public class FlorDeFuego extends PowerUp {
 	}
 
 	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarFlorDeFuego(this);
+		
 	}
 
 

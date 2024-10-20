@@ -1,12 +1,20 @@
 package Vista;
 
 import Fabricas.Sprite;
-public interface EntidadGrafica {
-
+public abstract class  EntidadGrafica {
 	
-	public Sprite getSprite();
+	protected Sprite spriteEntidad;
+	protected Observer observerEntidad;
 	
-	public void notificarObserver();		//toda entidad grafica posee observadores, y cada vez que esta es modificada notifica a
-											//los observers para actualizarlos
-
+	public Sprite getSprite() {
+		return spriteEntidad;
+	}
+	
+	public void notificarObserver() {
+		observerEntidad.actualizar();
+	}
+	
+	public void setObserver(Observer observerRecibido) {
+		observerEntidad = observerRecibido;
+	}					
 }

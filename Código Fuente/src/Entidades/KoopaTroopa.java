@@ -31,6 +31,10 @@ public class KoopaTroopa extends Enemigo {
 		}
 		
 	}
+	
+	public void notificarObserver() {
+		super.notificarObserver();
+	}
 
 
 }

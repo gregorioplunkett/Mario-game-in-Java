@@ -9,7 +9,7 @@ import javax.swing.JScrollPane;
 
 import Logica.Juego;
 
-public class ControladorDeVistas implements ControladorEntreJuegoVista, ControladorVistas{
+public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	
 	private PantallaDeRanking pantallaRankingAsociada;
 	private PantallaDeInicio pantallaInicioAsociada;
@@ -119,52 +119,47 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista, Controla
 		ventanaPrincipal.repaint();
 	}
 
-    
-    //Metodos de controladorentrejuegovista
 	@Override
 	public Observer registrarEntidad(EntidadGrafica entidadRecibida) {
-		Observer observerEntidad = pantallaJuegoAsociada.incorporar_entidad(entidadRecibida);
-		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-		return observerEntidad;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	@Override
 	public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
-		Observer observerPowerUp = pantallaJuegoAsociada.incorporar_entidad(powerUpRecibido);
-		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-		return observerPowerUp;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	@Override
 	public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
-		Observer observerBloque = pantallaJuegoAsociada.incorporar_entidad(bloqueRecibido);
-		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-		return observerBloque;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
-	//Metodos de la interfaz controladorVistas
-	@Override
-	public void accionarPantallaDeJuego() {
-		// TODO Auto-generated method stub
-		
-	}
+    
+    //Metodos de controladorentrejuegovista
+//  @Override
+//	public Observer registrarEntidad(EntidadGrafica entidadRecibida) {
+//		Observer observerEntidad = pantallaJuegoAsociada.incorporar_entidad(entidadRecibida);
+//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+//		return observerEntidad;
+//	}
+//
+//	@Override
+//	public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
+//		Observer observerPowerUp = pantallaJuegoAsociada.incorporar_entidad(powerUpRecibido);
+//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+//		return observerPowerUp;
+//	}
+//
+//	@Override
+//	public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
+//		Observer observerBloque = pantallaJuegoAsociada.incorporar_entidad(bloqueRecibido);
+//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
+//		return observerBloque;
+//	}
 
-	@Override
-	public void accionarPantallaDeRanking() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void accionarPantallaDeModoJuego() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void accionarCambiarModoJuego(int modo) {
-		// TODO Auto-generated method stub
-		
-	}
+	
 }
 

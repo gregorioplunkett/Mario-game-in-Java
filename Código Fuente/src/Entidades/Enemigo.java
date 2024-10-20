@@ -28,7 +28,9 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     public boolean estaVivo() {
         return EstaVivo;
     }
-	
-	
-	
+    
+    public void notificarobserver() {
+		super.notificarObserver();
+	}
+    
 }

@@ -13,5 +13,5 @@ public class Spiny extends Enemigo {
 	public void accept(VisitorPersonaje visitor) {
 		visitor.visitarSpiny(this);
 	}
-
+	
 }

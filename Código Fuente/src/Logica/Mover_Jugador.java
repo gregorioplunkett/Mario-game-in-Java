@@ -11,10 +11,10 @@ public class Mover_Jugador implements Runnable {
 		pantallaAsociada = p;
 	}
 	public void run() {
-		pantallaAsociada.setOyenteFlechasLaterales(new OyenteFlechasLateralesPresionadas(pantallaAsociada));
+		pantallaAsociada.setOyenteFlechasLaterales(new OyenteFlechasLateralesPresionadas(pantallaAsociada)); //movimiento con a d 
 		while(true) {
-			if(pantallaAsociada.getControladorDeMovimientoPersonaje().getSiguientePosY()>=557) {
-				pantallaAsociada.setOyenteFlechasSalto(new OyenteFlechaSalto(pantallaAsociada));
+			if(pantallaAsociada.getControladorDeMovimientoPersonaje().getSiguientePosY()>=557) { //estoy chocando con el piso
+				pantallaAsociada.setOyenteFlechasSalto(new OyenteFlechaSalto(pantallaAsociada)); 	//entonces puedo saltar
 			}
 			pantallaAsociada.getControladorDeMovimientoPersonaje().mover();
 			pantallaAsociada.getControladorDeMovimientoPersonaje().aplicarGravedad();

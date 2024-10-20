@@ -17,6 +17,7 @@ public class OyenteFlechaSalto extends KeyAdapter {
 			panelDeJuegoAsociado.getReproductorSonido().SonidoDeSalto();
 			panelDeJuegoAsociado.getControladorDeMovimientoPersonaje().setVelocidadVertical(-22);
 			panelDeJuegoAsociado.removeKeyListener(this);
+			
 		}
 	}
 	

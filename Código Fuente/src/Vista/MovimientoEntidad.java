@@ -55,6 +55,7 @@ public class MovimientoEntidad {
         //Verifica colisión de PersonajeJugable a los costados izquierdo y derecho
         if (controladorColision.HayColision(nuevaX, ObjetoAMover.getY(), ObjetoAMover.getWidth(), ObjetoAMover.getHeight()) ==  false) {
             	ObjetoAMover.setX(nuevaX);
+            	
         }
         
         
