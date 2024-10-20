@@ -25,4 +25,12 @@ public abstract class Entidad extends EntidadGrafica{
 		return Y;
 	}
 	
+	public int getAncho() {
+		return spriteEntidad.getAncho();
+	}
+	
+	public int getAlto() {
+		return spriteEntidad.getAltura();
+	}
+	
 }

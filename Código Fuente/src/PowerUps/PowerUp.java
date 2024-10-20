@@ -27,6 +27,14 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
 		return Y;
 	}
 	
+	public int getAncho() {
+		return MiSprite.getAncho();
+	}
+	
+	public int getAlto() {
+		return MiSprite.getAltura();
+	}
+	
 	public void usarPowerUp() {
 		Usado = true;
 	}

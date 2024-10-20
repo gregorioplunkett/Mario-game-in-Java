@@ -51,38 +51,31 @@ public class MovimientoEntidad {
 		int nuevaX = getSiguientePosX(); 
         int nuevaY = getSiguientePosY();
         
-        //Estan en rojo estos metodos ya que todavia no esta terminado el PersonajeJugable y estamos usando un rectangulo ahora
+        
         //Verifica colisión de PersonajeJugable a los costados izquierdo y derecho
-        if (controladorColision.HayColision(nuevaX, ObjetoAMover.getY(), ObjetoAMover.getWidth(), ObjetoAMover.getHeight()) ==  false) {
-            	ObjetoAMover.setX(nuevaX);
-            	
+        if (controladorColision.HayColision((int) nuevaX, (int) ObjetoAMover.getY(), (int) ObjetoAMover.getWidth(), (int) ObjetoAMover.getHeight()) ==  false) {
+            	//ObjetoAMover.setX(nuevaX); Este tendria que ir pero por ahora no tenemos a PersonajeJugador listo
+            	ObjetoAMover.setLocation( (int) nuevaX, (int) ObjetoAMover.getY());
+        } else {        	
+        	    velocidad.setX(0);
         }
         
         
         
-        // Verifica colisión de PersonajeJugable cuando salta.
-        if (controladorColision.HayColision(ObjetoAMover.getX(), nuevaY, ObjetoAMover.getWidth(), ObjetoAMover.getHeight()) == false) {
-        		ObjetoAMover.setY(nuevaY);
+        // Verifica colisión de PersonajeJugable cuando esta en el aire.
+        if (controladorColision.HayColision((int) ObjetoAMover.getX(), (int) nuevaY, (int) ObjetoAMover.getWidth(), (int) ObjetoAMover.getHeight()) == false) {
+        		//ObjetoAMover.setY( nuevaY); Este tendria que ir pero por ahora no tenemos a PersonajeJugador listo
+        	    ObjetoAMover.setLocation( (int) ObjetoAMover.getX(), (int) nuevaY);
+        } else {
+        	    velocidad.setY(0);
         }
         
-        
+      
 	}
 	
 	
 	public void aplicarGravedad() {
-		int nuevaY = getSiguientePosY();
-		
-		//Si Personaje Jugable va cayendo y no hay nada, sigue actualizando la caida
-	    if (controladorColision.HayColision(ObjetoAMover.getX(), nuevaY,ObjetoAMover.getWidth(),ObjetoAMover.getHeight()) == false) {	                                                          	        
-	    	
-	    		velocidad.setY(velocidad.getY() + gravedad);
-	    		    	
-	    } else {
-	    		    	
-	        	// Si caigo y hay una plataforma la velocidad se pone en 0, por ende PersonajeJugable quedara quieto en el lugar
-	        	velocidad.setY(0);
-	        	        
-	    }
+		velocidad.setY(velocidad.getY() + gravedad);
 	}
 	
 	

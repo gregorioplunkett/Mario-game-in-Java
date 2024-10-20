@@ -9,8 +9,6 @@ import Fabricas.Sprite;
 
 public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
 	protected HitBox hitbox;
-	protected int Ancho;
-	protected int Largo;
 	protected int X;
 	protected int Y;
 	protected Sprite MiSprite;
@@ -37,6 +35,14 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
 	}
 	public int getY() {
 		return Y;
+	}
+	
+	public int getAncho() {
+		return MiSprite.getAncho();
+	}
+	
+	public int getAlto() {
+		return MiSprite.getAltura();
 	}
 	
 	public boolean  PuedenRomperme() {

@@ -38,7 +38,7 @@ public class Sprite {
     	return Ancho;
     }
     
-    public int getLargo() {
+    public int getAltura() {
     	return Largo;
     }
     
