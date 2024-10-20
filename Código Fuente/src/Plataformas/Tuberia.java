@@ -20,8 +20,8 @@ public class Tuberia extends Plataforma{
 		return MiPiranha != null;
 	}
 	
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarTuberia(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarTuberia(this,direccion);
 	}
 
 	public boolean EstaRoto() {

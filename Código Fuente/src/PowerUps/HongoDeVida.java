@@ -12,7 +12,7 @@ public class HongoDeVida extends PowerUp {
 		
 	}
 
-	public void accept(VisitorPersonaje visitor) {
+	public void accept(VisitorPersonaje visitor,String direccion) {
 		
 	}
 	

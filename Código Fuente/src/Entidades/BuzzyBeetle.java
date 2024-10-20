@@ -22,8 +22,8 @@ public class BuzzyBeetle extends Enemigo{
 	}
 
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarBuzzyBeetle(this);
+	public void accept(VisitorPersonaje visitor, String direccion) {
+		visitor.visitarBuzzyBeetle(this,direccion);
 	}
 	
 }

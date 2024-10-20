@@ -30,20 +30,20 @@ public interface VisitorPersonaje {
 	public void visitarHongo(Hongo hongo);
 	public void visitarHongoDeVida(HongoDeVida hongodevida);
 	public void visitarMoneda(Moneda moneda);
-	public void visitarBandera(Bandera bandera);
-	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta);
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera);
-	public void visitarBloquePiso(BloquePiso bloquepiso);
-	public void visitarBloqueSolido(BloqueSolido bloquesolido);
-	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido);
-	public void visitarTuberia(Tuberia tuberia);
-	public void visitarVacio(Vacio vacio);
-	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle);
-	public void visitarGoomba(Goomba goomba);
-	public void visitarKoopaTroopa(KoopaTroopa koopatroopa);
-	public void visitarLakitu(Lakitu lakitu);
-	public void visitarPiranhaPlant(PiranhaPlant piranhaplant);
-	public void visitarSpiny(Spiny spiny);
+	public void visitarBandera(Bandera bandera, String direccion);
+	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, String direccion);
+	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, String direccion);
+	public void visitarBloquePiso(BloquePiso bloquepiso, String direccion);
+	public void visitarBloqueSolido(BloqueSolido bloquesolido, String direccion);
+	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, String direccion);
+	public void visitarTuberia(Tuberia tuberia, String direccion);
+	public void visitarVacio(Vacio vacio, String direccion);
+	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, String direccion);
+	public void visitarGoomba(Goomba goomba, String direccion);
+	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, String direccion);
+	public void visitarLakitu(Lakitu lakitu, String direccion);
+	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, String direccion);
+	public void visitarSpiny(Spiny spiny, String direccion);
 	
 
 }

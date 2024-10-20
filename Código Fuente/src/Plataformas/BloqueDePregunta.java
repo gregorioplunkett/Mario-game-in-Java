@@ -28,8 +28,8 @@ public class BloqueDePregunta extends BloqueSolido{
 		return aux;
 	}
 	
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarBloqueDePregunta(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarBloqueDePregunta(this,direccion);
 	}
 	
 	

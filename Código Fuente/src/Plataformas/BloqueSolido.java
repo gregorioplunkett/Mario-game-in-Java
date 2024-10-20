@@ -13,8 +13,8 @@ public class BloqueSolido extends Plataforma {
 		PuedenRomperme = false;
 	}
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarBloqueSolido(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarBloqueSolido(this,direccion);
 	}
 
 

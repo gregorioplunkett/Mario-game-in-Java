@@ -13,7 +13,7 @@ public class Estrella extends PowerUp {
 		super(sprite,x,y);
 	}
 
-	public void accept(VisitorPersonaje visitor) {
+	public void accept(VisitorPersonaje visitor,String direccion) {
 	}
 	
 }

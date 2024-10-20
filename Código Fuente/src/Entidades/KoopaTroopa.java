@@ -16,8 +16,8 @@ public class KoopaTroopa extends Enemigo {
 		MiEstado = estado;
 	}
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarKoopaTroopa(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarKoopaTroopa(this,direccion);
 	}
 
 	public int getVidasKT() {

@@ -59,33 +59,31 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		moneda.usarPowerUp();
 	}
 
-	public void visitarBandera(Bandera bandera) {
+	public void visitarBandera(Bandera bandera, String direccion) {
 	}
 
-	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta) {
-		if(Mario.ColisionaAbajo(bloquedepregunta)) {
-			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, String direccion) {
+		if(direccion=="abajo") {
+			bloquedepregunta.PasarASolido();
 		}
 	}
 
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
-		//HAY QUE VER
+	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, String direccion) {
 	}
 
-	public void visitarBloquePiso(BloquePiso bloquepiso) {
-		//NO VA, ES LO MISMO QUE BLOQUE SOLIDO
+	public void visitarBloquePiso(BloquePiso bloquepiso, String direccion) {
 	}
 
-	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
+	public void visitarBloqueSolido(BloqueSolido bloquesolido, String direccion) {
 	}
 
-	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
+	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, String direccion) {
 	}
 
-	public void visitarTuberia(Tuberia tuberia) {
+	public void visitarTuberia(Tuberia tuberia, String direccion) {
 	}
 
-	public void visitarVacio(Vacio vacio) {
+	public void visitarVacio(Vacio vacio, String direccion) {
 		Mario.CaerAlVacio();
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(estadoanterior);
@@ -93,40 +91,39 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		Mario.setX(50);
 		Mario.setY(557);
 	}
-																							//CUANDO MATA UN ENEMIGO TOMA SU POSICION
-	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
-		if(Mario.ColisionaCostado(buzzybeetle) || Mario.ColisionaArriba(buzzybeetle)) {
+																							
+	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			buzzybeetle.morir();
 			Mario.AgregarPuntos(30);
 		}
 	}
 
-	public void visitarGoomba(Goomba goomba) {
-		if(Mario.ColisionaCostado(goomba) || Mario.ColisionaArriba(goomba)) {
+	public void visitarGoomba(Goomba goomba, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			goomba.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
 
-	public void visitarKoopaTroopa(KoopaTroopa koopatroopa) {
-		if(Mario.ColisionaCostado(koopatroopa) || Mario.ColisionaArriba(koopatroopa)) {
+	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			koopatroopa.morir();
 			Mario.AgregarPuntos(90);
 		}
 	}
 
-	public void visitarLakitu(Lakitu lakitu) {
-		if(Mario.ColisionaCostado(lakitu) || Mario.ColisionaArriba(lakitu)) {
+	public void visitarLakitu(Lakitu lakitu, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			lakitu.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
 
-	public void visitarPiranhaPlant(PiranhaPlant piranhaplant) {
-		// si solo es derrotado con bolas de fuego que pasa aca?
+	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, String direccion) {
 	}
 
-	public void visitarSpiny(Spiny spiny) {
+	public void visitarSpiny(Spiny spiny, String direccion) {
 		
 	}
 }
