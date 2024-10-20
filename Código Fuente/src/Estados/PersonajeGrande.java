@@ -35,24 +35,29 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarEstrella(Estrella estrella) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
 		Mario.AgregarPuntos(30);
+		estrella.usarPowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(30);
+		flordefuego.usarPowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo) {
 		Mario.AgregarPuntos(50);
+		hongo.usarPowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
+		hongodevida.usarPowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda) {
 		Mario.AgregarPuntos(5);
+		moneda.usarPowerUp();
 	}
 
 	public void visitarBandera(Bandera bandera) {
@@ -89,6 +94,8 @@ public class PersonajeGrande extends EstadoPersonaje{
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 		Mario.AgregarPuntos(-15);
+		Mario.setX(50);
+		Mario.setY(557);
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {

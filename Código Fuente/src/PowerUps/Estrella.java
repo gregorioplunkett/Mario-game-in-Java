@@ -6,6 +6,7 @@ import Logica.VisitorPersonaje;
 import Vista.ObserverGrafico;
 
 
+
 public class Estrella extends PowerUp {
 
 	public Estrella(Sprite sprite, int x, int y) {

@@ -35,23 +35,28 @@ public class PersonajeEstrella extends EstadoPersonaje{
 
 	public void visitarEstrella(Estrella estrella) {
 		Mario.AgregarPuntos(35);
+		estrella.usarPowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
 		Mario.AgregarPuntos(50);
+		flordefuego.usarPowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo) {
 		Mario.AgregarPuntos(50);
+		hongo.usarPowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
-		Mario.AgregarPuntos(100);		
+		Mario.AgregarPuntos(100);	
+		hongodevida.usarPowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda) {
-		Mario.AgregarPuntos(5);		
+		Mario.AgregarPuntos(5);	
+		moneda.usarPowerUp();
 	}
 
 	public void visitarBandera(Bandera bandera) {
@@ -85,6 +90,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(estadoanterior);
 		Mario.AgregarPuntos(-15);
+		Mario.setX(50);
+		Mario.setY(557);
 	}
 																							//CUANDO MATA UN ENEMIGO TOMA SU POSICION
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {

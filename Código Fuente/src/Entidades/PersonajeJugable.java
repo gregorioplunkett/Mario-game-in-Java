@@ -73,6 +73,7 @@ public class PersonajeJugable extends Entidad {
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
+		if(Vidas<=2)
 		Vidas++;
 	}
 	
