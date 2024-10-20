@@ -3,9 +3,11 @@ package Logica;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
 import Entidades.Goomba;
 import Entidades.KoopaTroopa;
+import Entidades.Lakitu;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -28,6 +30,8 @@ public class Mapa {
 	private ArrayList<KoopaTroopa> MisEnemigosKoopa;
 	private ArrayList<BloqueSolido> MisPlataformasBloqueSolido;
 	private ArrayList<Tuberia> MisPlataformasTuberia;
+	private ArrayList<Lakitu> MisEnemigosLakitu;
+	private ArrayList<BuzzyBeetle> MisEnemigosBuzzyBeetle;
 	
 
 	public Mapa(){
@@ -65,7 +69,12 @@ public class Mapa {
 	public void AgregarKoopa(KoopaTroopa koopa) {
 		MisEnemigosKoopa.add(koopa);
 	}
-	
+	public void AgregarLakitu(Lakitu lakitu) {
+		MisEnemigosLakitu.add(lakitu);
+	}
+	public void AgregarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
+		MisEnemigosBuzzyBeetle.add(buzzybeetle);
+	}
 	public void AgregarBloqueSolido(BloqueSolido bloqueSolido) {
 		MisPlataformasBloqueSolido.add(bloqueSolido);
 	}
@@ -73,7 +82,7 @@ public class Mapa {
 	public void AgregarTuberia(Tuberia tuberia) {
 		MisPlataformasTuberia.add(tuberia);
 	}			
-	//
+	
 	
 	public void AgregarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.add(EnemigoObtenido);
@@ -162,7 +171,13 @@ public class Mapa {
 	public ArrayList<KoopaTroopa> getEnemigosKoopa(){
 		return MisEnemigosKoopa;
 	}
+	public ArrayList<Lakitu> getEnemigosLakitu(){
+		return MisEnemigosLakitu;
+	}
 	
+	public ArrayList<BuzzyBeetle> getEnemigosBuzzyBeetle(){
+		return MisEnemigosBuzzyBeetle;
+	}
 	public ArrayList<BloqueSolido> getPlataformasBloqueSolido(){
 		return MisPlataformasBloqueSolido;
 	}

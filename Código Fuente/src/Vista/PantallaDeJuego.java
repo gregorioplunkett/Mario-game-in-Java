@@ -11,8 +11,11 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+
+import Entidades.BuzzyBeetle;
 import Entidades.Goomba;
 import Entidades.KoopaTroopa;
+import Entidades.Lakitu;
 import Logica.Mapa;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloqueSolido;
@@ -120,27 +123,34 @@ public class PantallaDeJuego extends JPanel {
     	Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
 			try {
 				for (LadrilloSolido elemento : mapaActualJuego.getPlataformasLadrillos()) {
-					agregarImagenDeBloqueDeLadrillo("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarImagenDeBloqueDeLadrillo("src/Imagenes/BloqueDeLadrillo.png", elemento.getX(), elemento.getY());
 				}
 				
 				for (BloqueDePregunta elemento : mapaActualJuego.getPlataformasBloquePregunta()) {
-					agregarImagenDeBloqueBloqueDePregunta("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarImagenDeBloqueBloqueDePregunta("src/Imagenes/BloqueDePregunta.gif", elemento.getX(), elemento.getY());
 				}
 								
 				for (Goomba elemento : mapaActualJuego.getEnemigosGoomba()) {
-					agregarImagenDeGoomba("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarImagenDeGoomba("src/Imagenes/Goomba.gif", elemento.getX(), elemento.getY());
 				}
 				
 				for (KoopaTroopa elemento : mapaActualJuego.getEnemigosKoopa()) {
-					agregarImagenKoopaTroopa("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarImagenKoopaTroopa("src/Imagenes/KoopaTroopaCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
+				}
+				
+				for(Lakitu elemento : mapaActualJuego.getEnemigosLakitu()) {
+					agregarImagenLakitu("src/Imagenes/LakituOrientacionIzquierda.gif", elemento.getX(), elemento.getY());
+				}
+				for(BuzzyBeetle elemento : mapaActualJuego.getEnemigosBuzzyBeetle()) {
+					agregarImagenBuzzyBeetle("src/Imagenes/BuzzyBeetleCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
 				}
 				
 				for (BloqueSolido elemento : mapaActualJuego.getPlataformasBloqueSolido()) {
-					agregarImagenDeBloqueBloqueSolido("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarImagenDeBloqueBloqueSolido("src/Imagenes/BloqueSolido.png", elemento.getX(), elemento.getY());
 				}
 				
 				for (Tuberia elemento : mapaActualJuego.getPlataformasTuberia()) {
-					agregarTuberia("src/Imagenes/spriteGenerales.png", elemento.getX(), elemento.getY());
+					agregarTuberia("src/Imagenes/Tuberia.png", elemento.getX(), elemento.getY());
 				}
 				
 				
@@ -149,7 +159,9 @@ public class PantallaDeJuego extends JPanel {
 			}           
     }    
     
-    private void agregar_imagen_fondo() {
+
+
+	private void agregar_imagen_fondo() {
         setLayout(null);
         setFocusable(true);
         ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
@@ -195,6 +207,29 @@ public class PantallaDeJuego extends JPanel {
         }
     }
     
+    private void agregarImagenBuzzyBeetle(String rutaImagen, int x, int y) {
+    	 try {
+             imagenEnemigo= ImageIO.read(new File(rutaImagen));
+             imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+             imagenesOriginales.add(imagenRecortadaEnemigo); 
+             posicionesX.add(x); 
+             posicionesY.add(y); 
+         } catch (IOException e) {
+             System.out.println("Error al cargar la imagen: " + e.getMessage());
+         }
+    }
+
+	private void agregarImagenLakitu(String rutaImagen, int x, int y) {
+		 try {
+	            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+	            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+	            imagenesOriginales.add(imagenRecortadaEnemigo); 
+	            posicionesX.add(x); 
+	            posicionesY.add(y); 
+	        } catch (IOException e) {
+	            System.out.println("Error al cargar la imagen: " + e.getMessage());
+	        }
+	}
     private void agregarImagenDeBloqueBloqueDePregunta(String rutaImagen, int x, int y) {
         try {
             imagenPlataforma = ImageIO.read(new File(rutaImagen));
