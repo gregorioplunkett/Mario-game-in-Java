@@ -12,15 +12,21 @@ import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
 import Estados.PersonajeInvencible;
 import Estados.PersonajePequeño;
+
+import Fabricas.FabricaDeSprite;
+
+
 public class PersonajeJugable extends Entidad {
 	private int Vidas, PuntosAsociados,X, Y;
-	private Sprite spriteMario;
+	
 	private EstadoPersonaje estadoPersonajeJugable;
 	private String nombreJugador;
 	
 	private int Orientacion; // 0 si el personaje mira a la izquierda
 							// 1 si mira a la derecha
 	private boolean estaSaltando;
+	
+	private FabricaDeSprite fabricaSprite;
 	
 
 	public PersonajeJugable(Sprite spriteMario,int X, int Y) {
@@ -112,6 +118,14 @@ public class PersonajeJugable extends Entidad {
 	
 	public void cambiarOrientacion(int nuevaOrientacion) {
 		Orientacion = nuevaOrientacion;
+		if(Orientacion == 0) {
+			//faltaria si la velocidad es distinta de 0, poner el gif
+			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionIzquierda();
+		}
+		if(Orientacion == 1) {
+			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+		}
+		this.notificarObserver();
 	}
 	
 	public void elPersonajeSalto() {
@@ -130,6 +144,13 @@ public class PersonajeJugable extends Entidad {
 		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
 		Orientacion = 1; //jugador arranca mirando a la derecha
 		estaSaltando = false;
+		
+		fabricaSprite = new FabricaDeSprite("/Imagenes/");
 	}
+	
+	
+
+	
+	
 	
 }
