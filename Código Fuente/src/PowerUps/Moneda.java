@@ -12,9 +12,7 @@ public class Moneda extends PowerUp {
 		super(sprite,x,y);
 	}
 
-	@Override
-	public void accept(VisitorPersonaje visitor) {
-		// TODO Auto-generated method stub
+	public void accept(VisitorPersonaje visitor,String direccion) {
 		
 	}
 

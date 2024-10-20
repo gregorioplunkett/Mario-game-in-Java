@@ -10,8 +10,8 @@ public class BloquePiso extends Plataforma {
 		PuedenRomperme = false;
 	}
 	
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarBloquePiso(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarBloquePiso(this,direccion);
 	}
 
 

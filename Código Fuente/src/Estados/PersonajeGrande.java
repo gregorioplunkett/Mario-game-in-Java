@@ -60,36 +60,34 @@ public class PersonajeGrande extends EstadoPersonaje{
 		moneda.usarPowerUp();
 	}
 
-	public void visitarBandera(Bandera bandera) {
+	public void visitarBandera(Bandera bandera, String direccion) {
 	}
 
-	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta) {
-		if(Mario.ColisionaAbajo(bloquedepregunta)) {
+	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, String direccion) {
+		if(direccion=="abajo") {
 			bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 		}
 	}
 
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera) {
-		//HAY QUE VER
+	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, String direccion) {
 	}
 
-	public void visitarBloquePiso(BloquePiso bloquepiso) {
-		//NO VA, ES LO MISMO QUE BLOQUE SOLIDO
+	public void visitarBloquePiso(BloquePiso bloquepiso, String direccion) {
 	}
 
-	public void visitarBloqueSolido(BloqueSolido bloquesolido) {
+	public void visitarBloqueSolido(BloqueSolido bloquesolido, String direccion) {
 	}
 
-	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido) {
-		if(Mario.ColisionaAbajo(ladrillosolido)) {
+	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, String direccion) {
+		if(direccion=="abajo") {
 			ladrillosolido.Destruirse();
 		}
 	}
 
-	public void visitarTuberia(Tuberia tuberia) {
+	public void visitarTuberia(Tuberia tuberia, String direccion) {
 	}
 
-	public void visitarVacio(Vacio vacio) {
+	public void visitarVacio(Vacio vacio,String direccion) {
 		Mario.CaerAlVacio();
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
@@ -98,62 +96,62 @@ public class PersonajeGrande extends EstadoPersonaje{
 		Mario.setY(557);
 	}
 
-	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
-		if(Mario.ColisionaCostado(buzzybeetle)) {
+	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 			Mario.AgregarPuntos(-15);
 		}
-		else if(Mario.ColisionaArriba(buzzybeetle)) {
+		else if(direccion=="arriba") {
 			buzzybeetle.morir();
 			Mario.AgregarPuntos(30);
 		}
 	}
 
-	public void visitarGoomba(Goomba goomba) {
-		if(Mario.ColisionaCostado(goomba)) {
+	public void visitarGoomba(Goomba goomba, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 			Mario.AgregarPuntos(30);
 		}
-		else if(Mario.ColisionaArriba(goomba)) {
+		else if(direccion=="arriba") {
 			goomba.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
 
-	public void visitarKoopaTroopa(KoopaTroopa koopatroopa) {
-		if(Mario.ColisionaCostado(koopatroopa)) {
+	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 			Mario.AgregarPuntos(-45);
 		}
-		else if (Mario.ColisionaArriba(koopatroopa)) {
+		else if (direccion=="arriba") {
 			if(koopatroopa.getVidasKT()==2)
-				koopatroopa.PerderUnaVida(); //hacer que mario rebote
+				koopatroopa.PerderUnaVida();
 			else if (koopatroopa.getVidasKT()==1) {
-				koopatroopa.morir(); //eliminarlo del mapa cuando esto pase
+				koopatroopa.morir();
 				Mario.AgregarPuntos(90);
 			}
 		}
 	}
 
-	public void visitarLakitu(Lakitu lakitu) {
-		if(Mario.ColisionaCostado(lakitu)) {
+	public void visitarLakitu(Lakitu lakitu, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 		}
-		else if (Mario.ColisionaArriba(lakitu)) {
-			lakitu.morir(); //eliminarlo del mapa cuando esto pase
+		else if (direccion=="arriba") {
+			lakitu.morir();
 			Mario.AgregarPuntos(60);
 		}
 	}
 
-	public void visitarPiranhaPlant(PiranhaPlant piranhaplant) {
-		if(Mario.ColisionaCostado(piranhaplant) || Mario.ColisionaArriba(piranhaplant)) {
+	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 			Mario.AgregarPuntos(-30);
 		}
 	}
 
-	public void visitarSpiny(Spiny spiny) {
-		if(Mario.ColisionaCostado(spiny) || Mario.ColisionaArriba(spiny)) {
+	public void visitarSpiny(Spiny spiny, String direccion) {
+		if(direccion=="izquierda" || direccion=="derecha" || direccion=="arriba") {
 			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 			Mario.AgregarPuntos(-30);
 		}

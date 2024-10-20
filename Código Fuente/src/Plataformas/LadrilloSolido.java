@@ -21,7 +21,7 @@ public class LadrilloSolido extends BloqueSolido {
     	return estaroto;
     }
     
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarLadrilloSolido(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarLadrilloSolido(this,direccion);
 	}
 }

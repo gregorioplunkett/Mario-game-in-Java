@@ -88,23 +88,6 @@ public class PersonajeJugable extends Entidad {
 	}
 	
 
-	public boolean ColisionaAbajo(ObjetoColisionable o) {
-		boolean colision = false;
-		
-		return colision;
-	}
-	
-	public boolean ColisionaCostado(ObjetoColisionable o) {
-		boolean colision = false;
-		
-		return colision;
-	}
-	
-	public boolean ColisionaArriba(ObjetoColisionable o) {
-		boolean colision = false;
-		
-		return colision;
-	}
 
 	public void CaerAlVacio() {
 		

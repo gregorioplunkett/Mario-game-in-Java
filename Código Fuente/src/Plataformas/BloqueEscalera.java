@@ -9,8 +9,8 @@ public class BloqueEscalera extends Plataforma{
 		PuedenRomperme = false;
 	}
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarBloqueEscalera(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarBloqueEscalera(this,direccion);
 	}
 
 	public boolean EstaRoto() {

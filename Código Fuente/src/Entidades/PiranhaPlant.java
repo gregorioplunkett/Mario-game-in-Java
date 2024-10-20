@@ -16,8 +16,8 @@ public class PiranhaPlant extends Enemigo {
 		return true;		//falta
 	}
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarPiranhaPlant(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarPiranhaPlant(this,direccion);
 	}
 	
 	

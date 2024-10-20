@@ -10,8 +10,8 @@ public class Spiny extends Enemigo {
 		super(sprite, x, y, PuntosAsociados);
 	}
 
-	public void accept(VisitorPersonaje visitor) {
-		visitor.visitarSpiny(this);
+	public void accept(VisitorPersonaje visitor,String direccion) {
+		visitor.visitarSpiny(this,direccion);
 	}
 	
 }
