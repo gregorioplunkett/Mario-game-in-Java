@@ -29,10 +29,11 @@ public class PersonajeJugable extends Entidad {
 	private FabricaDeSprite fabricaSprite;
 	
 
-	public PersonajeJugable(Sprite spriteMario,int X, int Y,int ancho,int alto) {
+	public PersonajeJugable(Sprite spriteMario,int X, int Y,int ancho,int alto, FabricaDeSprite fabricasprite) {
 		super(spriteMario, X, Y,ancho,alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
+		this.fabricaSprite = fabricasprite;
 	}
     
     public void setNombreJugador(String NombreObtenido) {
@@ -86,6 +87,10 @@ public class PersonajeJugable extends Entidad {
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 		Vidas--;
+		setX(50);
+		setY(557);
+		estadoPersonajeJugable = new PersonajePequeño(this);
+		spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	}
 	
 	/*public Sprite getSprite() {
@@ -94,7 +99,7 @@ public class PersonajeJugable extends Entidad {
 	}*/
 
 	public void CaerAlVacio() {
-		
+		PerderUnaVidaDelPersonajeJugable();
 	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
