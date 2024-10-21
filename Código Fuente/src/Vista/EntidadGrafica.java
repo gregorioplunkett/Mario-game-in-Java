@@ -16,5 +16,10 @@ public abstract class  EntidadGrafica {
 	
 	public void setObserver(Observer observerRecibido) {
 		observerEntidad = observerRecibido;
-	}					
+	}
+	
+	public Observer getObserver() {
+		return observerEntidad;
+	}
+	
 }

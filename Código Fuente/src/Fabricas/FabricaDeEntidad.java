@@ -7,6 +7,7 @@ import Entidades.BuzzyBeetle;
 import Entidades.Lakitu;
 import Entidades.Spiny;
 import Logica.HitBox;
+import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 import Entidades.PiranhaPlant;
 import Estados.EstadoKoopaTroopa;
@@ -16,6 +17,8 @@ import Estados.EstadoBuzzyBeetle;
 
 public class FabricaDeEntidad {
 	private FabricaDeSprite miFabricaSprite;
+	private ControladorDeVistas MiControladorDeVistas;
+	
 	
 	public FabricaDeEntidad(FabricaDeSprite fabricaSprite) {
 		   miFabricaSprite = fabricaSprite;
@@ -26,6 +29,7 @@ public class FabricaDeEntidad {
 		   PersonajeJugable personajejugableDerecha = new PersonajeJugable(spriteDePersonajeJugable, x, y);
 		   ObserverGrafico observerPersonajeJugableDerecha = new ObserverGrafico(personajejugableDerecha);
 		   personajejugableDerecha.setObserver(observerPersonajeJugableDerecha);
+		   MiControladorDeVistas.registrarObserverGrafico(observerPersonajeJugableDerecha);
 		   return personajejugableDerecha;
 	}
 	
@@ -35,39 +39,53 @@ public class FabricaDeEntidad {
 		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,90);
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
+		   MiControladorDeVistas.registrarObserverGrafico(observerKoopaTroopaIzquierda);
 		   return koopatroopaIzquierda;
 	}
 
 	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite. getGoomba();
 		   Goomba goomba = new Goomba(spriteGoomba, x, y,60);
+		   ObserverGrafico observerGoomba = new ObserverGrafico(goomba);
+		   goomba.setObserver(observerGoomba);
+		   MiControladorDeVistas.registrarObserverGrafico(observerGoomba);
 		   return goomba;
 	}
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
 		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,60);
+		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
+		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
+		   MiControladorDeVistas.registrarObserverGrafico(observerBuzzybeetleIzquierda);
 		   return buzzybeetleIzquierda;
 	}
 	
 	public Lakitu getLakitu(int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
 		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,60);
+		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
+		   lakituIzquierda.setObserver(observerLakituIzquierda);
+		   MiControladorDeVistas.registrarObserverGrafico(observerLakituIzquierda);
 		   return lakituIzquierda;
 	}
 	
 	public Spiny getSpiny(int x, int y) {
 		   Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
 		   Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,60);
+		   ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
+		   spinyIzquierda.setObserver(observerSpinyIzquierda);
+		   MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
 		   return spinyIzquierda;
 	}
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
 		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,30);
+		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
+		   piranhaplant.setObserver(observerPiranhaPlant);
+		   MiControladorDeVistas.registrarObserverGrafico(observerPiranhaPlant);
 		   return piranhaplant;
 	}
-	
-	
 }
 

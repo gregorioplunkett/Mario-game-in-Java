@@ -133,8 +133,4 @@ public class PersonajeJugable extends Entidad {
 	}
 	
 	
-
-	
-	
-	
 }

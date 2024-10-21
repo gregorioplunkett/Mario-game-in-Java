@@ -106,22 +106,9 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		ventanaPrincipal.repaint();
 	}
 
-	@Override
-	public Observer registrarEntidad(EntidadGrafica entidadRecibida) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
-		// TODO Auto-generated method stub
-		return null;
+    
+	public void registrarObserverGrafico(ObserverGrafico observer) {
+		pantallaJuegoAsociada.add(observer);
 	}
 
     

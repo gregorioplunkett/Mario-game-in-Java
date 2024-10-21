@@ -1,13 +1,11 @@
 package Logica;
 
-
 import Datos.Ranking;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
 import Vista.ControladorDeVistas;
-
 
 public class Juego {
 	private Mapa miMapa; 
