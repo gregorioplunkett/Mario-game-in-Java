@@ -9,12 +9,12 @@ public class MovimientoEntidad {
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
 	public Rectangle ObjetoAMover;;
-	ControladorDeColisiones controladorColision;
+	ControladorDeColisionesParaPersonajeJugable controladorColision;
 	
 	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical, Rectangle ob, Mapa m) {
 		velocidad = new Par<Integer,Integer>(velocidadHorizontal,velocidadVertical);
 		ObjetoAMover = ob;
-		controladorColision = new ControladorDeColisiones(m);
+		controladorColision = new ControladorDeColisionesParaPersonajeJugable(m);
 	}
 	
 	public int getVelocidadHorizontal() {

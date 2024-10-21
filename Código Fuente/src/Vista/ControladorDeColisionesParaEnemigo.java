@@ -1,0 +1,89 @@
+package Vista;
+
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.Iterator;
+
+import Logica.Mapa;
+import Plataformas.Plataforma;
+import PowerUps.PowerUp;
+
+public class ControladorDeColisionesParaEnemigo {
+	private ArrayList<Plataforma> MisPlataformas;
+	private ArrayList<PowerUp> MisPowerUps;
+
+
+    public ControladorDeColisionesParaEnemigo (Mapa mapa) {
+        MisPlataformas = mapa.getPlataformas();
+        MisPowerUps = mapa.getPowerUps();
+    }
+    
+    
+    public boolean HayColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+        boolean hayColision = false;
+        Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+
+        // Verifico colisiones con todos los objetos del mapa
+        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo);
+        hayColision = verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+        
+        return hayColision; 
+    }
+    
+    private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
+        boolean hayColision = false;
+        Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
+        
+        while (itPlataforma.hasNext() && !hayColision) {
+            Plataforma plataforma = itPlataforma.next();
+            Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
+
+            if (futuraHitbox.intersects(hitboxPlataforma)) {
+                hayColision = true;
+            }
+        }
+        return hayColision; 
+    }
+    
+    private boolean verificarColisionConPowerUps(Rectangle futuraHitbox) {
+        boolean hayColision = false;
+        Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
+        
+        while (itPowerUp.hasNext() && !hayColision) {
+            PowerUp power = itPowerUp.next();
+            Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto()); 
+
+            if (futuraHitbox.intersects(hitboxPowerUp)) {
+                hayColision = true;
+            }
+        }
+        return hayColision; 
+    }
+    
+    private boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
+    	
+        return enemigo.y + enemigo.height <= objeto.y + 10; 
+        
+    }
+    
+    private boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.y >= objeto.y + objeto.height - 10;
+        
+    }
+
+    private boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.x + enemigo.width <= objeto.x + 10;
+        
+    }
+
+    private boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.x >= objeto.x + objeto.width - 10;
+        
+    }
+    
+    
+
+}
