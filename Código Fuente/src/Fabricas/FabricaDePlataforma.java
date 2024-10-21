@@ -20,8 +20,9 @@ public class FabricaDePlataforma {
 	private FabricaDeSprite miFabricaSprite;
 	private ControladorDeVistas MiControladorDeVistas;
 	
-	public FabricaDePlataforma(FabricaDeSprite fabricaSprite) {
+	public FabricaDePlataforma(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorvista) {
 		   miFabricaSprite = fabricaSprite;
+		   MiControladorDeVistas = controladorvista;
 	}
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
