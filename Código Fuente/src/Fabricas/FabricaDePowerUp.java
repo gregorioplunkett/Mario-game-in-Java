@@ -6,12 +6,13 @@ import PowerUps.FlorDeFuego;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import Logica.HitBox;
+import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
 public class FabricaDePowerUp {
 	
 	private FabricaDeSprite MiFabricaSprite;
-	
+	private ControladorDeVistas miControladorDeVistas;
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
 		this.MiFabricaSprite = FabricaDeSprite;
 	}
@@ -22,6 +23,7 @@ public class FabricaDePowerUp {
 		Estrella estrella = new Estrella(spriteDeEstrella,x,y);
 		ObserverGrafico observerEstrella =  new ObserverGrafico(estrella);
 		estrella.setObserver(observerEstrella);
+		miControladorDeVistas.registrarObserverGrafico(observerEstrella);
 		return estrella;
 	}
 	
@@ -30,6 +32,7 @@ public class FabricaDePowerUp {
 		Hongo hongo = new Hongo(spriteDeHongo,x,y);
 		ObserverGrafico observerHongo =  new ObserverGrafico(hongo);
 		hongo.setObserver(observerHongo);
+		miControladorDeVistas.registrarObserverGrafico(observerHongo);
 		return hongo;
 	}
 	
@@ -38,6 +41,7 @@ public class FabricaDePowerUp {
 		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y);
 		ObserverGrafico observerFlorDeFuego =  new ObserverGrafico(flordefuego);
 		flordefuego.setObserver(observerFlorDeFuego);
+		miControladorDeVistas.registrarObserverGrafico(observerFlorDeFuego);
 		return flordefuego;
 	}
 	
@@ -46,6 +50,7 @@ public class FabricaDePowerUp {
 		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y);
 		ObserverGrafico observerHongoDeVida =  new ObserverGrafico(hongodevida);
 		hongodevida.setObserver(observerHongoDeVida);
+		miControladorDeVistas.registrarObserverGrafico(observerHongoDeVida);
 		return hongodevida;
 	}
 	
@@ -54,6 +59,7 @@ public class FabricaDePowerUp {
 		Moneda moneda = new Moneda(spriteDeMoneda,x,y);
 		ObserverGrafico observerMoneda =  new ObserverGrafico(moneda);
 		moneda.setObserver(observerMoneda);
+		miControladorDeVistas.registrarObserverGrafico(observerMoneda);
 		return moneda;
 	}
 	
