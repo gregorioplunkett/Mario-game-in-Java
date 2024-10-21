@@ -21,7 +21,7 @@ public class Juego {
 	private Juego() {
 		ControladorDeVistas = new ControladorDeVistas();
 		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta"); //wtf?
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
