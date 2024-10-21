@@ -20,7 +20,7 @@ public class FabricaDeEntidad {
 	private ControladorDeVistas MiControladorDeVistas;
 	
 	
-	public FabricaDeEntidad(FabricaDeSprite fabricaSprite,ControladorDeVistas controladorDeVistasRecibido) {
+	public FabricaDeEntidad(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorDeVistasRecibido) {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorDeVistasRecibido;
 	}

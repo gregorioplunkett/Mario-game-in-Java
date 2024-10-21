@@ -22,8 +22,8 @@ public class Juego {
 		ControladorDeVistas = new ControladorDeVistas();
 		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta"); //wtf?
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas);
-		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
-		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
 		miMapa = GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt"); 
 	}
