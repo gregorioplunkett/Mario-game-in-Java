@@ -20,8 +20,9 @@ public class FabricaDeEntidad {
 	private ControladorDeVistas MiControladorDeVistas;
 	
 	
-	public FabricaDeEntidad(FabricaDeSprite fabricaSprite) {
+	public FabricaDeEntidad(FabricaDeSprite fabricaSprite,ControladorDeVistas controladorDeVistasRecibido) {
 		   miFabricaSprite = fabricaSprite;
+		   MiControladorDeVistas = controladorDeVistasRecibido;
 	}
 	
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
