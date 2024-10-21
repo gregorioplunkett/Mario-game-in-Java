@@ -1,16 +1,23 @@
 package Vista;
 
+import java.awt.Image;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+
+import Logica.HitBox;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
 	private EntidadGrafica EntidadGrafica;
+	private HitBox hb;
+	private PantallaDeJuego miPantalla;
 	
 	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();
 		EntidadGrafica = entidadObservadaRecibida;
+		hb = entidadObservadaRecibida.getHitBox();
 		actualizar();
 	}
 	
@@ -21,15 +28,19 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	private void actualizarImagen(){
 		String rutaImagen = EntidadGrafica.getSprite().getRutaDeSprite();
-		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(rutaImagen));
+		ImageIcon icono = new ImageIcon(getClass().getResource(rutaImagen));
+	   /*  Image image = icono.getImage();
+		 Image newImg = image.getScaledInstance(40, 45, java.awt.Image.SCALE_SMOOTH);
+		 ImageIcon newImgIcon = new ImageIcon(newImg);*/
 		setIcon(icono);
 	}
 	
 	private void actualizarPosicionTamaño(){
-		int x = EntidadGrafica.getSprite().getX();
-		int y = EntidadGrafica.getSprite().getY();
-		int ancho = this.getIcon().getIconWidth();
-		int alto = this.getIcon().getIconHeight();
-		setBounds(x, y, ancho, alto);
+		/*int x = EntidadGrafica.getX();
+		int y = EntidadGrafica.getY();*/
+		int ancho =hb.getAncho();
+		int alto = hb.getAlto();
+		System.out.println("se actualiza");
+		setBounds(hb.getPosX(), hb.getPosY(), hb.getAncho(),hb.getAlto());
 	}
 }

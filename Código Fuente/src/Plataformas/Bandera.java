@@ -6,8 +6,8 @@ import Logica.*;
 public class Bandera extends Plataforma {
 	private boolean CheckPointCambioDeMapa;
 	
-	public Bandera(Sprite sprite, int x, int y){
-		super(sprite,x,y);
+	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
+		super(sprite,x,y,ancho,alto);
 		PuedenRomperme = false;
 	}
 	

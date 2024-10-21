@@ -7,33 +7,17 @@ import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
 public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionable{
-	protected HitBox hitbox;
 	protected int X;
 	protected int Y;
-	protected Sprite MiSprite;
 	protected boolean Usado = false;
 	protected ObserverGrafico MiObserver;
 
-	public PowerUp(Sprite sprite, int x, int y) {
-		MiSprite = sprite;
-		X = x;
-		Y = y;
+	public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {
+		spriteEntidad = sprite;
+		miHitbox = new HitBox(x,y,ancho,alto);
+		
 	}
 	
-	public int getX() {
-		return X;
-	}
-	public int getY() {
-		return Y;
-	}
-	
-	public int getAncho() {
-		return MiSprite.getAncho();
-	}
-	
-	public int getAlto() {
-		return MiSprite.getAltura();
-	}
 	
 	public void usarPowerUp() {
 		Usado = true;

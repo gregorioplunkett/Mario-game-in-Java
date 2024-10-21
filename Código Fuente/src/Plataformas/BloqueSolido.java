@@ -8,8 +8,8 @@ import Logica.VisitorPersonaje;
 public class BloqueSolido extends Plataforma {
 	protected boolean PuedenRomperme;
 
-	public BloqueSolido(Sprite sprite, int x, int y){
-		super(sprite, x, y);
+	public BloqueSolido(Sprite sprite, int x, int y,int ancho,int alto){
+		super(sprite, x, y,ancho,alto);
 		PuedenRomperme = false;
 	}
 

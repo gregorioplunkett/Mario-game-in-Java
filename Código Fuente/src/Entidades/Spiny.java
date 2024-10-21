@@ -6,8 +6,8 @@ import Logica.VisitorPersonaje;
 
 public class Spiny extends Enemigo {
 	
-	public Spiny(Sprite sprite, int x, int y, int PuntosAsociados) {
-		super(sprite, x, y, PuntosAsociados);
+	public Spiny(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
+		super(sprite, x, y,ancho,alto ,PuntosAsociados);
 	}
 
 	public void accept(VisitorPersonaje visitor,String direccion) {

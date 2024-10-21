@@ -37,7 +37,8 @@ public class Juego {
 	
 	public void IniciarJuego() {
 		JuegoCorriendo = true;
-		hiloEnemigo = new Thread(new Mover_Enemigo());
+		hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(),miMapa));
+		hiloJugador.run();
 	
 	}
 	

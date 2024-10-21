@@ -27,7 +27,7 @@ public class FabricaDePlataforma {
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
 		   Sprite spriteDeBloqueDePregunta = miFabricaSprite.getBloqueDePregunta();
-		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y, powerup);
+		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,50,50, powerup);
 		   ObserverGrafico observerBloquePregunta = new ObserverGrafico(bloquepregunta);
 		   bloquepregunta.setObserver(observerBloquePregunta);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloquePregunta);
@@ -36,7 +36,7 @@ public class FabricaDePlataforma {
 	
 	public BloqueSolido getBloqueSolido(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloqueSolido();
-		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y);
+		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y,50,50);
 		   ObserverGrafico observerBloqueSolido = new ObserverGrafico(bloquesolido);
 		   bloquesolido.setObserver(observerBloqueSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloqueSolido);
@@ -45,7 +45,7 @@ public class FabricaDePlataforma {
 	
 	public Tuberia getTuberia(int x, int y,PiranhaPlant piranhaplant) {
 		   Sprite spriteTuberia = miFabricaSprite.getTuberia();
-		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y, piranhaplant);
+		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,50,50 ,piranhaplant);
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
 		   tuberia.setObserver(observerTuberia);
 		   MiControladorDeVistas.registrarObserverGrafico(observerTuberia);
@@ -54,7 +54,7 @@ public class FabricaDePlataforma {
 	
 	public LadrilloSolido getLadrilloSolido(int x, int y) {
 		   Sprite spriteDeLadrilloSolido = miFabricaSprite.getLadrilloSolido();
-		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y);
+		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y,50,50);
 		   ObserverGrafico observerLadrilloSolido = new ObserverGrafico(ladrilloSolido);
 		   ladrilloSolido.setObserver(observerLadrilloSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLadrilloSolido);
@@ -63,7 +63,7 @@ public class FabricaDePlataforma {
 	
 	public Bandera getBandera(int x, int y) {
 		   Sprite spriteDeBandera = miFabricaSprite.getBandera();
-		   Bandera bandera = new Bandera(spriteDeBandera, x, y);
+		   Bandera bandera = new Bandera(spriteDeBandera, x, y,50,50);
 		   ObserverGrafico observerBandera = new ObserverGrafico(bandera);
 		   bandera.setObserver(observerBandera);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBandera);

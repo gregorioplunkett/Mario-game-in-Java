@@ -9,8 +9,8 @@ public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp PowerUpAsociado;
 	private boolean EsGolpeado;
 	
-	public BloqueDePregunta(Sprite sprite, int x, int y, PowerUp pu){
-		super(sprite,x,y);
+	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp pu){
+		super(sprite,x,y,ancho,alto);
 		PowerUpAsociado = pu;
 		PuedenRomperme = false;
 	}

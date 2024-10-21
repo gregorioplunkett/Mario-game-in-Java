@@ -8,8 +8,8 @@ import Logica.VisitorPersonaje;
 public class LadrilloSolido extends BloqueSolido {
 	protected boolean estaroto = false;
 	
-	public LadrilloSolido(Sprite sprite, int x, int y){
-		super(sprite,x,y);
+	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
+		super(sprite,x,y,ancho,alto);
 		PuedenRomperme = true;
 	}
 

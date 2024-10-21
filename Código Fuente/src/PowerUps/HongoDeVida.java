@@ -7,8 +7,8 @@ import Vista.ObserverGrafico;
 
 public class HongoDeVida extends PowerUp {
 	
-	public HongoDeVida(Sprite sprite, int x, int y) {
-		super(sprite,x,y);
+	public HongoDeVida(Sprite sprite, int x, int y,int ancho, int alto) {
+		super(sprite,x,y,ancho,alto);
 		
 	}
 

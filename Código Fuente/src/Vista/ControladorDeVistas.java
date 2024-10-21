@@ -24,6 +24,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
 		pantallaGameOverAsociada = new PantallaGameOver(this);
 		pantallaJuegoAsociada = new PantallaDeJuego(this);
+		pantallaJuegoAsociada.setLayout(null);
 		sonidoAsociado = new Sonido();
 		configurarVentanaJuego();
 		pantallaJuegoAsociada.requestFocus();
@@ -107,6 +108,9 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     
 	public void registrarObserverGrafico(ObserverGrafico observer) {
 		pantallaJuegoAsociada.add(observer);
+		pantallaJuegoAsociada.repaint();
+		pantallaJuegoAsociada.revalidate();
+		
 	}
 
     

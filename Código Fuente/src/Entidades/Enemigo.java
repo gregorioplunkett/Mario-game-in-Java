@@ -7,8 +7,8 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 	protected int PuntosAsociados;
 	boolean EstaVivo = true;
 	
-	public Enemigo(Sprite sprite, int x, int y, int PuntosAsociados) {
-		super(sprite, x, y);
+	public Enemigo(Sprite sprite, int x, int y,int ancho, int alto,int PuntosAsociados) {
+		super(sprite, x, y,ancho,alto);
 	    this.PuntosAsociados = PuntosAsociados;
 	}
 	

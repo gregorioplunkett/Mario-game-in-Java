@@ -11,8 +11,8 @@ public class BuzzyBeetle extends Enemigo{
 	
 	private EstadoBuzzyBeetle MiEstado;
 	
-	public BuzzyBeetle(Sprite sprite, int x, int y, int PuntosAsociados) {
-		super(sprite, x, y, PuntosAsociados);
+	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
+		super(sprite, x, y,ancho,alto ,PuntosAsociados);
 		this.MiEstado = new BBNormal(this);
 	}
 

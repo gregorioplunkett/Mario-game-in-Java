@@ -8,8 +8,8 @@ import Vista.ObserverGrafico;
 public class Moneda extends PowerUp {
 	private static int PuntosMoneda = 5;
 	
-	public Moneda(Sprite sprite, int x, int y) {
-		super(sprite,x,y);
+	public Moneda(Sprite sprite, int x, int y,int ancho,int alto) {
+		super(sprite,x,y,ancho,alto);
 	}
 
 	public void accept(VisitorPersonaje visitor,String direccion) {

@@ -1,6 +1,8 @@
 
 package Vista;
 
+import Entidades.PersonajeJugable;
+
 public class Camara {
     private int anchoCamara, altoCamara;
     private int x, y;
@@ -17,8 +19,9 @@ public class Camara {
     }
 
     public void seguirPersonajeJugable(int posicionPersonajeX) {
-        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);  
-        x = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
+    	x = posicionPersonajeX;
+        x = centraLaCamaraEnPersonajeJugable(x);  
+        x  = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
         x = verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(x);
     }
     

@@ -8,19 +8,15 @@ import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
 public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
-	protected HitBox hitbox;
-	protected int X;
-	protected int Y;
-	protected Sprite MiSprite;
+	
 	boolean PuedenRomperme;
 	
 	protected ObserverGrafico observer;
 	
 
-	public Plataforma(Sprite sprite, int x, int y){
-		X = x;
-		Y = y;
-		MiSprite = sprite;
+	public Plataforma(Sprite sprite, int x, int y,int ancho, int alto){
+		spriteEntidad = sprite;
+		miHitbox = new HitBox(x,y,ancho,alto);
 	}	
 	
 	public boolean hayColision(HitBox hb){
@@ -28,21 +24,7 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
 	}
 	
 	public Sprite getSprite() {
-		return MiSprite;
-	}
-	public int getX() {
-		return X;
-	}
-	public int getY() {
-		return Y;
-	}
-	
-	public int getAncho() {
-		return MiSprite.getAncho();
-	}
-	
-	public int getAlto() {
-		return MiSprite.getAltura();
+		return spriteEntidad;
 	}
 	
 	public boolean  PuedenRomperme() {

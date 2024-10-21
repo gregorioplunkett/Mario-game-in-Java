@@ -7,30 +7,13 @@ import Fabricas.Sprite;
 import Logica.HitBox;
 
 public abstract class Entidad extends EntidadGrafica{
-	protected HitBox hitbox;
-	protected int X;
-	protected int Y;
-
 	
-	public Entidad(Sprite sprite,int x, int y) {
+	
+	public Entidad(Sprite sprite,int x, int y,int ancho, int alto) {
 		spriteEntidad = sprite;
-		this.X = x;
-		this.Y = y;
+		miHitbox = new HitBox(x,y,ancho,alto);
 	}
 	
-	public int getX() {
-		return X;
-	}
-	public int getY() {
-		return Y;
-	}
 	
-	public int getAncho() {
-		return spriteEntidad.getAncho();
-	}
-	
-	public int getAlto() {
-		return spriteEntidad.getAltura();
-	}
 	
 }

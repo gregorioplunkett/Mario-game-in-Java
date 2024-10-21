@@ -2,19 +2,24 @@ package Vista;
 import java.awt.Rectangle;
 
 import Datos.Par;
+import Entidades.Entidad;
+import Fabricas.Sprite;
+import Logica.HitBox;
 import Logica.Mapa;
 
 public class MovimientoEntidad {
 	
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
-	public Rectangle ObjetoAMover;;
-	ControladorDeColisionesParaPersonajeJugable controladorColision;
 	
-	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical, Rectangle ob, Mapa m) {
-		velocidad = new Par<Integer,Integer>(velocidadHorizontal,velocidadVertical);
-		ObjetoAMover = ob;
-		controladorColision = new ControladorDeColisionesParaPersonajeJugable(m);
+	public HitBox EntidadAMover;;
+	
+	
+	public MovimientoEntidad(int x,int y,HitBox entidadRecibida) {
+		velocidad = new Par<Integer, Integer>(0,0);
+		EntidadAMover = entidadRecibida;
+		System.out.println(EntidadAMover.getPosX());
+		System.out.println(EntidadAMover.getPosY());
 	}
 	
 	public int getVelocidadHorizontal() {
@@ -38,45 +43,36 @@ public class MovimientoEntidad {
 		velocidad.setY(y);
 	}
 	
-	public int getSiguientePosX() {
-		return ObjetoAMover.x+velocidad.getX();
+	public int getPosFuturaY() {
+		return (EntidadAMover.getPosY()+velocidad.getY());
 	}
-	
-	public int getSiguientePosY() {
-		return ObjetoAMover.y+velocidad.getY();
-	}
-	
 	public void mover() {
-		//Calcula la nueva posicion que tendra PersonajeJugable con la velocidad Actual
-		int nuevaX = getSiguientePosX(); 
-        int nuevaY = getSiguientePosY();
-        
-        
-        //Verifica colisión de PersonajeJugable a los costados izquierdo y derecho
-        if (controladorColision.HayColision((int) nuevaX, (int) ObjetoAMover.getY(), (int) ObjetoAMover.getWidth(), (int) ObjetoAMover.getHeight()) ==  false) {
-            	//ObjetoAMover.setX(nuevaX); Este tendria que ir pero por ahora no tenemos a PersonajeJugador listo
-            	ObjetoAMover.setLocation( (int) nuevaX, (int) ObjetoAMover.getY());
-        } else {        	
-        	    velocidad.setX(0);
-        }
-        
-        
-        
-        // Verifica colisión de PersonajeJugable cuando esta en el aire.
-        if (controladorColision.HayColision((int) ObjetoAMover.getX(), (int) nuevaY, (int) ObjetoAMover.getWidth(), (int) ObjetoAMover.getHeight()) == false) {
-        		//ObjetoAMover.setY( nuevaY); Este tendria que ir pero por ahora no tenemos a PersonajeJugador listo
-        	    ObjetoAMover.setLocation( (int) ObjetoAMover.getX(), (int) nuevaY);
-        } else {
-        	    velocidad.setY(0);
-        }
-        
-      
+		int posFuturaX = EntidadAMover.getPosX()+velocidad.getX();
+		int posFuturaY = EntidadAMover.getPosY()+velocidad.getY();
+		System.out.println("velocidad antes de todo"+velocidad.print());
+		System.out.println("antes:"+EntidadAMover.getPosX()+" "+EntidadAMover.getPosY());
+		//System.out.println("Despues:"+posFuturaX+" "+posFuturaY);
+		checkColision(posFuturaX,posFuturaY);
+		posFuturaX = EntidadAMover.getPosX()+velocidad.getX();
+		posFuturaY = EntidadAMover.getPosY()+velocidad.getY();
+		EntidadAMover.setPosX(posFuturaX);
+		EntidadAMover.setPosY(posFuturaY);
+		System.out.println("Despues de todo:"+posFuturaX+" "+posFuturaY);
 	}
 	
-	
+	private void checkColision(int posFuturaX, int posFuturaY) {
+		if(posFuturaX<=0) {
+			setVelocidadHorizontal(0);
+		}
+		if(posFuturaY>=557 && velocidad.getY()>0) {
+			setVelocidadVertical(0);
+		}
+	}
+
 	public void aplicarGravedad() {
-		velocidad.setY(velocidad.getY() + gravedad);
+			velocidad.setY(velocidad.getY() + gravedad);
 	}
+	
 	
 	
 	

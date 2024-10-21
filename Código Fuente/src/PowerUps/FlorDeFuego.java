@@ -7,8 +7,8 @@ import Vista.ObserverGrafico;
 
 public class FlorDeFuego extends PowerUp {
 	
-	public FlorDeFuego(Sprite sprite, int x, int y) {
-		super(sprite,x,y);
+	public FlorDeFuego(Sprite sprite, int x, int y,int ancho,int alto) {
+		super(sprite,x,y,ancho,alto);
 	}
 
 	public void accept(VisitorPersonaje visitor,String direccion) {

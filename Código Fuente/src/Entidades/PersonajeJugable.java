@@ -7,6 +7,7 @@ import Logica.ObjetoColisionable;
 import Plataformas.BloqueDePregunta;
 import Plataformas.LadrilloSolido;
 import Plataformas.Plataforma;
+import Vista.MovimientoEntidad;
 import Estados.PersonajeEstrella;
 import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
@@ -23,14 +24,15 @@ public class PersonajeJugable extends Entidad {
 	private String nombreJugador;
 	private int Orientacion; // 0 si el personaje mira a la izquierda
 							// 1 si mira a la derecha
+	private MovimientoEntidad controladorDeMovimientoPersonaje;
 	private boolean estaSaltando;
-	
 	private FabricaDeSprite fabricaSprite;
 	
 
-	public PersonajeJugable(Sprite spriteMario,int X, int Y) {
-		super(spriteMario, X, Y);
+	public PersonajeJugable(Sprite spriteMario,int X, int Y,int ancho,int alto) {
+		super(spriteMario, X, Y,ancho,alto);
 		establecerAtributosPersonajeJugable();
+		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 	}
     
     public void setNombreJugador(String NombreObtenido) {
@@ -86,9 +88,10 @@ public class PersonajeJugable extends Entidad {
 		Vidas--;
 	}
 	
-	public Sprite getSprite() {
-		return fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	}
+	/*public Sprite getSprite() {
+		//return fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha(); POR ESTO, se setea en 0 el sprite, cambiar
+		return 
+	}*/
 
 	public void CaerAlVacio() {
 		
@@ -99,7 +102,7 @@ public class PersonajeJugable extends Entidad {
 		
 		return colision;
 	}
-	
+
 	public void cambiarOrientacion(int nuevaOrientacion) {
 		Orientacion = nuevaOrientacion;
 		if(Orientacion == 0) {
@@ -129,7 +132,15 @@ public class PersonajeJugable extends Entidad {
 		Orientacion = 1; //jugador arranca mirando a la derecha
 		estaSaltando = false;
 		
-		fabricaSprite = new FabricaDeSprite("/Imagenes/");
+		//fabricaSprite = new FabricaDeSprite("/Imagenes/");
+	}
+
+	public MovimientoEntidad getControladorDeMovimientoPersonaje() {
+		return controladorDeMovimientoPersonaje;
+	}
+
+	public void setControladorDeMovimientoPersonaje(MovimientoEntidad controladorDeMovimiento) {
+		controladorDeMovimientoPersonaje = controladorDeMovimiento;
 	}
 	
 	

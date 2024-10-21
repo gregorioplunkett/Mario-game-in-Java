@@ -4,8 +4,8 @@ import Logica.VisitorPersonaje;
 import Fabricas.Sprite;
 public class Vacio extends Plataforma {
     
-    public Vacio(Sprite sprite, int x, int y){
-        super(sprite, x,y);
+    public Vacio(Sprite sprite, int x, int y,int ancho,int alto){
+        super(sprite, x,y, ancho, alto);
     }
 
     

@@ -8,8 +8,8 @@ import Vista.ObserverGrafico;
 public class Hongo extends PowerUp{
 
 	
-	public Hongo(Sprite sprite, int x, int y) {
-		super(sprite,x,y);
+	public Hongo(Sprite sprite, int x, int y,int ancho,int alto) {
+		super(sprite,x,y,ancho,alto);
 	}
 	
 	public void accept(VisitorPersonaje visitor,String direccion) {

@@ -1,0 +1,43 @@
+package Vista;
+
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.HashMap;
+import java.util.Map;
+
+import Entidades.PersonajeJugable;
+
+public class OyenteFlechasLaterales extends KeyAdapter {
+
+	private Map<Integer,Boolean> estadoTeclas;
+	
+	public OyenteFlechasLaterales(Map<Integer, Boolean> mapeo) {
+		estadoTeclas = mapeo;
+	}
+	
+	public void keyPressed(KeyEvent e) {
+		int key = e.getKeyCode();
+		if (key == KeyEvent.VK_A) {
+			System.out.println("se presiono la flecha de izq");
+			estadoTeclas.put(key,true);
+		}
+		if (key == KeyEvent.VK_D) {
+			System.out.println("se presiono la flecha de der");
+			estadoTeclas.put(key,true);
+    	}
+	}
+	
+	public void keyReleased(KeyEvent e) {
+		
+		int key = e.getKeyCode();
+		if (key == KeyEvent.VK_A) {
+			System.out.println("se solto la flecha de izq");
+			estadoTeclas.put(key, false);
+		}
+		if (key == KeyEvent.VK_D) {
+			System.out.println("se solto la flecha de derecha");
+			estadoTeclas.put(key, false);
+    	}
+	}
+
+}

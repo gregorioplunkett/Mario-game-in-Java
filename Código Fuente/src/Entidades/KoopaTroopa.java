@@ -7,8 +7,8 @@ import Logica.VisitorPersonaje;
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;
 	private int vidasKT;
-	public KoopaTroopa(Sprite sprite, int x, int y, int PuntosAsociados) {
-		super(sprite, x, y, PuntosAsociados);
+	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
+		super(sprite, x, y,ancho,alto ,PuntosAsociados);
 		this.MiEstado = new KTNormal(this);
 	}
 	

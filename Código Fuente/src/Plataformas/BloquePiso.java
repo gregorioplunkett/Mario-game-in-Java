@@ -5,8 +5,8 @@ import Logica.VisitorPersonaje;
 
 public class BloquePiso extends Plataforma {
 	
-	public BloquePiso(Sprite sprite, int x, int y){
-		super(sprite,x,y);
+	public BloquePiso(Sprite sprite, int x, int y,int ancho, int alto){
+		super(sprite,x,y,ancho,alto);
 		PuedenRomperme = false;
 	}
 	
