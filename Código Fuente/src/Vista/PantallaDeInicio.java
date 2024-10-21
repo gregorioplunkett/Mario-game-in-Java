@@ -78,7 +78,7 @@ public class PantallaDeInicio extends JPanel {
 	
 	private void agregarImagenDeMenuComoFondo() {
 		ImagenDeFondo = new JLabel();
-		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("./Imagenes/MenuDelJuego.png"));
+		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/Imagenes/MenuDelJuego.png"));
 		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
 		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
 		ImagenDeFondo.setIcon(IconoDeimagenEscalado);

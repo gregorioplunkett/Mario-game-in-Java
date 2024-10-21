@@ -31,7 +31,7 @@ public class PantallaDeJuego extends JPanel {
     private Image FondoDelJuego;
     
     private PersonajeJugable Mario;
-    private Sprite speiteMario;
+    private Sprite spriteMario, SpriteADibujar;
     
     private BufferedImage imagenRecortadaPlataforma,imagenPlataforma,imagenEnemigo,imagenRecortadaEnemigo;
     
@@ -65,8 +65,8 @@ public class PantallaDeJuego extends JPanel {
         super.paintComponent(g); 
 
         g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
-        //ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
-       // g.drawImage(imagenSprite.getImage(),100,100,this);
+        ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
+        g.drawImage(imagenSprite.getImage(),100,100,this);
         // Dibujar todas las imágenes desde la lista
 //        for (int i = 0; i < imagenesOriginales.size(); i++) {
 //            BufferedImage imagen = imagenesOriginales.get(i);
