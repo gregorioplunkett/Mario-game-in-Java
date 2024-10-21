@@ -6,6 +6,7 @@ import PowerUps.FlorDeFuego;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import Logica.HitBox;
+import Vista.ObserverGrafico;
 
 public class FabricaDePowerUp {
 	
@@ -19,30 +20,40 @@ public class FabricaDePowerUp {
 	public Estrella getEstrella(int x, int y) {
 		Sprite spriteDeEstrella = MiFabricaSprite.getEstrella();
 		Estrella estrella = new Estrella(spriteDeEstrella,x,y);
+		ObserverGrafico observerEstrella =  new ObserverGrafico(estrella);
+		estrella.setObserver(observerEstrella);
 		return estrella;
 	}
 	
 	public Hongo getHongo(int x, int y) {
 		Sprite spriteDeHongo = MiFabricaSprite.getHongo();
 		Hongo hongo = new Hongo(spriteDeHongo,x,y);
+		ObserverGrafico observerHongo =  new ObserverGrafico(hongo);
+		hongo.setObserver(observerHongo);
 		return hongo;
 	}
 	
 	public FlorDeFuego getFlorDeFuego(int x, int y) {
 		Sprite spriteDeFlorDeFuego = MiFabricaSprite.getFlorDeFuego();
 		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y);
+		ObserverGrafico observerFlorDeFuego =  new ObserverGrafico(flordefuego);
+		flordefuego.setObserver(observerFlorDeFuego);
 		return flordefuego;
 	}
 	
 	public HongoDeVida getHongoDeVida(int x, int y) {
 		Sprite spriteDeHongoDeVida = MiFabricaSprite.getHongoDeVida();
 		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y);
+		ObserverGrafico observerHongoDeVida =  new ObserverGrafico(hongodevida);
+		hongodevida.setObserver(observerHongoDeVida);
 		return hongodevida;
 	}
 	
 	public Moneda getMoneda(int x, int y) {
 		Sprite spriteDeMoneda = MiFabricaSprite.getMoneda();
 		Moneda moneda = new Moneda(spriteDeMoneda,x,y);
+		ObserverGrafico observerMoneda =  new ObserverGrafico(moneda);
+		moneda.setObserver(observerMoneda);
 		return moneda;
 	}
 	
