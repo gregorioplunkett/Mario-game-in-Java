@@ -13,8 +13,9 @@ public class FabricaDePowerUp {
 	
 	private FabricaDeSprite MiFabricaSprite;
 	private ControladorDeVistas miControladorDeVistas;
-	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
-		this.MiFabricaSprite = FabricaDeSprite;
+	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite, ControladorDeVistas controladorDeVistasRecibido) {
+		MiFabricaSprite = FabricaDeSprite;
+		controladorDeVistasRecibido = miControladorDeVistas;
 	}
 	
 	

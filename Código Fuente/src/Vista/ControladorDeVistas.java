@@ -105,7 +105,6 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		ventanaPrincipal.revalidate();
 		ventanaPrincipal.repaint();
 	}
-
     
 	public void registrarObserverGrafico(ObserverGrafico observer) {
 		pantallaJuegoAsociada.add(observer);

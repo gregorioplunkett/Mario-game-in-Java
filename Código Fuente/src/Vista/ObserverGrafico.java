@@ -11,6 +11,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();
 		EntidadGrafica = entidadObservadaRecibida;
+		actualizar();
 	}
 	
 	public void actualizar() {
