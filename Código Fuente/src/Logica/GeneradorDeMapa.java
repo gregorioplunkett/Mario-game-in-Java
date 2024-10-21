@@ -24,9 +24,9 @@ public class GeneradorDeMapa {
 	private FabricaDePowerUp MiFabricaPowerUp;
 		
 	public GeneradorDeMapa(FabricaDeEntidad FabricaEntidades, FabricaDePlataforma FabricaPlataformas, FabricaDePowerUp FabricaPowerUp) {	
-		this.MiFabricaEntidad = FabricaEntidades;
-		this.MiFabricaPlataforma = FabricaPlataformas;
-		this.MiFabricaPowerUp = FabricaPowerUp;
+		MiFabricaEntidad = FabricaEntidades;
+		MiFabricaPlataforma = FabricaPlataformas;
+		MiFabricaPowerUp = FabricaPowerUp;
 	}
 		
 	public Mapa generadorMapa(String RutaArchivo) {

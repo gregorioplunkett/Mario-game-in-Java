@@ -7,6 +7,7 @@ import Entidades.BuzzyBeetle;
 import Entidades.Lakitu;
 import Entidades.Spiny;
 import Logica.HitBox;
+import Vista.ObserverGrafico;
 import Entidades.PiranhaPlant;
 import Estados.EstadoKoopaTroopa;
 import Estados.EstadoBuzzyBeetle;
@@ -23,6 +24,8 @@ public class FabricaDeEntidad {
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 		   PersonajeJugable personajejugableDerecha = new PersonajeJugable(spriteDePersonajeJugable, x, y);
+		   ObserverGrafico observerPersonajeJugableDerecha = new ObserverGrafico(personajejugableDerecha);
+		   personajejugableDerecha.setObserver(observerPersonajeJugableDerecha);
 		   return personajejugableDerecha;
 	}
 	
@@ -30,6 +33,8 @@ public class FabricaDeEntidad {
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
 		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,90);
+		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
+		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   return koopatroopaIzquierda;
 	}
 

@@ -8,7 +8,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	private static final long serialVersionUID = 1L;
 	private EntidadGrafica EntidadGrafica;
 	
-	protected ObserverGrafico(EntidadGrafica entidadObservadaRecibida, PantallaDeJuego PantallaDeJuegoRecibida) {
+	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();
 		EntidadGrafica = entidadObservadaRecibida;
 	}

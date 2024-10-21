@@ -17,11 +17,9 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	private PantallaGameOver pantallaGameOverAsociada;
 	private PantallaDeJuego pantallaJuegoAsociada;
 	private Sonido sonidoAsociado;
-	private Juego juegoAsociado;
 	private JFrame ventanaPrincipal;
 	
-	public ControladorDeVistas(Juego miJuego) {
-		juegoAsociado = miJuego;
+	public ControladorDeVistas() {
 		pantallaRankingAsociada = new PantallaDeRanking(this);
 		pantallaInicioAsociada = new PantallaDeInicio(this);
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
@@ -33,10 +31,6 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		 
 	}
 	
-	public Juego getJuego() {
-		return juegoAsociado;
-	}
-
     public void mostrarPantallaDeJuego() {
     	ventanaPrincipal.setContentPane(pantallaJuegoAsociada);
     	refrescar();
@@ -78,10 +72,8 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     }
     
     public void configurarPantallaGameOver() {
-		boolean marioSeQuedoSinVidas = ChequearVidasDeMario();
-		if(marioSeQuedoSinVidas) {
-			configurarVentanaGameOver();
-		}
+		//boolean marioSeQuedoSinVidas = ChequearVidasDeMario();
+		
 	}
 	 
     public PantallaDeJuego getPantallaDeJuego() {
@@ -106,13 +98,8 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
         ventanaPrincipal.add(pantallaGameOverAsociada);
         ventanaPrincipal.setVisible(true);
         ventanaPrincipal.setResizable(false);
-        juegoAsociado.TerminarJuego();
     }
-	
-	private Boolean ChequearVidasDeMario() {
-		boolean meQuedeSinVidas = ((juegoAsociado.getMapaDelJuego()).getPersonajeJugable().getVidasDelPersonajeJugable() == 0);
-		return meQuedeSinVidas;
-	}
+
 
     private void refrescar() {
 		ventanaPrincipal.revalidate();

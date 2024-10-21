@@ -10,12 +10,15 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import Entidades.BuzzyBeetle;
 import Entidades.Goomba;
 import Entidades.KoopaTroopa;
 import Entidades.Lakitu;
+import Entidades.PersonajeJugable;
+import Fabricas.Sprite;
 import Logica.Mapa;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloqueSolido;
@@ -26,8 +29,12 @@ import java.util.ArrayList;
 public class PantallaDeJuego extends JPanel {
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
-    private BufferedImage mario, subMario;
+    
+    private PersonajeJugable Mario;
+    private Sprite speiteMario;
+    
     private BufferedImage imagenRecortadaPlataforma,imagenPlataforma,imagenEnemigo,imagenRecortadaEnemigo;
+    
     private ArrayList<BufferedImage> imagenesOriginales;
     private ArrayList<Integer> posicionesX; 
     private ArrayList<Integer> posicionesY; 
@@ -38,7 +45,6 @@ public class PantallaDeJuego extends JPanel {
     private int spriteWidth;  
     private int spriteHeight;
     private Camara camaraAsociadaAlJugador;
-    private int orientacionPJ;
     private Sonido reproductor;
     private KeyAdapter oyenteFlechasLaterales;
     private KeyAdapter oyenteFlechaSaltoPresionada;
@@ -49,35 +55,28 @@ public class PantallaDeJuego extends JPanel {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
-        //importarImagen();
         setFocusable(true);
         seteoDePosicionDelJugador();
-        controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje, ControladorDeVistasAsociado.getJuego().getMapaDelJuego());
-        SetVistaDeMarioEnMovimiento();
+        // controladorMovimientosPersonaje= new MovimientoEntidad(0,0,hitboxPersonaje, ControladorDeVistasAsociado.getJuego().getMapaDelJuego());
+       // Mario = controladorDeVistasRecibido.getJuego().getMapaDelJuego().getPersonajeJugable();
         ReproducirMusicaDelJuego();
-        iniciarEntidadesYenemigos();
+        //iniciarEntidadesYenemigos();
+        
     }
-
+   
     public void paintComponent(Graphics g) {
         super.paintComponent(g); 
 
         g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
 
         // Dibujar todas las imágenes desde la lista
-        for (int i = 0; i < imagenesOriginales.size(); i++) {
-            BufferedImage imagen = imagenesOriginales.get(i);
-            int x = posicionesX.get(i);
-            int y = posicionesY.get(i);
-            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
-        }
-
-        SetVistaDeMarioEnMovimiento();
-        try {
-            subMario = mario.getSubimage(spriteX, spriteY, spriteWidth, spriteHeight);
-            g.drawImage(subMario, hitboxPersonaje.x - camaraAsociadaAlJugador.getX(), hitboxPersonaje.y - camaraAsociadaAlJugador.getY(), 40, 50, null);
-        } catch (RasterFormatException e) {
-            System.out.println("Las coordenadas de la subimagen están fuera de los límites del sprite");
-        }
+//        for (int i = 0; i < imagenesOriginales.size(); i++) {
+//            BufferedImage imagen = imagenesOriginales.get(i);
+//            int x = posicionesX.get(i);
+//            int y = posicionesY.get(i);
+//            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
+//        }
+        
     }
     
     private void seteoDePosicionDelJugador() {
@@ -85,79 +84,12 @@ public class PantallaDeJuego extends JPanel {
         spriteX = 52;  
         spriteY = 45;  
         camaraAsociadaAlJugador = new Camara(1200, 700); // Tamaño de la ventana de la cámara
-        orientacionPJ = 1;
     }
 
     private void ReproducirMusicaDelJuego() {
         reproductor = new Sonido();
         reproductor.IniciarReproducirCancionDelJuego();
     }
-
-    private void SetVistaDeMarioEnMovimiento() {
-        camaraAsociadaAlJugador.seguirPersonajeJugable(hitboxPersonaje.x);
-        if (mario != null) {
-            if (orientacionPJ == 0){ //PersonajeJugable se mueve a la izquierda             
-                spriteX = 0;  
-            } else{ 
-                spriteX = 50; 
-            }
-            spriteY = 45; 
-            spriteWidth = 40;  
-            spriteHeight = 50; 
-        }
-    }
-
-//    public void importarImagen() {
-//        InputStream spriteDeMario = getClass().getResourceAsStream("/Imagenes/MarioPequeñoCorriendoALaDerecha.png");
-//        try {
-//            mario = ImageIO.read(spriteDeMario);
-//        } catch (NullPointerException | IOException e) {
-//            System.out.println("La imagen no fue encontrada en la ruta especificada.");
-//        }
-//    }
-
-    private void iniciarEntidadesYenemigos() {
-    	imagenesOriginales = new ArrayList<BufferedImage>();
-    	posicionesX = new ArrayList<Integer>();
-    	posicionesY = new ArrayList<Integer>();
-    	Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
-			try {
-				for (LadrilloSolido elemento : mapaActualJuego.getPlataformasLadrillos()) {
-					agregarImagenDeBloqueDeLadrillo("src/Imagenes/BloqueDeLadrillo.png", elemento.getX(), elemento.getY());
-				}
-				
-				for (BloqueDePregunta elemento : mapaActualJuego.getPlataformasBloquePregunta()) {
-					agregarImagenDeBloqueBloqueDePregunta("src/Imagenes/BloqueDePregunta.gif", elemento.getX(), elemento.getY());
-				}
-								
-				for (Goomba elemento : mapaActualJuego.getEnemigosGoomba()) {
-					agregarImagenDeGoomba("src/Imagenes/Goomba.gif", elemento.getX(), elemento.getY());
-				}
-				
-				for (KoopaTroopa elemento : mapaActualJuego.getEnemigosKoopa()) {
-					agregarImagenKoopaTroopa("src/Imagenes/KoopaTroopaCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
-				}
-				
-				for(Lakitu elemento : mapaActualJuego.getEnemigosLakitu()) {
-					agregarImagenLakitu("src/Imagenes/LakituOrientacionIzquierda.gif", elemento.getX(), elemento.getY());
-				}
-				for(BuzzyBeetle elemento : mapaActualJuego.getEnemigosBuzzyBeetle()) {
-					agregarImagenBuzzyBeetle("src/Imagenes/BuzzyBeetleCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
-				}
-				
-				for (BloqueSolido elemento : mapaActualJuego.getPlataformasBloqueSolido()) {
-					agregarImagenDeBloqueBloqueSolido("src/Imagenes/BloqueSolido.png", elemento.getX(), elemento.getY());
-				}
-				
-				for (Tuberia elemento : mapaActualJuego.getPlataformasTuberia()) {
-					agregarTuberia("src/Imagenes/Tuberia.png", elemento.getX(), elemento.getY());
-				}
-				
-				
-			} catch (Exception e) {
-				e.printStackTrace();
-			}           
-    }    
     
 
 
@@ -171,100 +103,145 @@ public class PantallaDeJuego extends JPanel {
         repaint();
     }
     
-    private void agregarImagenDeBloqueDeLadrillo(String rutaImagen, int x, int y) {
-        try {
-            imagenPlataforma = ImageIO.read(new File(rutaImagen));
-            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 0, 50, 45); 
-            imagenesOriginales.add(imagenRecortadaPlataforma); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
     
-    private void agregarImagenDeGoomba(String rutaImagen, int x, int y) {
-        try {
-            imagenEnemigo= ImageIO.read(new File(rutaImagen));
-            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(48, 145, 47, 47); 
-            imagenesOriginales.add(imagenRecortadaEnemigo); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
+//    private void iniciarEntidadesYenemigos() {
+//    	imagenesOriginales = new ArrayList<BufferedImage>();
+//    	posicionesX = new ArrayList<Integer>();
+//    	posicionesY = new ArrayList<Integer>();
+//    	Mapa mapaActualJuego = ControladorDeVistasAsociado.getJuego().getMapaDelJuego();    
+//			try {
+//				for (LadrilloSolido elemento : mapaActualJuego.getPlataformasLadrillos()) {
+//					agregarImagenDeBloqueDeLadrillo("src/Imagenes/BloqueDeLadrillo.png", elemento.getX(), elemento.getY());
+//				}
+//				
+//				for (BloqueDePregunta elemento : mapaActualJuego.getPlataformasBloquePregunta()) {
+//					agregarImagenDeBloqueBloqueDePregunta("src/Imagenes/BloqueDePregunta.gif", elemento.getX(), elemento.getY());
+//				}
+//								
+//				for (Goomba elemento : mapaActualJuego.getEnemigosGoomba()) {
+//					agregarImagenDeGoomba("src/Imagenes/Goomba.gif", elemento.getX(), elemento.getY());
+//				}
+//				
+//				for (KoopaTroopa elemento : mapaActualJuego.getEnemigosKoopa()) {
+//					agregarImagenKoopaTroopa("src/Imagenes/KoopaTroopaCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
+//				}
+//				
+//				for(Lakitu elemento : mapaActualJuego.getEnemigosLakitu()) {
+//					agregarImagenLakitu("src/Imagenes/LakituOrientacionIzquierda.gif", elemento.getX(), elemento.getY());
+//				}
+//				for(BuzzyBeetle elemento : mapaActualJuego.getEnemigosBuzzyBeetle()) {
+//					agregarImagenBuzzyBeetle("src/Imagenes/BuzzyBeetleCaminandoAizquierda.gif", elemento.getX(), elemento.getY());
+//				}
+//				
+//				for (BloqueSolido elemento : mapaActualJuego.getPlataformasBloqueSolido()) {
+//					agregarImagenDeBloqueBloqueSolido("src/Imagenes/BloqueSolido.png", elemento.getX(), elemento.getY());
+//				}
+//				
+//				for (Tuberia elemento : mapaActualJuego.getPlataformasTuberia()) {
+//					agregarTuberia("src/Imagenes/Tuberia.png", elemento.getX(), elemento.getY());
+//				}
+//				
+//				
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}           
+//    }    
     
-    private void agregarImagenKoopaTroopa(String rutaImagen, int x, int y) {
-        try {
-            imagenEnemigo= ImageIO.read(new File(rutaImagen));
-            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
-            imagenesOriginales.add(imagenRecortadaEnemigo); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
-    
-    private void agregarImagenBuzzyBeetle(String rutaImagen, int x, int y) {
-    	 try {
-             imagenEnemigo= ImageIO.read(new File(rutaImagen));
-             imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
-             imagenesOriginales.add(imagenRecortadaEnemigo); 
-             posicionesX.add(x); 
-             posicionesY.add(y); 
-         } catch (IOException e) {
-             System.out.println("Error al cargar la imagen: " + e.getMessage());
-         }
-    }
 
-	private void agregarImagenLakitu(String rutaImagen, int x, int y) {
-		 try {
-	            imagenEnemigo= ImageIO.read(new File(rutaImagen));
-	            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
-	            imagenesOriginales.add(imagenRecortadaEnemigo); 
-	            posicionesX.add(x); 
-	            posicionesY.add(y); 
-	        } catch (IOException e) {
-	            System.out.println("Error al cargar la imagen: " + e.getMessage());
-	        }
-	}
-    private void agregarImagenDeBloqueBloqueDePregunta(String rutaImagen, int x, int y) {
-        try {
-            imagenPlataforma = ImageIO.read(new File(rutaImagen));
-            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(47, 0, 50, 45); 
-            imagenesOriginales.add(imagenRecortadaPlataforma); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
-    
-    private void agregarImagenDeBloqueBloqueSolido(String rutaImagen, int x, int y) {
-        try {
-            imagenPlataforma = ImageIO.read(new File(rutaImagen));
-            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 49, 50, 45); 
-            imagenesOriginales.add(imagenRecortadaPlataforma); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
-    
-    private void agregarTuberia(String rutaImagen, int x, int y) {
-        try {
-            imagenPlataforma = ImageIO.read(new File(rutaImagen));
-            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(96, 0, 96, 100); 
-            imagenesOriginales.add(imagenRecortadaPlataforma); 
-            posicionesX.add(x); 
-            posicionesY.add(y); 
-        } catch (IOException e) {
-            System.out.println("Error al cargar la imagen: " + e.getMessage());
-        }
-    }
+//    private void agregarImagenDeBloqueDeLadrillo(String rutaImagen, int x, int y) {
+//        try {
+//            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 0, 50, 45); 
+//            imagenesOriginales.add(imagenRecortadaPlataforma); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
+//    
+//    private void agregarImagenDeGoomba(String rutaImagen, int x, int y) {
+//        try {
+//            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(48, 145, 47, 47); 
+//            imagenesOriginales.add(imagenRecortadaEnemigo); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
+//    
+//    private void agregarImagenKoopaTroopa(String rutaImagen, int x, int y) {
+//        try {
+//            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+//            imagenesOriginales.add(imagenRecortadaEnemigo); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
+//    
+//    private void agregarImagenBuzzyBeetle(String rutaImagen, int x, int y) {
+//    	 try {
+//             imagenEnemigo= ImageIO.read(new File(rutaImagen));
+//             imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+//             imagenesOriginales.add(imagenRecortadaEnemigo); 
+//             posicionesX.add(x); 
+//             posicionesY.add(y); 
+//         } catch (IOException e) {
+//             System.out.println("Error al cargar la imagen: " + e.getMessage());
+//         }
+//    }
+//
+//	private void agregarImagenLakitu(String rutaImagen, int x, int y) {
+//		 try {
+//	            imagenEnemigo= ImageIO.read(new File(rutaImagen));
+//	            imagenRecortadaEnemigo = imagenEnemigo.getSubimage(0, 145, 47, 60); 
+//	            imagenesOriginales.add(imagenRecortadaEnemigo); 
+//	            posicionesX.add(x); 
+//	            posicionesY.add(y); 
+//	        } catch (IOException e) {
+//	            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//	        }
+//	}
+//    private void agregarImagenDeBloqueBloqueDePregunta(String rutaImagen, int x, int y) {
+//        try {
+//            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(47, 0, 50, 45); 
+//            imagenesOriginales.add(imagenRecortadaPlataforma); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
+//    
+//    private void agregarImagenDeBloqueBloqueSolido(String rutaImagen, int x, int y) {
+//        try {
+//            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(0, 49, 50, 45); 
+//            imagenesOriginales.add(imagenRecortadaPlataforma); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
+//    
+//    private void agregarTuberia(String rutaImagen, int x, int y) {
+//        try {
+//            imagenPlataforma = ImageIO.read(new File(rutaImagen));
+//            imagenRecortadaPlataforma = imagenPlataforma.getSubimage(96, 0, 96, 100); 
+//            imagenesOriginales.add(imagenRecortadaPlataforma); 
+//            posicionesX.add(x); 
+//            posicionesY.add(y); 
+//        } catch (IOException e) {
+//            System.out.println("Error al cargar la imagen: " + e.getMessage());
+//        }
+//    }
     
     public int getPosXPersonaje() {
     	return hitboxPersonaje.x;
@@ -302,9 +279,6 @@ public class PantallaDeJuego extends JPanel {
     	return reproductor;
     }
     
-    public void setOrientacionPersonaje(int orientacion) {
-    	orientacionPJ = orientacion;
-    }
     
     public void setOyenteFlechasLaterales(KeyAdapter oyente) {
 		if(oyenteFlechasLaterales==null) {

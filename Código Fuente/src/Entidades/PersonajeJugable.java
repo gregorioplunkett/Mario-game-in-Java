@@ -17,11 +17,10 @@ import Fabricas.FabricaDeSprite;
 
 
 public class PersonajeJugable extends Entidad {
-	private int Vidas, PuntosAsociados,X, Y;
 	
+	private int Vidas, PuntosAsociados,X, Y;
 	private EstadoPersonaje estadoPersonajeJugable;
 	private String nombreJugador;
-	
 	private int Orientacion; // 0 si el personaje mira a la izquierda
 							// 1 si mira a la derecha
 	private boolean estaSaltando;
@@ -87,7 +86,9 @@ public class PersonajeJugable extends Entidad {
 		Vidas--;
 	}
 	
-
+	public Sprite getSprite() {
+		return fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+	}
 
 	public void CaerAlVacio() {
 		

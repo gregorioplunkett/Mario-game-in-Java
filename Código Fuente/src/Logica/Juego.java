@@ -21,8 +21,8 @@ public class Juego {
 	private GeneradorDeMapa GeneradorMapaAsociado;
 
 	private Juego() {
-		//this.ControladorDeVistas = new ControladorDeVistas();
-		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
+		ControladorDeVistas = new ControladorDeVistas();
+		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta"); //wtf?
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
@@ -40,10 +40,7 @@ public class Juego {
 	public void IniciarJuego() {
 		JuegoCorriendo = true;
 		hiloEnemigo = new Thread(new Mover_Enemigo());
-		hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego()));
-		hiloJugador.run();
-		//hiloEnemigo.run(); deberia ir aca o en el constructor
-		//loopJuego(); dudoso si esto se refiere a algo que necesitemos hacer que no se contemple en uno de los dos hilos
+	
 	}
 	
 	public void TerminarJuego() {
