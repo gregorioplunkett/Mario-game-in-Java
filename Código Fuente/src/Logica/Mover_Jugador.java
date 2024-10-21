@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import Vista.MovimientoEntidad;
-import Vista.OyenteFlechaSalto;
-import Vista.OyenteFlechasLaterales;
+import Vista.OyenteFlechas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Jugador implements Runnable {
@@ -21,13 +20,16 @@ public class Mover_Jugador implements Runnable {
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		mapeo.put(KeyEvent.VK_A, false);
 		mapeo.put(KeyEvent.VK_D, false);
+		mapeo.put(KeyEvent.VK_W, false);
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
-		pantallaAsociada.addKeyListener(new OyenteFlechasLaterales(mapeo)); 
+		pantallaAsociada.addKeyListener(new OyenteFlechas(mapeo)); 
+		boolean estaSaltando=true;
 		while(true) {
 			if(mov.getPosFuturaY()>=557) { //estoy chocando con el piso
-				pantallaAsociada.addKeyListener(new OyenteFlechaSalto(pantallaAsociada,mov)); 	//entonces puedo saltar
+				estaSaltando = false; 	//entonces puedo saltar
 			}
-			chequeoTeclasPresionadas(mapeo,mov);
+			
+			estaSaltando = chequeoTeclasPresionadas(mapeo,mov,estaSaltando);
 			mov.mover();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
@@ -42,7 +44,13 @@ public class Mover_Jugador implements Runnable {
 		}
 	}
 	
-	private void chequeoTeclasPresionadas(Map<Integer,Boolean> mapeo,MovimientoEntidad mov) {
+	private boolean chequeoTeclasPresionadas(Map<Integer,Boolean> mapeo,MovimientoEntidad mov,boolean saltando) {
+		if(mapeo.get(KeyEvent.VK_W)==true && !saltando) {
+			mov.setVelocidadVertical(-22);
+			pantallaAsociada.getReproductorSonido().SonidoDeSalto();
+			saltando = true;
+			mapeo.put(KeyEvent.VK_W, false);
+		}
 		if(mapeo.get(KeyEvent.VK_A)==true && mapeo.get(KeyEvent.VK_D)==true) {
 			mov.setVelocidadHorizontal(0);
 		} else {
@@ -58,5 +66,6 @@ public class Mover_Jugador implements Runnable {
 				}
 			}
 		}
+		return saltando;
 	}
 }

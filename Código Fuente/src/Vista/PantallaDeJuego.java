@@ -63,10 +63,9 @@ public class PantallaDeJuego extends JPanel {
    
     public void paintComponent(Graphics g) {
         super.paintComponent(g); 
-
         g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
-        ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
-        g.drawImage(imagenSprite.getImage(),100,100,this);
+      //  ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
+     //   g.drawImage(imagenSprite.getImage(),100,100,this);
         // Dibujar todas las imágenes desde la lista
 //        for (int i = 0; i < imagenesOriginales.size(); i++) {
 //            BufferedImage imagen = imagenesOriginales.get(i);
