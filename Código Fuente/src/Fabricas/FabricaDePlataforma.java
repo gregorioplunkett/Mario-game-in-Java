@@ -11,12 +11,14 @@ import Plataformas.Vacio;
 import Entidades.PiranhaPlant;
 import Logica.HitBox;
 import PowerUps.PowerUp;
+import Vista.ControladorDeVistas;
 import Vista.Observer;
 import Vista.ObserverGrafico;
 
 public class FabricaDePlataforma {
 	
 	private FabricaDeSprite miFabricaSprite;
+	private ControladorDeVistas MiControladorDeVistas;
 	
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite) {
 		   miFabricaSprite = fabricaSprite;
@@ -27,6 +29,7 @@ public class FabricaDePlataforma {
 		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y, powerup);
 		   ObserverGrafico observerBloquePregunta = new ObserverGrafico(bloquepregunta);
 		   bloquepregunta.setObserver(observerBloquePregunta);
+		   MiControladorDeVistas.registrarObserverGrafico(observerBloquePregunta);
 		   return bloquepregunta;
 	}
 	
@@ -35,6 +38,7 @@ public class FabricaDePlataforma {
 		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y);
 		   ObserverGrafico observerBloqueSolido = new ObserverGrafico(bloquesolido);
 		   bloquesolido.setObserver(observerBloqueSolido);
+		   MiControladorDeVistas.registrarObserverGrafico(observerBloqueSolido);
 		   return bloquesolido;
 	}
 	
@@ -43,6 +47,7 @@ public class FabricaDePlataforma {
 		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y, piranhaplant);
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
 		   tuberia.setObserver(observerTuberia);
+		   MiControladorDeVistas.registrarObserverGrafico(observerTuberia);
 		   return tuberia;
 	}
 	
@@ -51,6 +56,7 @@ public class FabricaDePlataforma {
 		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y);
 		   ObserverGrafico observerLadrilloSolido = new ObserverGrafico(ladrilloSolido);
 		   ladrilloSolido.setObserver(observerLadrilloSolido);
+		   MiControladorDeVistas.registrarObserverGrafico(observerLadrilloSolido);
 		   return ladrilloSolido;
 	}
 	
@@ -59,6 +65,7 @@ public class FabricaDePlataforma {
 		   Bandera bandera = new Bandera(spriteDeBandera, x, y);
 		   ObserverGrafico observerBandera = new ObserverGrafico(bandera);
 		   bandera.setObserver(observerBandera);
+		   MiControladorDeVistas.registrarObserverGrafico(observerBandera);
 		   return bandera;
 	}
 	
