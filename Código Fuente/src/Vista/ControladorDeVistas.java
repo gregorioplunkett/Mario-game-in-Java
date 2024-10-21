@@ -7,7 +7,6 @@ import java.awt.Dimension;
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 
-import Logica.Juego;
 
 public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	
