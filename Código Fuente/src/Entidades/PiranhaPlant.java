@@ -2,6 +2,7 @@ package Entidades;
 
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class PiranhaPlant extends Enemigo {
 	
@@ -16,7 +17,7 @@ public class PiranhaPlant extends Enemigo {
 		return true;		//falta
 	}
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarPiranhaPlant(this,direccion);
 	}
 	

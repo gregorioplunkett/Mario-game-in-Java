@@ -2,6 +2,7 @@ package Plataformas;
 
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class BloquePiso extends Plataforma {
 	
@@ -10,7 +11,7 @@ public class BloquePiso extends Plataforma {
 		PuedenRomperme = false;
 	}
 	
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBloquePiso(this,direccion);
 	}
 

@@ -35,6 +35,10 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	return personajejugable;
     }
     
+    		
+    public enum DireccionColision {
+        ARRIBA, ABAJO, IZQUIERDA, DERECHA;
+    }
 
     	
     	    public boolean HayColision(int xDePersonajeJugable, int yDePersonajeJugable, int anchoPersonajeJugable, int altoPersonajeJugable) {
@@ -52,7 +56,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	            	
     	                if (futuraHitboxDePersonajeJugable.y >= hitboxPlataforma.y + hitboxPlataforma.height - 10) {
     	                	
-    	                	
+    	                	plataforma.accept(personajejugable, DireccionColision.ABAJO);
     	                    //System.out.println("Colision desde abajo con Plataforma, si entra en este if, ocurrio una colision desde abajo asi que aca pondre algo de accept");
     	                                
     	                }
@@ -71,14 +75,17 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	                if (futuraHitboxDePersonajeJugable.y + futuraHitboxDePersonajeJugable.height <= hitboxEnemigo.y + 10) {
     	                	
     	                    //System.out.println("Colision desde arriba con Enemigo");
+    	                	enemigo.accept(personajejugable, DireccionColision.ARRIBA);
     	                	
     	                }  else if (futuraHitboxDePersonajeJugable.x + futuraHitboxDePersonajeJugable.width <= hitboxEnemigo.x + 10) {
     	                	
     	                    //System.out.println("Colision desde el lado izquierdo con Enemigo");
+    	                	enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);
     	                	
     	                } else if (futuraHitboxDePersonajeJugable.x >= hitboxEnemigo.x + hitboxEnemigo.width - 10) {
     	                	
     	                    //System.out.println("Colision desde el lado derecho con Obstaculo2");
+    	                	enemigo.accept(personajejugable, DireccionColision.DERECHA);
     	                	
     	                }
     	                
@@ -98,13 +105,13 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	                	
     	                    //System.out.println("Colision desde arriba con un PowerUp");
     	                	//Aca iria algun accept
-    	                	power.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+    	                	power.accept(personajejugable, DireccionColision.ARRIBA);
     	                	MisPowerUps.remove(power);
     	                	
     	                }  else if (futuraHitboxDePersonajeJugable.x + futuraHitboxDePersonajeJugable.width <= hitboxPowerUp.x + 10) {
     	                	
     	                    //System.out.println("Colision desde el lado izquierdo con PowerUp");
-    	                	power.accept(personajejugable.getEstadoDelPersonaje(), "ladoIzquierdo");
+    	                	power.accept(personajejugable, DireccionColision.IZQUIERDA);
     	                	MisPowerUps.remove(power);
     	                	miMapa.getPowerUps().remove(power);
     	                	
@@ -112,6 +119,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	                } else if (futuraHitboxDePersonajeJugable.x >= hitboxPowerUp.x + hitboxPowerUp.width - 10) {
     	                	
     	                    //System.out.println("Colision desde el lado derecho con PowerUp");
+    	                	power.accept(personajejugable, DireccionColision.DERECHA);
     	                	
     	                }
     	                

@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.ObserverGrafico;
 
 public class FlorDeFuego extends PowerUp {
@@ -12,8 +13,8 @@ public class FlorDeFuego extends PowerUp {
 	}
 
 
-	public void accept(VisitorPersonaje visitor, String direccion) {
-		visitor.visitarFlorDeFuego(this);
+	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
+		visitor.visitarFlorDeFuego(this,direccion);
 		
 	}
 

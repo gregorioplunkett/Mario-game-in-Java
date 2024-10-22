@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.ObserverGrafico;
 
 public class Hongo extends PowerUp{
@@ -12,9 +13,9 @@ public class Hongo extends PowerUp{
 		super(sprite,x,y,ancho,alto);
 	}
 	
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 
-		visitor.visitarHongo(this);
+		visitor.visitarHongo(this,direccion);
 		
 	}
 

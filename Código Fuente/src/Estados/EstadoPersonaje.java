@@ -20,9 +20,10 @@ import PowerUps.FlorDeFuego;
 import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 
-public abstract class EstadoPersonaje implements VisitorPersonaje{
+public abstract class EstadoPersonaje{
 	
 	PersonajeJugable Mario;
 	
@@ -30,25 +31,25 @@ public abstract class EstadoPersonaje implements VisitorPersonaje{
 		this.Mario = Mario;
 	}
 	
-	public abstract void visitarEstrella(Estrella estrella);
-	public abstract void visitarFlorDeFuego(FlorDeFuego flordefuego);
-	public abstract void visitarHongo(Hongo hongo);
-	public abstract void visitarHongoDeVida(HongoDeVida hongodevida,String direccion);
-	public abstract void visitarMoneda(Moneda moneda,String direccion);
-	public abstract void visitarBandera(Bandera bandera, String direccion);
-	public abstract void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, String direccion);
-	public abstract void visitarBloqueEscalera(BloqueEscalera bloqueescalera, String direccion);
-	public abstract void visitarBloquePiso(BloquePiso bloquepiso, String direccion);
-	public abstract void visitarBloqueSolido(BloqueSolido bloquesolido, String direccion);
-	public abstract void visitarLadrilloSolido(LadrilloSolido ladrillosolido, String direccion);
-	public abstract void visitarTuberia(Tuberia tuberia, String direccion);
-	public abstract void visitarVacio(Vacio vacio, String direccion);
-	public abstract void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, String direccion);
-	public abstract void visitarGoomba(Goomba goomba, String direccion);
-	public abstract void visitarKoopaTroopa(KoopaTroopa koopatroopa, String direccion);
-	public abstract void visitarLakitu(Lakitu lakitu, String direccion);
-	public abstract void visitarPiranhaPlant(PiranhaPlant piranhaplant, String direccion);
-	public abstract void visitarSpiny(Spiny spiny, String direccion);
+	public abstract void visitarEstrella(Estrella estrella,DireccionColision direccion);
+	public abstract void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion);
+	public abstract void visitarHongo(Hongo hongo,DireccionColision direccion);
+	public abstract void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion);
+	public abstract void visitarMoneda(Moneda moneda,DireccionColision direccion);
+	public abstract void visitarBandera(Bandera bandera, DireccionColision direccion);
+	public abstract void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion);
+	public abstract void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion);
+	public abstract void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion);
+	public abstract void visitarBloqueSolido(BloqueSolido bloquesolido, DireccionColision direccion);
+	public abstract void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion);
+	public abstract void visitarTuberia(Tuberia tuberia, DireccionColision direccion);
+	public abstract void visitarVacio(Vacio vacio, DireccionColision direccion);
+	public abstract void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion);
+	public abstract void visitarGoomba(Goomba goomba, DireccionColision direccion);
+	public abstract void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion);
+	public abstract void visitarLakitu(Lakitu lakitu, DireccionColision direccion);
+	public abstract void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion);
+	public abstract void visitarSpiny(Spiny spiny, DireccionColision direccion);
 	
 	public abstract void cambiarOrientacion();
 }

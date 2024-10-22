@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.ObserverGrafico;
 
 
@@ -13,8 +14,8 @@ public class Estrella extends PowerUp {
 		super(sprite,x,y,ancho,alto);
 	}
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
-		visitor.visitarEstrella(this);
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
+		visitor.visitarEstrella(this,direccion);
 	}
 	
 }

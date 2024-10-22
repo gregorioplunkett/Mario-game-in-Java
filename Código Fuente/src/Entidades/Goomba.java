@@ -1,6 +1,7 @@
 package Entidades;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Goomba extends Enemigo {
 	
@@ -8,7 +9,7 @@ public class Goomba extends Enemigo {
 		super(sprite, x, y,ancho,alto ,PuntosAsociados);
 	}
 
-	public void accept(VisitorPersonaje visitor, String direccion) {
+	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
 		visitor.visitarGoomba(this,direccion);
 	}
 	

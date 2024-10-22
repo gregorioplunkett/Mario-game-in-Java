@@ -1,6 +1,7 @@
 package Plataformas;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 public class Vacio extends Plataforma {
     
@@ -14,7 +15,7 @@ public class Vacio extends Plataforma {
         return false;  
     }
     
-	public void accept(VisitorPersonaje visitor, String direccion) {
+	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
 		visitor.visitarVacio(this,direccion);
 	}
 

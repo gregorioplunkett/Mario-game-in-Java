@@ -2,6 +2,7 @@ package Entidades;
 
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 
 public class Lakitu extends Enemigo {
@@ -22,7 +23,7 @@ public class Lakitu extends Enemigo {
 	}
 
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLakitu(this,direccion);
 	}
 	

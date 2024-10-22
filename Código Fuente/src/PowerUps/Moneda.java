@@ -3,6 +3,7 @@ package PowerUps;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.ObserverGrafico;
 
 public class Moneda extends PowerUp {
@@ -12,7 +13,7 @@ public class Moneda extends PowerUp {
 		super(sprite,x,y,ancho,alto);
 	}
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarMoneda(this, direccion);
 	}
 

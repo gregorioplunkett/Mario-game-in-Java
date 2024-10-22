@@ -2,6 +2,7 @@ package Plataformas;
 
 import Fabricas.Sprite;
 import Logica.*;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Bandera extends Plataforma {
 	private boolean CheckPointCambioDeMapa;
@@ -15,7 +16,7 @@ public class Bandera extends Plataforma {
 		
 	}
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBandera(this,direccion);
 	}
 

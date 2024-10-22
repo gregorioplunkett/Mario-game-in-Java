@@ -4,6 +4,7 @@ import Fabricas.Sprite;
 
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class LadrilloSolido extends BloqueSolido {
 	protected boolean estaroto = false;
@@ -21,7 +22,7 @@ public class LadrilloSolido extends BloqueSolido {
     	return estaroto;
     }
     
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLadrilloSolido(this,direccion);
 	}
 }

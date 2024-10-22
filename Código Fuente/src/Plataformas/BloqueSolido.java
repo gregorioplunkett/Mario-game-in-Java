@@ -4,6 +4,7 @@ import Fabricas.Sprite;
 
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class BloqueSolido extends Plataforma {
 	protected boolean PuedenRomperme;
@@ -13,7 +14,7 @@ public class BloqueSolido extends Plataforma {
 		PuedenRomperme = false;
 	}
 
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBloqueSolido(this,direccion);
 	}
 

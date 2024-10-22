@@ -5,6 +5,7 @@ import Entidades.PiranhaPlant;
 import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Tuberia extends Plataforma{
 	private PiranhaPlant MiPiranha;
@@ -20,7 +21,7 @@ public class Tuberia extends Plataforma{
 		return MiPiranha != null;
 	}
 	
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarTuberia(this,direccion);
 	}
 
