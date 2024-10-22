@@ -1,5 +1,6 @@
 package Vista;
 import Logica.Juego;
+import Logica.Mapa;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
@@ -17,6 +18,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	private PantallaDeJuego pantallaJuegoAsociada;
 	private Sonido sonidoAsociado;
 	private JFrame ventanaPrincipal;
+	private Mapa mapaJuego;
 	
 	public ControladorDeVistas() {
 		pantallaRankingAsociada = new PantallaDeRanking(this);
@@ -28,7 +30,15 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		sonidoAsociado = new Sonido();
 		configurarVentanaJuego();
 		pantallaJuegoAsociada.requestFocus();
-		 
+		
+	}
+	
+	public void setMapa(Mapa mapa) {
+		mapaJuego = mapa;
+	}
+	
+	public Mapa getMapa() {
+		return mapaJuego;
 	}
 	
     public void mostrarPantallaDeJuego() {

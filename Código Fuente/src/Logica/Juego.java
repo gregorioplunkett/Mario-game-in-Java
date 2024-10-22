@@ -7,6 +7,7 @@ import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
+import Plataformas.Plataforma;
 import Vista.ControladorDeVistas;
 
 public class Juego {
@@ -30,6 +31,7 @@ public class Juego {
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
 		miMapa = GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt"); 
+		ControladorDeVistas.setMapa(miMapa);
 	}
 	
 	public static Juego getInstancia() {

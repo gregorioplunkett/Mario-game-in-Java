@@ -24,15 +24,6 @@ public class Mapa {
 	private ArrayList<PowerUp> PowerUps;
 	
 	//ListasProvisiorias
-	private ArrayList<LadrilloSolido> MisPlataformasLadrillo;
-	private ArrayList<BloqueDePregunta> MisPlataformaBloquePregunta;
-	private ArrayList<Goomba> MisEnemigosGoomba;
-	private ArrayList<KoopaTroopa> MisEnemigosKoopa;
-	private ArrayList<BloqueSolido> MisPlataformasBloqueSolido;
-	private ArrayList<Tuberia> MisPlataformasTuberia;
-	private ArrayList<Lakitu> MisEnemigosLakitu;
-	private ArrayList<BuzzyBeetle> MisEnemigosBuzzyBeetle;
-	
 
 	public Mapa(){
 		MisEnemigos = new ArrayList<>();
@@ -40,49 +31,12 @@ public class Mapa {
 		PowerUps = new ArrayList<>();
 		
 		//provisorio
-		MisPlataformasLadrillo = new ArrayList<>();
-		MisPlataformaBloquePregunta = new ArrayList<>();
-		MisEnemigosGoomba = new ArrayList<>();
-		MisEnemigosKoopa = new ArrayList<>();
-		MisPlataformasBloqueSolido = new ArrayList<>();
-		MisPlataformasTuberia = new ArrayList<>();
 		personajeJugable = null;
 	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
 	}
-	
-	//Metodos Provisorios
-	public void AgregarLadrillo(LadrilloSolido ladrilloObtenido){
-		MisPlataformasLadrillo.add(ladrilloObtenido);
-	}
-	
-	public void AgregarBloquePregunta(BloqueDePregunta bloquePregunta){
-		MisPlataformaBloquePregunta.add(bloquePregunta);
-	}
-	
-	public void AgregarGoomba(Goomba goomba) {
-		MisEnemigosGoomba.add(goomba);
-	}
-	
-	public void AgregarKoopa(KoopaTroopa koopa) {
-		MisEnemigosKoopa.add(koopa);
-	}
-	public void AgregarLakitu(Lakitu lakitu) {
-		MisEnemigosLakitu.add(lakitu);
-	}
-	public void AgregarBuzzyBeetle(BuzzyBeetle buzzybeetle) {
-		MisEnemigosBuzzyBeetle.add(buzzybeetle);
-	}
-	public void AgregarBloqueSolido(BloqueSolido bloqueSolido) {
-		MisPlataformasBloqueSolido.add(bloqueSolido);
-	}
-	
-	public void AgregarTuberia(Tuberia tuberia) {
-		MisPlataformasTuberia.add(tuberia);
-	}			
-	
 	
 	public void AgregarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.add(EnemigoObtenido);
@@ -95,7 +49,7 @@ public class Mapa {
 	public void AgregarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.add(PowerUpObtenido);
 	}
-	/* NO CREO QUE SEAN NECESARIOS
+	
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.remove(EnemigoObtenido);
 	}
@@ -107,7 +61,7 @@ public class Mapa {
 	public void EliminarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.remove(PowerUpObtenido);
 	}
-	*/
+	
 	
 	public void ActualizarPowerUps() {
 		Iterator<PowerUp> iterador = PowerUps.iterator();
@@ -155,34 +109,5 @@ public class Mapa {
 	}
 	
 	
-	//Metodos Provisorios 
-	public ArrayList<LadrilloSolido> getPlataformasLadrillos(){
-		return MisPlataformasLadrillo;
-	}
 	
-	public ArrayList<BloqueDePregunta> getPlataformasBloquePregunta(){
-		return MisPlataformaBloquePregunta;
-	}
-	
-	public ArrayList<Goomba> getEnemigosGoomba(){
-		return MisEnemigosGoomba;
-	}
-	
-	public ArrayList<KoopaTroopa> getEnemigosKoopa(){
-		return MisEnemigosKoopa;
-	}
-	public ArrayList<Lakitu> getEnemigosLakitu(){
-		return MisEnemigosLakitu;
-	}
-	
-	public ArrayList<BuzzyBeetle> getEnemigosBuzzyBeetle(){
-		return MisEnemigosBuzzyBeetle;
-	}
-	public ArrayList<BloqueSolido> getPlataformasBloqueSolido(){
-		return MisPlataformasBloqueSolido;
-	}
-	
-	public ArrayList<Tuberia> getPlataformasTuberia(){
-		return MisPlataformasTuberia;
-	}
 }

@@ -29,6 +29,7 @@ import Logica.Mapa;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
+import Plataformas.Plataforma;
 import Plataformas.Tuberia;
 import java.util.ArrayList;
 
@@ -51,6 +52,8 @@ public class PantallaDeJuego extends JPanel {
     private JScrollBar barraScroll;
     private int desplazamientoScroll = 0;
     
+
+    
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
@@ -58,7 +61,6 @@ public class PantallaDeJuego extends JPanel {
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
         //iniciarEntidadesYenemigos();
-
     }
     
    
@@ -79,6 +81,25 @@ public class PantallaDeJuego extends JPanel {
 //        }
         
         
+        for (Plataforma plataforma : ControladorDeVistasAsociado.getMapa().getPlataformas()) {
+        	String rutaImagen = plataforma.getSprite().getRutaDeSprite(); 
+        	System.out.println("Ruta de la imagen: " + rutaImagen);
+        	System.out.println("Numero de plataformas: " + ControladorDeVistasAsociado.getMapa().getPlataformas().size());
+            Image imagen = cargarImagen(rutaImagen); 
+        	if (imagen != null) { 
+                g.drawImage(imagen, plataforma.getX(), plataforma.getY(), null); 
+            }
+        }
+    }
+    
+    public Image cargarImagen(String ruta) {
+        try {
+        	String rutaImagen = "C:/Users/Joaquin/Desktop/proyecto-git/p-comision-11/Código Fuente/Recursos";
+            return ImageIO.read(new File(rutaImagen + ruta));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
     
     
@@ -135,7 +156,7 @@ public class PantallaDeJuego extends JPanel {
     public int getLimiteMapaDerecho() {
     	return LimiteMapDerecho;
     }
-    
+
     public int getLimiteMapaIzquierdo() {
     	return LimiteMapIzquierdo;
     }
