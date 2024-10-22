@@ -1,8 +1,12 @@
 package Vista;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Rectangle;
+import java.awt.event.AdjustmentEvent;
+import java.awt.event.AdjustmentListener;
 import java.awt.event.KeyAdapter;
 import java.awt.image.BufferedImage;
 import java.awt.image.RasterFormatException;
@@ -12,6 +16,8 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
 
 import Entidades.BuzzyBeetle;
 import Entidades.Goomba;
@@ -42,6 +48,9 @@ public class PantallaDeJuego extends JPanel {
     private PersonajeJugable personajeJugable;
     private ObserverGrafico observerGraficoAsociado;
     
+    private JScrollBar barraScroll;
+    private int desplazamientoScroll = 0;
+    
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
@@ -49,14 +58,18 @@ public class PantallaDeJuego extends JPanel {
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
         //iniciarEntidadesYenemigos();
-        
+
     }
+    
+   
    
     public void paintComponent(Graphics g) {
         super.paintComponent(g); 
-        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
-      //  ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
-     //   g.drawImage(imagenSprite.getImage(),100,100,this);
+        g.drawImage(FondoDelJuego, -LimiteMapIzquierdo, 0, this);
+      
+//        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
+//        ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
+ //       g.drawImage(imagenSprite.getImage(),100,100,this);
         // Dibujar todas las imágenes desde la lista
 //        for (int i = 0; i < imagenesOriginales.size(); i++) {
 //            BufferedImage imagen = imagenesOriginales.get(i);
@@ -64,6 +77,7 @@ public class PantallaDeJuego extends JPanel {
 //            int y = posicionesY.get(i);
 //            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
 //        }
+        
         
     }
     
@@ -90,26 +104,33 @@ public class PantallaDeJuego extends JPanel {
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
         LimiteMapIzquierdo = 0;
         LimiteMapDerecho = 11312;
+        agregarScrollBarHorizontal();
         repaint();
+
     }
-    
-    
-    
-  /*  public int getPosXPersonaje() {
-    	return hitboxPersonaje.x;
+	
+	private void agregarScrollBarHorizontal() {
+        barraScroll = new JScrollBar(JScrollBar.HORIZONTAL, 0, 1200, LimiteMapIzquierdo, LimiteMapDerecho);
+        barraScroll.setBounds(0, 655, 1200, 20);
+        barraScroll.addAdjustmentListener(new AdjustmentListener() {
+            public void adjustmentValueChanged(AdjustmentEvent e) {
+            	LimiteMapIzquierdo = e.getValue();
+                repaint();
+            }
+        });
+              
+        this.add(barraScroll);
     }
-    
-    public int getPosYPersonaje() {
-    	return hitboxPersonaje.y;
-    }
-    
-    public void setPosXPersonaje(int x) {
-    	hitboxPersonaje.setLocation(x, hitboxPersonaje.y);
-    }
-    
-    public void setPosYPersonaje(int y) {
-    	hitboxPersonaje.setLocation(hitboxPersonaje.x, y);
-    }*/
+	
+	public void actualizarScrollBar(int posX) {
+	    int nuevaPosicion = (posX - (1200 / 2)) + 100; // Centrar a Mario en la pantalla
+	    if (nuevaPosicion < LimiteMapIzquierdo) {
+	        nuevaPosicion = LimiteMapIzquierdo;
+	    } else if (nuevaPosicion > LimiteMapDerecho - getWidth()) {
+	        nuevaPosicion = LimiteMapDerecho - getWidth();
+	    }
+	    barraScroll.setValue(nuevaPosicion);
+	}
     
     public int getLimiteMapaDerecho() {
     	return LimiteMapDerecho;

@@ -112,6 +112,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaJuegoAsociada.revalidate();
 		
 	}
+	
 
     
     //Metodos de controladorentrejuegovista

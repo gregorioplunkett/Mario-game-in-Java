@@ -4,6 +4,7 @@ import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
 import PowerUps.PowerUp;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp PowerUpAsociado;
@@ -28,7 +29,7 @@ public class BloqueDePregunta extends BloqueSolido{
 		return aux;
 	}
 	
-	public void accept(VisitorPersonaje visitor,String direccion) {
+	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBloqueDePregunta(this,direccion);
 	}
 	

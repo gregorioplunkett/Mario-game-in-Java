@@ -158,4 +158,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {	
 	}
+
+	public void cambiarOrientacion() {
+		
+	}
 }

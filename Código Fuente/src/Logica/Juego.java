@@ -1,5 +1,7 @@
 package Logica;
 
+import javax.swing.JFrame;
+
 import Datos.Ranking;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
@@ -17,6 +19,8 @@ public class Juego {
 	private boolean JuegoCorriendo;
 	private boolean JuegoEnPausa;
 	private GeneradorDeMapa GeneradorMapaAsociado;
+	
+     
 
 	private Juego() {
 		ControladorDeVistas = new ControladorDeVistas();
