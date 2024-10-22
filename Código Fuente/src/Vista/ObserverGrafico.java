@@ -29,12 +29,18 @@ public class ObserverGrafico extends JLabel implements Observer{
 	private void actualizarImagen(){
 		String rutaImagen = EntidadGrafica.getSprite().getRutaDeSprite();
 		ImageIcon icono = new ImageIcon(getClass().getResource(rutaImagen));
-	    Image image = icono.getImage();
-		 Image newImg = image.getScaledInstance(50, 45, java.awt.Image.SCALE_SMOOTH);
+		Image image = icono.getImage();
+		Image newImg = image.getScaledInstance(50, 45, java.awt.Image.SCALE_SMOOTH);		//No puedo agrandar gifs
 		 //ImageIcon newImgIcon = new ImageIcon(newImg);//
 		 icono.setImage(newImg);
 		setIcon(icono);
+		
+		
+		
+		 
 	}
+	
+	
 	
 	private void actualizarPosicionTamaño(){
 		/*int x = EntidadGrafica.getX();

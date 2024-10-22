@@ -31,6 +31,7 @@ public class Mover_Jugador implements Runnable {
 			
 			estaSaltando = chequeoTeclasPresionadas(mapeo,mov,estaSaltando);
 			mov.mover();
+			miMapa.getPersonajeJugable().cambiarOrientacion();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());
@@ -45,27 +46,30 @@ public class Mover_Jugador implements Runnable {
 	}
 	
 	private boolean chequeoTeclasPresionadas(Map<Integer,Boolean> mapeo,MovimientoEntidad mov,boolean saltando) {
-		if(mapeo.get(KeyEvent.VK_W)==true && !saltando) {
-			mov.setVelocidadVertical(-22);
-			pantallaAsociada.getReproductorSonido().SonidoDeSalto();
-			saltando = true;
-			mapeo.put(KeyEvent.VK_W, false);
-		}
-		if(mapeo.get(KeyEvent.VK_A)==true && mapeo.get(KeyEvent.VK_D)==true) {
-			mov.setVelocidadHorizontal(0);
-		} else {
-			if(mapeo.get(KeyEvent.VK_A) == true) {
-				mov.setVelocidadHorizontal(-5);
-			}
-			else {
-				if(mapeo.get(KeyEvent.VK_D)==true) {
-					mov.setVelocidadHorizontal(5);
-				}
-				else {
-					mov.setVelocidadHorizontal(0);
-				}
-			}
-		}
-		return saltando;
+        if(mapeo.get(KeyEvent.VK_W)==true && !saltando) {
+            mov.setVelocidadVertical(-22);
+            pantallaAsociada.getReproductorSonido().SonidoDeSalto();
+            saltando = true;
+            mapeo.put(KeyEvent.VK_W, false);
+        }
+        if(mapeo.get(KeyEvent.VK_A)==true && mapeo.get(KeyEvent.VK_D)==true) {
+            mov.setVelocidadHorizontal(0);
+            
+        } else {
+            if(mapeo.get(KeyEvent.VK_A) == true) {
+                mov.setVelocidadHorizontal(-5);
+               
+            }
+            else {
+                if(mapeo.get(KeyEvent.VK_D)==true) {
+                    mov.setVelocidadHorizontal(5);
+                   
+                }
+                else {
+                    mov.setVelocidadHorizontal(0);
+                }
+            }
+        }
+        return saltando;
 	}
 }

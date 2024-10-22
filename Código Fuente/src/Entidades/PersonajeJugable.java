@@ -122,17 +122,28 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return colision;
 	}
 
-	public void cambiarOrientacion(int nuevaOrientacion) {
-		Orientacion = nuevaOrientacion;
-		if(Orientacion == 0) {
-			//faltaria si la velocidad es distinta de 0, poner el gif
-			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionIzquierda();
+	public void cambiarOrientacion() {
+		
+		
+		if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() == 0) {
+				System.out.println("velocidad 0");
+			//esta quieto
+	               spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+	    }
+	     if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() < 0) {
+	    	 System.out.println("velocidad negativa");
+	               spriteEntidad = fabricaSprite.getPersonajeJugableCorriendoAIzquierda();//se mueve
 		}
-		if(Orientacion == 1) {
-			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-		}
+		
+	     if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() > 0) {
+	    	 System.out.println("velocidad positvia");
+	              spriteEntidad = fabricaSprite.getPersonajeJugableCorriendoAderecha();//se mueve
+	           }
+		
 		this.notificarObserver();
 	}
+
+
 	
 	public void elPersonajeSalto() {
 		estaSaltando = true;
