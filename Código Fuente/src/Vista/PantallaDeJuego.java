@@ -93,8 +93,9 @@ public class PantallaDeJuego extends JPanel {
     }
     
     public Image cargarImagen(String ruta) {
+  
         try {
-        	String rutaImagen = "C:/Users/Joaquin/Desktop/proyecto-git/p-comision-11/Código Fuente/Recursos";
+        	String rutaImagen = "./Recursos";
             return ImageIO.read(new File(rutaImagen + ruta));
         } catch (IOException e) {
             e.printStackTrace();

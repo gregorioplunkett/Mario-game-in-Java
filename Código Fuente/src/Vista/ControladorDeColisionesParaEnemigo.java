@@ -24,8 +24,8 @@ public class ControladorDeColisionesParaEnemigo {
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo);
-        hayColision = verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+
         
         return hayColision; 
     }
