@@ -48,11 +48,11 @@ public class ControladorDeColisionesParaPersonajeJugable {
             if (futuraHitbox.intersects(hitboxPlataforma)) {
             	if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
             		
-         		    plataforma.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+         		    plataforma.accept(personajejugable, "arriba");
          		            		            
                 } else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)) {
                 	
-             	    plataforma.accept(personajejugable.getEstadoDelPersonaje(), "abajo");
+             	    plataforma.accept(personajejugable, "abajo");
              	
                 }
                 hayColision = true;
@@ -73,15 +73,15 @@ public class ControladorDeColisionesParaPersonajeJugable {
             if (futuraHitbox.intersects(hitboxEnemigo)) {
             	if (esColisionDesdeArriba(hitboxEnemigo, hitboxEnemigo)) {
                   	
-        		    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+        		    enemigo.accept(personajejugable, "arriba");
             	
             	} else if (esColisionDesdeIzquierda(hitboxEnemigo, hitboxEnemigo)) {
 
-            	    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "izquierda");
+            	    enemigo.accept(personajejugable, "izquierda");
             	                   	    
             	} else if (esColisionDesdeDerecha(hitboxEnemigo, hitboxEnemigo)) {
             	
-            	    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "derecha");
+            	    enemigo.accept(personajejugable, "derecha");
             	    
             }
                 hayColision = true;
@@ -102,19 +102,19 @@ public class ControladorDeColisionesParaPersonajeJugable {
             if (futuraHitbox.intersects(hitboxPowerUp)) {
             	if (esColisionDesdeAbajo(futuraHitbox, hitboxPowerUp)) {
                     
-        			power.accept(personajejugable.getEstadoDelPersonaje(), "abajo");
+        			power.accept(personajejugable, "abajo");
         		
             	} else if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
                
-            		power.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+            		power.accept(personajejugable, "arriba");
             	
             	} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
                 
-            		power.accept(personajejugable.getEstadoDelPersonaje(), "izquierda");
+            		power.accept(personajejugable, "izquierda");
             	
             	} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
             
-            		power.accept(personajejugable.getEstadoDelPersonaje(), "derecha");
+            		power.accept(personajejugable, "derecha");
             	
             }
                 hayColision = true;

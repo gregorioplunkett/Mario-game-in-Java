@@ -25,11 +25,11 @@ import PowerUps.Moneda;
 import PowerUps.PowerUp;
 
 public interface VisitorPersonaje {
-	public void visitarEstrella(Estrella estrella);
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego);
-	public void visitarHongo(Hongo hongo);
-	public void visitarHongoDeVida(HongoDeVida hongodevida);
-	public void visitarMoneda(Moneda moneda);
+	public void visitarEstrella(Estrella estrella,String direccion);
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego,String direccion);
+	public void visitarHongo(Hongo hongo,String direccion);
+	public void visitarHongoDeVida(HongoDeVida hongodevida,String direccion);
+	public void visitarMoneda(Moneda moneda,String direccion);
 	public void visitarBandera(Bandera bandera, String direccion);
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, String direccion);
 	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, String direccion);

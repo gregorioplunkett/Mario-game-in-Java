@@ -32,30 +32,30 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 
-	public void visitarEstrella(Estrella estrella) {
+	public void visitarEstrella(Estrella estrella, String direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
 		Mario.AgregarPuntos(30);
 		estrella.usarPowerUp();
 	}
 
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego, String direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(30);
 		flordefuego.usarPowerUp();
 	}
 
-	public void visitarHongo(Hongo hongo) {
+	public void visitarHongo(Hongo hongo, String direccion) {
 		Mario.AgregarPuntos(50);
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);
 		moneda.usarPowerUp();
 	}

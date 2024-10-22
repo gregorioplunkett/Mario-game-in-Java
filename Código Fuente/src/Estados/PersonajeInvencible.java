@@ -32,31 +32,31 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	}
 
 
-	public void visitarEstrella(Estrella estrella) {
+	public void visitarEstrella(Estrella estrella, String direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario,new PersonajePequeño(Mario)));
 		Mario.AgregarPuntos(20);
 		estrella.usarPowerUp();
 	}
 
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego, String direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(5);
 		flordefuego.usarPowerUp();
 	}
 
-	public void visitarHongo(Hongo hongo) {
+	public void visitarHongo(Hongo hongo, String direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
 		Mario.AgregarPuntos(10);	
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);		
 		moneda.usarPowerUp();
 	}
