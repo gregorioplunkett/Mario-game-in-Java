@@ -43,6 +43,7 @@ public class PersonajeJugable extends Entidad {
     public void setEstadoDelPersonaje(EstadoPersonaje estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
     }
+   
     
     public void setX(int x) {
     	X =  x;
@@ -64,6 +65,9 @@ public class PersonajeJugable extends Entidad {
 		return nombreJugador;
 	}
 	
+	public FabricaDeSprite getFabricaSprite() {
+		return fabricaSprite; 
+	}
 	
 	public int getVidasDelPersonajeJugable() {
 		return Vidas;

@@ -7,6 +7,7 @@ import Entidades.BuzzyBeetle;
 import Entidades.Lakitu;
 import Entidades.Spiny;
 import Logica.HitBox;
+import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 import Entidades.PiranhaPlant;

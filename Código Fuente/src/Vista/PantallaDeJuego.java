@@ -29,15 +29,6 @@ import java.util.ArrayList;
 public class PantallaDeJuego extends JPanel {
     private ControladorDeVistas ControladorDeVistasAsociado;
     private Image FondoDelJuego;
-    
-    private PersonajeJugable Mario;
-    private Sprite spriteMario, SpriteADibujar;
-    
-    private BufferedImage imagenRecortadaPlataforma,imagenPlataforma,imagenEnemigo,imagenRecortadaEnemigo;
-    
-    private ArrayList<BufferedImage> imagenesOriginales;
-    private ArrayList<Integer> posicionesX; 
-    private ArrayList<Integer> posicionesY; 
     private int LimiteMapIzquierdo;
     private int LimiteMapDerecho;
     private int spriteX;  

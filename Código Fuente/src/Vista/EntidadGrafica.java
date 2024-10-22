@@ -1,5 +1,6 @@
 package Vista;
 
+import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.HitBox;
 public abstract class  EntidadGrafica {
@@ -7,9 +8,14 @@ public abstract class  EntidadGrafica {
 	protected Sprite spriteEntidad;
 	protected Observer observerEntidad;
 	protected HitBox miHitbox;
+	private FabricaDeSprite fabricaSprite;
 	
 	public Sprite getSprite() {
 		return spriteEntidad;
+	}
+	
+	public FabricaDeSprite getFabricaSprite() {
+		return fabricaSprite; 
 	}
 	
 	public void notificarObserver() {
@@ -59,6 +65,10 @@ public abstract class  EntidadGrafica {
 	
 	public HitBox getHitBox() {
 		return miHitbox;
+	}
+	
+	public void setSprite(Sprite spriteRecibido) {
+		spriteEntidad = spriteRecibido;
 	}
 	
 }

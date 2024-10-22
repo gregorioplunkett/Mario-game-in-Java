@@ -3,7 +3,7 @@ package Logica;
 import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
-
+import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteFlechas;
 import Vista.PantallaDeJuego;
@@ -11,17 +11,21 @@ import Vista.PantallaDeJuego;
 public class Mover_Jugador implements Runnable {
 	private PantallaDeJuego pantallaAsociada;
 	private Mapa miMapa;
+	private ControladorDeColisionesParaPersonajeJugable miControlador;
+	
 	public Mover_Jugador(PantallaDeJuego p, Mapa m) {
 		pantallaAsociada = p;
 		miMapa = m;
 	}
 	
 	public void run() {
+		miControlador = new ControladorDeColisionesParaPersonajeJugable(miMapa);
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		mapeo.put(KeyEvent.VK_A, false);
 		mapeo.put(KeyEvent.VK_D, false);
 		mapeo.put(KeyEvent.VK_W, false);
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
+		mov.setControladorDeColisiones(miControlador);
 		pantallaAsociada.addKeyListener(new OyenteFlechas(mapeo)); 
 		boolean estaSaltando=true;
 		while(true) {
@@ -33,8 +37,9 @@ public class Mover_Jugador implements Runnable {
 			mov.mover();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
-			pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());
+			//pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());
 			pantallaAsociada.repaint();
+			
 			try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {

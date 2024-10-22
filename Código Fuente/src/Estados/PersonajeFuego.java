@@ -30,6 +30,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 	
 	public PersonajeFuego(PersonajeJugable Mario) {
 		super(Mario);
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 	}
 
 

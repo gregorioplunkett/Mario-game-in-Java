@@ -31,6 +31,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public PersonajeEstrella(PersonajeJugable Mario,EstadoPersonaje estadoanterior) {
 		super(Mario);
 		this.estadoanterior=estadoanterior;
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 	public void visitarEstrella(Estrella estrella) {

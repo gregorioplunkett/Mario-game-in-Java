@@ -29,6 +29,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	
 	public PersonajeInvencible(PersonajeJugable Mario) {
 		super(Mario);
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 

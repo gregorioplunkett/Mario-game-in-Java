@@ -29,6 +29,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 	
 	public PersonajeGrande(PersonajeJugable Mario) {
 		super(Mario);
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
 	}
 
 
