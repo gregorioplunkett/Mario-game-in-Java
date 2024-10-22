@@ -114,7 +114,7 @@ public class GeneradorDeMapa {
 		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    case 7:
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
 		    	    	mapa.AgregarBloqueSolido(MiFabricaPlataforma.getBloqueSolido(posX, posY));
 		    	    	break;
 		    	    case 8:

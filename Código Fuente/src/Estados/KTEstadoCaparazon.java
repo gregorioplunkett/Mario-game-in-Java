@@ -6,6 +6,7 @@ public class KTEstadoCaparazon extends EstadoKoopaTroopa{
 	
 	public KTEstadoCaparazon(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
+		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon());
 	}
 
 }

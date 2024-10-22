@@ -29,24 +29,26 @@ public class PersonajeGrande extends EstadoPersonaje{
 	
 	public PersonajeGrande(PersonajeJugable Mario) {
 		super(Mario);
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
 	}
 
 
-	public void visitarEstrella(Estrella estrella, String direccion) {
+	public void visitarEstrella(Estrella estrella) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
 		Mario.AgregarPuntos(30);
 		estrella.usarPowerUp();
 	}
 
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego, String direccion) {
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(30);
 		flordefuego.usarPowerUp();
 	}
 
-	public void visitarHongo(Hongo hongo, String direccion) {
+	public void visitarHongo(Hongo hongo) {
 		Mario.AgregarPuntos(50);
 		hongo.usarPowerUp();
+		hongo.setSprite(null);
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {

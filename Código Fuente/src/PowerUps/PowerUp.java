@@ -9,7 +9,7 @@ import Fabricas.Sprite;
 public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionable{
 	protected int X;
 	protected int Y;
-	protected boolean Usado = false;
+	protected boolean Usado ;
 	protected ObserverGrafico MiObserver;
 
 	public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {

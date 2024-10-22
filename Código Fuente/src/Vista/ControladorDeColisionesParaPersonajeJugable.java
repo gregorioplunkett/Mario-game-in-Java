@@ -24,14 +24,18 @@ public class ControladorDeColisionesParaPersonajeJugable {
         MisPowerUps = mapa.getPowerUps();
         personajejugable = mapa.getPersonajeJugable();
         miMapa = mapa;
-        personajejugable = mapa.getPersonajeJugable();
+        
     }
     
     public void setMapa(Mapa mapa) {
     	miMapa = mapa;
     }
     
+    public PersonajeJugable getPersonajeJugable() {
+    	return personajejugable;
+    }
     
+
     	
     	    public boolean HayColision(int xDePersonajeJugable, int yDePersonajeJugable, int anchoPersonajeJugable, int altoPersonajeJugable) {
     	        boolean hayColision = false;
@@ -94,11 +98,15 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	                	
     	                    //System.out.println("Colision desde arriba con un PowerUp");
     	                	//Aca iria algun accept
-    	                	
+    	                	power.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+    	                	MisPowerUps.remove(power);
     	                	
     	                }  else if (futuraHitboxDePersonajeJugable.x + futuraHitboxDePersonajeJugable.width <= hitboxPowerUp.x + 10) {
     	                	
     	                    //System.out.println("Colision desde el lado izquierdo con PowerUp");
+    	                	power.accept(personajejugable.getEstadoDelPersonaje(), "ladoIzquierdo");
+    	                	MisPowerUps.remove(power);
+    	                	miMapa.getPowerUps().remove(power);
     	                	
     	                	
     	                } else if (futuraHitboxDePersonajeJugable.x >= hitboxPowerUp.x + hitboxPowerUp.width - 10) {
@@ -115,3 +123,110 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	        return hayColision; 
     	    }
     
+    
+    
+//    private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
+//        boolean hayColision = false;
+//        Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
+//        
+//        while (itPlataforma.hasNext() && !hayColision) {
+//            Plataforma plataforma = itPlataforma.next();
+//            Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
+//
+//            if (futuraHitbox.intersects(hitboxPlataforma)) {
+//            	if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
+//            		
+//         		    plataforma.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+//         		            		            
+//                } else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)) {
+//                	
+//             	    plataforma.accept(personajejugable.getEstadoDelPersonaje(), "abajo");
+//             	
+//                }
+//                hayColision = true;
+//            }
+//        }
+//        return hayColision; 
+//    }
+//    
+//    
+//    private boolean verificarColisionConEnemigos(Rectangle futuraHitbox) {
+//        boolean hayColision = false;
+//        Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+//        
+//        while (itEnemigo.hasNext() && !hayColision) {
+//            Enemigo enemigo = itEnemigo.next();
+//            Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(), enemigo.getY(), enemigo.getAncho(), enemigo.getAlto()); 
+//
+//            if (futuraHitbox.intersects(hitboxEnemigo)) {
+//            	if (esColisionDesdeArriba(hitboxEnemigo, hitboxEnemigo)) {
+//                  	
+//        		    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+//            	
+//            	} else if (esColisionDesdeIzquierda(hitboxEnemigo, hitboxEnemigo)) {
+//
+//            	    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "izquierda");
+//            	                   	    
+//            	} else if (esColisionDesdeDerecha(hitboxEnemigo, hitboxEnemigo)) {
+//            	
+//            	    enemigo.accept(personajejugable.getEstadoDelPersonaje(), "derecha");
+//            	    
+//            }
+//                hayColision = true;
+//            }
+//        }
+//        return hayColision; 
+//    }
+//    
+//    
+//    private boolean verificarColisionConPowerUps(Rectangle futuraHitbox) {
+//        boolean hayColision = false;
+//        Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
+//        
+//        while (itPowerUp.hasNext() && !hayColision) {
+//            PowerUp power = itPowerUp.next();
+//            Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+//            
+//            if (futuraHitbox.intersects(hitboxPowerUp)) {
+//            	if (esColisionDesdeAbajo(futuraHitbox, hitboxPowerUp)) {
+//                    
+//        			power.accept(personajejugable.getEstadoDelPersonaje(), "abajo");
+//        		
+//            	} else if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
+//               
+//            		power.accept(personajejugable.getEstadoDelPersonaje(), "arriba");
+//            	
+//            	} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
+//                
+//            		power.accept(personajejugable.getEstadoDelPersonaje(), "izquierda");
+//            	
+//            	} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
+//            
+//            		power.accept(personajejugable.getEstadoDelPersonaje(), "derecha");
+//            	
+//            }
+//                hayColision = true;
+//            }
+//        }
+//        return hayColision; 
+//    }
+    
+    public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.y >= objeto.y + objeto.height - 10;
+    }
+
+    public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.x + personaje.width <= objeto.x + 10;
+        
+    }
+
+    public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
+    	
+        return personaje.x >= objeto.x + objeto.width - 10;
+        
+    }
+    
+}
+

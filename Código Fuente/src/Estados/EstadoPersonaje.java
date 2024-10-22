@@ -22,7 +22,7 @@ import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 
 
-public abstract class EstadoPersonaje{
+public abstract class EstadoPersonaje implements VisitorPersonaje{
 	
 	PersonajeJugable Mario;
 	
@@ -30,9 +30,9 @@ public abstract class EstadoPersonaje{
 		this.Mario = Mario;
 	}
 	
-	public abstract void visitarEstrella(Estrella estrella,String direccion);
-	public abstract void visitarFlorDeFuego(FlorDeFuego flordefuego,String direccion);
-	public abstract void visitarHongo(Hongo hongo,String direccion);
+	public abstract void visitarEstrella(Estrella estrella);
+	public abstract void visitarFlorDeFuego(FlorDeFuego flordefuego);
+	public abstract void visitarHongo(Hongo hongo);
 	public abstract void visitarHongoDeVida(HongoDeVida hongodevida,String direccion);
 	public abstract void visitarMoneda(Moneda moneda,String direccion);
 	public abstract void visitarBandera(Bandera bandera, String direccion);

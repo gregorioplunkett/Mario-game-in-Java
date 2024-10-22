@@ -29,22 +29,23 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	
 	public PersonajeInvencible(PersonajeJugable Mario) {
 		super(Mario);
+		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 
-	public void visitarEstrella(Estrella estrella, String direccion) {
+	public void visitarEstrella(Estrella estrella) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario,new PersonajePequeño(Mario)));
 		Mario.AgregarPuntos(20);
 		estrella.usarPowerUp();
 	}
 
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego, String direccion) {
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(5);
 		flordefuego.usarPowerUp();
 	}
 
-	public void visitarHongo(Hongo hongo, String direccion) {
+	public void visitarHongo(Hongo hongo) {
 		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
 		Mario.AgregarPuntos(10);	
 		hongo.usarPowerUp();
@@ -132,6 +133,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 
 	public void visitarSpiny(Spiny spiny, String direccion) {
 	}
+
+
+	
 
 
 

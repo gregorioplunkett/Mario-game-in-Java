@@ -11,8 +11,10 @@ public class FlorDeFuego extends PowerUp {
 		super(sprite,x,y,ancho,alto);
 	}
 
-	public void accept(VisitorPersonaje visitor, int direccion) {
-		visitor.visitarFlorDeFuego(this,direccion);
+
+	public void accept(VisitorPersonaje visitor, String direccion) {
+		visitor.visitarFlorDeFuego(this);
+		
 	}
 
 

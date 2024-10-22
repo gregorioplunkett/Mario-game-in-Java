@@ -30,20 +30,22 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public PersonajePequeño(PersonajeJugable Mario) {
 		super(Mario);
 	}
+	
 
-	public void visitarEstrella(Estrella estrella,String direccion) {
+
+	public void visitarEstrella(Estrella estrella) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
 		Mario.AgregarPuntos(20);
 		estrella.usarPowerUp();
 	}
 
-	public void visitarFlorDeFuego(FlorDeFuego flordefuego,String direccion) {
+	public void visitarFlorDeFuego(FlorDeFuego flordefuego) {
 		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
 		Mario.AgregarPuntos(5);
 		flordefuego.usarPowerUp();
 	}
 
-	public void visitarHongo(Hongo hongo,String direccion) {
+	public void visitarHongo(Hongo hongo) {
 		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
 		Mario.AgregarPuntos(10);
 		hongo.usarPowerUp();
@@ -154,3 +156,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 	}
 
 }
+
+
+
+
