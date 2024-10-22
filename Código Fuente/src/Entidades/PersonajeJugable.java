@@ -33,7 +33,7 @@ public class PersonajeJugable extends Entidad {
 		super(spriteMario, X, Y,ancho,alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
-		this.fabricaSprite = fabricasprite;
+		fabricaSprite = fabricasprite;
 	}
     
     public void setNombreJugador(String NombreObtenido) {

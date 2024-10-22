@@ -8,7 +8,7 @@ public abstract class  EntidadGrafica {
 	protected Sprite spriteEntidad;
 	protected Observer observerEntidad;
 	protected HitBox miHitbox;
-	private FabricaDeSprite fabricaSprite;
+	protected FabricaDeSprite fabricaSprite;
 	
 	public Sprite getSprite() {
 		return spriteEntidad;

@@ -50,13 +50,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);
 		moneda.usarPowerUp();
 	}

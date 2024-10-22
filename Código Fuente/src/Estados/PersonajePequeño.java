@@ -30,6 +30,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public PersonajePequeño(PersonajeJugable Mario) {
 		super(Mario);
 	}
+	
+
 
 	public void visitarEstrella(Estrella estrella) {
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
@@ -49,13 +51,13 @@ public class PersonajePequeño extends EstadoPersonaje{
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida,String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda,String direccion) {
 		Mario.AgregarPuntos(5);
 		moneda.usarPowerUp();
 	}
@@ -154,3 +156,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 	}
 
 }
+
+
+
+

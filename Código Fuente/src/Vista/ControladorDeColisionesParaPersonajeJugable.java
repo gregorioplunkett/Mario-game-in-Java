@@ -24,7 +24,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
         MisPowerUps = mapa.getPowerUps();
         personajejugable = mapa.getPersonajeJugable();
         miMapa = mapa;
-        personajejugable = mapa.getPersonajeJugable();
+        
     }
     
     public void setMapa(Mapa mapa) {
@@ -32,6 +32,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     }
     
     
+
     	
     	    public boolean HayColision(int xDePersonajeJugable, int yDePersonajeJugable, int anchoPersonajeJugable, int altoPersonajeJugable) {
     	        boolean hayColision = false;
@@ -205,13 +206,6 @@ public class ControladorDeColisionesParaPersonajeJugable {
 //        return hayColision; 
 //    }
     
-    
-    public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
-    	
-        return personaje.y + personaje.height <= objeto.y + 10; 
-        
-    }
-    
     public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
     	
         return personaje.y >= objeto.y + objeto.height - 10;
@@ -230,3 +224,4 @@ public class ControladorDeColisionesParaPersonajeJugable {
     }
     
 }
+

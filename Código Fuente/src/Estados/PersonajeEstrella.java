@@ -31,7 +31,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public PersonajeEstrella(PersonajeJugable Mario,EstadoPersonaje estadoanterior) {
 		super(Mario);
 		this.estadoanterior=estadoanterior;
-		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 	public void visitarEstrella(Estrella estrella) {
@@ -49,13 +49,13 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);	
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);	
 		moneda.usarPowerUp();
 	}

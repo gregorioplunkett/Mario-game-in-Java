@@ -30,7 +30,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 	
 	public PersonajeFuego(PersonajeJugable Mario) {
 		super(Mario);
-		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
+		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 	}
 
 
@@ -50,13 +50,13 @@ public class PersonajeFuego extends EstadoPersonaje {
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);		
 		moneda.usarPowerUp();
 	}

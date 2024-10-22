@@ -6,7 +6,7 @@ public class KTNormal extends EstadoKoopaTroopa{
 	
 	public KTNormal(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
-		koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
+		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
 	}
 
 }

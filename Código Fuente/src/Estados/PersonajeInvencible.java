@@ -29,7 +29,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	
 	public PersonajeInvencible(PersonajeJugable Mario) {
 		super(Mario);
-		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 
@@ -51,13 +51,13 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		hongo.usarPowerUp();
 	}
 
-	public void visitarHongoDeVida(HongoDeVida hongodevida) {
+	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {
 		Mario.AumentarUnaVidaDelPersonajeJugable();
 		Mario.AgregarPuntos(100);
 		hongodevida.usarPowerUp();
 	}
 
-	public void visitarMoneda(Moneda moneda) {
+	public void visitarMoneda(Moneda moneda, String direccion) {
 		Mario.AgregarPuntos(5);		
 		moneda.usarPowerUp();
 	}
@@ -133,6 +133,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 
 	public void visitarSpiny(Spiny spiny, String direccion) {
 	}
+
+
+	
 
 
 
