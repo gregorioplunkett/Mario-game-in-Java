@@ -43,6 +43,7 @@ public class MovimientoEntidad {
 	
 	public void setVelocidadHorizontal(int x) {
 		velocidad.setX(x);
+		
 	}
 	
 	public void setVelocidadVertical(int y) {
@@ -86,7 +87,15 @@ public class MovimientoEntidad {
         	}
 		
 		
-		
+//        if(velocidad.getX() > 0) {
+//			String ruta = "/Imagenes/MarioPequeñoCorriendoALaDerecha.gif";
+//			miControlador.getPersonajeJugable().setSprite(new Sprite(ruta));
+//		}
+//		else {
+//			String ruta = "/Imagenes/MarioPequeñoOrientacionDerecha.png";
+//			miControlador.getPersonajeJugable().setSprite(new Sprite(ruta));
+//		}
+			
 		//EntidadAMover.setPosX(posFuturaX);
 		//EntidadAMover.setPosY(posFuturaY);
 		//System.out.println("Despues de todo:"+posFuturaX+" "+posFuturaY);
@@ -99,7 +108,7 @@ public class MovimientoEntidad {
 		if(posFuturaX<=0) {
 			setVelocidadHorizontal(0);
 		}
-		if(posFuturaY>=557 && velocidad.getY()>0) {
+		if(posFuturaY>=535 && velocidad.getY()>0) {
 			setVelocidadVertical(0);
 		}
 }

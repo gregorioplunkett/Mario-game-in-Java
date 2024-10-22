@@ -15,7 +15,7 @@ public class Hongo extends PowerUp{
 	public void accept(VisitorPersonaje visitor,String direccion) {
 
 		visitor.visitarHongo(this);
-
+		
 	}
 
 

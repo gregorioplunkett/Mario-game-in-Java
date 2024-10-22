@@ -48,6 +48,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarHongo(Hongo hongo) {
 		Mario.AgregarPuntos(50);
 		hongo.usarPowerUp();
+		hongo.setSprite(null);
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, String direccion) {

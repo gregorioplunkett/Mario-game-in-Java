@@ -43,5 +43,8 @@ public class OyenteFlechas extends KeyAdapter {
 			estadoTeclas.put(key, false);
     	}
 	}
+	
+	
+	
 
 }

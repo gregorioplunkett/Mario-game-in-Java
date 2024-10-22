@@ -31,6 +31,9 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	miMapa = mapa;
     }
     
+    public PersonajeJugable getPersonajeJugable() {
+    	return personajejugable;
+    }
     
 
     	
@@ -103,6 +106,8 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	                    //System.out.println("Colision desde el lado izquierdo con PowerUp");
     	                	power.accept(personajejugable.getEstadoDelPersonaje(), "ladoIzquierdo");
     	                	MisPowerUps.remove(power);
+    	                	miMapa.getPowerUps().remove(power);
+    	                	
     	                	
     	                } else if (futuraHitboxDePersonajeJugable.x >= hitboxPowerUp.x + hitboxPowerUp.width - 10) {
     	                	

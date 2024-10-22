@@ -29,7 +29,7 @@ public class Mover_Jugador implements Runnable {
 		pantallaAsociada.addKeyListener(new OyenteFlechas(mapeo)); 
 		boolean estaSaltando=true;
 		while(true) {
-			if(mov.getPosFuturaY()>=557) { //estoy chocando con el piso
+			if(mov.getPosFuturaY()>=535) { //estoy chocando con el piso
 				estaSaltando = false; 	//entonces puedo saltar
 			}
 			
