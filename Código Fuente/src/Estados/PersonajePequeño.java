@@ -7,6 +7,7 @@ import Entidades.Lakitu;
 import Entidades.PersonajeJugable;
 import Entidades.PiranhaPlant;
 import Entidades.Spiny;
+import Fabricas.Sprite;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloqueEscalera;
@@ -154,6 +155,32 @@ public class PersonajePequeño extends EstadoPersonaje{
 			Mario.AgregarPuntos(-30);
 		}
 	}
+
+	
+	
+	public void cambiarOrientacion() {
+		Sprite sprite = Mario.getSprite();
+		
+		if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+				System.out.println("velocidad 0");
+			//esta quieto
+				
+				sprite = Mario.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+	    }
+		
+	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+	    	 System.out.println("velocidad negativa");
+	         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+		}
+		
+	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	    	 System.out.println("velocidad positiva");
+	         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	    }
+		
+	    Mario.setSprite(sprite);
+		Mario.notificarObserver();
+}
 
 }
 

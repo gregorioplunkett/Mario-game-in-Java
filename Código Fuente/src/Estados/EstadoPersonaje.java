@@ -50,4 +50,5 @@ public abstract class EstadoPersonaje implements VisitorPersonaje{
 	public abstract void visitarPiranhaPlant(PiranhaPlant piranhaplant, String direccion);
 	public abstract void visitarSpiny(Spiny spiny, String direccion);
 	
+	public abstract void cambiarOrientacion();
 }

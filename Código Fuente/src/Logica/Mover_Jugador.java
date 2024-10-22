@@ -35,7 +35,7 @@ public class Mover_Jugador implements Runnable {
 			
 			estaSaltando = chequeoTeclasPresionadas(mapeo,mov,estaSaltando);
 			mov.mover();
-			miMapa.getPersonajeJugable().cambiarOrientacion();
+			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			//pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());

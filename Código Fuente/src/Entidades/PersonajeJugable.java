@@ -65,6 +65,8 @@ public class PersonajeJugable extends Entidad {
 		return nombreJugador;
 	}
 	
+	
+	
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
 	}
@@ -112,28 +114,10 @@ public class PersonajeJugable extends Entidad {
 		return colision;
 	}
 
+	
 	public void cambiarOrientacion() {
-		
-		
-		if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() == 0) {
-				System.out.println("velocidad 0");
-			//esta quieto
-	               spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	    }
-	     if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() < 0) {
-	    	 System.out.println("velocidad negativa");
-	               spriteEntidad = fabricaSprite.getPersonajeJugableCorriendoAIzquierda();//se mueve
-		}
-		
-	     if(controladorDeMovimientoPersonaje.getVelocidadHorizontal() > 0) {
-	    	 System.out.println("velocidad positvia");
-	              spriteEntidad = fabricaSprite.getPersonajeJugableCorriendoAderecha();//se mueve
-	           }
-		
-		this.notificarObserver();
+		estadoPersonajeJugable.cambiarOrientacion();
 	}
-
-
 	
 	public void elPersonajeSalto() {
 		estaSaltando = true;
