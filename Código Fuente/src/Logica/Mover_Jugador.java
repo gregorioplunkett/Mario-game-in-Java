@@ -30,7 +30,7 @@ public class Mover_Jugador implements Runnable {
 		pantallaAsociada.addKeyListener(oyente); 
 		boolean estaSaltando=true;
 		while(true) {
-			if(mov.getPosFuturaY()>=535) { //estoy chocando con el piso
+			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto()))  { //estoy chocando con el piso
 				estaSaltando = false; 	//entonces puedo saltar
 				oyente.setSaltando(estaSaltando);
 			}
