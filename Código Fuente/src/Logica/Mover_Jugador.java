@@ -21,21 +21,19 @@ public class Mover_Jugador implements Runnable {
 	public void run() {
 		miControlador = new ControladorDeColisionesParaPersonajeJugable(miMapa);
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
-		mapeo.put(KeyEvent.VK_A, false);
-		mapeo.put(KeyEvent.VK_D, false);
-		mapeo.put(KeyEvent.VK_W, false);
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		mov.setControladorDeColisiones(miControlador);
 		OyenteFlechas oyente = new OyenteFlechas(mapeo);
 		pantallaAsociada.addKeyListener(oyente); 
-		boolean estaSaltando=true;
+		oyente.setSaltando(true);
+		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
+		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
 			if(mov.getPosFuturaY()>=535) { //estoy chocando con el piso
-				estaSaltando = false; 	//entonces puedo saltar
-				oyente.setSaltando(estaSaltando);
+			 	//entonces puedo saltar
+				oyente.setSaltando(false);
 			}
-			
-			estaSaltando = chequeoTeclasPresionadas(mapeo,mov,estaSaltando,oyente);
+			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();
 			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();
