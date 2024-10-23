@@ -20,6 +20,7 @@ import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 
 import Entidades.BuzzyBeetle;
+import Entidades.Enemigo;
 import Entidades.Goomba;
 import Entidades.KoopaTroopa;
 import Entidades.Lakitu;
@@ -31,6 +32,8 @@ import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
 import Plataformas.Plataforma;
 import Plataformas.Tuberia;
+import PowerUps.PowerUp;
+
 import java.util.ArrayList;
 
 public class PantallaDeJuego extends JPanel {
@@ -83,12 +86,26 @@ public class PantallaDeJuego extends JPanel {
         
         for (Plataforma plataforma : ControladorDeVistasAsociado.getMapa().getPlataformas()) {
         	String rutaImagen = plataforma.getSprite().getRutaDeSprite(); 
-        	System.out.println("Ruta de la imagen: " + rutaImagen);
-        	System.out.println("Numero de plataformas: " + ControladorDeVistasAsociado.getMapa().getPlataformas().size());
             Image imagen = cargarImagen(rutaImagen); 
         	if (imagen != null) { 
-                g.drawImage(imagen, plataforma.getX(), plataforma.getY(), null); 
+                g.drawImage(imagen, plataforma.getX() - LimiteMapIzquierdo, plataforma.getY(), null); 
             }
+        }
+        
+        for (PowerUp powerup : ControladorDeVistasAsociado.getMapa().getPowerUps()) {
+        	String rutaImagen = powerup.getSprite().getRutaDeSprite();
+        	Image imagen = cargarImagen(rutaImagen);
+        	if (imagen != null) {
+        		g.drawImage(imagen, powerup.getX() - LimiteMapIzquierdo, powerup.getY(), null); 
+        	}
+        }
+        
+        for (Enemigo enemigo : ControladorDeVistasAsociado.getMapa().getEnemigos()) {
+        	String rutaImagen = enemigo.getSprite().getRutaDeSprite();
+        	Image imagen = cargarImagen(rutaImagen);
+        	if (imagen != null) {
+        		g.drawImage(imagen, enemigo.getX() - LimiteMapIzquierdo, enemigo.getY(), null); 
+        	}
         }
     }
     

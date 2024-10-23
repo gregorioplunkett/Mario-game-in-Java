@@ -25,7 +25,7 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public abstract class EstadoPersonaje{
 	
-	PersonajeJugable Mario;
+	protected PersonajeJugable Mario;
 	
 	public EstadoPersonaje(PersonajeJugable Mario) {
 		this.Mario = Mario;
