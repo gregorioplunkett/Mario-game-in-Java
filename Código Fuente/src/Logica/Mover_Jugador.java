@@ -29,9 +29,8 @@ public class Mover_Jugador implements Runnable {
 		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
-			if(mov.getPosFuturaY()>=535) { //estoy chocando con el piso
-			 	//entonces puedo saltar
-				oyente.setSaltando(false);
+			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) { //estoy chocando con el piso
+				oyente.setSaltando(false); //entonces puedo saltar
 			}
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();
