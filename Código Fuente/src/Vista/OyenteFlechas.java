@@ -10,7 +10,7 @@ import Entidades.PersonajeJugable;
 public class OyenteFlechas extends KeyAdapter {
 
 	private Map<Integer,Boolean> estadoTeclas;
-	
+	private boolean estaSaltando;
 	public OyenteFlechas(Map<Integer, Boolean> mapeo) {
 		estadoTeclas = mapeo;
 	}
@@ -25,7 +25,7 @@ public class OyenteFlechas extends KeyAdapter {
 			System.out.println("se presiono la flecha de der");
 			estadoTeclas.put(key,true);
     	}
-		if(key==KeyEvent.VK_W) {
+		if(key==KeyEvent.VK_W && !estaSaltando) {
 			System.out.println("se presiono la flecha de arriba");
 			estadoTeclas.put(key,true);
 		}
@@ -44,7 +44,13 @@ public class OyenteFlechas extends KeyAdapter {
     	}
 	}
 	
+	public boolean estaSaltando() {
+		return estaSaltando;
+	}
 	
+	public void setSaltando(boolean s) {
+		estaSaltando = s;
+	}
 	
 
 }
