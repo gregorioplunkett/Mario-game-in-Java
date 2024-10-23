@@ -31,10 +31,13 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		configurarVentanaJuego();
 		pantallaJuegoAsociada.requestFocus();
 		
+		
 	}
+	
 	
 	public void setMapa(Mapa mapa) {
 		mapaJuego = mapa;
+		mapaJuego.setPantallaJuego(pantallaJuegoAsociada);
 	}
 	
 	public Mapa getMapa() {

@@ -14,6 +14,7 @@ import Plataformas.LadrilloSolido;
 import Plataformas.Plataforma;
 import Plataformas.Tuberia;
 import PowerUps.PowerUp;
+import Vista.PantallaDeJuego;
 import Entidades.PersonajeJugable;
 
 
@@ -23,15 +24,21 @@ public class Mapa {
 	private PersonajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
 	
-	//ListasProvisiorias
+	private PantallaDeJuego pantallaJuego;
 
 	public Mapa(){
 		MisEnemigos = new ArrayList<>();
 		MisPlataformas = new ArrayList<>();
 		PowerUps = new ArrayList<>();
-		
-		//provisorio
-		personajeJugable = null;
+	}
+	
+	
+	public void setPantallaJuego(PantallaDeJuego pantallajuego) {
+		pantallaJuego = pantallajuego;
+	}
+	
+	public  PantallaDeJuego getPantallaJuego() {
+		return pantallaJuego;
 	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){

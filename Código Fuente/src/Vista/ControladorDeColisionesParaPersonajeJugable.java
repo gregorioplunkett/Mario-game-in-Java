@@ -59,7 +59,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	        
 		while (itPlataforma.hasNext() && !hayColision) {
 			Plataforma plataforma = itPlataforma.next();
-			Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(),
+			Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() - miMapa.getPantallaJuego().getLimiteMapaIzquierdo(), plataforma.getY(), plataforma.getAncho(),
 					plataforma.getAlto());
 
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
@@ -83,7 +83,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	        
 		while (itEnemigo.hasNext() && !hayColision) {
 			Enemigo enemigo = itEnemigo.next();
-			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(), enemigo.getY(), enemigo.getAncho(),
+			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() - miMapa.getPantallaJuego().getLimiteMapaIzquierdo(), enemigo.getY(), enemigo.getAncho(),
 					enemigo.getAlto());
 
 			if (futuraHitbox.intersects(hitboxEnemigo)) {
@@ -115,7 +115,7 @@ public class ControladorDeColisionesParaPersonajeJugable {
     	        
 		while (itPowerUp.hasNext() && !hayColision) {
 			PowerUp power = itPowerUp.next();
-			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			Rectangle hitboxPowerUp = new Rectangle(power.getX() - miMapa.getPantallaJuego().getLimiteMapaIzquierdo(), power.getY(), power.getAncho(), power.getAlto());
 
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
 				if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {

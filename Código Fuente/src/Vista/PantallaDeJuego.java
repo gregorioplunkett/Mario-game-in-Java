@@ -189,5 +189,6 @@ public class PantallaDeJuego extends JPanel {
     }
     
     
+    
 	
 }
