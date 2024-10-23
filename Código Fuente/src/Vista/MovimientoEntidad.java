@@ -99,5 +99,11 @@ public class MovimientoEntidad {
     public HitBox getEntidad() {
     	return EntidadAMover;
     }
+    
+    public ControladorDeColisionesParaPersonajeJugable getControladorDeColisiones() {
+		return miControlador;
+	}
+    
+    
 	
 }

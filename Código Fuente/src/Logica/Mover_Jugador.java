@@ -19,10 +19,10 @@ public class Mover_Jugador implements Runnable {
 	}
 	
 	public void run() {
-		miControlador = new ControladorDeColisionesParaPersonajeJugable(miMapa);
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
-		mov.setControladorDeColisiones(miControlador);
+		miControlador = mov.getControladorDeColisiones();
+		//mov.setControladorDeColisiones(miControlador);
 		OyenteFlechas oyente = new OyenteFlechas(mapeo);
 		pantallaAsociada.addKeyListener(oyente); 
 		oyente.setSaltando(true);
@@ -51,32 +51,4 @@ public class Mover_Jugador implements Runnable {
 		}
 	}
 	
-	private boolean chequeoTeclasPresionadas(Map<Integer,Boolean> mapeo,MovimientoEntidad mov,boolean saltando,OyenteFlechas oyente) {
-        if(mapeo.get(KeyEvent.VK_W)==true && !saltando) {
-            mov.setVelocidadVertical(-22);
-            pantallaAsociada.getReproductorSonido().SonidoDeSalto();
-            saltando = true;
-            mapeo.put(KeyEvent.VK_W, false);
-            oyente.setSaltando(saltando);
-        }
-        if(mapeo.get(KeyEvent.VK_A)==true && mapeo.get(KeyEvent.VK_D)==true) {
-            mov.setVelocidadHorizontal(0);
-            
-        } else {
-            if(mapeo.get(KeyEvent.VK_A) == true) {
-                mov.setVelocidadHorizontal(-5);
-               
-            }
-            else {
-                if(mapeo.get(KeyEvent.VK_D)==true) {
-                    mov.setVelocidadHorizontal(5);
-                   
-                }
-                else {
-                    mov.setVelocidadHorizontal(0);
-                }
-            }
-        }
-        return saltando;
-	}
 }
