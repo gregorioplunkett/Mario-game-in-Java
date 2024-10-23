@@ -12,18 +12,18 @@ public class MovimientoEntidad {
 	
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
-	private ControladorDeColisionesParaPersonajeJugable miControlador;
+	private ControladorDeColisiones miControlador;
 	private HitBox EntidadAMover;
 		
-	public MovimientoEntidad(int x,int y,HitBox entidadRecibida) {
-		velocidad = new Par<Integer, Integer>(0,0);
+	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical,HitBox entidadRecibida) {
+		velocidad = new Par<Integer, Integer>(velocidadHorizontal,velocidadVertical);
 		EntidadAMover = entidadRecibida;
 		System.out.println(EntidadAMover.getPosX());
 		System.out.println(EntidadAMover.getPosY());
 		
 	}
 		
-	public void setControladorDeColisiones(ControladorDeColisionesParaPersonajeJugable controladorRecibido) {
+	public void setControladorDeColisiones(ControladorDeColisiones controladorRecibido) {
 		miControlador = controladorRecibido;
 	}
 	
@@ -100,7 +100,7 @@ public class MovimientoEntidad {
     	return EntidadAMover;
     }
     
-    public ControladorDeColisionesParaPersonajeJugable getControladorDeColisiones() {
+    public ControladorDeColisiones getControladorDeColisiones() {
 		return miControlador;
 	}
     

@@ -6,6 +6,7 @@ import PowerUps.FlorDeFuego;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import Logica.HitBox;
+import Logica.Mapa;
 import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
@@ -13,10 +14,12 @@ public class FabricaDePowerUp {
 	
 	private FabricaDeSprite MiFabricaSprite;
 	private ControladorDeVistas miControladorDeVistas;
+	//private Mapa miMapa;
 	
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite, ControladorDeVistas controladorDeVistasRecibido) {
 		MiFabricaSprite = FabricaDeSprite;
 		miControladorDeVistas = controladorDeVistasRecibido ;
+		//miMapa = mapaRecibido;
 	}
 	
 	

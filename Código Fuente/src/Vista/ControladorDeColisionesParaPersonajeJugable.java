@@ -10,7 +10,7 @@ import Logica.Mapa;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
-public class ControladorDeColisionesParaPersonajeJugable {
+public class ControladorDeColisionesParaPersonajeJugable implements ControladorDeColisiones {
 	private ArrayList<Enemigo> MisEnemigos;
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;

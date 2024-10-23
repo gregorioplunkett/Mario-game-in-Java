@@ -3,6 +3,8 @@ package Logica;
 import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
+
+import Vista.ControladorDeColisiones;
 import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteFlechas;
@@ -11,7 +13,6 @@ import Vista.PantallaDeJuego;
 public class Mover_Jugador implements Runnable {
 	private PantallaDeJuego pantallaAsociada;
 	private Mapa miMapa;
-	private ControladorDeColisionesParaPersonajeJugable miControlador;
 	
 	public Mover_Jugador(PantallaDeJuego p, Mapa m) {
 		pantallaAsociada = p;
@@ -21,8 +22,7 @@ public class Mover_Jugador implements Runnable {
 	public void run() {
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
-		miControlador = mov.getControladorDeColisiones();
-		//mov.setControladorDeColisiones(miControlador);
+		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		OyenteFlechas oyente = new OyenteFlechas(mapeo);
 		pantallaAsociada.addKeyListener(oyente); 
 		oyente.setSaltando(true);

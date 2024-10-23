@@ -10,6 +10,7 @@ import Plataformas.Bandera;
 import Plataformas.Vacio;
 import Entidades.PiranhaPlant;
 import Logica.HitBox;
+import Logica.Mapa;
 import PowerUps.PowerUp;
 import Vista.ControladorDeVistas;
 import Vista.Observer;
@@ -19,10 +20,12 @@ public class FabricaDePlataforma {
 	
 	private FabricaDeSprite miFabricaSprite;
 	private ControladorDeVistas MiControladorDeVistas;
+//	private Mapa miMapa;
 	
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorvista) {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorvista;
+		  // miMapa = mapaRecibido;
 	}
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {

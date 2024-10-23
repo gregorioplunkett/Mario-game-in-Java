@@ -8,14 +8,16 @@ import Logica.Mapa;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
-public class ControladorDeColisionesParaEnemigo {
+public class ControladorDeColisionesParaEnemigo implements ControladorDeColisiones {
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;
+	private Mapa miMapa;
 
 
     public ControladorDeColisionesParaEnemigo (Mapa mapa) {
         MisPlataformas = mapa.getPlataformas();
         MisPowerUps = mapa.getPowerUps();
+        miMapa = mapa;
     }
     
     
@@ -84,6 +86,12 @@ public class ControladorDeColisionesParaEnemigo {
         
     }
     
+    public void setMapa(Mapa mapa) {
+    	miMapa = mapa;
+    }
     
+    public enum DireccionColision {
+        ARRIBA, ABAJO, IZQUIERDA, DERECHA;
+    }
 
 }

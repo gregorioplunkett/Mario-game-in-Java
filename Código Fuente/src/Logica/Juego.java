@@ -26,12 +26,13 @@ public class Juego {
 
 	private Juego() {
 		ControladorDeVistas = new ControladorDeVistas();
+		miMapa = new Mapa();
 		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta"); //wtf?
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas);
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		miMapa = GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt"); 
+		GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 	}

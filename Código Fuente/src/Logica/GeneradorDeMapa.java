@@ -22,6 +22,7 @@ public class GeneradorDeMapa {
 	private FabricaDeEntidad MiFabricaEntidad;
 	private FabricaDePlataforma MiFabricaPlataforma;
 	private FabricaDePowerUp MiFabricaPowerUp;
+	
 		
 	public GeneradorDeMapa(FabricaDeEntidad FabricaEntidades, FabricaDePlataforma FabricaPlataformas, FabricaDePowerUp FabricaPowerUp) {	
 		MiFabricaEntidad = FabricaEntidades;
@@ -29,8 +30,8 @@ public class GeneradorDeMapa {
 		MiFabricaPowerUp = FabricaPowerUp;
 	}
 		
-	public Mapa generadorMapa(String RutaArchivo) {
-		Mapa mapa = new Mapa();
+	public void generadorMapa(String RutaArchivo,Mapa mapa) {
+		//Mapa mapa = new Mapa();
 		try (BufferedReader LectorDeArchivo = new BufferedReader(new FileReader(RutaArchivo))){ 
 	        String LineaLeida;
 				while ((LineaLeida = LectorDeArchivo.readLine()) != null) {
@@ -44,7 +45,7 @@ public class GeneradorDeMapa {
         } catch (NumberFormatException | IOException e) {
             e.printStackTrace();
         } 	
-        return mapa;
+       // return mapa;
 	}
 	
 	public void AgregarElementosLeidosAlMapa(Mapa mapa,int TipoEntidad, int posX, int posY, int TipoPowerUp) {

@@ -7,6 +7,8 @@ import Entidades.BuzzyBeetle;
 import Entidades.Lakitu;
 import Entidades.Spiny;
 import Logica.HitBox;
+import Logica.Mapa;
+import Vista.ControladorDeColisionesParaEnemigo;
 import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
@@ -19,11 +21,13 @@ import Estados.EstadoBuzzyBeetle;
 public class FabricaDeEntidad {
 	private FabricaDeSprite miFabricaSprite;
 	private ControladorDeVistas MiControladorDeVistas;
+	private Mapa miMapa;
 	
 	
-	public FabricaDeEntidad(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorDeVistasRecibido) {
+	public FabricaDeEntidad(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorDeVistasRecibido, Mapa mapaRecibido) {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorDeVistasRecibido;
+		   miMapa = mapaRecibido;
 	}
 	
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
@@ -32,6 +36,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
 		   personajejugable.setObserver(observerPersonajeJugable);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPersonajeJugable);
+		   ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(miMapa);
+		   personajejugable.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return personajejugable;
 	}
 	
@@ -42,6 +48,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerKoopaTroopaIzquierda);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   koopatroopaIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return koopatroopaIzquierda;
 	}
 
@@ -51,6 +59,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerGoomba = new ObserverGrafico(goomba);
 		   goomba.setObserver(observerGoomba);
 		   MiControladorDeVistas.registrarObserverGrafico(observerGoomba);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   goomba.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return goomba;
 	}
 	
@@ -60,6 +70,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
 		   MiControladorDeVistas.registrarObserverGrafico(observerBuzzybeetleIzquierda);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   buzzybeetleIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return buzzybeetleIzquierda;
 	}
 	
@@ -69,6 +81,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
 		   lakituIzquierda.setObserver(observerLakituIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLakituIzquierda);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   lakituIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return lakituIzquierda;
 	}
 	
@@ -78,6 +92,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
 		   spinyIzquierda.setObserver(observerSpinyIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   spinyIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return spinyIzquierda;
 	}
 	
@@ -87,6 +103,8 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
 		   piranhaplant.setObserver(observerPiranhaPlant);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPiranhaPlant);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   piranhaplant.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   return piranhaplant;
 	}
 }
