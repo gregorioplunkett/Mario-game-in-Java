@@ -51,7 +51,7 @@ public class PantallaDeJuego extends JPanel {
     private KeyAdapter oyenteFlechaSaltoPresionada;
     private PersonajeJugable personajeJugable;
     private ObserverGrafico observerGraficoAsociado;
-    
+    private PantallaDePausa miPantallaDePausa;
     private JScrollBar barraScroll;
     private int desplazamientoScroll = 0;
     
@@ -60,6 +60,7 @@ public class PantallaDeJuego extends JPanel {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
+       // agregarPausa();
         setFocusable(true);
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
@@ -134,7 +135,9 @@ public class PantallaDeJuego extends JPanel {
         reproductor.IniciarReproducirCancionDelJuego();
     }
     
-
+   /* private void agregarPausa() {
+    	miPantallaDePausa = new PantallaDePausa();
+    }*/
 
 	private void agregar_imagen_fondo() {
         setLayout(null);

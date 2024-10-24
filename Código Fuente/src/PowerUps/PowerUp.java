@@ -7,8 +7,8 @@ import Vista.ObserverGrafico;
 import Fabricas.Sprite;
 
 public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionable{
-	protected int X;
-	protected int Y;
+	//protected int X;
+	//protected int Y;
 	protected boolean Usado ;
 	protected ObserverGrafico MiObserver;
 

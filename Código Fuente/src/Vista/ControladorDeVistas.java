@@ -19,6 +19,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	private Sonido sonidoAsociado;
 	private JFrame ventanaPrincipal;
 	private Mapa mapaJuego;
+	private PantallaDePausa miPantallaDePausa;
 	
 	public ControladorDeVistas() {
 		pantallaRankingAsociada = new PantallaDeRanking(this);
@@ -26,6 +27,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
 		pantallaGameOverAsociada = new PantallaGameOver(this);
 		pantallaJuegoAsociada = new PantallaDeJuego(this);
+		miPantallaDePausa = new PantallaDePausa(pantallaJuegoAsociada);
 		pantallaJuegoAsociada.setLayout(null);
 		sonidoAsociado = new Sonido();
 		configurarVentanaJuego();
@@ -67,6 +69,13 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     	refrescar();
     }
 	
+    public void seAccionoElEscapeParaPausa() {
+    	miPantallaDePausa.hacerVisible();
+    }
+    
+    public void seAccionoElEscapeContinuarJuego() {
+    	miPantallaDePausa.hacerinvisible();
+    }
     
 	public void SeAccionoElBotonDeIniciarJuego() {
         ventanaPrincipal.getContentPane().removeAll(); 
