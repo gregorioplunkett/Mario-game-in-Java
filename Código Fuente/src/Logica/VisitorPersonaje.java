@@ -10,7 +10,6 @@ import Entidades.Spiny;
 import Estados.*;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -33,7 +32,6 @@ public interface VisitorPersonaje {
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion);
 	public void visitarBandera(Bandera bandera, DireccionColision direccion);
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion);
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion);
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion);
 	public void visitarBloqueSolido(BloqueSolido bloquesolido, DireccionColision direccion);
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion);

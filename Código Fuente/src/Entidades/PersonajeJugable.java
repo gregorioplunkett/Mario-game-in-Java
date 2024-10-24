@@ -7,7 +7,6 @@ import Logica.ObjetoColisionable;
 import Logica.VisitorPersonaje;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -162,9 +161,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		estadoPersonajeJugable.visitarBloqueDePregunta(bloquedepregunta, direccion);
 	}
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion) {
-		estadoPersonajeJugable.visitarBloqueEscalera(bloqueescalera, direccion);
-	}
+
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion) {
 		estadoPersonajeJugable.visitarBloquePiso(bloquepiso, direccion);
 	}

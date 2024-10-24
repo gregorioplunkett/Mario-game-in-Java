@@ -10,7 +10,6 @@ import Entidades.Spiny;
 import Fabricas.Sprite;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -78,9 +77,6 @@ public class PersonajePequeño extends EstadoPersonaje{
 				break;
 		}
 
-	}
-
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion) {
 	}
 
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion) {

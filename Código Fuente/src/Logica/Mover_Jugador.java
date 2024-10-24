@@ -38,7 +38,7 @@ public class Mover_Jugador implements Runnable {
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			//pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());
-			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getHitBox().getPosX());
+			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());
 			
 			pantallaAsociada.repaint();
 			

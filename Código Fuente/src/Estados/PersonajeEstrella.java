@@ -10,7 +10,6 @@ import Entidades.PiranhaPlant;
 import Entidades.Spiny;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -76,8 +75,6 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		}
 	}
 
-	public void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion) {
-	}
 
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion) {
 	}

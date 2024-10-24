@@ -1,7 +1,6 @@
 package Fabricas;
 
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.Tuberia;

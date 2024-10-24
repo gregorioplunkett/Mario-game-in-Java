@@ -9,7 +9,6 @@ import Entidades.Spiny;
 import Logica.VisitorPersonaje;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueEscalera;
 import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
@@ -38,7 +37,6 @@ public abstract class EstadoPersonaje{
 	public abstract void visitarMoneda(Moneda moneda,DireccionColision direccion);
 	public abstract void visitarBandera(Bandera bandera, DireccionColision direccion);
 	public abstract void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion);
-	public abstract void visitarBloqueEscalera(BloqueEscalera bloqueescalera, DireccionColision direccion);
 	public abstract void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion);
 	public abstract void visitarBloqueSolido(BloqueSolido bloquesolido, DireccionColision direccion);
 	public abstract void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion);
