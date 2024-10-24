@@ -9,9 +9,5 @@ public class MainClass {
 		Juego j1 = Juego.getInstancia();
 		j1.IniciarJuego();
 	}
-	
-	
-	
-	
 		
 }

@@ -56,30 +56,11 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
     public void setEstadoDelPersonaje(EstadoPersonaje estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
     }
-   
-    
-    public void setX(int x) {
-    	X =  x;
-    }
-    
-    public void setY(int y) {
-    	Y = y;
-    }
-    
-    public int getX() {
-    	return X;
-    }
-    
-    public int getY() {
-    	return Y;
-    }
-	
+   	
 	public String getNombreJugador() {
 		return nombreJugador;
 	}
-	
-	
-	
+		
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
 	}
@@ -106,8 +87,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 		Vidas--;
-		setX(50);
-		setY(557);
+		miHitbox.setPosX(50);
+		miHitbox.setPosY(535);
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	}

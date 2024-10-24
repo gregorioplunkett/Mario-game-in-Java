@@ -11,6 +11,8 @@ public class OyenteFlechas extends KeyAdapter {
 
 	private Map<Integer,Boolean> estadoTeclas;
 	private boolean estaSaltando;
+	private boolean elJuegoEstaEnPausa;
+	
 	public OyenteFlechas(Map<Integer, Boolean> mapeo) {
 		estadoTeclas = mapeo;
 	}
@@ -27,6 +29,10 @@ public class OyenteFlechas extends KeyAdapter {
     	}
 		if(key==KeyEvent.VK_W && !estaSaltando) {
 			System.out.println("se presiono la flecha de arriba");
+			estadoTeclas.put(key,true);
+		}
+		if(key==KeyEvent.VK_ESCAPE && !elJuegoEstaEnPausa) {
+			System.out.println("se presiono el escape");
 			estadoTeclas.put(key,true);
 		}
 	}
@@ -50,6 +56,14 @@ public class OyenteFlechas extends KeyAdapter {
 	
 	public void setSaltando(boolean s) {
 		estaSaltando = s;
+	}
+	
+	public boolean elMenuEstaEnPausa() {
+		return elJuegoEstaEnPausa;
+	}
+	
+	public void setMenuEnPausa(boolean estadoMenu) {
+		elJuegoEstaEnPausa = estadoMenu;
 	}
 	
 
