@@ -60,7 +60,7 @@ public class PantallaDeJuego extends JPanel {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
-        agregarPausa();
+       // agregarPausa();
         setFocusable(true);
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
@@ -135,9 +135,9 @@ public class PantallaDeJuego extends JPanel {
         reproductor.IniciarReproducirCancionDelJuego();
     }
     
-    private void agregarPausa() {
+   /* private void agregarPausa() {
     	miPantallaDePausa = new PantallaDePausa();
-    }
+    }*/
 
 	private void agregar_imagen_fondo() {
         setLayout(null);

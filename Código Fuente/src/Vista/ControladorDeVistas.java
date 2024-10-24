@@ -27,7 +27,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
 		pantallaGameOverAsociada = new PantallaGameOver(this);
 		pantallaJuegoAsociada = new PantallaDeJuego(this);
-		miPantallaDePausa = new PantallaDePausa();
+		miPantallaDePausa = new PantallaDePausa(pantallaJuegoAsociada);
 		pantallaJuegoAsociada.setLayout(null);
 		sonidoAsociado = new Sonido();
 		configurarVentanaJuego();

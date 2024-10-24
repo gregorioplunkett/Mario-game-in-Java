@@ -14,14 +14,15 @@ public class PantallaDePausa extends JLabel {
 	private PantallaDeJuego miPantallaDeJuego;
 	
 	
-	public PantallaDePausa() {
+	public PantallaDePausa(PantallaDeJuego pantalla) {
+		miPantallaDeJuego = pantalla;
 		cargarPantallaDePausa();
 	}
 	
 	
 	private void cargarPantallaDePausa() {
 		imagenPausa = new JLabel();
-		ImageIcon iconoDeImagenDePausa = new ImageIcon(this.getClass().getResource("Imagenes/Pausa.png"));
+		ImageIcon iconoDeImagenDePausa = new ImageIcon(this.getClass().getResource("/Imagenes/Pausa.png"));
 		Image imagenEscalada = iconoDeImagenDePausa.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
 		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
 		imagenPausa.setIcon(IconoDeimagenEscalado);
