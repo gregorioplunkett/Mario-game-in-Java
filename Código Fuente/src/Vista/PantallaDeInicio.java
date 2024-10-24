@@ -25,7 +25,9 @@ public class PantallaDeInicio extends JPanel {
 	private JButton BotonIniciarRanking;
 	
 	
+	
 	public PantallaDeInicio(ControladorDeVistas controladorDeVistasRecibido) {
+		
 		ControladorDeVistasAsociado = controladorDeVistasRecibido;
 		setSize(1200, 700);
 		setLayout(null);
