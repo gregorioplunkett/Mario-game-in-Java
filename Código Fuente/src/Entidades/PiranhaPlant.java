@@ -9,8 +9,8 @@ public class PiranhaPlant extends Enemigo {
 	private static int TiempoSalida = 5;
 	private  boolean esInvulnerable;
 	
-	public PiranhaPlant(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
-		super(sprite, x, y,ancho,alto ,PuntosAsociados);
+	public PiranhaPlant(Sprite sprite, int x, int y,int ancho, int alto) {
+		super(sprite, x, y,ancho,alto);
 	}
 
 	public boolean Aparicion(){

@@ -13,8 +13,8 @@ public class BuzzyBeetle extends Enemigo{
 	
 	private EstadoBuzzyBeetle MiEstado;
 	
-	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
-		super(sprite, x, y,ancho,alto ,PuntosAsociados);
+	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto) {
+		super(sprite, x, y,ancho,alto );
 		this.MiEstado = new BBNormal(this);
 		vidasBB = 3;
 		
@@ -35,10 +35,8 @@ public class BuzzyBeetle extends Enemigo{
 	}
 
 	public void PerderUnaVida() {
-		if (vidasBB == 2) {
 			vidasBB--;
 			MiEstado = new BBEstadoCaparazon(this);
-		}
 		
 	}
 	
