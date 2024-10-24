@@ -29,10 +29,8 @@ public class KoopaTroopa extends Enemigo {
 	}
 
 	public void PerderUnaVida() {
-		if (vidasKT == 2) {
 			vidasKT--;
 			MiEstado = new KTEstadoCaparazon(this);
-		}
 		
 	}
 	
