@@ -10,8 +10,8 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;
 	private int vidasKT;
-	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto ,int PuntosAsociados) {
-		super(sprite, x, y,ancho,alto ,PuntosAsociados);
+	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto) {
+		super(sprite, x, y,ancho,alto);
 		this.MiEstado = new KTNormal(this);
 		vidasKT = 2;
 	}
