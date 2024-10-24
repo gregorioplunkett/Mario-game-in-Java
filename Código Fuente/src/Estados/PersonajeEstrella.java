@@ -96,8 +96,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(estadoanterior);
 		Mario.AgregarPuntos(-15);
-		Mario.setX(50);
-		Mario.setY(557);
+		Mario.setPosX(50);
+		Mario.setPosY(557);
 	}
 																							
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {

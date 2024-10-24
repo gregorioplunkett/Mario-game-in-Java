@@ -101,8 +101,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 		Mario.PerderUnaVidaDelPersonajeJugable();
 		Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 		Mario.AgregarPuntos(-15);
-		Mario.setX(50);
-		Mario.setY(557);
+		Mario.setPosX(50);
+		Mario.setPosY(557);
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
