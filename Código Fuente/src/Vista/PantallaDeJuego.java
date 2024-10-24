@@ -55,7 +55,7 @@ public class PantallaDeJuego extends JPanel {
     private JScrollBar barraScroll;
     private int desplazamientoScroll = 0;
     
-
+    private JLabel Fondo;
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
@@ -84,13 +84,22 @@ public class PantallaDeJuego extends JPanel {
 //            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
 //        }
         
-        
+        //    setComponentZOrder(Fondo, getComponentCount() - 1); 
+        //    PersonajeJugable personajeJugable = ControladorDeVistasAsociado.getMapa().getPersonajeJugable();     JLABEL PARA EL JUGADOR
+        //    JLabel LabelJugador = new JLabel(new ImageIcon(personajeJugable.getSprite().getRutaDeSprite()));
+         //   LabelJugador.setBounds(personajeJugable.getHitBox().getPosX(),personajeJugable.getHitBox().getPosY(),personajeJugable.getHitBox().getAncho(),personajeJugable.getHitBox().getAlto());
         for (Plataforma plataforma : ControladorDeVistasAsociado.getMapa().getPlataformas()) {
         	String rutaImagen = plataforma.getSprite().getRutaDeSprite(); 
             Image imagen = cargarImagen(rutaImagen); 
         	if (imagen != null) { 
                 g.drawImage(imagen, plataforma.getX() - LimiteMapIzquierdo, plataforma.getY(), null); 
             }
+        	
+        	  //	JLabel LabelDePlataforma = new JLabel(new ImageIcon(plataforma.getSprite().getRutaDeSprite()));
+            //	int posX = plataforma.getHitBox().getPosX() - LimiteMapIzquierdo;
+            //	int posY = plataforma.getHitBox().getPosY();
+            //	LabelDePlataforma.setBounds(posX, posY, plataforma.getHitBox().getAncho(), plataforma.getHitBox().getAlto());
+            //	Fondo.add(LabelDePlataforma); JLABEL PLATAFORMA
         }
         
         for (PowerUp powerup : ControladorDeVistasAsociado.getMapa().getPowerUps()) {
@@ -144,6 +153,12 @@ public class PantallaDeJuego extends JPanel {
         setFocusable(true);
         ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego.png"));
         FondoDelJuego = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
+        
+        //    Image Tamañoimagen = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
+        //    Fondo = new JLabel(new ImageIcon(Tamañoimagen));         //FONDO JLABEL
+        //    Fondo.setBounds(0, 0, 1500 * 8, 700);
+        //    add(Fondo);      
+        
         LimiteMapIzquierdo = 0;
         LimiteMapDerecho = 11312;
         agregarScrollBarHorizontal();
@@ -165,7 +180,7 @@ public class PantallaDeJuego extends JPanel {
     }
 	
 	public void actualizarScrollBar(int posX) {
-	    int nuevaPosicion = (posX - (1200 / 2)) + 100; // Centrar a Mario en la pantalla
+	    int nuevaPosicion = (posX - (1200 / 2));
 	    if (nuevaPosicion < LimiteMapIzquierdo) {
 	        nuevaPosicion = LimiteMapIzquierdo;
 	    } else if (nuevaPosicion > LimiteMapDerecho - getWidth()) {
