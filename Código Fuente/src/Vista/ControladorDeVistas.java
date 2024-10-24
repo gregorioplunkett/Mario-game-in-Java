@@ -129,12 +129,13 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	}
     
 	public void registrarObserverGrafico(ObserverGrafico observer) {
-		pantallaJuegoAsociada.add(observer);
+		pantallaJuegoAsociada.getFondo().add(observer);
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();
 		
 	}
 	
+
 
     
     //Metodos de controladorentrejuegovista

@@ -19,8 +19,7 @@ public class Camara {
     }
 
     public void seguirPersonajeJugable(int posicionPersonajeX) {
-    	x = posicionPersonajeX;
-        x = centraLaCamaraEnPersonajeJugable(x);  
+        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);  
         x  = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
         x = verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(x);
     }
