@@ -21,7 +21,7 @@ public class LadrilloSolido extends BloqueSolido {
     public void Destruirse(){
     	estaroto = true;
     	miFondo.remove((ObserverGrafico) observerEntidad);
-    	
+
     	this.setAncho(0);
         this.setAlto(0);
     }

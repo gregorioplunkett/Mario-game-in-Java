@@ -12,23 +12,29 @@ public class BloqueDePregunta extends BloqueSolido{
 	private boolean EsGolpeado;
 	private FabricaDeSprite fabricasprite;
 	
-	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp pu,FabricaDeSprite fabricadesprite){
+	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDeSprite fabricadesprite){
 		super(sprite,x,y,ancho,alto);
-		PowerUpAsociado = pu;
+		
+		PowerUpAsociado = powerup;
+		
 		PuedenRomperme = false;
 		fabricasprite = fabricadesprite;
 	}
 	
 	public void PasarASolido(){
 			this.SoltarPowerUp();
-			System.out.println("pasa a solido");
 			this.setSprite(fabricasprite.getBloqueSolido());
-			//soltar powerup y cambiar la sprite
-			observerEntidad.actualizar();
+			this.notificarObserver();
+			
+			
 	}
 
-	public PowerUp SoltarPowerUp(){
+	public PowerUp SoltarPowerUp(){		
 		PowerUp aux = PowerUpAsociado;
+		if(aux!=null) {
+		aux.getHitBox().setPosY(aux.getHitBox().getPosY()+950);
+		aux.notificarObserver();
+		}
 		PowerUpAsociado = null;
 		return aux;
 	}

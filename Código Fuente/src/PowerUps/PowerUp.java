@@ -10,6 +10,7 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
 	//protected int X;
 	//protected int Y;
 	protected boolean Usado ;
+	protected boolean visible;
 	protected ObserverGrafico MiObserver;
 
 	public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {
@@ -18,6 +19,5 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
 		
 	}
 	
-
 
 }

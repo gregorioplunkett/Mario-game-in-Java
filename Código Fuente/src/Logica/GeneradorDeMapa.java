@@ -58,16 +58,17 @@ public class GeneradorDeMapa {
 	    if (TipoEntidad == 20) { 
 	    	switch(TipoPowerUp) {
 			    	case 0:
-			    		//plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
 			    		mapa.AgregarPlataforma(MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null));
 			    		break;
 			    	case 1:
-			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY);
+			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY-1000);
+			    		mapa.AgregarPowerUp(hongo);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongo);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 2:
-			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY);
+			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY-1000);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;

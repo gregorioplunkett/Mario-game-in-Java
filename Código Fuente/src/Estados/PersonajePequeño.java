@@ -38,6 +38,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
 		Mario.AgregarPuntos(20);
 
+
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
@@ -49,7 +50,6 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
 		Mario.AgregarPuntos(10);
-
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion) {
