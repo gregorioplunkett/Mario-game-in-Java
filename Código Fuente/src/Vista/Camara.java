@@ -1,4 +1,3 @@
-
 package Vista;
 
 import javax.swing.JLabel;
@@ -15,18 +14,18 @@ public class Camara {
 
 
     public Camara (JScrollPane scrollPane, JLabel fondoDelJuego) {
-    	
+
         this.scrollPane = scrollPane;
         this.FondoDelJuego = fondoDelJuego;
         posicionMaximaMario = 0; 
-        
+
     }
 
     public void actualizarScrollBar(int posicionActualDeMarioEnX) {
         int anchoVista = scrollPane.getViewport().getWidth();
         int posicionDeMario = posicionActualDeMarioEnX;
 
-        
+
         if (posicionDeMario > posicionMaximaMario) {
             posicionMaximaMario = posicionDeMario;
         }
@@ -45,13 +44,18 @@ public class Camara {
 
         scrollPane.getHorizontalScrollBar().setValue(nuevaPosicionScrollBar);
     }
-    
-    
+
+
     public int getPosicionCamara() {
-        
+
         return scrollPane.getHorizontalScrollBar().getValue();
-        
+
     }
-    
-    
+
+    public void resetearCamara() {
+
+        scrollPane.getHorizontalScrollBar().setValue(0);
+
+    }
+
 }

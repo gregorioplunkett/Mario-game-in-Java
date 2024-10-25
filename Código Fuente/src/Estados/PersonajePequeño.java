@@ -28,36 +28,36 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 public class PersonajePequeño extends EstadoPersonaje{
 	
 	
-	public PersonajePequeño(PersonajeJugable Mario) {
-		super(Mario);
+	public PersonajePequeño(PersonajeJugable personajejugable) {
+		super(personajejugable);
 	}	
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario, this));
-		Mario.AgregarPuntos(20);
+		personajejugable.setEstadoDelPersonaje(new PersonajeEstrella(personajejugable, this));
+		personajejugable.AgregarPuntos(20);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
-		Mario.AgregarPuntos(5);
+		personajejugable.setEstadoDelPersonaje(new PersonajeFuego(personajejugable));
+		personajejugable.AgregarPuntos(5);
 		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
-		Mario.AgregarPuntos(10);
+		personajejugable.setEstadoDelPersonaje(new PersonajeGrande(personajejugable));
+		personajejugable.AgregarPuntos(10);
 		hongo.desaparecePowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion) {
-		Mario.AumentarUnaVidaDelPersonajeJugable();
-		Mario.AgregarPuntos(100);
+		personajejugable.AumentarUnaVidaDelPersonajeJugable();
+		personajejugable.AgregarPuntos(100);
 		hongodevida.desaparecePowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
-		Mario.AgregarPuntos(5);
+		personajejugable.AgregarPuntos(5);
 		moneda.desaparecePowerUp();
 	}
 
@@ -106,11 +106,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {
 		
-		Mario.CaerAlVacio();
-		Mario.PerderUnaVidaDelPersonajeJugable();
-		Mario.AgregarPuntos(-15);
-		Mario.setPosX(50);
-		Mario.setPosY(557);
+		personajejugable.CaerAlVacio();
+		personajejugable.PerderUnaVidaDelPersonajeJugable();
+		personajejugable.AgregarPuntos(-15);
+		personajejugable.setPosX(50);
+		personajejugable.setPosY(557);
 		
 	}
 
@@ -119,14 +119,14 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:
 				
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-15);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-15);
 				break;
 				
 			case DERECHA:
 				
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-15);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-15);
 				break;
 				
 			case ABAJO:
@@ -139,7 +139,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
-					Mario.AgregarPuntos(30);
+					personajejugable.AgregarPuntos(30);
 				}
 				break;
 				
@@ -152,15 +152,15 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 				
 				System.out.println( "Entro con la direccion de Izquierda GOOMBA--------");
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-30);				
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-30);				
 				break;	
 				
 			case DERECHA:
 				
 				System.out.println( "Entro con la direccion de Derecha GOOMBA--------");
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-30);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-30);
 				break;	
 				
 			case ABAJO:
@@ -170,7 +170,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case ARRIBA:
 				
 				goomba.morir();
-				Mario.AgregarPuntos(60);
+				personajejugable.AgregarPuntos(60);
 				break;
 				
 		}
@@ -183,15 +183,15 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 				
 				System.out.println( "Entro con la direccion de Izquierda KOOPA--------");
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-45);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-45);
 				break;
 				
 			case DERECHA:
 				
 				System.out.println( "Entro con la direccion de Derecha KOOPA--------");
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-45);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-45);
 				break;
 				
 			case ABAJO:
@@ -207,7 +207,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 				} else if (koopatroopa.getVidasKT()==1) {
 					
 					koopatroopa.morir();
-					Mario.AgregarPuntos(90);
+					personajejugable.AgregarPuntos(90);
 					
 				}
 				break;
@@ -229,12 +229,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 				
 			case ABAJO:
 
-				Mario.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 				
 			case ARRIBA:
 				lakitu.morir();
-				Mario.AgregarPuntos(60);
+				personajejugable.AgregarPuntos(60);
 		}
 		
 	}
@@ -256,8 +256,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 			case ABAJO:
 				
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-30);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-30);
 				break;
 				
 		}
@@ -281,8 +281,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 				
 			case ABAJO:
 				
-				Mario.PerderUnaVidaDelPersonajeJugable();
-				Mario.AgregarPuntos(-30);
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-30);
 				break;
 				
 	    }	
@@ -292,27 +292,27 @@ public class PersonajePequeño extends EstadoPersonaje{
 	
 	
 	public void cambiarOrientacion() {
-		Sprite sprite = Mario.getSprite();
+		Sprite sprite = personajejugable.getSprite();
 		
-		if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
 
 			//esta quieto
 				
-				sprite = Mario.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+				sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
 	    }
 		
-	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
-	         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
 		}
 		
-	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
-	         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
 	    }
 		
-	    Mario.setSprite(sprite);
-		Mario.notificarObserver();
+	    personajejugable.setSprite(sprite);
+		personajejugable.notificarObserver();
 }
 
 }

@@ -30,7 +30,7 @@ public class GeneradorDeMapa {
 	}
 		
 	public void generadorMapa(String RutaArchivo,Mapa mapa) {
-		//Mapa mapa = new Mapa();
+
 		try (BufferedReader LectorDeArchivo = new BufferedReader(new FileReader(RutaArchivo))){ 
 	        String LineaLeida;
 				while ((LineaLeida = LectorDeArchivo.readLine()) != null) {
@@ -44,7 +44,7 @@ public class GeneradorDeMapa {
         } catch (NumberFormatException | IOException e) {
             e.printStackTrace();
         } 	 
-       // return mapa;
+
 	}
 	
 	public void AgregarElementosLeidosAlMapa(Mapa mapa,int TipoEntidad, int posX, int posY, int TipoPowerUp) {
@@ -140,10 +140,10 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBandera(posX, posY);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
-//		    	    case 12:
-//		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
-//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-//		    	    	break;
+		    	    case 12:
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
+		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	break;
 		    	    case 13:
 		    	    	powerUpSueltoEnMapa= MiFabricaPowerUp.getMoneda(posX, posY);
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
