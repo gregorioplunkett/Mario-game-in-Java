@@ -87,5 +87,10 @@ public class FabricaDePlataforma {
 		   return bandera;
 	}
 	
+	public Vacio getVacio(int x, int y) {
+		   Vacio vacio = new Vacio(null, x, y,57,57);
+		   return vacio;
+	}
+	
 
 }

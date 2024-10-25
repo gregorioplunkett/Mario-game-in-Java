@@ -29,38 +29,38 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 public class PersonajeInvencible extends EstadoPersonaje{
 	
 	
-	public PersonajeInvencible(PersonajeJugable Mario) {
-		super(Mario);
-		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+	public PersonajeInvencible(PersonajeJugable personajejugable) {
+		super(personajejugable);
+		//personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeEstrella(Mario,new PersonajePequeño(Mario)));
-		Mario.AgregarPuntos(20);
+		personajejugable.setEstadoDelPersonaje(new PersonajeEstrella(personajejugable,new PersonajePequeño(personajejugable)));
+		personajejugable.AgregarPuntos(20);
 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeFuego(Mario));
-		Mario.AgregarPuntos(5);
+		personajejugable.setEstadoDelPersonaje(new PersonajeFuego(personajejugable));
+		personajejugable.AgregarPuntos(5);
 
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		Mario.setEstadoDelPersonaje(new PersonajeGrande(Mario));
-		Mario.AgregarPuntos(10);	
+		personajejugable.setEstadoDelPersonaje(new PersonajeGrande(personajejugable));
+		personajejugable.AgregarPuntos(10);	
 
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
-		Mario.AumentarUnaVidaDelPersonajeJugable();
-		Mario.AgregarPuntos(100);
+		personajejugable.AumentarUnaVidaDelPersonajeJugable();
+		personajejugable.AgregarPuntos(100);
 
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		Mario.AgregarPuntos(5);		
+		personajejugable.AgregarPuntos(5);		
 
 	}
 
@@ -104,12 +104,12 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	}
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {
-		Mario.CaerAlVacio();
-		Mario.PerderUnaVidaDelPersonajeJugable();
-		Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-		Mario.AgregarPuntos(-15);
-		Mario.setPosX(50);
-		Mario.setPosY(557);
+		personajejugable.CaerAlVacio();
+		personajejugable.PerderUnaVidaDelPersonajeJugable();
+		personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+		personajejugable.AgregarPuntos(-15);
+		personajejugable.setPosX(50);
+		personajejugable.setPosY(557);
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
@@ -133,7 +133,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
-					Mario.AgregarPuntos(30);
+					personajejugable.AgregarPuntos(30);
 				}
 				break;
 		}
@@ -157,7 +157,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ARRIBA:
 				
 				goomba.morir();
-				Mario.AgregarPuntos(60);
+				personajejugable.AgregarPuntos(60);
 				break;
 				
 		}
@@ -183,7 +183,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 					koopatroopa.PerderUnaVida();
 				else if (koopatroopa.getVidasKT()==1) {
 					koopatroopa.morir(); 
-					Mario.AgregarPuntos(90);
+					personajejugable.AgregarPuntos(90);
 				}
 				break;
 		}
@@ -208,7 +208,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ARRIBA:
 				
 				lakitu.morir(); 
-				Mario.AgregarPuntos(60);
+				personajejugable.AgregarPuntos(60);
 				break;
 		}
 	}
@@ -221,27 +221,27 @@ public class PersonajeInvencible extends EstadoPersonaje{
 
 	
 	public void cambiarOrientacion() {
-			Sprite sprite = Mario.getSprite();
+			Sprite sprite = personajejugable.getSprite();
 			
-			if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+			if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
 
 				//esta quieto
 					
-					sprite = Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
+					sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
 		    }
 			
-		    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+		    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
-		         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+		         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
 			}
 			
-		    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+		    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
-		         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+		         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
 		    }
 			
-		    Mario.setSprite(sprite);
-			Mario.notificarObserver();
+		    personajejugable.setSprite(sprite);
+			personajejugable.notificarObserver();
 	}
 	
 
