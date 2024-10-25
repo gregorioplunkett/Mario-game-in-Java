@@ -62,14 +62,25 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ARRIBA:
+				
 				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ARRIBA:
+				
+				break;
+				
 			case ABAJO: 
+				
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+				
 		}
 	}
 
@@ -81,14 +92,25 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ARRIBA:
+				
 				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ARRIBA:
+				
+				break;
+				
 			case ABAJO: 
+				
 				ladrillosolido.Destruirse();
 				break;
+				
 		}
 
 	}
@@ -106,13 +128,24 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ABAJO:
+				
 				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
 			case ARRIBA:
+				
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
@@ -126,71 +159,129 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ABAJO:
+				
 				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
 				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
 			case ARRIBA:
+				
 				goomba.morir();
-				Mario.AgregarPuntos(60);	
+				Mario.AgregarPuntos(60);
+				break;
 		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;
-		case ARRIBA:
-			if(koopatroopa.getVidasKT()==2)
-				koopatroopa.PerderUnaVida();
-			else if (koopatroopa.getVidasKT()==1) {
-				koopatroopa.morir();
-				Mario.AgregarPuntos(90);
-			}
-			break;
+			case IZQUIERDA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
+			case ARRIBA:
+				
+				if(koopatroopa.getVidasKT()==2)
+					koopatroopa.PerderUnaVida();
+				else if (koopatroopa.getVidasKT()==1) {
+					koopatroopa.morir();
+					Mario.AgregarPuntos(90);
+				}
+				break;
 		}
 
 	}
 
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;
-		case ARRIBA:
-			lakitu.morir();
-			Mario.AgregarPuntos(60);
-			break;
+			case IZQUIERDA:
+				
+				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ABAJO:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ARRIBA:
+				
+				lakitu.morir();
+				Mario.AgregarPuntos(60);
+				break;
+			
 		}
 	}
 
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
 		
 		switch(direccion) {
-		case IZQUIERDA:
-		case ARRIBA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;			
+			
+			case IZQUIERDA:
+				
+				break;
+				
+			case ARRIBA:
+				
+				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ABAJO:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;	
+			
 		}
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {
 		switch(direccion) {
-		case IZQUIERDA:
-		case ARRIBA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;
+			case IZQUIERDA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ARRIBA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
 		}
 	}
 	
