@@ -30,5 +30,9 @@ public class Lakitu extends Enemigo {
 	public void notificarObserver() {
 		super.notificarObserver();
 	}
-
+	
+	
+	public void cambiarOrientacion() {
+		
+	}
 }

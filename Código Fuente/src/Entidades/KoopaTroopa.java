@@ -39,5 +39,7 @@ public class KoopaTroopa extends Enemigo {
 	}
 
 
-
+	public void cambiarOrientacion() {
+		MiEstado.cambiarOrientacion();
+	}
 }
