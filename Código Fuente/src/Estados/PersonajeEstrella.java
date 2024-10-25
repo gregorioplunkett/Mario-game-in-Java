@@ -59,11 +59,20 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ARRIBA:
+				
 				break;
+			
+			case DERECHA:
+				
+				break;
+			
+			case ARRIBA:
+				
+				break;
+				
 			case ABAJO: 
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
@@ -93,55 +102,98 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 																							
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ARRIBA:
-		case ABAJO:
-			if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
-				buzzybeetle.PerderUnaVida();
-			else if (buzzybeetle.getVidasBB()==1) {
-				buzzybeetle.morir(); 
-				Mario.AgregarPuntos(30);
+			case IZQUIERDA:
+				
+				break;
+			
+			case DERECHA:
+				
+				break;
+			
+			case ARRIBA:
+				
+				break;
+			
+			case ABAJO:
+				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
+					buzzybeetle.PerderUnaVida();
+				else if (buzzybeetle.getVidasBB()==1) {
+					buzzybeetle.morir(); 
+					Mario.AgregarPuntos(30);
+				}
+				break;
 			}
-			break;
-		}
 	}
 
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ARRIBA:
-		case ABAJO:
-			goomba.morir();
-			Mario.AgregarPuntos(60);
-			break;
+			case IZQUIERDA:
+				
+				break;
+			
+			case DERECHA:
+				
+				break;
+			
+			case ARRIBA:
+				
+				break;
+			
+			case ABAJO:
+				
+				goomba.morir();
+				Mario.AgregarPuntos(60);
+				break;
 		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ARRIBA:
-		case ABAJO:
-			koopatroopa.morir();
-			Mario.AgregarPuntos(90);
-			break;
+		
+			case IZQUIERDA:
+				
+				break;
+			
+			case DERECHA:
+				
+				break;
+			
+			case ARRIBA:
+				
+				break;
+			
+			case ABAJO:
+				koopatroopa.morir();
+				Mario.AgregarPuntos(90);
+				break;
 		}
 		
 	}
 
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ARRIBA:
-		case ABAJO:
-			lakitu.morir();
-			Mario.AgregarPuntos(60);
-			break;
+			case IZQUIERDA:
+				
+				break;
+			
+			case DERECHA:
+				
+				break;
+			
+			case ARRIBA:
+				
+				break;
+			
+			case ABAJO:
+				
+				lakitu.morir();
+				Mario.AgregarPuntos(60);
+				break;
 		}
 	}
 

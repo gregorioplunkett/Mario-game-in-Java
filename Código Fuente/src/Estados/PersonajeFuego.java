@@ -66,14 +66,25 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
+		
 		switch(direccion) {
 			case IZQUIERDA:
-			case DERECHA:
-			case ARRIBA:
+				
 				break;
-			case ABAJO: 
+				
+			case DERECHA:
+				
+				break;
+				
+			case ARRIBA:
+				
+				break;
+				
+			case ABAJO:
+				
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+				
 		}
 	}
 
@@ -103,98 +114,160 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;	
-		case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-			if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
-				buzzybeetle.PerderUnaVida();
-			else if (buzzybeetle.getVidasBB()==1) {
-				buzzybeetle.morir(); 
-				Mario.AgregarPuntos(30);
-			}
-			break;
+			case IZQUIERDA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
+			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
+					buzzybeetle.PerderUnaVida();
+				else if (buzzybeetle.getVidasBB()==1) {
+					buzzybeetle.morir(); 
+					Mario.AgregarPuntos(30);
+				}
+				break;
 		}
 	}
 
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;	
-		case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-			goomba.morir();
-			Mario.AgregarPuntos(60);
-			break;
+			case IZQUIERDA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;	
+				
+			case ARRIBA:  
+				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+				goomba.morir();
+				Mario.AgregarPuntos(60);
+				break;
 		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;	
-		case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-			if(koopatroopa.getVidasKT()==2)
-				koopatroopa.PerderUnaVida();
-			else if (koopatroopa.getVidasKT()==1) {
-				koopatroopa.morir();
-				Mario.AgregarPuntos(90);
-			}
-			break;
+			case IZQUIERDA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case DERECHA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
+			case ARRIBA:  
+				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+				if(koopatroopa.getVidasKT()==2)
+					koopatroopa.PerderUnaVida();
+				else if (koopatroopa.getVidasKT()==1) {
+					koopatroopa.morir();
+					Mario.AgregarPuntos(90);
+				}
+				break;
 		}
 	}
 
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;	
-		case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-			lakitu.morir();
-			Mario.AgregarPuntos(60);
-			break;
+			case IZQUIERDA:
+				
+				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ABAJO:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+				lakitu.morir();
+				Mario.AgregarPuntos(60);
+				break;
 		}
 	}
 
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-		case ARRIBA:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;
-			
-		//SI COLISIONA CON LA BOLA DE FUEGO
-		//piranhaplant.morir();
-		//Mario.AgregarPuntos(30);
-			
+			case IZQUIERDA:
+				
+				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ABAJO:
+				
+				break;
+				
+			case ARRIBA:
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			//SI COLISIONA CON LA BOLA DE FUEGO
+			//piranhaplant.morir();
+			//Mario.AgregarPuntos(30);
+				
 		}
 	}
 
 	public void visitarSpiny(Spiny spiny,DireccionColision direccion) {
+		
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ABAJO:
-		case ARRIBA:
-			Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
-			break;
-			
-		//SI COLISIONA CON LA BOLA DE FUEGO
-		//spiny.morir();
-		//Mario.AgregarPuntos(60);
-			
+			case IZQUIERDA:
+				
+				break;
+	
+			case DERECHA:
+				
+				break;
+	
+			case ABAJO:
+				
+				break;
+	
+			case ARRIBA:
+				
+				Mario.setEstadoDelPersonaje(new PersonajePequeño(Mario));
+				break;
+				
+			//SI COLISIONA CON LA BOLA DE FUEGO
+			//spiny.morir();
+			//Mario.AgregarPuntos(60);
+				
 		}
 	}
 	
