@@ -11,12 +11,12 @@ import javax.imageio.ImageIO;
 public class Sprite {
 	
 	private String RutaDeImagen;
-	private int MiAncho, MiLargo;
+	private int MiAncho, MiAlto;
 	
-    public Sprite(String rutaObtenida,int AnchoRecibido, int LargoRecibido) {
+    public Sprite(String rutaObtenida,int AnchoRecibido, int AltoRecibido) {
         RutaDeImagen = rutaObtenida;
         MiAncho = AnchoRecibido;
-        MiLargo = LargoRecibido;
+        MiAlto = AltoRecibido;
     }
  
     public void setAncho(int AnchoRecibido) {
@@ -24,7 +24,7 @@ public class Sprite {
     }
     
     public void setAlto(int LargoRecibido) {
-    	MiLargo = LargoRecibido;
+    	MiAlto = LargoRecibido;
     }
     
     public int getAncho() {
@@ -32,7 +32,7 @@ public class Sprite {
     }
     
     public int getAlto() {
-    	return MiLargo;
+    	return MiAlto;
     }
     
     public String getRutaDeSprite(){

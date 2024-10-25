@@ -14,9 +14,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	
 	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDeSprite fabricadesprite){
 		super(sprite,x,y,ancho,alto);
-		
 		PowerUpAsociado = powerup;
-		
 		PuedenRomperme = false;
 		fabricasprite = fabricadesprite;
 	}

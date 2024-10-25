@@ -23,23 +23,22 @@ public class FabricaDeSprite {
 	
 	public Sprite getPersonajeJugablePequeñoOrientacionDerecha() {
 		String ruta = "/Imagenes/MarioPequeñoOrientacionDerecha.png";
-        return new Sprite(ruta,25,45);
+        return new Sprite(ruta,25,35);
 	}
 	
 	public Sprite getPersonajeJugablePequeñoOrientacionIzquierda() {
 		String ruta = "/Imagenes/MarioPequeñoOrientacionIzquierda.png";
-		
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,25,35);
 	}
 	
 	public Sprite getPersonajeJugableCorriendoAderecha() {
 		String ruta = "/Imagenes/MarioPequeñoCorriendoALaDerecha.gif";
-		return new Sprite(ruta,34,45);
+		return new Sprite(ruta,30,35);
 	}
 	
 	public Sprite getPersonajeJugableCorriendoAIzquierda() {
 		String ruta = "/Imagenes/MarioPequeñoCorriendoAizquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,30,35);
 	}
 	
 	public Sprite getPersonajeJugableSaltoDerecha() {
@@ -54,22 +53,22 @@ public class FabricaDeSprite {
 	
 	public Sprite getPersonajeJugableFuegoOrientacionIzquierda() {
 		String ruta = "/Imagenes/MarioFuegoSaltandoAizquierda.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableFuegoOrientacionDerecha() {
 		String ruta = "/Imagenes/MarioFuegoOrientacionAderecha.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAizquierda() {
 		String ruta = "/Imagenes/MarioFuegoCorriendoAIzquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAderecha() {
 		String ruta = "/Imagenes/MarioFuegoCorriendoAderecha.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableSuperCorriendoAderecha() {
@@ -84,7 +83,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getPersonajeJugableSuperOrientacionAizquierda() {
 		String ruta = "/Imagenes/SuperMarioOrientacionIzquierda.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableSuperOrientacionAderecha() {
@@ -104,38 +103,38 @@ public class FabricaDeSprite {
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAizquierda() {
 		String ruta = "/Imagenes/MarioInvencibleOrientacionizquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAderecha() {
 		String ruta = "/Imagenes/MarioInvencibleOrientacionDerecha.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,70);
 	}
 	
 	 
-//	public Sprite getPersonajeJugableInvencibleCorriendoAizquierda() {
-//		String ruta = "/Imagenes/MarioInvencibleCorriendoAizquierda.png";
-//        return new Sprite(ruta,0,0,0,0);
-//	}
-//	
+	public Sprite getPersonajeJugableInvencibleCorriendoAizquierda() {
+		String ruta = "/Imagenes/MarioInvencibleCorriendoAizquierda.png";
+		return new Sprite(ruta,33,70);
+	}
+	
 //	public Sprite getPersonajeJugableInvencibleCorriendoAderecha() {
 //	String ruta = "/Imagenes/MarioInvencibleCorriendoAderecha.png";
-//    return new Sprite(ruta,0,0,0,0);
-//}
+//	return new Sprite(ruta,33,70);
+//	}
 //	public Sprite getPersonajeJugableInvencibleSaltandoAizquierda() {
 //	String ruta = "/Imagenes/MarioInvencibleSaltandoAizquierda.png";
 //    return new Sprite(ruta,0,0,0,0);
-//}
+//	}
 //
-//public Sprite getPersonajeJugableInvencibleCorriendoAderecha() {
-//String ruta = "/Imagenes/MarioInvencibleSaltandoAderecha.png";
-//return new Sprite(ruta,0,0,0,0);
-//}
+//	public Sprite getPersonajeJugableInvencibleCorriendoAderecha() {
+//	String ruta = "/Imagenes/MarioInvencibleSaltandoAderecha.png";
+//	return new Sprite(ruta,0,0,0,0);
+//	}
 	
 	
 	public Sprite getKoopaTroopaCaminandoAderecha() {
 		String ruta = "/Imagenes/KoopaTroopaCaminandoAderecha.gif"; 
-		return new Sprite(ruta,100,100);
+		return new Sprite(ruta,35,47);
 	}
 	
 	public Sprite getKoopaTroopaCaminandoAizquierda() {
@@ -150,27 +149,27 @@ public class FabricaDeSprite {
 	
 	public Sprite getKoopaTroopaMuerto() {
 		String ruta = "/Imagenes/KoopaTroopaMuerto.gif"; 
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,32,30);
 	}
 	
-	public Sprite getGoomba() {
+	public Sprite getGoomba(){
 		String ruta = "/Imagenes/Goomba.gif";
 		return new Sprite(ruta,32,32);
 	}
 	
-	public Sprite getGoombaMuerto() {
+	public Sprite getGoombaMuerto(){
 		String ruta = "/Imagenes/GoombaMuerto.gif";
 		return new Sprite(ruta,32,32);
 	}
 	
 	public Sprite getBuzzyBeetleCaminandoAizquierda() {
 		String ruta = "/Imagenes/BuzzyBeetleCaminandoAIzquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,30,35);
 	}
 	
 	public Sprite getBuzzyBeetleCaminandoADerecha() {
 		String ruta = "/Imagenes/BuzzyBeetleCaminandoADerecha.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,30,35);
 	}
 	
 	public Sprite getBuzzyBeetleModoCaparazon() {
@@ -180,7 +179,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getLakituOrientacionDerecha() {			
 		String ruta = "/Imagenes/LakituOrientacionDerecha.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,50,30);
 	}
 	
 	public Sprite getLakituOrientacionIzquierda() {			

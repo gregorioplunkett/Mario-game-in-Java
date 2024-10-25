@@ -64,11 +64,12 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
-					if(plataforma.EstaRoto()) {
-						MisPlataformas.remove(plataforma);
-						miMapa.EliminarPlataforma(plataforma);
-						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
-					}
+					
+//					if(plataforma.EstaRoto()) {
+//						MisPlataformas.remove(plataforma);
+//						miMapa.EliminarPlataforma(plataforma);
+//						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
+//					}
 				}
 				hayColision = true;
 			}

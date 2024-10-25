@@ -38,7 +38,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	 
 	
 	private void actualizarPosicionTamaño(){
-	
+		
 		setBounds(EntidadGrafica.getX(), EntidadGrafica.getY(), EntidadGrafica.getSprite().getAncho(),EntidadGrafica.getSprite().getAlto());
 	
 	}
