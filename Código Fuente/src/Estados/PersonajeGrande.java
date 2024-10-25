@@ -207,19 +207,19 @@ public class PersonajeGrande extends EstadoPersonaje{
 		Sprite sprite = Mario.getSprite();
 		
 		if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-				System.out.println("velocidad 0");
+
 			//esta quieto
 				
 				sprite = Mario.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha();
 	    }
 		
 	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-	    	 System.out.println("velocidad negativa");
+
 	         sprite = Mario.getFabricaSprite().getPersonajeJugableSuperCorriendoAizquierda();//se mueve
 		}
 		
 	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-	    	 System.out.println("velocidad positiva");
+
 	         sprite = Mario.getFabricaSprite().getPersonajeJugableSuperCorriendoAderecha();//se mueve
 	    }
 		

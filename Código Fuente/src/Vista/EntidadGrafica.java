@@ -46,9 +46,8 @@ public abstract class  EntidadGrafica {
 	}
 	
 	public void setPosX(int x) {
-		System.out.println("se ejecuta"+" "+x);
+
 		miHitbox.setPosX(x);
-		System.out.println("se setea"+" "+miHitbox.getPosX());
 	}
 	
 	public void setPosY(int y) {

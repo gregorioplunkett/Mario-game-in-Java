@@ -69,28 +69,6 @@ public class Mapa {
 		PowerUps.remove(PowerUpObtenido);
 	}
 	
-	
-	public void ActualizarPowerUps() {
-		Iterator<PowerUp> iterador = PowerUps.iterator();
-		while(iterador.hasNext()) {
-			PowerUp powerup = iterador.next();
-			if(powerup.FueUsado()) {
-				iterador.remove();
-			}
-		}
-	}
-	
-	public void ActualizarPlataformas() {
-		Iterator<Plataforma> iterador = MisPlataformas.iterator();
-		while(iterador.hasNext()) {
-			Plataforma plataformas = iterador.next();
-			if(plataformas.EstaRoto()) {
-				iterador.remove();
-			}
-		}
-	}
-	
-	
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;
 	}

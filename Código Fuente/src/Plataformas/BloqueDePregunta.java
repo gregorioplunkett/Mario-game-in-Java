@@ -17,10 +17,8 @@ public class BloqueDePregunta extends BloqueSolido{
 	}
 	
 	public void PasarASolido(){
-		if(EsGolpeado){
 			this.SoltarPowerUp();
 			//soltar powerup y cambiar la sprite
-		}
 	}
 
 	public PowerUp SoltarPowerUp(){

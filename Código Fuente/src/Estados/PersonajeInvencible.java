@@ -174,19 +174,19 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			Sprite sprite = Mario.getSprite();
 			
 			if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-					System.out.println("velocidad 0");
+
 				//esta quieto
 					
 					sprite = Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
 		    }
 			
 		    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-		    	 System.out.println("velocidad negativa");
+
 		         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
 			}
 			
 		    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-		    	 System.out.println("velocidad positiva");
+
 		         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
 		    }
 			

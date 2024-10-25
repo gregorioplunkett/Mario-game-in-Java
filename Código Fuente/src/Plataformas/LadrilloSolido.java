@@ -1,13 +1,17 @@
 package Plataformas;
 
+import javax.swing.JLabel;
+
 import Fabricas.Sprite;
 
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
+import Vista.ObserverGrafico;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class LadrilloSolido extends BloqueSolido {
 	protected boolean estaroto = false;
+	protected JLabel miFondo;
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
@@ -16,13 +20,25 @@ public class LadrilloSolido extends BloqueSolido {
 
     public void Destruirse(){
     	estaroto = true;
+    	miFondo.remove((ObserverGrafico) observerEntidad);
     }
-    
-    public boolean EstaRoto() {
+    public boolean Estaroto() {
     	return estaroto;
     }
     
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLadrilloSolido(this,direccion);
+	}
+	
+	public void setFondo(JLabel fondoRecibido) {
+		miFondo = fondoRecibido;
+	}
+	
+	public JLabel getFondo() {
+		return miFondo;
+	}
+	
+	public void notificarobserver() {
+		super.notificarObserver();
 	}
 }

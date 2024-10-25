@@ -18,13 +18,6 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
 		
 	}
 	
-	
-	public void usarPowerUp() {
-		Usado = true;
-	}
-	
-	public boolean FueUsado() {
-		return Usado;		
-	}
+
 
 }

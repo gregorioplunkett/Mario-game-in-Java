@@ -60,6 +60,7 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerLadrilloSolido = new ObserverGrafico(ladrilloSolido);
 		   ladrilloSolido.setObserver(observerLadrilloSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLadrilloSolido);
+		   ladrilloSolido.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   return ladrilloSolido;
 	}
 	

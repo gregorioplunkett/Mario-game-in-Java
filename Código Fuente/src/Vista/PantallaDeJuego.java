@@ -98,29 +98,7 @@ public class PantallaDeJuego extends JPanel {
 ////        }
 //        
 //        
-//        for (Plataforma plataforma : ControladorDeVistasAsociado.getMapa().getPlataformas()) {
-//        	String rutaImagen = plataforma.getSprite().getRutaDeSprite(); 
-//            Image imagen = cargarImagen(rutaImagen); 
-//        	if (imagen != null) { 
-//                g.drawImage(imagen, plataforma.getX() - LimiteMapIzquierdo, plataforma.getY(), null); 
-//            }
-//        }
-//        
-//        for (PowerUp powerup : ControladorDeVistasAsociado.getMapa().getPowerUps()) {
-//        	String rutaImagen = powerup.getSprite().getRutaDeSprite();
-//        	Image imagen = cargarImagen(rutaImagen);
-//        	if (imagen != null) {
-//        		g.drawImage(imagen, powerup.getX() - LimiteMapIzquierdo, powerup.getY(), null); 
-//        	}
-//        }
-//        
-//        for (Enemigo enemigo : ControladorDeVistasAsociado.getMapa().getEnemigos()) {
-//        	String rutaImagen = enemigo.getSprite().getRutaDeSprite();
-//        	Image imagen = cargarImagen(rutaImagen);
-//        	if (imagen != null) {
-//        		g.drawImage(imagen, enemigo.getX() - LimiteMapIzquierdo, enemigo.getY(), null); 
-//        	}
-//        }
+
 
    }
     
