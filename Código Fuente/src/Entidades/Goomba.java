@@ -17,5 +17,10 @@ public class Goomba extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
+
+	@Override
+	public boolean perdioVida() {
+		return false;
+	}
 	
 }

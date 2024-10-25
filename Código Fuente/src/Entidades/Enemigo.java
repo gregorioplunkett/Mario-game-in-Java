@@ -31,6 +31,8 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 	
 	public abstract boolean estaVivo();
 	
+	public abstract boolean perdioVida();
+	
 	public void morir() {
 		miFondo.remove((ObserverGrafico) observerEntidad);
     }

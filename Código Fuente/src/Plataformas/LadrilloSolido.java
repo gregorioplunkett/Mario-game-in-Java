@@ -10,7 +10,6 @@ import Vista.ObserverGrafico;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class LadrilloSolido extends BloqueSolido {
-	protected boolean estaroto = false;
 	//protected JLabel miFondo;
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
@@ -44,6 +43,11 @@ public class LadrilloSolido extends BloqueSolido {
 	
 	public JLabel getFondo() {
 		return miFondo;
+	}
+	
+	public boolean EstaRoto() {
+		
+		return estaroto;
 	}
 	
 	public void notificarobserver() {

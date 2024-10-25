@@ -18,5 +18,9 @@ public class Spiny extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
+
+	public boolean perdioVida() {
+		return false;
+	}
 	
 }

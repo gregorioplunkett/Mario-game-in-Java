@@ -10,6 +10,7 @@ import Estados.BBNormal;
 public class BuzzyBeetle extends Enemigo{
 	
 	private int vidasBB;
+	private boolean perdiovida = false;
 	
 	private EstadoBuzzyBeetle MiEstado;
 	
@@ -36,8 +37,14 @@ public class BuzzyBeetle extends Enemigo{
 
 	public void PerderUnaVida() {
 			vidasBB--;
+			perdiovida = true;
 			MiEstado = new BBEstadoCaparazon(this);
 		
+	}
+	
+	public boolean perdioVida() {
+
+		return perdiovida;
 	}
 	
 	public void notificarObserver() {

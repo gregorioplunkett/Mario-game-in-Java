@@ -143,7 +143,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getKoopaTroopaModoCaparazon() {
-		String ruta = "/Imagenes/KoopaTroopaCaparazon.gif"; 
+		String ruta = "/Imagenes/KoopaTroopaCaparazon.png"; 
 		return new Sprite(ruta,32,30);
 	} 
 	

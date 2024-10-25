@@ -34,4 +34,10 @@ public class PiranhaPlant extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
+
+	@Override
+	public boolean perdioVida() {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }

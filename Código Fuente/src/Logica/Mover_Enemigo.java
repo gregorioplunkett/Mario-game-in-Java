@@ -28,7 +28,6 @@ public class Mover_Enemigo implements Runnable {
 		while(true) {
 			
 			for(Enemigo e: coleccionEnemigos) {
-				
 				miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
 				miMovimientoEntidad.setVelocidad(1,0);
 				miMovimientoEntidad.mover();
@@ -37,7 +36,7 @@ public class Mover_Enemigo implements Runnable {
 					miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
 					miMovimientoEntidad.mover();
 				}
-
+				//Puede que falte el cambiar orientacion  para los enemigos
 				e.getObserver().actualizar();
 				
 			}
