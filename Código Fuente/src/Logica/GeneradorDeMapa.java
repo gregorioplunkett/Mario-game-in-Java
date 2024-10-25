@@ -68,21 +68,25 @@ public class GeneradorDeMapa {
 			    		break;
 			    	case 2:
 			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY-1000);
+			    		mapa.AgregarPowerUp(flordefuego);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 3:
-			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY);
+			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY-1000);
+			    		mapa.AgregarPowerUp(hongodevida);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongodevida);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 4:
-			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY);
+			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY-1000);
+			    		mapa.AgregarPowerUp(Moneda);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Moneda);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 5: 
-			    		Estrella Estrella = MiFabricaPowerUp.getEstrella(posX, posY);
+			    		Estrella Estrella = MiFabricaPowerUp.getEstrella(posX, posY-1000);
+			    		mapa.AgregarPowerUp(Estrella);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Estrella);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;			    	

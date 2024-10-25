@@ -35,7 +35,6 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
-		ControladorDeVistas.getPantallaDeJuego().setCosas();
 	}
 	
 	public static Juego getInstancia() {

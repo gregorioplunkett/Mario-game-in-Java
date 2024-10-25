@@ -44,4 +44,8 @@ public class BuzzyBeetle extends Enemigo{
 		super.notificarObserver();
 	}
 	
+	
+	public void cambiarOrientacion() {
+		MiEstado.cambiarOrientacion();
+	}
 }

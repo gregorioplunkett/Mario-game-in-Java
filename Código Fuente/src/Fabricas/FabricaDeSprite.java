@@ -111,7 +111,7 @@ public class FabricaDeSprite {
 		String ruta = "/Imagenes/MarioInvencibleOrientacionDerecha.png";
 		return new Sprite(ruta,50,50);
 	}
-	
+	 
 //	public Sprite getPersonajeJugableInvencibleCorriendoAizquierda() {
 //		String ruta = "/Imagenes/MarioInvencibleCorriendoAizquierda.png";
 //        return new Sprite(ruta,0,0,0,0);
@@ -145,7 +145,7 @@ public class FabricaDeSprite {
 	public Sprite getKoopaTroopaModoCaparazon() {
 		String ruta = "/Imagenes/KoopaTroopaCaparazon.gif"; 
 		return new Sprite(ruta,32,30);
-	}
+	} 
 	
 	public Sprite getKoopaTroopaMuerto() {
 		String ruta = "/Imagenes/KoopaTroopaMuerto.gif"; 
@@ -253,6 +253,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getFlorDeFuego() {
+
 		String ruta = "/Imagenes/FlorDeFuego.png";
 		return new Sprite(ruta,50,50);
 	}

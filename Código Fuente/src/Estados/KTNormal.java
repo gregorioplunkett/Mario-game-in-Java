@@ -9,4 +9,10 @@ public class KTNormal extends EstadoKoopaTroopa{
 		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
 	}
 
+	@Override
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

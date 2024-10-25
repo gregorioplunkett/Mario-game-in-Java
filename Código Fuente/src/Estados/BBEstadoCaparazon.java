@@ -8,4 +8,10 @@ public class BBEstadoCaparazon extends EstadoBuzzyBeetle {
 		
 		//buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
 	}
+
+	@Override
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
 }

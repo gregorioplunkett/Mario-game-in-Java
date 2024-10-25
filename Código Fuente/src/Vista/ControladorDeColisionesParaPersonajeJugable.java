@@ -36,7 +36,6 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     	return personajejugable;
     }
     
-    		 
     public enum DireccionColision {
         ARRIBA, ABAJO, IZQUIERDA, DERECHA;
     }
@@ -44,10 +43,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     public boolean HayColision(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Rectangle futuraHitboxDeJugador = new Rectangle(x, y, anchoJugador, altoJugador);
-
+    	
     	// Verifico colisiones con todos los objetos del mapa
     	hayColision = verificarColisionConPlataformas(futuraHitboxDeJugador)|| verificarColisionConEnemigos(futuraHitboxDeJugador) || verificarColisionConPowerUps(futuraHitboxDeJugador);
-
     	        
         return hayColision; 
         
@@ -93,22 +91,14 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					MisEnemigos.remove(enemigo);
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-
+					System.out.println("choque de izquierda con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);
 					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-
+					System.out.println("choque de DERECHA con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
-				}
-//				else if (esColisionDesdeAbajo(futuraHitbox, hitboxEnemigo)) {
-//					
-//					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
-//					
-//					
-//
-//				}
-				
+				}				
 				hayColision = true;
 			}
 		}
@@ -150,8 +140,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
       
     }
        
-    	    
-    	    
+        		   	    
     
     private boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
     	    	
