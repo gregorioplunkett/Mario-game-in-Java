@@ -1,50 +1,57 @@
 
 package Vista;
 
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+
 import Entidades.PersonajeJugable;
 
 public class Camara {
-    private int anchoCamara, altoCamara;
-    private int x, y;
-    private int limiteIzquierdoCamara;
-    private int limiteDerechoCamara;
 
-    public Camara(int ancho, int alto) {
-        anchoCamara = ancho;
-        altoCamara = alto;
-        this.x = 0;
-        this.y = 0;
-        limiteIzquierdoCamara = 0;
-        limiteDerechoCamara = 10152;
+    private JScrollPane scrollPane;
+    private JLabel FondoDelJuego;
+    private int posicionMaximaMario;
+
+
+
+    public Camara (JScrollPane scrollPane, JLabel fondoDelJuego) {
+    	
+        this.scrollPane = scrollPane;
+        this.FondoDelJuego = fondoDelJuego;
+        posicionMaximaMario = 0; 
+        
     }
 
-    public void seguirPersonajeJugable(int posicionPersonajeX) {
-        x = centraLaCamaraEnPersonajeJugable(posicionPersonajeX);  
-        x  = verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(x); 
-        x = verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(x);
-    }
-    
-    public int centraLaCamaraEnPersonajeJugable(int posicionPersonajeX) {  
-    	int retornarX = x;
-    	if (posicionPersonajeX > x + (anchoCamara / 2)) {
-            retornarX = posicionPersonajeX - (anchoCamara / 2);
+    public void actualizarScrollBar(int posicionActualDeMarioEnX) {
+        int anchoVista = scrollPane.getViewport().getWidth();
+        int posicionDeMario = posicionActualDeMarioEnX;
+
+        
+        if (posicionDeMario > posicionMaximaMario) {
+            posicionMaximaMario = posicionDeMario;
         }
-    	return retornarX;
+
+        int nuevaPosicionScrollBar = 0;
+
+
+        if (posicionMaximaMario >= anchoVista / 2) {
+            nuevaPosicionScrollBar = posicionMaximaMario - (anchoVista / 2);
+        }
+
+
+        int maxScroll = FondoDelJuego.getWidth() - anchoVista;
+        nuevaPosicionScrollBar = Math.min(nuevaPosicionScrollBar, maxScroll);
+
+
+        scrollPane.getHorizontalScrollBar().setValue(nuevaPosicionScrollBar);
     }
     
-    public int verificaQueCamaraNoSeVayaAlaIzquierdaLimiteMapa(int x) {
-    	return Math.max(limiteIzquierdoCamara,x);
+    
+    public int getPosicionCamara() {
+        
+        return scrollPane.getHorizontalScrollBar().getValue();
+        
     }
     
-    public int verificaQueCamaraNoSeVayaAlaDerechaLimiteMapa(int x) {
-    	return Math.min(x,limiteDerechoCamara);
-    }
-
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
-    }
+    
 }

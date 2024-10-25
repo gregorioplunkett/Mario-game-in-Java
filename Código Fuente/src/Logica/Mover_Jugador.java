@@ -19,6 +19,24 @@ public class Mover_Jugador implements Runnable {
 		miMapa = m;
 	}
 	
+	private int chequeoPersonajeJugableNoSalgaDelMapa (MovimientoEntidad mov, int posXdeEntidad) {
+		int posX = posXdeEntidad;
+		
+        if (posX < pantallaAsociada.getCamara().getPosicionCamara()) {   
+        	
+            posX = pantallaAsociada.getCamara().getPosicionCamara();    
+            
+        } else if (posX > pantallaAsociada.getLimiteMapaDerecho()) {   
+        	
+            posX = pantallaAsociada.getLimiteMapaDerecho();          
+            
+        }		
+        
+		return posX;
+	}
+	
+	
+	
 	public void run() {
 		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
@@ -29,36 +47,27 @@ public class Mover_Jugador implements Runnable {
 		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
-			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) { //estoy chocando con el piso
-				oyente.setSaltando(false); //entonces puedo saltar
+			
+			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
+				oyente.setSaltando(false); 
 			}
+			
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
-	        int posX = mov.getEntidad().getPosX();
-	        System.out.println("Posicion de Mario desde Mover_Jugador" + posX);
-	        // Me aseguro que Mario choque en el extremo izquierdo
-	        if (posX < 0) {
-	            posX = 0; // No pasa mario del extremo ziquierdo
-	        } else if (posX > pantallaAsociada.getLimiteMapaDerecho()) {
-	            posX = pantallaAsociada.getLimiteMapaDerecho(); //No pasa mario del extremo derecho
-	        }
-	        System.out.println("Posicion de Mario desde Mover_Jugador luego de la condicional " + posX);
+	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());
 	        mov.getEntidad().setPosX(posX);
 			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
-			//pantallaAsociada.getCamara().seguirPersonajeJugable(miMapa.getPersonajeJugable().getHitBox().getPosX());
+			System.out.println("Posicion de Mario " + mov.getEntidad().getPosX());
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());			
-
-			pantallaAsociada.repaint();
+			//pantallaAsociada.repaint();			
 			
 			try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
-			}
-					
-		}
+			}					
+	    }				
 	}
-	
-}
+}	
