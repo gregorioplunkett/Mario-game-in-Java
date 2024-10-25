@@ -3,6 +3,7 @@ package Vista;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import Entidades.Enemigo;
 import Entidades.PersonajeJugable;
@@ -11,7 +12,7 @@ import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
 public class ControladorDeColisionesParaPersonajeJugable implements ControladorDeColisiones {
-	private ArrayList<Enemigo> MisEnemigos;
+	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;
 	private PersonajeJugable personajejugable;

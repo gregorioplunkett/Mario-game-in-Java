@@ -2,6 +2,7 @@ package Logica;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
@@ -19,7 +20,7 @@ import Entidades.PersonajeJugable;
 
 
 public class Mapa {
-	private ArrayList<Enemigo> MisEnemigos;
+	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private ArrayList<Plataforma> MisPlataformas;
 	private PersonajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
@@ -27,7 +28,7 @@ public class Mapa {
 	private PantallaDeJuego pantallaJuego;
 
 	public Mapa(){
-		MisEnemigos = new ArrayList<>();
+		MisEnemigos = new CopyOnWriteArrayList<>();
 		MisPlataformas = new ArrayList<>();
 		PowerUps = new ArrayList<>();
 	}
@@ -73,7 +74,7 @@ public class Mapa {
 		return personajeJugable;
 	}
 	
-	public ArrayList<Enemigo> getEnemigos(){
+	public CopyOnWriteArrayList<Enemigo> getEnemigos(){
 		return MisEnemigos;
 	}	
 	public ArrayList<Plataforma> getPlataformas(){

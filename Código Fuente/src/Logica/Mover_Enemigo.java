@@ -3,6 +3,7 @@ package Logica;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import Entidades.Enemigo;
 import Vista.ControladorDeColisiones;
@@ -14,7 +15,7 @@ public class Mover_Enemigo implements Runnable {
 		
 	private PantallaDeJuego miPantallaAsociada;
 	private Mapa miMapa;
-	private ArrayList<Enemigo> coleccionEnemigos; 
+	private CopyOnWriteArrayList<Enemigo> coleccionEnemigos; 
 	private MovimientoEntidad miMovimientoEntidad;
 	
 	public Mover_Enemigo(PantallaDeJuego PantallaDeJuegoRecibida, Mapa MapaRecibido) {
