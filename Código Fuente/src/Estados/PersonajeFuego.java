@@ -97,7 +97,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		if(Mario.ColisionBolaFuego(ladrillosolido))
-			ladrillosolido.Destruirse();
+			ladrillosolido.desaparecePlataforma();
 			
 	}
 

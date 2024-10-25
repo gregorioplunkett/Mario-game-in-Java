@@ -33,6 +33,9 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerBloquePregunta = new ObserverGrafico(bloquepregunta);
 		   bloquepregunta.setObserver(observerBloquePregunta);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloquePregunta);
+		   ////////////PROVISORIO////////////
+		   bloquepregunta.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   ////////////
 		   return bloquepregunta;
 	}
 	
@@ -42,6 +45,9 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerBloqueSolido = new ObserverGrafico(bloquesolido);
 		   bloquesolido.setObserver(observerBloqueSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloqueSolido);
+		   ////////////PROVISORIO////////////
+		   bloquesolido.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   ////////////
 		   return bloquesolido;
 	}
 	
@@ -51,6 +57,9 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
 		   tuberia.setObserver(observerTuberia);
 		   MiControladorDeVistas.registrarObserverGrafico(observerTuberia);
+		   ////////////PROVISORIO////////////
+		   tuberia.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   ////////////
 		   return tuberia;
 	}
 	
@@ -60,7 +69,9 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerLadrilloSolido = new ObserverGrafico(ladrilloSolido);
 		   ladrilloSolido.setObserver(observerLadrilloSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLadrilloSolido);
+		   ////////////PROVISORIO////////////
 		   ladrilloSolido.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   ////////////
 		   return ladrilloSolido;
 	}
 	
@@ -70,6 +81,9 @@ public class FabricaDePlataforma {
 		   ObserverGrafico observerBandera = new ObserverGrafico(bandera);
 		   bandera.setObserver(observerBandera);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBandera);
+		   ////////////PROVISORIO////////////
+		   bandera.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   ////////////
 		   return bandera;
 	}
 	

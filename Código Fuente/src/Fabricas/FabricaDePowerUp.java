@@ -29,6 +29,9 @@ public class FabricaDePowerUp {
 		ObserverGrafico observerEstrella =  new ObserverGrafico(estrella);
 		estrella.setObserver(observerEstrella);
 		miControladorDeVistas.registrarObserverGrafico(observerEstrella);
+		////////////PROVISORIO////////////
+		estrella.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
+	    ////////////
 		return estrella;
 	}
 	
@@ -38,6 +41,9 @@ public class FabricaDePowerUp {
 		ObserverGrafico observerHongo =  new ObserverGrafico(hongo);
 		hongo.setObserver(observerHongo);
 		miControladorDeVistas.registrarObserverGrafico(observerHongo);
+		////////////PROVISORIO////////////
+		hongo.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
+	    ////////////
 		return hongo;
 	}
 	
@@ -47,6 +53,9 @@ public class FabricaDePowerUp {
 		ObserverGrafico observerFlorDeFuego =  new ObserverGrafico(flordefuego);
 		flordefuego.setObserver(observerFlorDeFuego);
 		miControladorDeVistas.registrarObserverGrafico(observerFlorDeFuego);
+		////////////PROVISORIO////////////
+		flordefuego.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
+	    ////////////
 		return flordefuego;
 	} 
 	
@@ -56,6 +65,9 @@ public class FabricaDePowerUp {
 		ObserverGrafico observerHongoDeVida =  new ObserverGrafico(hongodevida);
 		hongodevida.setObserver(observerHongoDeVida);
 		miControladorDeVistas.registrarObserverGrafico(observerHongoDeVida);
+		////////////PROVISORIO////////////
+		hongodevida.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
+	    ////////////
 		return hongodevida;
 	}
 	
@@ -65,6 +77,9 @@ public class FabricaDePowerUp {
 		ObserverGrafico observerMoneda =  new ObserverGrafico(moneda);
 		moneda.setObserver(observerMoneda);
 		miControladorDeVistas.registrarObserverGrafico(observerMoneda);
+		////////////PROVISORIO////////////
+		moneda.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
+	    ////////////
 		return moneda;
 	}
 	

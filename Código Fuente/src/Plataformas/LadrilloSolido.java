@@ -11,28 +11,29 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class LadrilloSolido extends BloqueSolido {
 	protected boolean estaroto = false;
-	protected JLabel miFondo;
+	//protected JLabel miFondo;
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
 		PuedenRomperme = true;
 	}
 
-    public void Destruirse(){
-    	estaroto = true;
-    	miFondo.remove((ObserverGrafico) observerEntidad);
-    	
-    	
-    	 new java.util.Timer().schedule(new java.util.TimerTask() {
-             public void run() {
-                 setAncho(0);
-                 setAlto(0);
-             }
-         }, 100);
-
-   //    this.setAncho(0);
-    //   this.setAlto(0);
-    }
+//    public void Destruirse(){
+//    	estaroto = true;
+//    	miFondo.remove((ObserverGrafico) observerEntidad);
+//    	
+//    	
+//    	 new java.util.Timer().schedule(new java.util.TimerTask() {
+//             public void run() {
+//                 setAncho(0);
+//                 setAlto(0);
+//             }
+//         }, 100);
+//
+//    //    this.setAncho(0);
+//    //   this.setAlto(0);
+//    }
+    
     public boolean Estaroto() {
     	return estaroto;
     }
@@ -41,9 +42,9 @@ public class LadrilloSolido extends BloqueSolido {
 		visitor.visitarLadrilloSolido(this,direccion);
 	}
 	
-	public void setFondo(JLabel fondoRecibido) {
-		miFondo = fondoRecibido;
-	}
+//	public void setFondo(JLabel fondoRecibido) {
+//		miFondo = fondoRecibido;
+//	}
 	
 	public JLabel getFondo() {
 		return miFondo;
