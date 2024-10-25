@@ -29,7 +29,7 @@ public class FabricaDePlataforma {
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
 		   Sprite spriteDeBloqueDePregunta = miFabricaSprite.getBloqueDePregunta();
-		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,57,57, powerup);
+		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,57,57, powerup,miFabricaSprite);
 		   ObserverGrafico observerBloquePregunta = new ObserverGrafico(bloquepregunta);
 		   bloquepregunta.setObserver(observerBloquePregunta);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloquePregunta);
