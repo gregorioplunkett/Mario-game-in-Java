@@ -277,7 +277,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getFlorDeFuego() {
-		String ruta = "/Imagenes/FlorDeFuego.png";
+		String ruta = "/Imagenes/FlorDeFuego.gif";
         return new Sprite(ruta);
 	}
 	
