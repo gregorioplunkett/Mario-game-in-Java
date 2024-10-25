@@ -36,7 +36,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
-        boolean hayColision = false;
+        boolean hayColision = false; 
         Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
         
         while (itPlataforma.hasNext() && !hayColision) {

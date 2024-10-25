@@ -41,13 +41,13 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private FabricaDeSprite fabricaSprite;
 	
 
-	public PersonajeJugable(Sprite spriteMario,int X, int Y,int ancho,int alto, FabricaDeSprite fabricasprite) {
+	public PersonajeJugable(Sprite spriteMario,int X, int Y, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteMario, X, Y,ancho,alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 		fabricaSprite = fabricasprite;
 	}
-    
+     
     public void setNombreJugador(String NombreObtenido) {
     	nombreJugador = NombreObtenido;  	
     }

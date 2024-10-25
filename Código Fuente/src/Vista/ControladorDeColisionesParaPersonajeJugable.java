@@ -36,7 +36,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     	return personajejugable;
     }
     
-    		
+    		 
     public enum DireccionColision {
         ARRIBA, ABAJO, IZQUIERDA, DERECHA;
     }
@@ -65,9 +65,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
-
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
-					System.out.println("Colision desde abajo con plataforma ---------------------------------");
 					if(plataforma.EstaRoto())
 						MisPlataformas.remove(plataforma);
 				}
@@ -92,7 +90,6 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
 
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
-					System.out.println("Se haciono el eliminar desde arriba----------------------------------------------");
 					MisEnemigos.remove(enemigo);
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {

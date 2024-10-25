@@ -1,44 +1,17 @@
 package Vista;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.awt.MediaTracker;
-import java.awt.Rectangle;
-import java.awt.event.AdjustmentEvent;
-import java.awt.event.AdjustmentListener;
 import java.awt.event.KeyAdapter;
-import java.awt.image.BufferedImage;
-import java.awt.image.RasterFormatException;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
-
-import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
 import Entidades.PersonajeJugable;
-import Fabricas.Sprite;
-import Logica.Mapa;
-import Plataformas.BloqueDePregunta;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
-import PowerUps.PowerUp;
-
-
-import java.util.ArrayList;
 
 public class PantallaDeJuego extends JPanel {
     private ControladorDeVistas ControladorDeVistasAsociado;

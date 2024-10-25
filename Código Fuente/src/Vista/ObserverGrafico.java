@@ -35,9 +35,11 @@ public class ObserverGrafico extends JLabel implements Observer{
 		setIcon(icono);
 	}
 	
-	
+	 
 	
 	private void actualizarPosicionTamaño(){
-		setBounds(EntidadGrafica.getX(), EntidadGrafica.getY(), EntidadGrafica.getAncho(),EntidadGrafica.getAlto());
+	
+		setBounds(EntidadGrafica.getX(), EntidadGrafica.getY(), EntidadGrafica.getSprite().getAncho(),EntidadGrafica.getSprite().getAlto());
+	
 	}
 }

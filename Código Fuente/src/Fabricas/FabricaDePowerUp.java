@@ -48,7 +48,7 @@ public class FabricaDePowerUp {
 		flordefuego.setObserver(observerFlorDeFuego);
 		miControladorDeVistas.registrarObserverGrafico(observerFlorDeFuego);
 		return flordefuego;
-	}
+	} 
 	
 	public HongoDeVida getHongoDeVida(int x, int y) {
 		Sprite spriteDeHongoDeVida = MiFabricaSprite.getHongoDeVida();

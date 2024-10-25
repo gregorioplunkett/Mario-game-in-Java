@@ -7,7 +7,7 @@ import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
-import Plataformas.Plataforma;
+
 import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.ControladorDeVistas;
 
@@ -21,7 +21,7 @@ public class Juego {
 	private boolean JuegoCorriendo;
 	private boolean JuegoEnPausa;
 	private GeneradorDeMapa GeneradorMapaAsociado;
-	
+	 
      
 
 	private Juego() {
@@ -32,7 +32,7 @@ public class Juego {
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt",miMapa); 
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		ControladorDeVistas.getPantallaDeJuego().setCosas();

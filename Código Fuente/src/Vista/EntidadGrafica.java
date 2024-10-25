@@ -16,7 +16,7 @@ public abstract class  EntidadGrafica {
 	
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
-	}
+	} 
 	
 	public void notificarObserver() {
 		observerEntidad.actualizar();
@@ -38,11 +38,11 @@ public abstract class  EntidadGrafica {
 	}
 	
 	public int getAncho() {
-		return miHitbox.getAncho();
+		return spriteEntidad.getAncho();
 	}
 	
 	public int getAlto() {
-		return miHitbox.getAlto();
+		return spriteEntidad.getAlto();
 	}
 	
 	public void setPosX(int x) {

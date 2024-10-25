@@ -10,7 +10,7 @@ public class HitBox {
 		posX = x;
 		posY = y;
 		Ancho = ancho;
-		Alto = alto;
+		Alto = alto; 
 	}
 
 	public int getPosX() {

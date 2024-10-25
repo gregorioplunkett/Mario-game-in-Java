@@ -13,7 +13,7 @@ public abstract class Entidad extends EntidadGrafica{
 		spriteEntidad = sprite;
 		miHitbox = new HitBox(x,y,ancho,alto);
 	}
-	
+	 
 	
 	
 }

@@ -19,7 +19,7 @@ public class ControladorInputFlechas {
 		controladorMovimientoEntidad = m;
 		miOyenteFlechas = oyente;
 		pantallaAsociada = pantalla;
-	}
+	} 
 	
 	public void setearTeclasComoNoPresionadas() {
 		mapeoTeclasPresionadas.put(KeyEvent.VK_A, false);

@@ -1,7 +1,6 @@
 package Logica;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -44,7 +43,7 @@ public class GeneradorDeMapa {
 				}
         } catch (NumberFormatException | IOException e) {
             e.printStackTrace();
-        } 	
+        } 	 
        // return mapa;
 	}
 	
