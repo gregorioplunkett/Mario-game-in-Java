@@ -47,14 +47,12 @@ public class Mover_Jugador implements Runnable {
 		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
-			
 			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
 				oyente.setSaltando(false); 
-			}
-			
+			}	
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
-	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());
+	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());    
 	        mov.getEntidad().setPosX(posX);
 			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();

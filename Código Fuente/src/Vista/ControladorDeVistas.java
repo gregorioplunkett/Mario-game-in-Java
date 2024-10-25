@@ -3,6 +3,7 @@ import Logica.Juego;
 import Logica.Mapa;
 
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 
 import javax.swing.JFrame;
@@ -32,8 +33,6 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		sonidoAsociado = new Sonido();
 		configurarVentanaJuego();
 		pantallaJuegoAsociada.requestFocus();
-		
-		
 	}
 	
 	
@@ -129,6 +128,10 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	}
     
 	public void registrarObserverGrafico(ObserverGrafico observer) {
+		//cambiar para ver la imagen, cambie para que sea vean las hitbox
+		observer.setOpaque(true);
+		//observer.setForeground(Color.BLACK);
+		observer.setBackground(Color.RED);
 		pantallaJuegoAsociada.getFondo().add(observer);
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();

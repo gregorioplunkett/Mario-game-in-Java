@@ -9,4 +9,9 @@ public class KTEstadoCaparazon extends EstadoKoopaTroopa{
 		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon());
 	}
 
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

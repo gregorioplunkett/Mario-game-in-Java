@@ -90,16 +90,6 @@ public class Mapa {
 		}
 	}
 	
-	public void ActualizarEnemigos() {
-		Iterator<Enemigo> iterador = MisEnemigos.iterator();
-	    while (iterador.hasNext()) {
-	        Enemigo enemigo = iterador.next();
-	        if (enemigo.estaVivo()==false) {
-	            iterador.remove();
-	        }
-	    }
-	}
-	
 	
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;

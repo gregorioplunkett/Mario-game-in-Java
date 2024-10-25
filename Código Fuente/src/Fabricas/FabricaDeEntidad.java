@@ -61,6 +61,7 @@ public class FabricaDeEntidad {
 		   MiControladorDeVistas.registrarObserverGrafico(observerGoomba);
 		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
 		   goomba.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
+		   goomba.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   return goomba;
 	}
 	

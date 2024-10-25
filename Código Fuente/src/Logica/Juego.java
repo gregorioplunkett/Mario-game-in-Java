@@ -35,6 +35,7 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa("src/ParserNiveles/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		ControladorDeVistas.getPantallaDeJuego().setCosas();
 	}
 	
 	public static Juego getInstancia() {
@@ -47,7 +48,11 @@ public class Juego {
 	public void IniciarJuego() {
 		JuegoCorriendo = true;
 		hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(),miMapa));
-		hiloJugador.run();
+		hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
+		hiloJugador.start();
+		hiloEnemigo.start();
+		//hiloJugador.run();
+		//hiloEnemigo.run();
 	
 	}
 	

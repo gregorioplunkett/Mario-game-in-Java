@@ -1,6 +1,7 @@
 package Vista;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
@@ -64,18 +65,64 @@ public class PantallaDeJuego extends JPanel {
     	setLayout(new BorderLayout());
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
         agregar_imagen_fondo();
-       // agregarPausa();
+        // agregarPausa();
         setFocusable(true);
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
+        //iniciarEntidadesYenemigos();            
     }
     
-    
-    public void paintComponent(Graphics g) {
-    	
+   public void setCosas() {
+	   personajeJugable = ControladorDeVistasAsociado.getMapa().getPersonajeJugable();
+	   
+   }
+   
+
+    public void paintComponent(Graphics g) {    	
         super.paintComponent(g); 
+//        g.setColor(Color.GREEN);
+//        g.drawRect(personajeJugable.getHitBox().getPosX(),personajeJugable.getHitBox().getPosY(), personajeJugable.getHitBox().getAncho(), personajeJugable.getHitBox().getAlto());
+//        g.fillRect(personajeJugable.getHitBox().getPosX(),personajeJugable.getHitBox().getPosY(), personajeJugable.getHitBox().getAncho(), personajeJugable.getHitBox().getAlto());
+
         
-    }
+//      
+////        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
+////        ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());
+// //       g.drawImage(imagenSprite.getImage(),100,100,this);
+//        // Dibujar todas las imágenes desde la lista
+////        for (int i = 0; i < imagenesOriginales.size(); i++) {
+////            BufferedImage imagen = imagenesOriginales.get(i);
+////            int x = posicionesX.get(i);
+////            int y = posicionesY.get(i);
+////            g.drawImage(imagen, x - camaraAsociadaAlJugador.getX(), y - camaraAsociadaAlJugador.getY(), this);
+////        }
+//        
+//        
+//        for (Plataforma plataforma : ControladorDeVistasAsociado.getMapa().getPlataformas()) {
+//        	String rutaImagen = plataforma.getSprite().getRutaDeSprite(); 
+//            Image imagen = cargarImagen(rutaImagen); 
+//        	if (imagen != null) { 
+//                g.drawImage(imagen, plataforma.getX() - LimiteMapIzquierdo, plataforma.getY(), null); 
+//            }
+//        }
+//        
+//        for (PowerUp powerup : ControladorDeVistasAsociado.getMapa().getPowerUps()) {
+//        	String rutaImagen = powerup.getSprite().getRutaDeSprite();
+//        	Image imagen = cargarImagen(rutaImagen);
+//        	if (imagen != null) {
+//        		g.drawImage(imagen, powerup.getX() - LimiteMapIzquierdo, powerup.getY(), null); 
+//        	}
+//        }
+//        
+//        for (Enemigo enemigo : ControladorDeVistasAsociado.getMapa().getEnemigos()) {
+//        	String rutaImagen = enemigo.getSprite().getRutaDeSprite();
+//        	Image imagen = cargarImagen(rutaImagen);
+//        	if (imagen != null) {
+//        		g.drawImage(imagen, enemigo.getX() - LimiteMapIzquierdo, enemigo.getY(), null); 
+//        	}
+//        }
+
+   }
     
     public Image cargarImagen(String ruta) {
   
