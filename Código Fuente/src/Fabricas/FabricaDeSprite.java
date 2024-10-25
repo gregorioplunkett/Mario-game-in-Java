@@ -179,27 +179,27 @@ public class FabricaDeSprite {
 	
 	public Sprite getLakituOrientacionDerecha() {			
 		String ruta = "/Imagenes/LakituOrientacionDerecha.gif";
-		return new Sprite(ruta,50,30);
+		return new Sprite(ruta,35,50);
 	}
 	
 	public Sprite getLakituOrientacionIzquierda() {			
 		String ruta = "/Imagenes/LakituOrientacionIzquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,35,50);
 	}
 	
 	public Sprite getLakituMuerto() {			
 		String ruta = "/Imagenes/LakituOMuerto.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,35,50);
 	}
 	
 	public Sprite getSpinyOrientacionDerecha() {			
 		String ruta = "/Imagenes/SpinyOrientacionDerecha.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,32,30);
 	}
 	
 	public Sprite getSpinyOrientacionIzquierda() {			
 		String ruta = "/Imagenes/SpinyOrientacionIzquierda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,32,30);
 	}
 	
 	public Sprite getSpinyHuevo(){			
@@ -209,12 +209,12 @@ public class FabricaDeSprite {
 
 	public Sprite getSpinyMuerto(){			
 		String ruta = "/Imagenes/SpinyMuerto.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,32,30);
 	}
 	
 	public Sprite getPiranhaPlant() {	
 		String ruta = "/Imagenes/PiranhaPlant.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,30,50);
 	}
 	
 	public Sprite getBloqueDePregunta() {
@@ -229,7 +229,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getTuberia() {
 		String ruta = "/Imagenes/Tuberia.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,80,80);
 	}
 	
 	public Sprite getLadrilloSolido() {
@@ -239,7 +239,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getBandera() {	
 		String ruta = "/Imagenes/BanderaFinDelMapa.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,40,40);
 	}
 	
 	public Sprite getEstrella() {
@@ -249,13 +249,13 @@ public class FabricaDeSprite {
 	
 	public Sprite getHongo() {
 		String ruta = "/Imagenes/SuperHongo.png";  
-		return new Sprite(ruta,32,32);
+		return new Sprite(ruta,35,35);
 	}
 	
 	public Sprite getFlorDeFuego() {
 
 		String ruta = "/Imagenes/FlorDeFuego.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,35,40);
 	}
 	
 	public Sprite getHongoDeVida() {
