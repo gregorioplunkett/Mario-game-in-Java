@@ -14,5 +14,9 @@ public class Spiny extends Enemigo {
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarSpiny(this,direccion);
 	}
+
+	public boolean estaVivo() {
+		return false;
+	}
 	
 }
