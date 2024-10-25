@@ -64,8 +64,11 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
-					if(plataforma.EstaRoto())
+					if(plataforma.EstaRoto()) {
 						MisPlataformas.remove(plataforma);
+						miMapa.EliminarPlataforma(plataforma);
+						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
+					}
 				}
 				hayColision = true;
 			}
@@ -89,6 +92,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
 					MisEnemigos.remove(enemigo);
+					miMapa.QuitarEnemigo(enemigo);
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
 					System.out.println("choque de izquierda con el enemigo ----------------------------------------------");
@@ -121,16 +125,18 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 
 					power.accept(personajejugable, DireccionColision.ARRIBA);
 					MisPowerUps.remove(power);
+					miMapa.EliminarPowerUp(power);
 
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
 
 					power.accept(personajejugable, DireccionColision.IZQUIERDA);
 					MisPowerUps.remove(power);
-				
+					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
 
 					power.accept(personajejugable, DireccionColision.DERECHA);
 					MisPowerUps.remove(power);
+					miMapa.EliminarPowerUp(power);
 				}
 				hayColision = true;
 			}

@@ -18,7 +18,7 @@ public class LadrilloSolido extends BloqueSolido {
 		PuedenRomperme = true;
 	}
 
-//    public void Destruirse(){
+//    public void Destruirse(){                               NO ES NECESARIO, BORRAR
 //    	estaroto = true;
 //    	miFondo.remove((ObserverGrafico) observerEntidad);
 //    	
@@ -32,11 +32,7 @@ public class LadrilloSolido extends BloqueSolido {
 //
 //    //    this.setAncho(0);
 //    //   this.setAlto(0);
-//    }
-    
-    public boolean Estaroto() {
-    	return estaroto;
-    }
+ //   }
     
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLadrilloSolido(this,direccion);

@@ -28,6 +28,10 @@ public class BloqueDePregunta extends BloqueSolido{
 			
 			
 	}
+	
+	public boolean EstaRoto() {
+		return false;
+	}
 
 	public PowerUp SoltarPowerUp(){		
 		PowerUp aux = PowerUpAsociado;
