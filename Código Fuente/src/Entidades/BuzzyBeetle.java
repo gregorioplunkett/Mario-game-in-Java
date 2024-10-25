@@ -48,4 +48,12 @@ public class BuzzyBeetle extends Enemigo{
 	public void cambiarOrientacion() {
 		MiEstado.cambiarOrientacion();
 	}
+
+
+	public boolean estaVivo() {
+		boolean vivo = false;
+		if (vidasBB>0)
+			vivo = true;
+		return vivo;
+	}
 }

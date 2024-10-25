@@ -29,4 +29,9 @@ public class PiranhaPlant extends Enemigo {
 		else esInvulnerable = false;
 		return esInvulnerable;
 	}
+
+	@Override
+	public boolean estaVivo() {
+		return false;
+	}
 }

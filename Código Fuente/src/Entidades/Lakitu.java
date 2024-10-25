@@ -35,4 +35,10 @@ public class Lakitu extends Enemigo {
 	public void cambiarOrientacion() {
 		
 	}
+
+
+	@Override
+	public boolean estaVivo() {
+		return false;
+	}
 }
