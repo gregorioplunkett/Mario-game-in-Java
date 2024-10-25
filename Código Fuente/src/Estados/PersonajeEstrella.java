@@ -8,6 +8,7 @@ import Entidades.Lakitu;
 import Entidades.PersonajeJugable;
 import Entidades.PiranhaPlant;
 import Entidades.Spiny;
+import Fabricas.Sprite;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
 import Plataformas.BloquePiso;
@@ -31,7 +32,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public PersonajeEstrella(PersonajeJugable Mario,EstadoPersonaje estadoanterior) {
 		super(Mario);
 		this.estadoanterior=estadoanterior;
-		//Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
@@ -204,6 +205,26 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void cambiarOrientacion() {
+		Sprite sprite = Mario.getSprite();
+		
+		if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+
+			//esta quieto
+				
+				sprite = Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
+	    }
+		
+	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {	         
+	         sprite = Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();		
+	    }
+		
+	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+
+	         sprite = Mario.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
+	    }
+		
+	    Mario.setSprite(sprite);
+		Mario.notificarObserver();
 		
 	}
 }

@@ -63,7 +63,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAizquierda() {
-		String ruta = "/Imagenes/MarioFuegoCorriendoAizquierda.png";
+		String ruta = "/Imagenes/MarioFuegoCorriendoAIzquierda.gif";
 		return new Sprite(ruta,50,50);
 	}
 	
@@ -103,14 +103,15 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAizquierda() {
-		String ruta = "/Imagenes/MarioInvencibleOrientacionizquierda.png";
+		String ruta = "/Imagenes/MarioInvencibleOrientacionizquierda.gif";
 		return new Sprite(ruta,50,50);
 	}
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAderecha() {
-		String ruta = "/Imagenes/MarioInvencibleOrientacionDerecha.png";
+		String ruta = "/Imagenes/MarioInvencibleOrientacionDerecha.gif";
 		return new Sprite(ruta,50,50);
 	}
+	
 	 
 //	public Sprite getPersonajeJugableInvencibleCorriendoAizquierda() {
 //		String ruta = "/Imagenes/MarioInvencibleCorriendoAizquierda.png";
