@@ -33,7 +33,10 @@ public class Mover_Enemigo implements Runnable {
 				miMovimientoEntidad.setVelocidad(1,0);
 				miMovimientoEntidad.mover();
 				miMovimientoEntidad.aplicarGravedad();
-				//if(miMovimientoEntidad.getControladorDeColisiones().HayColision(e.getX(), posicionActual, posicionActual, posicionActual))
+				if(miMovimientoEntidad.getControladorDeColisiones().HayColision(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {	//No funciona todavia, pero la idea es la correcta
+					miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
+					miMovimientoEntidad.mover();
+				}
 
 				e.getObserver().actualizar();
 				
