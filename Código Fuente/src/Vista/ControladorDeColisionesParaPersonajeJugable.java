@@ -66,7 +66,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
-					System.out.println("Colision desde abajo");
+					System.out.println("Colision desde abajo con plataforma ---------------------------------");
 					if(plataforma.EstaRoto())
 						MisPlataformas.remove(plataforma);
 				}
@@ -163,7 +163,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     	    
     public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
     	
-        		return personaje.y >= objeto.y + objeto.height - 10;
+        		return personaje.y >= objeto.y + objeto.height - 20;
         		
     }
 
