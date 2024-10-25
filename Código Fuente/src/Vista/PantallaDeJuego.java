@@ -1,6 +1,7 @@
 package Vista;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
@@ -69,14 +70,22 @@ public class PantallaDeJuego extends JPanel {
         seteoDePosicionDelJugador();
         ReproducirMusicaDelJuego();
         //iniciarEntidadesYenemigos();
+        
      
     }
     
-   
+   public void setCosas() {
+	   personajeJugable = ControladorDeVistasAsociado.getMapa().getPersonajeJugable();
+	   
+   }
    
     public void paintComponent(Graphics g) {
         super.paintComponent(g); 
+//        g.setColor(Color.GREEN);
+//        g.drawRect(personajeJugable.getHitBox().getPosX(),personajeJugable.getHitBox().getPosY(), personajeJugable.getHitBox().getAncho(), personajeJugable.getHitBox().getAlto());
+//        g.fillRect(personajeJugable.getHitBox().getPosX(),personajeJugable.getHitBox().getPosY(), personajeJugable.getHitBox().getAncho(), personajeJugable.getHitBox().getAlto());
 
+        
 //      
 ////        g.drawImage(FondoDelJuego, -camaraAsociadaAlJugador.getX(), camaraAsociadaAlJugador.getY(), this);
 ////        ImageIcon imagenSprite = new ImageIcon(SpriteADibujar.getRutaDeSprite());

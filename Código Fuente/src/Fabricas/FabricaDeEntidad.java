@@ -32,7 +32,7 @@ public class FabricaDeEntidad {
 	
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,100,100, miFabricaSprite);
+		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,20,100, miFabricaSprite);
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
 		   personajejugable.setObserver(observerPersonajeJugable);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPersonajeJugable);
@@ -61,6 +61,7 @@ public class FabricaDeEntidad {
 		   MiControladorDeVistas.registrarObserverGrafico(observerGoomba);
 		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
 		   goomba.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
+		   goomba.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   return goomba;
 	}
 	

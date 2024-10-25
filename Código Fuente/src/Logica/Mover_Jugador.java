@@ -30,19 +30,19 @@ public class Mover_Jugador implements Runnable {
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
 			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) { //estoy chocando con el piso
-				oyente.setSaltando(false); //entonces puedo saltar
+				oyente.setSaltando(false); //tiene que cambiar de lugar, esto no va en los hilos
 			}
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
 	        int posX = mov.getEntidad().getPosX();
-	        System.out.println("Posicion de Mario desde Mover_Jugador" + posX);
+	    
 	        // Me aseguro que Mario choque en el extremo izquierdo
 	        if (posX < 0) {
 	            posX = 0; // No pasa mario del extremo ziquierdo
 	        } else if (posX > pantallaAsociada.getLimiteMapaDerecho()) {
 	            posX = pantallaAsociada.getLimiteMapaDerecho(); //No pasa mario del extremo derecho
 	        }
-	        System.out.println("Posicion de Mario desde Mover_Jugador luego de la condicional " + posX);
+	       
 	        mov.getEntidad().setPosX(posX);
 			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();

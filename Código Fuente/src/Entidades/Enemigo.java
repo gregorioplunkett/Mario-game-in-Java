@@ -1,28 +1,37 @@
 package Entidades;
+import javax.swing.JLabel;
+
 import Fabricas.Sprite;
 import Logica.ObjetoColisionable;
 import Vista.MovimientoEntidad;
+import Vista.ObserverGrafico;
 
 
 public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
-	boolean EstaVivo = true;  //alguna razon para que sea publico?
 	protected MovimientoEntidad controladorDeMovimientoEnemigo;
+	protected JLabel miFondo;
 	
 	public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
 		super(sprite, x, y,ancho,alto);
 
 	    controladorDeMovimientoEnemigo = new MovimientoEntidad(0,0,this.miHitbox);
 	}
-
+	
+	//////////////////////////////////////////////////////////////////////////
+	//metodo provisiorio que habria que cambiar a futuro
+	public void setFondo(JLabel fondoRecibido) {
+		miFondo = fondoRecibido;
+	}
+	
+	public JLabel getFondo() {
+		return miFondo;
+	}
+	
 	public void morir() {
-        this.EstaVivo = false;
+		miFondo.remove((ObserverGrafico) observerEntidad);
     }
-
-    public boolean estaVivo() {
-        return EstaVivo;
-    }
-    
+    ///////////////////////////////////////////////////////////////////////
     public void notificarobserver() {
 		super.notificarObserver();
 	}

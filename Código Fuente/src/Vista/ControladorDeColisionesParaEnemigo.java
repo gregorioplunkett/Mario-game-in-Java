@@ -4,13 +4,16 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import Entidades.Enemigo;
 import Logica.Mapa;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
+import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class ControladorDeColisionesParaEnemigo implements ControladorDeColisiones {
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;
+	private ArrayList<Enemigo> MisEnemigos;
 	private Mapa miMapa;
 
 
@@ -45,6 +48,38 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
             }
         }
         return hayColision; 
+    }
+    
+    
+    private boolean verificarColisionConEnemigos(Rectangle futuraHitbox) {
+    	boolean hayColision = false;
+    	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+    	        
+		while (itEnemigo.hasNext() && !hayColision) {
+			Enemigo enemigo = itEnemigo.next();
+			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() - miMapa.getPantallaJuego().getLimiteMapaIzquierdo(), enemigo.getY(), enemigo.getAncho(),
+					enemigo.getAlto());
+
+			if (futuraHitbox.intersects(hitboxEnemigo)) {
+				if (esColisionDesdeArriba(hitboxEnemigo, hitboxEnemigo)) {
+
+					
+
+				} else if (esColisionDesdeIzquierda(hitboxEnemigo, hitboxEnemigo)) {
+
+					
+
+				} else if (esColisionDesdeDerecha(hitboxEnemigo, hitboxEnemigo)) {
+
+					
+
+				}
+				hayColision = true;
+			}
+		}
+		
+       return hayColision; 
+       
     }
     
     private boolean verificarColisionConPowerUps(Rectangle futuraHitbox) {

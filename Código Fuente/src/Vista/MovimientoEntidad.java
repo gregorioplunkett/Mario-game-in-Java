@@ -18,8 +18,6 @@ public class MovimientoEntidad {
 	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical,HitBox entidadRecibida) {
 		velocidad = new Par<Integer, Integer>(velocidadHorizontal,velocidadVertical);
 		EntidadAMover = entidadRecibida;
-		System.out.println(EntidadAMover.getPosX());
-		System.out.println(EntidadAMover.getPosY());
 		
 	}
 		
