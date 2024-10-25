@@ -20,11 +20,18 @@ public class LadrilloSolido extends BloqueSolido {
 
     public void Destruirse(){
     	estaroto = true;
-    	System.out.println("mi fondo es: "+miFondo+"miobserver es: "+observerEntidad);
     	miFondo.remove((ObserverGrafico) observerEntidad);
+    	
+    	
+    	 new java.util.Timer().schedule(new java.util.TimerTask() {
+             public void run() {
+                 setAncho(0);
+                 setAlto(0);
+             }
+         }, 100);
 
-       this.setAncho(0);
-       this.setAlto(0);
+   //    this.setAncho(0);
+    //   this.setAlto(0);
     }
     public boolean Estaroto() {
     	return estaroto;
