@@ -31,7 +31,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 	
 	public PersonajeFuego(PersonajeJugable Mario) {
 		super(Mario);
-	//	Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
+		Mario.setSprite(Mario.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 	}
 
 
@@ -212,7 +212,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
-	         sprite = Mario.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         sprite = Mario.getFabricaSprite().getPersonajeJugableFuegoCorriendoAizquierda();
 		}
 		
 	    if(Mario.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {

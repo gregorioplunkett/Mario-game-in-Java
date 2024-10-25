@@ -85,7 +85,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAizquierda() {
-		String ruta = "/Imagenes/MarioFuegoCorriendoAizquierda.png";
+		String ruta = "/Imagenes/MarioFuegoCorriendoAIzquierda.gif";
         return new Sprite(ruta);
 	}
 	
