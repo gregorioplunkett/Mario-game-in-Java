@@ -29,7 +29,7 @@ public class FabricaDePlataforma {
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
 		   Sprite spriteDeBloqueDePregunta = miFabricaSprite.getBloqueDePregunta();
-		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,57,57, powerup,miFabricaSprite);
+		   BloqueDePregunta bloquepregunta = new BloqueDePregunta(spriteDeBloqueDePregunta, x, y,40,40, powerup,miFabricaSprite);
 		   ObserverGrafico observerBloquePregunta = new ObserverGrafico(bloquepregunta);
 		   bloquepregunta.setObserver(observerBloquePregunta);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloquePregunta);
@@ -41,7 +41,7 @@ public class FabricaDePlataforma {
 	
 	public BloqueSolido getBloqueSolido(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloqueSolido();
-		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y,57,57);
+		   BloqueSolido bloquesolido = new BloqueSolido(spriteDeBloqueSolido, x, y,40,40);
 		   ObserverGrafico observerBloqueSolido = new ObserverGrafico(bloquesolido);
 		   bloquesolido.setObserver(observerBloqueSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerBloqueSolido);
@@ -65,7 +65,7 @@ public class FabricaDePlataforma {
 	
 	public LadrilloSolido getLadrilloSolido(int x, int y) {
 		   Sprite spriteDeLadrilloSolido = miFabricaSprite.getLadrilloSolido();
-		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y,57,57);
+		   LadrilloSolido ladrilloSolido = new LadrilloSolido(spriteDeLadrilloSolido, x, y,40,40);
 		   ObserverGrafico observerLadrilloSolido = new ObserverGrafico(ladrilloSolido);
 		   ladrilloSolido.setObserver(observerLadrilloSolido);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLadrilloSolido);

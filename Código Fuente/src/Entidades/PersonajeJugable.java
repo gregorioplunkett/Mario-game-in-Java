@@ -116,6 +116,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.cambiarOrientacion();
 	}
 	
+
+	
 	public void elPersonajeSalto() {
 		estaSaltando = true;
 	}

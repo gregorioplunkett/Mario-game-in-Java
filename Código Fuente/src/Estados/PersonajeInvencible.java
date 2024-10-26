@@ -253,6 +253,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		    }
 			
 		    personajejugable.setSprite(sprite);
+		    personajejugable.setAlto(64);
 			personajejugable.notificarObserver();
 	}
 	
