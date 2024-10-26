@@ -92,18 +92,15 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {				
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
 					enemigo.fueGolpeadoDesdeArriba();
-					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
 					if(!enemigo.estaVivo()) {
 						MisEnemigos.remove(enemigo);
 						miMapa.QuitarEnemigo(enemigo);
 					}
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					System.out.println("choque de izquierda con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);
 					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-					System.out.println("choque de DERECHA con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
 				}				

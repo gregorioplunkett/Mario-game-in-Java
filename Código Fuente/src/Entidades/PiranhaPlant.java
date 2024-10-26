@@ -30,20 +30,12 @@ public class PiranhaPlant extends Enemigo {
 		return esInvulnerable;
 	}
 
-	@Override
 	public boolean estaVivo() {
 		return false;
 	}
 
-	@Override
-	public boolean perdioVida() {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
 	public void cambiarOrientacion() {
-		// TODO Auto-generated method stub
+	
 		
 	}
 }

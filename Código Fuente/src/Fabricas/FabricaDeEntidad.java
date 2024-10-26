@@ -86,12 +86,13 @@ public class FabricaDeEntidad {
 	
 	public Lakitu getLakitu(int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
-		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,50, 50);
+		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,50, 50, this);
 		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
 		   lakituIzquierda.setObserver(observerLakituIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLakituIzquierda);
 		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
 		   lakituIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
+		   
 		   ////////////PROVISORIO////////////
 		   lakituIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
@@ -106,6 +107,7 @@ public class FabricaDeEntidad {
 		   MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
 		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
 		   spinyIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
+		   
 		   ////////////PROVISORIO////////////
 		   spinyIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
@@ -125,5 +127,15 @@ public class FabricaDeEntidad {
 		   ////////////
 		   return piranhaplant;
 	}
+	
+	////////////////////////////////////////////////REEVEER/////////////////////////////////////////////////////////////
+	public Mapa getMapa() {
+		return miMapa;
+	}
+	
+	public ControladorDeVistas getControladorDeVistas() {
+		return MiControladorDeVistas;
+	}
+	
 }
 
