@@ -232,30 +232,30 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 	
 
-   public void cambiarAnimacionMovimiento() {
-		Sprite sprite = PersonajeJugable.getSprite();
-		
-		if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-			if(PersonajeJugable.getOrientacion() == 1) {
-				sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();
-			} else {
-				sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionIzquierda();
-			}	
-	    }
-		
-	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-	    	PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionIzquierda();//se mueve
-	    	PersonajeJugable.setOrientacion(0);		     
-	    }
+	public void cambiarAnimacionMovimiento() {
+        Sprite sprite = PersonajeJugable.getSprite();
 
-		
-	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();//se mueve
-	         PersonajeJugable.setOrientacion(1);	         
-	    }
-		
-	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.setAlto(64);
+        if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+            if(PersonajeJugable.getOrientacion() == 1) {
+                sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();
+            } else {
+                sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionIzquierda();
+            }
+        }
+
+        if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+            sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAizquierda();//se mueve
+            PersonajeJugable.setOrientacion(0);
+        }
+
+
+        if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+             sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAderecha();//se mueve
+             PersonajeJugable.setOrientacion(1);
+        }
+
+        PersonajeJugable.setSprite(sprite);
+        PersonajeJugable.setAlto(32);
 
    }
 

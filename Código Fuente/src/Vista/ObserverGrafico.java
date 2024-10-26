@@ -8,7 +8,6 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-
 import Logica.HitBox;
 
 public class ObserverGrafico extends JLabel implements Observer{
