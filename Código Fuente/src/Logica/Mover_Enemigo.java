@@ -38,7 +38,6 @@ public class Mover_Enemigo implements Runnable {
 					miMovimientoEntidad.mover();
 				}
 				
-				e.reiniciarGolpeoArriba();
 				e.cambiarOrientacion();
 				e.notificarObserver();
 				e.getObserver().actualizar();

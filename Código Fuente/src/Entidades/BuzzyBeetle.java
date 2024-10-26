@@ -57,4 +57,5 @@ public class BuzzyBeetle extends Enemigo{
 		MiEstado.recibioUnGolpe();
 	}
 
+
 }

@@ -64,11 +64,11 @@ public class KoopaTroopa extends Enemigo {
 		MiEstado.cambiarOrientacion();
 	}
 
-	public boolean estaVivo() {
+/*	public boolean estaVivo() {
 		boolean vivo = false;
 		if (vidasKT>0)
 			vivo = true;
-		return vivo;
-	}
+		return vidasKT>0;
+	}*/
 	
 }
