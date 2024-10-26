@@ -99,23 +99,28 @@ public class GeneradorDeMapa {
 		    			mapa.AgregarPersonajeJugable(personajeJugableDeMapa);
 		    			break;
 		    	    case 2:
-		    	    	//enemigoDeMapa = MiFabricaEntidad.getKoopaTroopa(posX, posY);
-		    	    	mapa.AgregarEnemigo(MiFabricaEntidad.getKoopaTroopa(posX, posY));
+		    	    	enemigoDeMapa = MiFabricaEntidad.getKoopaTroopa(posX, posY);
+		    	    	enemigoDeMapa.setMapa(mapa);
+		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    			break;
 		    	    case 3:
-		    	    	//enemigoDeMapa = MiFabricaEntidad.getGoomba(posX, posY);
-		    	    	mapa.AgregarEnemigo(MiFabricaEntidad.getGoomba(posX, posY));
+		    	    	enemigoDeMapa = MiFabricaEntidad.getGoomba(posX, posY);
+		    	    	enemigoDeMapa.setMapa(mapa);
+		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    case 4:
 		    	    	enemigoDeMapa = MiFabricaEntidad.getBuzzyBeetle(posX, posY);
+		    	    	enemigoDeMapa.setMapa(mapa);
 		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    case 5:
 		    	    	enemigoDeMapa = MiFabricaEntidad.getLakitu(posX, posY);
+		    	    	enemigoDeMapa.setMapa(mapa);
 		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    case 6:
 		    	    	enemigoDeMapa = MiFabricaEntidad.getSpiny(posX, posY);
+		    	    	enemigoDeMapa.setMapa(mapa);
 		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    case 7:

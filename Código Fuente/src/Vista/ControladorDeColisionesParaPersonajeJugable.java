@@ -95,20 +95,15 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 
 			if (futuraHitbox.intersects(hitboxEnemigo)) {
-				System.out.println("Mirada desde colision" +enemigo.esGolpeadoDesdeArriba());
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {
-					enemigo.fueGolpeadoDesdeArriba();
+				
+				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
+					
 
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
 					
 					personajejugable.rebotar();
 					
 					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
-
-					if(!enemigo.estaVivo()) {
-						MisEnemigos.remove(enemigo);
-						miMapa.QuitarEnemigo(enemigo);
-					}
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);

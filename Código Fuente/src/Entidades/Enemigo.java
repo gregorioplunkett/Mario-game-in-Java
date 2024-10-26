@@ -2,6 +2,7 @@ package Entidades;
 import javax.swing.JLabel;
 
 import Fabricas.Sprite;
+import Logica.Mapa;
 import Logica.ObjetoColisionable;
 import Vista.MovimientoEntidad;
 import Vista.ObserverGrafico;
@@ -11,14 +12,13 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
 	protected MovimientoEntidad controladorDeMovimientoEnemigo;
 	protected JLabel miFondo;
-	protected int vidas;
+	protected Mapa miMapa;
 	
-	protected boolean fuegolpeado = false;
+	
 
 	
 	public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
 		super(sprite, x, y,ancho,alto);
-		
 	    controladorDeMovimientoEnemigo = new MovimientoEntidad(0,0,this.miHitbox);
 	}
 	
@@ -28,30 +28,26 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 		miFondo = fondoRecibido;
 	}
 	
-	public int getvidas() {
-		return vidas;
+	public void setMapa(Mapa mapaRecibido) {
+		miMapa = mapaRecibido;
+	}
+	
+	public Mapa getMapa() {
+		return miMapa;
 	}
 	
 	public JLabel getFondo() { 
 		return miFondo;
 	}
 	
-	public boolean esGolpeadoDesdeArriba() {
-		return fuegolpeado;
-	}
 		
-	public void fueGolpeadoDesdeArriba() {
-		fuegolpeado = true;
-
-	}
 	
-	public void reiniciarGolpeoArriba() {
-		fuegolpeado = false;
-	}
 	
 
 	public void morir() {
 		miFondo.remove((ObserverGrafico) observerEntidad);
+		miMapa.getEnemigos().remove(this);
+		
     }
     ///////////////////////////////////////////////////////////////////////
     public void notificarobserver() {
@@ -64,6 +60,5 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     
     public abstract void cambiarOrientacion();
     
-    public abstract boolean estaVivo();
 
 }
