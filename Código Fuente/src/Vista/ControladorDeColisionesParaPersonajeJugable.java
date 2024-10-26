@@ -89,9 +89,13 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 
 			if (futuraHitbox.intersects(hitboxEnemigo)) {
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {				
-					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+				System.out.println("Mirada desde colision" +enemigo.esGolpeadoDesdeArriba());
+				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {
 					enemigo.fueGolpeadoDesdeArriba();
+					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+					
+					personajejugable.rebotar();
+					
 					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
 					if(!enemigo.estaVivo()) {
 						MisEnemigos.remove(enemigo);
@@ -106,11 +110,12 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					System.out.println("choque de DERECHA con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
-				}				
+				}	
 				hayColision = true;
+			
 			}
 		}
-		
+	
        return hayColision; 
        
     }

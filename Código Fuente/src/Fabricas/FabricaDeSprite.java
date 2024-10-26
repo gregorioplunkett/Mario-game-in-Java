@@ -173,7 +173,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getBuzzyBeetleModoCaparazon() {
-		String ruta = "/Imagenes/BuzzyBeetleCaparazon.gif";
+		String ruta = "/Imagenes/BuzzyBeetleCaparazon.png";
 		return new Sprite(ruta,50,50);
 	}
 	

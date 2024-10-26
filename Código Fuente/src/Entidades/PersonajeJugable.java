@@ -59,6 +59,10 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public String getNombreJugador() {
 		return nombreJugador;
 	}
+	
+	public void rebotar() {
+		this.getControladorDeMovimientoPersonaje().setVelocidadVertical(-15);
+	}
 		
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 

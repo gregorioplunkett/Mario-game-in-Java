@@ -19,11 +19,6 @@ public class Goomba extends Enemigo {
 	}
 
 	@Override
-	public boolean perdioVida() {
-		return false;
-	}
-
-	@Override
 	public void cambiarOrientacion() {
 		// TODO Auto-generated method stub
 		

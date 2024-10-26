@@ -35,11 +35,6 @@ public class PiranhaPlant extends Enemigo {
 		return false;
 	}
 
-	@Override
-	public boolean perdioVida() {
-		// TODO Auto-generated method stub
-		return false;
-	}
 
 	@Override
 	public void cambiarOrientacion() {
