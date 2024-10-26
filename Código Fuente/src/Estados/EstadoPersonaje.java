@@ -49,5 +49,5 @@ public abstract class EstadoPersonaje{
 	public abstract void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion);
 	public abstract void visitarSpiny(Spiny spiny, DireccionColision direccion);
 	
-	public abstract void cambiarOrientacion();
+	public abstract void cambiarAnimacionMovimiento();
 }

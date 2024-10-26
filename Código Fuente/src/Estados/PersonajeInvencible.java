@@ -189,7 +189,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	}
 
 	
-	public void cambiarOrientacion() {
+	public void cambiarAnimacionMovimiento(){
 			Sprite sprite = personajejugable.getSprite();
 			
 			if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {

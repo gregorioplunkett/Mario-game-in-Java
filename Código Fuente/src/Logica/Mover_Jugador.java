@@ -55,7 +55,7 @@ public class Mover_Jugador implements Runnable {
 			mov.mover();	        
 	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());    
 	        mov.getEntidad().setPosX(posX);
-	        miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
+	        miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarAnimacionMovimiento();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());						

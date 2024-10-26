@@ -199,29 +199,35 @@ public class PersonajeEstrella extends EstadoPersonaje{
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {	
 	}
-
-	public void cambiarOrientacion() {
+	
+	 public void cambiarAnimacionMovimiento() {
 		Sprite sprite = personajejugable.getSprite();
 		
 		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-
-			//esta quieto
-				
+			if(personajejugable.getOrientacion() == 1) {
 				sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
+			} else {
+				sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();
+			}	
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {	         
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();		
+	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+
+	    	 sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();	//se mueve
+		     personajejugable.setOrientacion(0);
+		     
 	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
 	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
+	         personajejugable.setOrientacion(1);
+	         
 	    }
 		
 	    personajejugable.setSprite(sprite);
-	    personajejugable.setAlto(64);
-		personajejugable.notificarObserver();
-		
-	}
+	    personajejugable.setAlto(32);
+
+	 }
+	
 }

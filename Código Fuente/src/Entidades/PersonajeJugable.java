@@ -34,7 +34,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private int Vidas, PuntosAsociados,X, Y;
 	private EstadoPersonaje estadoPersonajeJugable;
 	private String nombreJugador;
-	private int Orientacion; // 0 si el personaje mira a la izquierda
+	private int orientacion; // 0 si el personaje mira a la izquierda
 							// 1 si mira a la derecha
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
 	private boolean estaSaltando;
@@ -111,12 +111,17 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 
 	
-	public void cambiarOrientacion() {
-		estadoPersonajeJugable.cambiarOrientacion();
+	public void cambiarAnimacionMovimiento() {
+		estadoPersonajeJugable.cambiarAnimacionMovimiento();
 	}
 	
-
+    public int getOrientacion() {
+    	return orientacion;
+    }
 	
+    public void setOrientacion(int nuevaorientacion) {
+    	orientacion = nuevaorientacion;
+    }
 	public void elPersonajeSalto() {
 		estaSaltando = true;
 	}
@@ -131,10 +136,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
-		Orientacion = 1; //jugador arranca mirando a la derecha
+		orientacion = 1; //jugador arranca mirando a la derecha
 		estaSaltando = false;
-		
-		//fabricaSprite = new FabricaDeSprite("/Imagenes/");
 	}
 
 	public MovimientoEntidad getControladorDeMovimientoPersonaje() {

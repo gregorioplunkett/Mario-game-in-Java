@@ -225,32 +225,36 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 	}
 
-	
-	
-	public void cambiarOrientacion() {
+		
+	public void cambiarAnimacionMovimiento() {
 		Sprite sprite = personajejugable.getSprite();
 		
 		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-
-			//esta quieto
-				
-				sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+				if(personajejugable.getOrientacion() == 1) {
+					sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+				} else {
+					sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionIzquierda();
+				}	
 	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
 	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
-		}
+		     personajejugable.setOrientacion(0);
+		     
+	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
 	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	         personajejugable.setOrientacion(1);
+	         
 	    }
 		
 	    personajejugable.setSprite(sprite);
 	    personajejugable.setAlto(32);
-		personajejugable.notificarObserver();
-}
+
+	}
 
 }
 

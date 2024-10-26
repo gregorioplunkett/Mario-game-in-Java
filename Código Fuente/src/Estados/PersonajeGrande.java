@@ -225,35 +225,35 @@ public class PersonajeGrande extends EstadoPersonaje{
 				break;
 			}	
 	}
-	
-	
-	public void cambiarOrientacion() {
+			
+	public void cambiarAnimacionMovimiento() {
 		Sprite sprite = personajejugable.getSprite();
 		
 		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-
-			//esta quieto
-				
+			if(personajejugable.getOrientacion() == 1) {
 				sprite = personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha();
+			} else {
+				sprite = personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAizquierda();
+			}	
 	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
 	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableSuperCorriendoAizquierda();//se mueve
-		}
+		     personajejugable.setOrientacion(0);
+		     
+	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
 	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableSuperCorriendoAderecha();//se mueve
+	         personajejugable.setOrientacion(1);
+	         
 	    }
 		
 	    personajejugable.setSprite(sprite);
-	    personajejugable.setAlto(64);
-		personajejugable.notificarObserver();
+	    personajejugable.setAlto(32);
+
 	}
-
-
-
-
 
 }

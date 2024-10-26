@@ -219,31 +219,34 @@ public class PersonajeFuego extends EstadoPersonaje {
 		}
 	}
 	
-	
-	
-	public void cambiarOrientacion() {
+   public void cambiarAnimacionMovimiento() {
 		Sprite sprite = personajejugable.getSprite();
 		
 		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-
-			//esta quieto
-				
+			if(personajejugable.getOrientacion() == 1) {
 				sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();
+			} else {
+				sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionIzquierda();
+			}	
 	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAizquierda();
-		}
+	    	 personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionIzquierda();//se mueve
+		     personajejugable.setOrientacion(0);
+		     
+	    }
 		
 	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAderecha();//se mueve
+	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();//se mueve
+	         personajejugable.setOrientacion(1);
+	         
 	    }
 		
 	    personajejugable.setSprite(sprite);
-	    personajejugable.setAlto(64);
-		personajejugable.notificarObserver();
-}
+	    personajejugable.setAlto(32);
+
+   }
 
 }
