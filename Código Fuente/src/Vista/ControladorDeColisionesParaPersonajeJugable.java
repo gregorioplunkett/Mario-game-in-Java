@@ -103,9 +103,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					
 					personajejugable.rebotar();
 					
-					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
+					
 
-					if(!enemigo.estaVivo()) {
+					if(! (enemigo.getvidas() > 0)) {
 						MisEnemigos.remove(enemigo);
 						miMapa.QuitarEnemigo(enemigo);
 					}

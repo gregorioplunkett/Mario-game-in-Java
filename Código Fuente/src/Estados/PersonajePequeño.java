@@ -121,13 +121,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 				PersonajeJugable.AgregarPuntos(-15);
 				break;				
 			case ARRIBA:  
-				
-				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
-					buzzybeetle.PerderUnaVida();
-				else if (buzzybeetle.getVidasBB()==1) {
-					buzzybeetle.morir(); 
-					PersonajeJugable.AgregarPuntos(30);
-				}
+				buzzybeetle.recibirUnGolpe();	
+				PersonajeJugable.AgregarPuntos(90);
 				break;
 				
 		}

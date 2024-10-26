@@ -66,7 +66,7 @@ public class FabricaDeEntidad {
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
-		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,40, 40,miFabricaSprite);
+		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,40, 40, miFabricaSprite);
 		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
 		   MiControladorDeVistas.registrarObserverGrafico(observerBuzzybeetleIzquierda);
@@ -75,6 +75,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   buzzybeetleIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   System.out.println("se creo el bb" + buzzybeetleIzquierda);
 		   return buzzybeetleIzquierda;
 	}
 	

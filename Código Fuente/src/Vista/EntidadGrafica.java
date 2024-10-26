@@ -33,6 +33,7 @@ public abstract class  EntidadGrafica {
 	public int getX() {
 		return miHitbox.getPosX();
 	}
+	
 	public int getY() {
 		return miHitbox.getPosY();
 	}

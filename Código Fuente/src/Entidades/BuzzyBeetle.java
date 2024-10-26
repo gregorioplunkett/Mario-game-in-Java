@@ -1,27 +1,24 @@
 package Entidades;
 
 import Estados.EstadoBuzzyBeetle;
-import Estados.EstadoKoopaTroopa;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Estados.BBEstadoCaparazon;
-import Estados.BBNormal;
+import Estados.BuzzyBeetleEstadoCaparazon;
+import Estados.BuzzyBeetleNormal;
 
-public class BuzzyBeetle extends Enemigo{	
-	private int vidasBB;	
-	private EstadoBuzzyBeetle MiEstado;
-	private FabricaDeSprite fabricaSprite;
+public class BuzzyBeetle extends Enemigo{
 	
-	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricasprite) {
-		super(sprite, x, y,ancho,alto );
-		this.MiEstado = new BBNormal(this);
-		vidasBB = 2;
-		this.fabricaSprite = fabricasprite;
-		
+	private int vidasBuzzyBeetle;	
+	private EstadoBuzzyBeetle MiEstado;
+	
+	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricaSpriteRecibida) {
+		super(sprite, x, y, ancho, alto);
+		vidasBuzzyBeetle = 2;
+		fabricaSprite = fabricaSpriteRecibida;
+		MiEstado = new BuzzyBeetleNormal(this);
 	}
-
 
 	public void setEstado(EstadoBuzzyBeetle estado){
 		MiEstado = estado;
@@ -32,20 +29,16 @@ public class BuzzyBeetle extends Enemigo{
 		visitor.visitarBuzzyBeetle(this,direccion);
 	}
 	
-	public int getVidasBB() {
-		return vidasBB;
-	}
-
-	public void PerderUnaVida() {
-			vidasBB--;
-			MiEstado = new BBEstadoCaparazon(this);
-			spriteEntidad = fabricaSprite.getBuzzyBeetleModoCaparazon();
-		
-	}
-	
-	public FabricaDeSprite getFabricaSpriteBB() {
-		return fabricaSprite; 
-	}
+//	public int getVidas() {
+//		return vidasBuzzyBeetle;
+//	}
+//
+//	public void PerderUnaVida() {
+//			vidasBuzzyBeetle--;
+//			MiEstado = new BuzzyBeetleEstadoCaparazon(this);
+//			spriteEntidad = fabricaSprite.getBuzzyBeetleModoCaparazon();
+//		
+//	}
 	
 	public EstadoBuzzyBeetle getEstado() {
 		return MiEstado;
@@ -59,12 +52,9 @@ public class BuzzyBeetle extends Enemigo{
 	public void cambiarOrientacion() {
 		MiEstado.cambiarOrientacion();
 	}
-
-
-	public boolean estaVivo() {
-		boolean vivo = false;
-		if (vidasBB>0)
-			vivo = true;
-		return vivo;
+	
+	public void recibirUnGolpe() {
+		MiEstado.recibioUnGolpe();
 	}
+
 }

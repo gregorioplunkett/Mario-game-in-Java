@@ -132,12 +132,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
-					buzzybeetle.PerderUnaVida();
-				else if (buzzybeetle.getVidasBB()==1) {
-					buzzybeetle.morir(); 
-					PersonajeJugable.AgregarPuntos(30);
-				}
+				buzzybeetle.recibirUnGolpe();	
+				PersonajeJugable.AgregarPuntos(90);
 				break;
 		}
 	}

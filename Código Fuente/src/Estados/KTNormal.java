@@ -16,7 +16,6 @@ public class KTNormal extends EstadoKoopaTroopa{
 	}
 	
 	public void recibioUnGolpe() {
-		//System.out.println("se cambia de estado");
 		koopatroopa.SetEstado(new KoopaTroopaEstadoCaparazon(koopatroopa));
 	}
 
