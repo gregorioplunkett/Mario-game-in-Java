@@ -38,29 +38,33 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		personajejugable.setEstadoDelPersonaje(new PersonajeEstrella(personajejugable,new PersonajePequeño(personajejugable)));
 		personajejugable.AgregarPuntos(20);
+		estrella.desaparecePowerUp();
 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
 		personajejugable.setEstadoDelPersonaje(new PersonajeFuego(personajejugable));
 		personajejugable.AgregarPuntos(5);
-
+		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		personajejugable.setEstadoDelPersonaje(new PersonajeGrande(personajejugable));
-		personajejugable.AgregarPuntos(10);	
+		personajejugable.AgregarPuntos(10);
+		hongo.desaparecePowerUp();
 
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		personajejugable.AumentarUnaVidaDelPersonajeJugable();
 		personajejugable.AgregarPuntos(100);
+		hongodevida.desaparecePowerUp();
 
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);		
+		personajejugable.AgregarPuntos(5);
+		moneda.desaparecePowerUp();
 
 	}
 

@@ -37,23 +37,28 @@ public class PersonajeEstrella extends EstadoPersonaje{
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		personajejugable.AgregarPuntos(35);
+		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
 		personajejugable.AgregarPuntos(50);
+		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		personajejugable.AgregarPuntos(50);
+		hongo.desaparecePowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		personajejugable.AumentarUnaVidaDelPersonajeJugable();
-		personajejugable.AgregarPuntos(100);	
+		personajejugable.AgregarPuntos(100);
+		hongodevida.desaparecePowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);	
+		personajejugable.AgregarPuntos(5);
+		moneda.desaparecePowerUp();
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
