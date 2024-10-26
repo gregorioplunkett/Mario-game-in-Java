@@ -13,6 +13,9 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 	protected JLabel miFondo;
 	protected int vidas;
 	
+	protected boolean fuegolpeado = false;
+
+	
 	public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
 		super(sprite, x, y,ancho,alto);
 		
@@ -25,8 +28,25 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 		miFondo = fondoRecibido;
 	}
 	
+	public int getvidas() {
+		return vidas;
+	}
+	
 	public JLabel getFondo() { 
 		return miFondo;
+	}
+	
+	public boolean esGolpeadoDesdeArriba() {
+		return fuegolpeado;
+	}
+		
+	public void fueGolpeadoDesdeArriba() {
+		fuegolpeado = true;
+
+	}
+	
+	public void reiniciarGolpeoArriba() {
+		fuegolpeado = false;
 	}
 	
 	public abstract boolean estaVivo();
@@ -42,5 +62,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     public MovimientoEntidad getControladorDeMovimientoEnemigo() {
 		return controladorDeMovimientoEnemigo;
 	}
+    
+    public abstract void cambiarOrientacion();
     
 }

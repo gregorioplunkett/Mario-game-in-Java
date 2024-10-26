@@ -18,5 +18,15 @@ public class Spiny extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
+
+	public boolean perdioVida() {
+		return false;
+	}
+
+	@Override
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }

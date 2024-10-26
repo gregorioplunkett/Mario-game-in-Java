@@ -2,7 +2,7 @@ package Estados;
 
 import Entidades.BuzzyBeetle;
 
-public abstract class EstadoBuzzyBeetle {
+public abstract class EstadoBuzzyBeetle{
 	protected BuzzyBeetle buzzybeetle;
 	
 	public EstadoBuzzyBeetle(BuzzyBeetle buzzybeetle) {

@@ -143,7 +143,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getKoopaTroopaModoCaparazon() {
-		String ruta = "/Imagenes/KoopaTroopaCaparazon.gif"; 
+		String ruta = "/Imagenes/KoopaTroopaCaparazon.png"; 
 		return new Sprite(ruta,32,30);
 	} 
 	
@@ -173,7 +173,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getBuzzyBeetleModoCaparazon() {
-		String ruta = "/Imagenes/BuzzyBeetleCaparazon.gif";
+		String ruta = "/Imagenes/BuzzyBeetleCaparazon.png";
 		return new Sprite(ruta,50,50);
 	}
 	

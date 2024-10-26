@@ -67,11 +67,11 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
 					
-//					if(plataforma.EstaRoto()) {
-//						MisPlataformas.remove(plataforma);
-//						miMapa.EliminarPlataforma(plataforma);
-//						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
-//					}
+					if(plataforma.EstaRoto()) {
+						MisPlataformas.remove(plataforma);
+						miMapa.EliminarPlataforma(plataforma);
+						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
+					}
 				}
 				hayColision = true;
 			}
@@ -91,13 +91,18 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 
 			if (futuraHitbox.intersects(hitboxEnemigo)) {
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
-
+				System.out.println("Mirada desde colision" +enemigo.esGolpeadoDesdeArriba());
+				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {
+					enemigo.fueGolpeadoDesdeArriba();
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
-//					if(!enemigo.estaVivo()) {
-//					MisEnemigos.remove(enemigo);
-//					miMapa.QuitarEnemigo(enemigo);
-//					}
+					
+					personajejugable.rebotar();
+					
+					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
+					if(!enemigo.estaVivo()) {
+						MisEnemigos.remove(enemigo);
+						miMapa.QuitarEnemigo(enemigo);
+					}
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
 					System.out.println("choque de izquierda con el enemigo ----------------------------------------------");
@@ -107,11 +112,12 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					System.out.println("choque de DERECHA con el enemigo ----------------------------------------------");
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
-				}				
+				}	
 				hayColision = true;
+			
 			}
 		}
-		
+	
        return hayColision; 
        
     }

@@ -20,7 +20,7 @@ public class BloqueSolido extends Plataforma {
 
 
 	public boolean EstaRoto() {
-		return PuedenRomperme;
+		return estaroto;
 	}
 	
 }

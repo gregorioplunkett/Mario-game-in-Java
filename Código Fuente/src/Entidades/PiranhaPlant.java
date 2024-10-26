@@ -34,4 +34,11 @@ public class PiranhaPlant extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
+
+
+	@Override
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
 }

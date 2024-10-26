@@ -14,6 +14,7 @@ import Fabricas.Sprite;
 public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
 
     boolean PuedenRomperme;
+    protected boolean estaroto = false;
 
     protected ObserverGrafico observer;
     protected JLabel miFondo;
@@ -53,6 +54,7 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
     }
 
     public void desaparecePlataforma() {
+    		estaroto = true;
     	    miFondo.remove((ObserverGrafico) observerEntidad);
     }
     ///////////////////////////////////////////

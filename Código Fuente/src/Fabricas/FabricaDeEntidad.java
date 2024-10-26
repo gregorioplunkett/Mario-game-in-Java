@@ -44,7 +44,7 @@ public class FabricaDeEntidad {
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
-		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,50, 50);
+		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,50, 50,miFabricaSprite);
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerKoopaTroopaIzquierda);
@@ -72,7 +72,7 @@ public class FabricaDeEntidad {
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
-		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,50, 50);
+		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,50, 50,miFabricaSprite);
 		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
 		   MiControladorDeVistas.registrarObserverGrafico(observerBuzzybeetleIzquierda);

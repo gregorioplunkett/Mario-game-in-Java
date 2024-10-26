@@ -3,6 +3,7 @@ import Estados.BBEstadoCaparazon;
 import Estados.EstadoKoopaTroopa;
 import Estados.KTEstadoCaparazon;
 import Estados.KTNormal;
+import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
@@ -10,10 +11,15 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;
 	private int vidasKT;
-	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto) {
+	private FabricaDeSprite fabricaSprite;
+
+	
+	
+	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricasprite) {
 		super(sprite, x, y,ancho,alto);
-		this.MiEstado = new KTNormal(this);
+		MiEstado = new KTNormal(this);
 		vidasKT = 2;
+		fabricaSprite = fabricasprite;
 	}
 	
 	public void SetEstado(EstadoKoopaTroopa estado){
@@ -31,7 +37,16 @@ public class KoopaTroopa extends Enemigo {
 	public void PerderUnaVida() {
 			vidasKT--;
 			MiEstado = new KTEstadoCaparazon(this);
+			spriteEntidad = fabricaSprite.getKoopaTroopaModoCaparazon();
 		
+	}
+	
+	public FabricaDeSprite getFabricaSpriteKT() {
+		return fabricaSprite; 
+	}
+	
+	public EstadoKoopaTroopa getEstado() {
+		return MiEstado;
 	}
 	
 	public void notificarObserver() {
@@ -43,11 +58,11 @@ public class KoopaTroopa extends Enemigo {
 		MiEstado.cambiarOrientacion();
 	}
 
-	@Override
 	public boolean estaVivo() {
 		boolean vivo = false;
 		if (vidasKT>0)
 			vivo = true;
 		return vivo;
 	}
+	
 }
