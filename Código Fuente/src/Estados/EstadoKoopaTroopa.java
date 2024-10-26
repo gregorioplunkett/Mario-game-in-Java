@@ -9,5 +9,7 @@ public abstract class EstadoKoopaTroopa {
 		this.koopatroopa = koopatroopa;
 	}
 	
+	public abstract void recibioUnGolpe();
+	
 	public abstract void cambiarOrientacion();
 }

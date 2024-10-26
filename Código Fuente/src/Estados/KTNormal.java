@@ -14,5 +14,10 @@ public class KTNormal extends EstadoKoopaTroopa{
 		// TODO Auto-generated method stub
 		
 	}
+	
+	public void recibioUnGolpe() {
+		//System.out.println("se cambia de estado");
+		koopatroopa.SetEstado(new KoopaTroopaEstadoCaparazon(koopatroopa));
+	}
 
 }

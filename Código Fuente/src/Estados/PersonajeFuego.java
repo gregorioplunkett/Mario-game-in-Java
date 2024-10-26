@@ -167,15 +167,13 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:  
+			case ARRIBA:{
 				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
-				if(koopatroopa.getVidasKT()==2)
-					koopatroopa.PerderUnaVida();
-				else if (koopatroopa.getVidasKT()==1) {
-					koopatroopa.morir();
-					PersonajeJugable.AgregarPuntos(90);
-				}
+				koopatroopa.recibirUnGolpe();
+				//System.out.println("se recibe el golpe");	
+				PersonajeJugable.AgregarPuntos(90);
 				break;
+			}
 		}
 	}
 

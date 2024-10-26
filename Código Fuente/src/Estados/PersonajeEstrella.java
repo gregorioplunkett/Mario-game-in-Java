@@ -157,14 +157,12 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:
-			case ABAJO:
-				if(koopatroopa.getVidasKT()==2)
-					koopatroopa.PerderUnaVida();
-				else if (koopatroopa.getVidasKT()==1) {
-					koopatroopa.morir();
-					PersonajeJugable.AgregarPuntos(90);
-				}
+			case ABAJO:{
+				koopatroopa.recibirUnGolpe();
+				//System.out.println("se recibe el golpe");	
+				PersonajeJugable.AgregarPuntos(90);
 				break;
+			}
 		}
 		
 	}

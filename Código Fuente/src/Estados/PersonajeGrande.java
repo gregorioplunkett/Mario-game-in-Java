@@ -170,16 +170,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;	
-			case ARRIBA:
-				if(koopatroopa.getVidasKT()==2)
-					koopatroopa.PerderUnaVida();
-				else if (koopatroopa.getVidasKT()==1) {
-					koopatroopa.morir();
-					PersonajeJugable.AgregarPuntos(90);
-				}
+			case ARRIBA:{
+				koopatroopa.recibirUnGolpe();
+				//System.out.println("se recibe el golpe");	
+				PersonajeJugable.AgregarPuntos(90);
 				break;
+			}	
 		}
-
 	}
 
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {

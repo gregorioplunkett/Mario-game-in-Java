@@ -33,6 +33,10 @@ public class KoopaTroopa extends Enemigo {
 	public int getVidasKT() {
 		return vidasKT;
 	}
+	
+	public void recibirUnGolpe() {
+		MiEstado.recibioUnGolpe();
+	}
 
 	public void PerderUnaVida() {
 			vidasKT--;
