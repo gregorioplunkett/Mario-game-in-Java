@@ -25,7 +25,7 @@ import Estados.PersonajeFuego;
 import Estados.PersonajeGrande;
 import Estados.PersonajeInvencible;
 import Estados.PersonajePequeño;
-
+import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDeSprite;
 
 
@@ -40,12 +40,16 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean estaSaltando;
 	private FabricaDeSprite fabricaSprite;
 	
+	
+	/////////////////////////////////provisiorio
+	private FabricaDeEntidad fabricaBolasDeFuego;
 
-	public PersonajeJugable(Sprite spriteMario,int X, int Y, int ancho, int alto, FabricaDeSprite fabricasprite) {
+	public PersonajeJugable(Sprite spriteMario,int X, int Y, int ancho, int alto, FabricaDeSprite fabricasprite, FabricaDeEntidad fabricaRecibida) {
 		super(spriteMario, X, Y,ancho,alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 		fabricaSprite = fabricasprite;
+		fabricaBolasDeFuego = fabricaRecibida;
 	}
      
     public void setNombreJugador(String NombreObtenido) {
@@ -66,6 +70,10 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
+	}
+	
+	public FabricaDeEntidad getFabricaEntidades() {
+		return fabricaBolasDeFuego; 
 	}
 	
 	public int getVidasDelPersonajeJugable() {

@@ -1,20 +1,11 @@
 package Fabricas;
 
-import Entidades.PersonajeJugable;
-import Entidades.KoopaTroopa;
-import Entidades.Goomba;
-import Entidades.BuzzyBeetle;
-import Entidades.Lakitu;
-import Entidades.Spiny;
+import Entidades.*;
 import Logica.HitBox;
 import Logica.Mapa;
-import Vista.ControladorDeColisionesParaEnemigo;
-import Vista.ControladorDeColisionesParaPersonajeJugable;
-import Vista.ControladorDeVistas;
-import Vista.ObserverGrafico;
+import Vista.*;
 import Entidades.PiranhaPlant;
-import Estados.EstadoKoopaTroopa;
-import Estados.EstadoBuzzyBeetle;
+
 
 
 
@@ -28,11 +19,14 @@ public class FabricaDeEntidad {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorDeVistasRecibido;
 		   miMapa = mapaRecibido;
+		   
 	}
 	
 	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,32,32, miFabricaSprite);
+
+		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,32,64, miFabricaSprite,this);
+
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
 		   personajejugable.setObserver(observerPersonajeJugable);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPersonajeJugable);
@@ -128,6 +122,22 @@ public class FabricaDeEntidad {
 		   return piranhaplant;
 	}
 	
+	public BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
+		Sprite SpriteDeBolaDeFuego = miFabricaSprite.getBolaDeFuego();
+		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionXrecibida, 50, 50);
+		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
+		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
+		MiControladorDeVistas.registrarObserverGrafico(observerBolaDeFuego);
+		nuevaBolaDeFuego.getMovimientoDeBolaDeFuego().setControladorDeColisiones(setearControladorDeColisiones());
+		
+		////////////PROVISORIO////////////
+		nuevaBolaDeFuego.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		/////////////////////////////////
+		return nuevaBolaDeFuego;
+	}
+	
+	
+	
 	////////////////////////////////////////////////REEVEER/////////////////////////////////////////////////////////////
 	public Mapa getMapa() {
 		return miMapa;
@@ -137,5 +147,10 @@ public class FabricaDeEntidad {
 		return MiControladorDeVistas;
 	}
 	
+	
+	private ControladorDeColisionesParaEnemigo setearControladorDeColisiones() {
+	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+	return controladorColisionesParaAsignar;
+	}
 }
 

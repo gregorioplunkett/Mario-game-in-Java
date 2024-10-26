@@ -24,10 +24,10 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public abstract class EstadoPersonaje{
 	
-	protected PersonajeJugable personajejugable;
+	protected PersonajeJugable PersonajeJugable;
 	
-	public EstadoPersonaje(PersonajeJugable personajejugable) {
-		this.personajejugable = personajejugable;
+	public EstadoPersonaje(PersonajeJugable personajeJugableRecibido) {
+		PersonajeJugable = personajeJugableRecibido;
 	}
 	
 	public abstract void visitarEstrella(Estrella estrella,DireccionColision direccion);

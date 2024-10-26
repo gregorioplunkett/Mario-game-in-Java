@@ -28,36 +28,36 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 public class PersonajePequeño extends EstadoPersonaje{
 	
 	
-	public PersonajePequeño(PersonajeJugable personajejugable) {
-		super(personajejugable);
+	public PersonajePequeño(PersonajeJugable personajeJugable) {
+		super(personajeJugable);
 	}	
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		personajejugable.setEstadoDelPersonaje(new PersonajeEstrella(personajejugable, this));
-		personajejugable.AgregarPuntos(20);
+		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		PersonajeJugable.AgregarPuntos(20);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		personajejugable.setEstadoDelPersonaje(new PersonajeFuego(personajejugable));
-		personajejugable.AgregarPuntos(5);
+		PersonajeJugable.setEstadoDelPersonaje(new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades()));
+		PersonajeJugable.AgregarPuntos(5);
 		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		personajejugable.setEstadoDelPersonaje(new PersonajeGrande(personajejugable));
-		personajejugable.AgregarPuntos(10);
+		PersonajeJugable.setEstadoDelPersonaje(new PersonajeGrande(PersonajeJugable));
+		PersonajeJugable.AgregarPuntos(10);
 		hongo.desaparecePowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion) {
-		personajejugable.AumentarUnaVidaDelPersonajeJugable();
-		personajejugable.AgregarPuntos(100);
+		PersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
+		PersonajeJugable.AgregarPuntos(100);
 		hongodevida.desaparecePowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);
+		PersonajeJugable.AgregarPuntos(5);
 		moneda.desaparecePowerUp();
 	}
 
@@ -104,8 +104,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 				break;
 				
 			case ARRIBA:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-15);
 				break;
 	}
 		
@@ -117,8 +117,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:				
 			case DERECHA:	
 			case ABAJO:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-15);
 				break;				
 			case ARRIBA:  
 				
@@ -126,7 +126,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
-					personajejugable.AgregarPuntos(30);
+					PersonajeJugable.AgregarPuntos(30);
 				}
 				break;
 				
@@ -139,13 +139,13 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:			
 			case DERECHA:
 			case ABAJO:	
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-30);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-30);
 				break;					
 			case ARRIBA:
 				
 				goomba.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 				break;
 				
 		}
@@ -158,8 +158,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-45);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-45);
 				break;								
 			case ARRIBA:
 				
@@ -170,7 +170,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 				} else if (koopatroopa.getVidasKT()==1) {
 					
 					koopatroopa.morir();
-					personajejugable.AgregarPuntos(90);
+					PersonajeJugable.AgregarPuntos(90);
 					
 				}
 				break;
@@ -185,12 +185,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 				
 			case ARRIBA:
 				lakitu.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 		}
 		
 	}
@@ -202,8 +202,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:				
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-30);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-30);
 				break;
 				
 		}
@@ -217,8 +217,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:				
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-30);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-30);
 				break;
 				
 	    }	
@@ -227,34 +227,31 @@ public class PersonajePequeño extends EstadoPersonaje{
 
 		
 	public void cambiarAnimacionMovimiento() {
-		Sprite sprite = personajejugable.getSprite();
+		Sprite sprite = PersonajeJugable.getSprite();
 		
-		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-				if(personajejugable.getOrientacion() == 1) {
-					sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+		if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+				if(PersonajeJugable.getOrientacion() == 1) {
+					sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
 				} else {
-					sprite = personajejugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionIzquierda();
+					sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionIzquierda();
 				}	
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
-		     personajejugable.setOrientacion(0);
-		     
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         PersonajeJugable.setOrientacion(0);		     
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
-	         personajejugable.setOrientacion(1);
-	         
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	         PersonajeJugable.setOrientacion(1);        
 	    }
 		
-	    personajejugable.setSprite(sprite);
-	    personajejugable.setAlto(32);
+	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.setAlto(32);
 
 	}
+
 
 }
 
