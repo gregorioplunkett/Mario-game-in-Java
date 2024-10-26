@@ -68,20 +68,11 @@ public class PersonajeFuego extends EstadoPersonaje {
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-				
-			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
-				
-				break;
-				
-			case ABAJO:
-				
+			case IZQUIERDA:	
+			case DERECHA:	
+			case ARRIBA:				
+				break;				
+			case ABAJO:				
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 				
@@ -106,22 +97,14 @@ public class PersonajeFuego extends EstadoPersonaje {
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-				
+			case IZQUIERDA:		
 			case DERECHA:
-				
+			case ABAJO: 
 				break;
-				
 			case ARRIBA:
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
 		}		
 	}
 
@@ -129,19 +112,10 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
-				
-			case ABAJO:
-				
-				break;
-				
 			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
 					buzzybeetle.PerderUnaVida();
@@ -157,19 +131,10 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:	
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
-				
-			case ABAJO:
-				
-				break;	
-				
 			case ARRIBA:  
 				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
 				goomba.morir();
@@ -182,17 +147,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:	
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
-			case ABAJO:
-				
 				break;
 				
 			case ARRIBA:  
@@ -211,13 +168,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
 			case ABAJO:
 				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
@@ -234,22 +185,13 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
-			case ABAJO:
-				
-				break;
-				
+			case ABAJO:				
 			case ARRIBA:
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
 				
-			//SI COLISIONA CON LA BOLA DE FUEGO
+			//SI COLISIONA CON LA BOLA DE FUEGO case APARTE
 			//piranhaplant.morir();
 			//personajejugable.AgregarPuntos(30);
 				
@@ -260,17 +202,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-	
 			case DERECHA:
-				
-				break;
-	
 			case ABAJO:
-				
-				break;
-	
 			case ARRIBA:
 				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));

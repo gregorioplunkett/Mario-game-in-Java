@@ -72,19 +72,11 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
 				break;
 				
-			case ABAJO: 
-				
+			case ABAJO: 			
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 		}
@@ -106,21 +98,13 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
+			case ABAJO: 				
+				break;		
 			case ARRIBA:
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
 		}		
 	}
 
@@ -128,17 +112,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ABAJO:
-				
-				break;
-				
 			case ARRIBA:
 				
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
@@ -155,17 +130,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ABAJO:
-				
 				break;
-			
 			case ARRIBA:
 				
 				goomba.morir();
@@ -179,15 +146,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
-			case ABAJO:
-				
+			case ABAJO:			
 				break;
 				
 			case ARRIBA:
@@ -206,15 +166,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {		
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
-			case ABAJO:
-				
+			case ABAJO:				
 				break;
 				
 			case ARRIBA:

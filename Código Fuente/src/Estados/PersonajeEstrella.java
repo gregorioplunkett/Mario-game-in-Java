@@ -63,15 +63,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
-			case ARRIBA:
-				
+			case ARRIBA:				
 				break;
 				
 			case ABAJO: 
@@ -96,21 +89,13 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
+			case ABAJO: 	
+				break;				
 			case ARRIBA:
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
 		}		
 	}
 																							
@@ -137,8 +122,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case IZQUIERDA:	
 			case DERECHA:
 			case ARRIBA:
-			case ABAJO:
-				
+			case ABAJO:				
 				goomba.morir();
 				personajejugable.AgregarPuntos(60);
 				break;
@@ -170,8 +154,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case IZQUIERDA:
 			case ARRIBA:
 			case ABAJO:
-			case DERECHA:
-				
+			case DERECHA:				
 				lakitu.morir();
 				personajejugable.AgregarPuntos(60);
 				break;
