@@ -212,7 +212,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    }	
 	    
 	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.setAlto(64);
+	    PersonajeJugable.setAlto(32);
 	 }
 
 }
