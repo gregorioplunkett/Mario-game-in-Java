@@ -19,7 +19,7 @@ public class Mover_Jugador implements Runnable {
 		miMapa = m;
 	}
 	
-	private int chequeoPersonajeJugableNoSalgaDelMapa (MovimientoEntidad mov, int posXdeEntidad) {
+	private int chequeoPersonajeJugableNoSalgaDelMapa (int posXdeEntidad) {
 		int posX = posXdeEntidad;
 		
         if (posX < pantallaAsociada.getCamara().getPosicionCamara()) {   
@@ -55,9 +55,9 @@ public class Mover_Jugador implements Runnable {
 			
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
-	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());    
+	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX());    
 	        mov.getEntidad().setPosX(posX);
-	        miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarAnimacionMovimiento();
+	        miMapa.getPersonajeJugable().cambiarAnimacionMovimiento();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());						
