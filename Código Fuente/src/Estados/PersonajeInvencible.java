@@ -103,13 +103,25 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
 	}
 
-	public void visitarVacio(Vacio vacio, DireccionColision direccion) {
-		personajejugable.CaerAlVacio();
-		personajejugable.PerderUnaVidaDelPersonajeJugable();
-		personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-		personajejugable.AgregarPuntos(-15);
-		personajejugable.setPosX(50);
-		personajejugable.setPosY(557);
+	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+		switch(direccion) {
+			case IZQUIERDA:
+				
+				break;
+				
+			case DERECHA:
+				
+				break;
+				
+			case ARRIBA:
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-15);
+				break;
+				 				 
+			case ABAJO: 
+				
+				break;	
+		}		
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {

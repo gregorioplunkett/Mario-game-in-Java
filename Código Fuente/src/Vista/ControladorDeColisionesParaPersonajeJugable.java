@@ -72,6 +72,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 						miMapa.EliminarPlataforma(plataforma);
 						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
 					}
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
+					
+					plataforma.accept(personajejugable, DireccionColision.ARRIBA);
+					
 				}
 				hayColision = true;
 			}
@@ -165,9 +169,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 		while (itBloquePiso.hasNext() && !hayColision) {
 			BloquePiso power = itBloquePiso.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
-			System.out.println("entro a verificarcolisionconpiso " + power.getX() + power.getY() + power.getAncho() + power.getAlto());
-			if (futuraHitbox.intersects(hitboxPowerUp)) {
-				System.out.println("Estoy siendo intercepatado por el piso");
+			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
 			}
 		}
