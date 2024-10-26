@@ -57,7 +57,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);	
+		personajejugable.AgregarPuntos(5);
 		moneda.desaparecePowerUp();
 	}
 
@@ -94,9 +94,12 @@ public class PersonajeEstrella extends EstadoPersonaje{
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		switch(direccion) {
-			case IZQUIERDA:		
+			case IZQUIERDA:
+				break;
 			case DERECHA:
+				break;
 			case ARRIBA:
+				break;
 			case ABAJO: 
 				ladrillosolido.desaparecePlataforma();
 				break;

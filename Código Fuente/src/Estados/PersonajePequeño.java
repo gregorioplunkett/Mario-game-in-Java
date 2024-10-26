@@ -68,19 +68,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
-			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
-				
+			case DERECHA:	
+			case ARRIBA:				
 				break;
 				 				 
-			case ABAJO: 
-				
+			case ABAJO: 				
 				bloquedepregunta.PasarASolido();
 				break;
 				
@@ -107,47 +99,27 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:	
 				break;
 				
 			case ARRIBA:
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
-				
 	}
-		
-	
 		
 	}
 
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle,DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
-				break;
-				
-			case DERECHA:
-				
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
-				break;
-				
+			case IZQUIERDA:				
+			case DERECHA:	
 			case ABAJO:
-				
-				break;
-				
+				personajejugable.PerderUnaVidaDelPersonajeJugable();
+				personajejugable.AgregarPuntos(-15);
+				break;				
 			case ARRIBA:  
 				
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
@@ -164,24 +136,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public void visitarGoomba(Goomba goomba,DireccionColision direccion) {
 		
 		switch(direccion){
-			case IZQUIERDA:
-				
-				System.out.println( "Entro con la direccion de Izquierda GOOMBA--------");
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-30);				
-				break;	
-				
+			case IZQUIERDA:			
 			case DERECHA:
-				
-				System.out.println( "Entro con la direccion de Derecha GOOMBA--------");
+			case ABAJO:	
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-30);
-				break;	
-				
-			case ABAJO:
-				
-				break;
-				
+				break;					
 			case ARRIBA:
 				
 				goomba.morir();
@@ -196,23 +156,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				System.out.println( "Entro con la direccion de Izquierda KOOPA--------");
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-45);
-				break;
-				
 			case DERECHA:
-				
-				System.out.println( "Entro con la direccion de Derecha KOOPA--------");
+			case ABAJO:
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-45);
-				break;
-				
-			case ABAJO:
-				
-				break;
-				
+				break;								
 			case ARRIBA:
 				
 				if(koopatroopa.getVidasKT()==2) {
@@ -235,15 +183,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
 			case ABAJO:
-
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 				
@@ -258,19 +199,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 		switch(direccion){
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
 			case ARRIBA:
-				
-				break;
-		
-			case ABAJO:
-				
+			case ABAJO:				
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-30);
 				break;
@@ -283,19 +214,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 		
 		switch(direccion){
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
 			case ARRIBA:
-				
-				break;
-				
-			case ABAJO:
-				
+			case ABAJO:				
 				personajejugable.PerderUnaVidaDelPersonajeJugable();
 				personajejugable.AgregarPuntos(-30);
 				break;
