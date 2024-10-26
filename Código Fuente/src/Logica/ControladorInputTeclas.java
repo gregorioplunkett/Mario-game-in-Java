@@ -1,24 +1,26 @@
 package Logica;
 
 import java.awt.event.KeyEvent;
+import java.util.HashMap;
 import java.util.Map;
 
 import Vista.MovimientoEntidad;
-import Vista.OyenteFlechas;
+import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
-public class ControladorInputFlechas {
+public class ControladorInputTeclas {
 
 	private Map<Integer,Boolean> mapeoTeclasPresionadas;
 	private MovimientoEntidad controladorMovimientoEntidad;
-	private OyenteFlechas miOyenteFlechas;
+	private OyenteTeclas miOyenteTeclas;
 	private PantallaDeJuego pantallaAsociada;
 	
-	public ControladorInputFlechas(Map<Integer,Boolean> mapeo, MovimientoEntidad m,OyenteFlechas oyente,PantallaDeJuego pantalla) {
-		mapeoTeclasPresionadas = mapeo;
+	public ControladorInputTeclas( MovimientoEntidad m ,PantallaDeJuego pantalla) {
+		mapeoTeclasPresionadas = new HashMap<Integer,Boolean>();
 		controladorMovimientoEntidad = m;
-		miOyenteFlechas = oyente;
 		pantallaAsociada = pantalla;
+		miOyenteTeclas = new OyenteTeclas(mapeoTeclasPresionadas);
+		pantalla.addKeyListener(miOyenteTeclas);
 	} 
 	
 	public void setearTeclasComoNoPresionadas() {
@@ -39,7 +41,7 @@ public class ControladorInputFlechas {
 			aplicarVelocidadInicialSalto();
 			pantallaAsociada.getReproductorSonido().SonidoDeSalto();
             mapeoTeclasPresionadas.put(KeyEvent.VK_W, false);
-            miOyenteFlechas.setSaltando(true);
+            miOyenteTeclas.setSaltando(true);
         }
 	}
 	
@@ -79,11 +81,11 @@ public class ControladorInputFlechas {
 	}
 	
 	protected boolean cumpleCondicionesParaSalto() {
-		return (mapeoTeclasPresionadas.get(KeyEvent.VK_W)==true && !miOyenteFlechas.estaSaltando());
+		return (mapeoTeclasPresionadas.get(KeyEvent.VK_W)==true && !miOyenteTeclas.estaSaltando());
 	}
 	
 	protected boolean cumpleCondicionesParaTirarFuego() {
-		return (mapeoTeclasPresionadas.get(KeyEvent.VK_SPACE) == true && !miOyenteFlechas.estaTirandoBolas());
+		return (mapeoTeclasPresionadas.get(KeyEvent.VK_SPACE) == true && !miOyenteTeclas.estaTirandoBolas());
 	}
 	
 	protected boolean ambasTeclasDeMovimientoHorizontalPresionadas() {
@@ -97,5 +99,18 @@ public class ControladorInputFlechas {
 	protected boolean teclaMovimientoDerechaPresionada() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_D) == true);
 	}
+	
+	public void setOyenteTeclas(OyenteTeclas oyente) {
+		miOyenteTeclas = oyente;
+	}
+	
+	public OyenteTeclas getOyenteTeclas() {
+		return miOyenteTeclas;
+	}
+	
+	public Map<Integer,Boolean> getMapeoDeTeclasPresionadas(){
+		return mapeoTeclasPresionadas;
+	}
+	
 	
 }

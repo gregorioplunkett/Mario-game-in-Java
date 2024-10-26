@@ -8,7 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
 import Vista.ControladorDeColisiones;
 import Vista.MovimientoEntidad;
-import Vista.OyenteFlechas;
+import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Enemigo implements Runnable {

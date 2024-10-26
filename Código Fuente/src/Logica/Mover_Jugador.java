@@ -7,7 +7,7 @@ import java.util.Map;
 import Vista.ControladorDeColisiones;
 import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.MovimientoEntidad;
-import Vista.OyenteFlechas;
+import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Jugador implements Runnable {
@@ -38,19 +38,19 @@ public class Mover_Jugador implements Runnable {
 	
 	
 	public void run() {
-		Map<Integer,Boolean> mapeo = new HashMap<Integer,Boolean>();
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
-		OyenteFlechas oyente = new OyenteFlechas(mapeo);
-		pantallaAsociada.addKeyListener(oyente); 
-		oyente.setSaltando(true);
-		oyente.setTirarBolas(true);
-		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
+		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
+	//	OyenteTeclas oyente = new OyenteTeclas(controlInput.getMapeoDeTeclasPresionadas());
+		//controlInput.setOyenteTeclas(oyente);
+		//pantallaAsociada.addKeyListener(oyente); 
+		controlInput.getOyenteTeclas().setSaltando(true);
+		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
 			
 			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
-				oyente.setSaltando(false); 
+				controlInput.getOyenteTeclas().setSaltando(false); 
 			}	
 			
 			controlInput.aplicarVelocidadDeTeclasPresionadas();

@@ -7,12 +7,12 @@ import java.util.Map;
 
 import Entidades.PersonajeJugable;
 
-public class OyenteFlechas extends KeyAdapter {
+public class OyenteTeclas extends KeyAdapter {
 
 	private Map<Integer,Boolean> estadoTeclas;
 	private boolean estaSaltando,elJuegoEstaEnPausa,tiroBolaDeFuego;
 	
-	public OyenteFlechas(Map<Integer, Boolean> mapeo) {
+	public OyenteTeclas(Map<Integer, Boolean> mapeo) {
 		estadoTeclas = mapeo;
 	}
 	
