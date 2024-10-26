@@ -36,28 +36,28 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(35);
+		PersonajeJugable.AgregarPuntos(35);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(50);
+		PersonajeJugable.AgregarPuntos(50);
 		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(50);
+		PersonajeJugable.AgregarPuntos(50);
 		hongo.desaparecePowerUp();
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
-		personajejugable.AumentarUnaVidaDelPersonajeJugable();
-		personajejugable.AgregarPuntos(100);
+		PersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
+		PersonajeJugable.AgregarPuntos(100);
 		hongodevida.desaparecePowerUp();
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);
+		PersonajeJugable.AgregarPuntos(5);
 		moneda.desaparecePowerUp();
 	}
 
@@ -120,8 +120,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 				break;
 				
 			case ARRIBA:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-15);
 				break;
 				 				 
 			case ABAJO: 
@@ -141,7 +141,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
-					personajejugable.AgregarPuntos(30);
+					PersonajeJugable.AgregarPuntos(30);
 				}
 				break;
 			}
@@ -156,7 +156,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case ABAJO:
 				
 				goomba.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 				break;
 		}
 	}
@@ -173,7 +173,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 					koopatroopa.PerderUnaVida();
 				else if (koopatroopa.getVidasKT()==1) {
 					koopatroopa.morir();
-					personajejugable.AgregarPuntos(90);
+					PersonajeJugable.AgregarPuntos(90);
 				}
 				break;
 		}
@@ -189,7 +189,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case DERECHA:
 				
 				lakitu.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 				break;
 		}
 	}
@@ -201,26 +201,26 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void cambiarOrientacion() {
-		Sprite sprite = personajejugable.getSprite();
+		Sprite sprite = PersonajeJugable.getSprite();
 		
-		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+		if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
 
 			//esta quieto
 				
-				sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
+				sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {	         
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();		
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {	         
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();		
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
 	    }
 		
-	    personajejugable.setSprite(sprite);
-		personajejugable.notificarObserver();
+	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.notificarObserver();
 		
 	}
 }

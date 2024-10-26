@@ -1,5 +1,6 @@
 package Estados;
 
+import Entidades.BolaDeFuego;
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
 import Entidades.Goomba;
@@ -8,6 +9,7 @@ import Entidades.Lakitu;
 import Entidades.PersonajeJugable;
 import Entidades.PiranhaPlant;
 import Entidades.Spiny;
+import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
 import Plataformas.Bandera;
 import Plataformas.BloqueDePregunta;
@@ -27,41 +29,51 @@ import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class PersonajeFuego extends EstadoPersonaje {
 	
-	BolaFuego bolafuego;
+	private FabricaDeEntidad fabricaBolasDeFuego;
 	
-	public PersonajeFuego(PersonajeJugable personajejugable) {
+	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
 		super(personajejugable);
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
+		fabricaBolasDeFuego = fabricaRecibida;
+		tirarBolaDeFuego();
 	}
 
+	private void tirarBolaDeFuego() {
+		BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 20, PersonajeJugable.getY());
+		fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
+		bolaDeFuegoCreada.getMovimientoBolaDeFuego().mover();
+		bolaDeFuegoCreada.getMovimientoBolaDeFuego().setVelocidadHorizontal(200);
+        //SpinyCreado.getControladorDeMovimientoEnemigo().aplicarGravedad();
+        
+	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		personajejugable.setEstadoDelPersonaje(new PersonajeEstrella(personajejugable, this));
-		personajejugable.AgregarPuntos(30);	
+		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		PersonajeJugable.AgregarPuntos(30);	
 		estrella.desaparecePowerUp();
 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(50);
+		PersonajeJugable.AgregarPuntos(50);
 		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		personajejugable.AgregarPuntos(50);
+		PersonajeJugable.AgregarPuntos(50);
 		hongo.desaparecePowerUp();
 
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
-		personajejugable.AumentarUnaVidaDelPersonajeJugable();
-		personajejugable.AgregarPuntos(100);
+		PersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
+		PersonajeJugable.AgregarPuntos(100);
 		hongodevida.desaparecePowerUp();
 
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		personajejugable.AgregarPuntos(5);		
+		PersonajeJugable.AgregarPuntos(5);		
 		moneda.desaparecePowerUp();
 	}
 
@@ -105,8 +117,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case ABAJO: 
 				break;
 			case ARRIBA:
-				personajejugable.PerderUnaVidaDelPersonajeJugable();
-				personajejugable.AgregarPuntos(-15);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				PersonajeJugable.AgregarPuntos(-15);
 				break;
 		}		
 	}
@@ -117,14 +129,14 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
-					personajejugable.AgregarPuntos(30);
+					PersonajeJugable.AgregarPuntos(30);
 				}
 				break;
 		}
@@ -136,12 +148,12 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:	
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 			case ARRIBA:  
 				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
 				goomba.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 				break;
 		}
 	}
@@ -152,7 +164,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:	
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			case ARRIBA:  
@@ -161,7 +173,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 					koopatroopa.PerderUnaVida();
 				else if (koopatroopa.getVidasKT()==1) {
 					koopatroopa.morir();
-					personajejugable.AgregarPuntos(90);
+					PersonajeJugable.AgregarPuntos(90);
 				}
 				break;
 		}
@@ -174,12 +186,12 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case DERECHA:
 			case ABAJO:
 				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
 				lakitu.morir();
-				personajejugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(60);
 				break;
 		}
 	}
@@ -191,7 +203,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case DERECHA:
 			case ABAJO:				
 			case ARRIBA:
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			//SI COLISIONA CON LA BOLA DE FUEGO case APARTE
@@ -209,7 +221,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case ABAJO:
 			case ARRIBA:
 				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			//SI COLISIONA CON LA BOLA DE FUEGO
@@ -222,27 +234,27 @@ public class PersonajeFuego extends EstadoPersonaje {
 	
 	
 	public void cambiarOrientacion() {
-		Sprite sprite = personajejugable.getSprite();
+		Sprite sprite = PersonajeJugable.getSprite();
 		
-		if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+		if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
 
 			//esta quieto
 				
-				sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();
+				sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha();
 	    }
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
 
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAizquierda();
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAizquierda();
 		}
 		
-	    if(personajejugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 
-	         sprite = personajejugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAderecha();//se mueve
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableFuegoCorriendoAderecha();//se mueve
 	    }
 		
-	    personajejugable.setSprite(sprite);
-		personajejugable.notificarObserver();
+	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.notificarObserver();
 }
 
 }

@@ -25,6 +25,8 @@ public class ControladorInputFlechas {
 		mapeoTeclasPresionadas.put(KeyEvent.VK_A, false);
 		mapeoTeclasPresionadas.put(KeyEvent.VK_D, false);
 		mapeoTeclasPresionadas.put(KeyEvent.VK_W, false);
+		mapeoTeclasPresionadas.put(KeyEvent.VK_ESCAPE, false);
+		mapeoTeclasPresionadas.put(KeyEvent.VK_SPACE, false);
 	}
 	
 	public void aplicarVelocidadDeTeclasPresionadas() {
@@ -78,6 +80,10 @@ public class ControladorInputFlechas {
 	
 	protected boolean cumpleCondicionesParaSalto() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_W)==true && !miOyenteFlechas.estaSaltando());
+	}
+	
+	protected boolean cumpleCondicionesParaTirarFuego() {
+		return (mapeoTeclasPresionadas.get(KeyEvent.VK_SPACE) == true && !miOyenteFlechas.estaTirandoBolas());
 	}
 	
 	protected boolean ambasTeclasDeMovimientoHorizontalPresionadas() {

@@ -44,6 +44,7 @@ public class Mover_Jugador implements Runnable {
 		OyenteFlechas oyente = new OyenteFlechas(mapeo);
 		pantallaAsociada.addKeyListener(oyente); 
 		oyente.setSaltando(true);
+		oyente.setTirarBolas(true);
 		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
@@ -51,6 +52,7 @@ public class Mover_Jugador implements Runnable {
 			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
 				oyente.setSaltando(false); 
 			}	
+			
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
 	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());    

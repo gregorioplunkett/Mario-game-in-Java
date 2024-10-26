@@ -1,20 +1,10 @@
 package Logica;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
-import Plataformas.BloqueDePregunta;
-import Plataformas.BloquePiso;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
+import Entidades.*;
+import Plataformas.*;
 import PowerUps.PowerUp;
 import Vista.PantallaDeJuego;
 import Entidades.PersonajeJugable;
@@ -26,7 +16,7 @@ public class Mapa {
 	private PersonajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
-	
+	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
 	private PantallaDeJuego pantallaJuego;
 
 	public Mapa(){
@@ -34,6 +24,7 @@ public class Mapa {
 		MisPlataformas = new ArrayList<>();
 		PowerUps = new ArrayList<>();
 		piso = new ArrayList<>();
+		BolasDeFuego = new CopyOnWriteArrayList<>();
 	}
 	
 	
@@ -61,6 +52,10 @@ public class Mapa {
 		MisPlataformas.add(PlataformaObtenida);
 	}
 	
+	public void agregarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida) {
+		BolasDeFuego.add(BolaDeFuegoRecibida);
+	}
+	
 	public void AgregarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.add(PowerUpObtenido);
 	}
@@ -77,6 +72,10 @@ public class Mapa {
 		PowerUps.remove(PowerUpObtenido);
 	}
 	
+	public void EliminarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida){
+		BolasDeFuego.remove(BolaDeFuegoRecibida);
+	}
+	
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;
 	}
@@ -84,6 +83,7 @@ public class Mapa {
 	public CopyOnWriteArrayList<Enemigo> getEnemigos(){
 		return MisEnemigos;
 	}	
+	
 	public ArrayList<Plataforma> getPlataformas(){
 		return MisPlataformas;
 	}
@@ -95,5 +95,8 @@ public class Mapa {
 		return piso;
 	}
 	
+	public CopyOnWriteArrayList<BolaDeFuego> getBolasDeFuego(){
+		return BolasDeFuego;
+	}
 	
 }

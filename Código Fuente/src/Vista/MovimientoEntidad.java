@@ -50,7 +50,7 @@ public class MovimientoEntidad {
 	public int getPosFuturaY() {
 		return (EntidadAMover.getPosY()+velocidad.getY());
 	}
-	
+	 
 	public void mover() {
 		//checkColision();	
 		int nuevaX = EntidadAMover.getPosX()+velocidad.getX();
