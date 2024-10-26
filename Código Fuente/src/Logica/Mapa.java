@@ -10,6 +10,7 @@ import Entidades.Goomba;
 import Entidades.KoopaTroopa;
 import Entidades.Lakitu;
 import Plataformas.BloqueDePregunta;
+import Plataformas.BloquePiso;
 import Plataformas.BloqueSolido;
 import Plataformas.LadrilloSolido;
 import Plataformas.Plataforma;
@@ -24,6 +25,7 @@ public class Mapa {
 	private ArrayList<Plataforma> MisPlataformas;
 	private PersonajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
+	private ArrayList<BloquePiso> piso;
 	
 	private PantallaDeJuego pantallaJuego;
 
@@ -31,6 +33,7 @@ public class Mapa {
 		MisEnemigos = new CopyOnWriteArrayList<>();
 		MisPlataformas = new ArrayList<>();
 		PowerUps = new ArrayList<>();
+		piso = new ArrayList<>();
 	}
 	
 	
@@ -48,6 +51,10 @@ public class Mapa {
 	
 	public void AgregarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.add(EnemigoObtenido);
+	}
+	
+	public void AgregarPiso(BloquePiso bloquepiso){
+		piso.add(bloquepiso);
 	}
 
 	public void AgregarPlataforma(Plataforma PlataformaObtenida){
@@ -84,6 +91,9 @@ public class Mapa {
 		return PowerUps;
 	}
 	
+	public ArrayList<BloquePiso> getBloquePiso(){
+		return piso;
+	}
 	
 	
 }

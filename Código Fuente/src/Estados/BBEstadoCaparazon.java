@@ -1,17 +1,21 @@
 package Estados;
 
 import Entidades.BuzzyBeetle;
+import Fabricas.Sprite;
 
 public class BBEstadoCaparazon extends EstadoBuzzyBeetle {
 	public BBEstadoCaparazon(BuzzyBeetle buzzybeetle) {
 		super(buzzybeetle);
-		
-		//buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
+		buzzybeetle.setSprite(buzzybeetle.getFabricaSpriteBB().getBuzzyBeetleModoCaparazon());
 	}
 
-	@Override
 	public void cambiarOrientacion() {
-		// TODO Auto-generated method stub
+		Sprite sprite = buzzybeetle.getSprite();
+	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
+			sprite = buzzybeetle.getFabricaSpriteBB().getBuzzyBeetleModoCaparazon();
+	//    }
+		buzzybeetle.setSprite(sprite);
+		buzzybeetle.notificarObserver();
 		
 	}
 }

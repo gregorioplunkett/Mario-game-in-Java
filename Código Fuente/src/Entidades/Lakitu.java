@@ -58,7 +58,9 @@ public class Lakitu extends Enemigo {
 	}
 
 	public boolean estaVivo() {
+
 		return true;
-	}
 	
+
+	}
 }

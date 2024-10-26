@@ -173,7 +173,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getBuzzyBeetleModoCaparazon() {
-		String ruta = "/Imagenes/BuzzyBeetleCaparazon.gif";
+		String ruta = "/Imagenes/BuzzyBeetleCaparazon.png";
 		return new Sprite(ruta,50,50);
 	}
 	
@@ -225,6 +225,16 @@ public class FabricaDeSprite {
 	public Sprite getBloqueSolido() {
 		String ruta = "/Imagenes/BloqueSolido.png";
 		return new Sprite(ruta,40,40);
+	}
+	
+	public Sprite getBloquePiso() {
+		String ruta = "no va a tener una ruta a una imagen ya que no tiene sentido";
+		return new Sprite(ruta,1200,200);
+	}
+	
+	public Sprite getVacio() {
+		String ruta = "no va a tener una ruta a una imagen ya que no tiene sentido";
+		return new Sprite(ruta,160,40);
 	}
 	
 	public Sprite getTuberia() {

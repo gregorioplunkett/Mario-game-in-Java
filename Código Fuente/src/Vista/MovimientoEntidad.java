@@ -52,7 +52,7 @@ public class MovimientoEntidad {
 	}
 	
 	public void mover() {
-		checkColision();	
+		//checkColision();	
 		int nuevaX = EntidadAMover.getPosX()+velocidad.getX();
         int nuevaY = EntidadAMover.getPosY()+velocidad.getY();
 

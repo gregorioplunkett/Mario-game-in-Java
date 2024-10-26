@@ -33,7 +33,7 @@ public class PiranhaPlant extends Enemigo {
 	public boolean estaVivo() {
 		return false;
 	}
-
+	
 	public void cambiarOrientacion() {
 	
 		

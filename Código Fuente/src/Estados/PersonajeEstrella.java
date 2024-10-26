@@ -105,18 +105,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-			
+			case IZQUIERDA:			
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
-				break;
-			
 			case ABAJO:
 				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
 					buzzybeetle.PerderUnaVida();
@@ -131,18 +122,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-			
+			case IZQUIERDA:	
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
-				break;
-			
 			case ABAJO:
 				
 				goomba.morir();
@@ -156,20 +138,15 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		switch(direccion) {
 		
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
-				break;
-			
 			case ABAJO:
-				koopatroopa.morir();
-				personajejugable.AgregarPuntos(90);
+				if(koopatroopa.getVidasKT()==2)
+					koopatroopa.PerderUnaVida();
+				else if (koopatroopa.getVidasKT()==1) {
+					koopatroopa.morir();
+					personajejugable.AgregarPuntos(90);
+				}
 				break;
 		}
 		
@@ -179,18 +156,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
-			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
-				break;
-			
 			case ABAJO:
+			case DERECHA:
 				
 				lakitu.morir();
 				personajejugable.AgregarPuntos(60);

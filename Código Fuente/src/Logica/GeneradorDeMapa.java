@@ -164,10 +164,10 @@ public class GeneradorDeMapa {
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY);
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
-//		    	    case 18:
-//		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
-//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-//		    	    	break;
+		    	    case 18:
+		    	    	//plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
+		    	    	mapa.AgregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
+		    	    	break;
 //		    	    case 19:
 //		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueEscalera(posX, posY);
 //		    	    	mapa.AgregarPlataforma(plataformaDeMapa);

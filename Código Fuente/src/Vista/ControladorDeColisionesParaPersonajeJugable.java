@@ -8,6 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
 import Entidades.PersonajeJugable;
 import Logica.Mapa;
+import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
@@ -16,7 +17,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;
 	private PersonajeJugable personajejugable;
-	
+	private ArrayList<BloquePiso> piso;
 	private Mapa miMapa;
 	
     public ControladorDeColisionesParaPersonajeJugable (Mapa mapa) {
@@ -24,6 +25,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         MisPlataformas = mapa.getPlataformas();
         MisPowerUps = mapa.getPowerUps();
         personajejugable = mapa.getPersonajeJugable();
+        piso = mapa.getBloquePiso();
         miMapa = mapa;
         
     }
@@ -45,7 +47,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     	Rectangle futuraHitboxDeJugador = new Rectangle(x, y, anchoJugador, altoJugador);
     	
     	// Verifico colisiones con todos los objetos del mapa
-    	hayColision = verificarColisionConPlataformas(futuraHitboxDeJugador)|| verificarColisionConEnemigos(futuraHitboxDeJugador) || verificarColisionConPowerUps(futuraHitboxDeJugador);
+    	hayColision = verificarColisionConPiso(futuraHitboxDeJugador) || verificarColisionConPlataformas(futuraHitboxDeJugador)|| verificarColisionConEnemigos(futuraHitboxDeJugador) || verificarColisionConPowerUps(futuraHitboxDeJugador);
     	        
         return hayColision; 
         
@@ -89,9 +91,16 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 
 			if (futuraHitbox.intersects(hitboxEnemigo)) {
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {				
-					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+				System.out.println("Mirada desde colision" +enemigo.esGolpeadoDesdeArriba());
+				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)  && !enemigo.esGolpeadoDesdeArriba()) {
 					enemigo.fueGolpeadoDesdeArriba();
+
+					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+					
+					personajejugable.rebotar();
+					
+					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
+
 					if(!enemigo.estaVivo()) {
 						MisEnemigos.remove(enemigo);
 						miMapa.QuitarEnemigo(enemigo);
@@ -103,11 +112,12 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
-				}				
+				}	
 				hayColision = true;
+			
 			}
 		}
-		
+	
        return hayColision; 
        
     }
@@ -146,7 +156,25 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
       return hayColision; 
       
     }
-       
+    
+    
+    private boolean verificarColisionConPiso(Rectangle futuraHitbox) {
+    	boolean hayColision = false;
+    	Iterator<BloquePiso> itBloquePiso = piso.iterator();
+    	        
+		while (itBloquePiso.hasNext() && !hayColision) {
+			BloquePiso power = itBloquePiso.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			System.out.println("entro a verificarcolisionconpiso " + power.getX() + power.getY() + power.getAncho() + power.getAlto());
+			if (futuraHitbox.intersects(hitboxPowerUp)) {
+				System.out.println("Estoy siendo intercepatado por el piso");
+				hayColision = true;
+			}
+		}
+		
+      return hayColision; 
+      
+    }
         		   	    
     
     private boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
