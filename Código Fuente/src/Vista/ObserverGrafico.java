@@ -1,7 +1,11 @@
 package Vista;
 
 import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
@@ -29,9 +33,16 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	private void actualizarImagen(){
 		String rutaImagen = EntidadGrafica.getSprite().getRutaDeSprite();
-		ImageIcon icono = new ImageIcon(getClass().getResource(rutaImagen));
-		Image image = icono.getImage();
-		Image newImg = image.getScaledInstance(50, 45, java.awt.Image.SCALE_SMOOTH);		//No puedo agrandar gif
+		
+			ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
+			//ImageIcon icono = new ImageIcon(this.getClass().getResource(rutaImagen));
+		//	img = ImageIO.read(new File("./src"+rutaImagen));
+			//img = ImageIO.read(new File("./src/Imagenes/BloqueSolido.png/"));
+			//img = ImageIO.read(new File("C://Users//Pc//Documents//UNS//Ing de sistemas//Tecnologia de Programacion//Proyecto_TDP//RepositorioDelProyecto//p-comision-11//Código Fuente//src//Imagenes/BloqueSolido.png"));
+		
+		//ImageIcon icono = new ImageIcon(img);
+		//Image image = icono.getImage();
+		//Image newImg = image.getScaledInstance(50, 45, java.awt.Image.SCALE_SMOOTH);		//No puedo agrandar gif
 		setIcon(icono);
 	}
 	
