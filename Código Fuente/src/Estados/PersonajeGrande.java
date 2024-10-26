@@ -247,7 +247,9 @@ public class PersonajeGrande extends EstadoPersonaje{
 	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableSuperCorriendoAderecha();//se mueve
 	    }
 		
+
 	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.setAlto(64);
 	    PersonajeJugable.notificarObserver();
 	}
 

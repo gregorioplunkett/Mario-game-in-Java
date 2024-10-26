@@ -219,8 +219,11 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
 	    }
 		
+
 	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.notificarObserver();
+	    PersonajeJugable.setAlto(64);
+		PersonajeJugable.notificarObserver();
+
 		
 	}
 }

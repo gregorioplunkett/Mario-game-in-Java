@@ -248,7 +248,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 	    }
 		
 	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.setAlto(32);
 	    PersonajeJugable.notificarObserver();
+
 }
 
 }

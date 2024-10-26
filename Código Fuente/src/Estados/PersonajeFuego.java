@@ -254,7 +254,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 	    }
 		
 	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.setAlto(64);
 	    PersonajeJugable.notificarObserver();
+
 }
 
 }
