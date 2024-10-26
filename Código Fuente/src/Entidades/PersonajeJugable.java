@@ -102,7 +102,6 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}*/
 
 	public void CaerAlVacio() {
-		//Mario tiene que caer al vacio
 	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {

@@ -116,7 +116,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(personajejugable, DireccionColision.DERECHA);
 					
-				}	
+				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+					enemigo.accept(personajejugable, DireccionColision.ABAJO);
+				}
 				hayColision = true;
 			
 			}
@@ -152,7 +154,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					power.accept(personajejugable, DireccionColision.DERECHA);
 					MisPowerUps.remove(power);
 					miMapa.EliminarPowerUp(power);
-				}
+				} 
 				hayColision = true;
 			}
 		}

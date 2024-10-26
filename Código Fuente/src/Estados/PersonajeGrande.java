@@ -70,20 +70,12 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
+			case IZQUIERDA:	
+			case DERECHA:	
+			case ARRIBA:				
 				break;
 				
-			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
-				
-				break;
-				
-			case ABAJO: 
-				
+			case ABAJO: 				
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 				
@@ -100,21 +92,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-				
+			case IZQUIERDA:	
 			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
-				
+			case ARRIBA:				
 				break;
 				
 			case ABAJO: 
 				ladrillosolido.desaparecePlataforma();
-				//ladrillosolido.Destruirse();
 				break;
 				
 		}
@@ -126,12 +110,9 @@ public class PersonajeGrande extends EstadoPersonaje{
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-				
-			case DERECHA:
-				
+			case IZQUIERDA:	
+			case DERECHA:	
+			case ABAJO: 
 				break;
 				
 			case ARRIBA:
@@ -139,9 +120,6 @@ public class PersonajeGrande extends EstadoPersonaje{
 				personajejugable.AgregarPuntos(-15);
 				break;
 				 				 
-			case ABAJO: 
-				
-				break;	
 		}		
 	}
 
@@ -151,22 +129,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
 				
-			case ABAJO:
-				
-				break;
-				
-			case ARRIBA:
-				
-				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA
+			case ARRIBA:				
+				if(buzzybeetle.getVidasBB()==2)         //SI LA COLISION ES CON LA BOLA DE FUEGO MUERE DE UNA, CUANDO ESTE LA COLISION CON LA BOLA MODIFICAR VISITORS
 					buzzybeetle.PerderUnaVida();
 				else if (buzzybeetle.getVidasBB()==1) {
 					buzzybeetle.morir(); 
@@ -181,22 +150,12 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
+			case IZQUIERDA:	
 			case DERECHA:
-				
+			case ABAJO:				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
-				
-			case ABAJO:
-				
-				break;
-				
-			case ARRIBA:
-				
+			case ARRIBA:				
 				goomba.morir();
 				personajejugable.AgregarPuntos(60);
 				break;
@@ -206,20 +165,11 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
+			case IZQUIERDA:	
 			case DERECHA:
-				
+			case ABAJO:				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
-			case ABAJO:
-				
-				break;
-				
+				break;	
 			case ARRIBA:
 				if(koopatroopa.getVidasKT()==2)
 					koopatroopa.PerderUnaVida();
@@ -235,16 +185,9 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-				
-				break;
-				
-			case DERECHA:
-				
-				break;
-				
-			case ABAJO:
-				
+			case IZQUIERDA:		
+			case DERECHA:		
+			case ABAJO:				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
 				
@@ -262,17 +205,8 @@ public class PersonajeGrande extends EstadoPersonaje{
 		switch(direccion) {
 			
 			case IZQUIERDA:
-				
-				break;
-				
-			case ARRIBA:
-				
-				break;
-				
-			case DERECHA:
-				
-				break;
-				
+			case ARRIBA:	
+			case DERECHA:	
 			case ABAJO:
 				
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
@@ -284,28 +218,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case ARRIBA:
-				
-				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
-				break;
-				
 			case DERECHA:
-				
+			case ABAJO:
 				personajejugable.setEstadoDelPersonaje(new PersonajePequeño(personajejugable));
 				break;
-				
-			case ABAJO:
-				
-				break;
-		}
+			}	
 	}
-	
-	
-	
 	
 	
 	public void cambiarOrientacion() {
