@@ -13,12 +13,11 @@ public class Goomba extends Enemigo {
 		visitor.visitarGoomba(this,direccion);
 	}
 
-	@Override
+	
 	public boolean estaVivo() {
 		return false;
 	}
 
-	@Override
 	public void cambiarOrientacion() {
 		// TODO Auto-generated method stub
 		

@@ -1,8 +1,8 @@
 package Entidades;
-import Estados.BBEstadoCaparazon;
+
 import Estados.EstadoKoopaTroopa;
-import Estados.KTEstadoCaparazon;
 import Estados.KTNormal;
+import Estados.KoopaTroopaEstadoCaparazon;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
@@ -36,8 +36,10 @@ public class KoopaTroopa extends Enemigo {
 
 	public void PerderUnaVida() {
 			vidasKT--;
-			MiEstado = new KTEstadoCaparazon(this);
-			spriteEntidad = fabricaSprite.getKoopaTroopaModoCaparazon();
+
+		//	perdiovida = true;
+			MiEstado = new KoopaTroopaEstadoCaparazon(this);
+
 		
 	}
 	

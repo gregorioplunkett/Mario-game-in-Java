@@ -1,28 +1,49 @@
 package Entidades;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
+import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
+import Vista.ControladorDeColisionesParaEnemigo;
+import Vista.ObserverGrafico;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 
 public class Lakitu extends Enemigo {
 	
-	private Spiny miSpiny; //tampoco un atributo la verdad
+	private FabricaDeEntidad fabricaSpiny;
+	private Timer tiempoDeLanzamiento;
 	
-	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto) {
+	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto, FabricaDeEntidad fabricaRecibida) {
 		super(sprite, x, y,ancho,alto);
+		fabricaSpiny = fabricaRecibida;
+		LanzarSpiny();
+	}
+
+	
+	
+	
+	public void LanzarSpiny() {
+	if(estaVivo()) {
+			tiempoDeLanzamiento = new Timer(2000, new ActionListener() {
+	            public void actionPerformed(ActionEvent e) {
+	               Spiny SpinyCreado = fabricaSpiny.getSpiny(getX(), getY() + 100);
+	               fabricaSpiny.getMapa().AgregarEnemigo(SpinyCreado);
+	               SpinyCreado.getControladorDeMovimientoEnemigo().mover();
+	               SpinyCreado.getControladorDeMovimientoEnemigo().setVelocidadVertical(200);
+	               //SpinyCreado.getControladorDeMovimientoEnemigo().aplicarGravedad();
+	               
+	            }
+	        });
+	        tiempoDeLanzamiento.start();
+	    }
+		  
 	}
 	
-
-	public Spiny LanzarSpiny(){
-		//Aqui en esta implementacion el Spiny se pierde luego de lanzarlo
-		Spiny aux;
-		aux = miSpiny;
-		miSpiny = null;
-		return aux;
-	}
-
-
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLakitu(this,direccion);
 	}
@@ -36,11 +57,10 @@ public class Lakitu extends Enemigo {
 		
 	}
 
-
-	@Override
 	public boolean estaVivo() {
-		return false;
+
+		return true;
+	
+
 	}
-
-
 }
