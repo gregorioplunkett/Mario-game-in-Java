@@ -14,6 +14,8 @@ public class KoopaTroopa extends Enemigo {
 	private FabricaDeSprite fabricaSprite;
 	private boolean perdiovida = false;
 	
+	protected boolean fuegolpeado = false;
+	
 	public KoopaTroopa(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricasprite) {
 		super(sprite, x, y,ancho,alto);
 		MiEstado = new KTNormal(this);
@@ -34,6 +36,8 @@ public class KoopaTroopa extends Enemigo {
 	}
 
 	public void PerderUnaVida() {
+			this.reiniciarGolpeoArriba();
+			this.esGolpeadoDesdeArriba();
 			vidasKT--;
 			perdiovida = true;
 			MiEstado = new KTEstadoCaparazon(this);
@@ -41,8 +45,12 @@ public class KoopaTroopa extends Enemigo {
 		
 	}
 	
-	public FabricaDeSprite getFabricaSprite() {
+	public FabricaDeSprite getFabricaSpriteKT() {
 		return fabricaSprite; 
+	}
+	
+	public EstadoKoopaTroopa getEstado() {
+		return MiEstado;
 	}
 	
 	public void notificarObserver() {
@@ -61,10 +69,17 @@ public class KoopaTroopa extends Enemigo {
 			vivo = true;
 		return vivo;
 	}
-
-	@Override
-	public boolean perdioVida() {
-
-		return perdiovida;
+	
+	public boolean esGolpeadoDesdeArriba() {
+		return fuegolpeado;
 	}
+		
+	public void fueGolpeadoDesdeArriba() {
+		fuegolpeado = true;
+	}
+	
+	public void reiniciarGolpeoArriba() {
+		fuegolpeado = false;
+	}
+
 }

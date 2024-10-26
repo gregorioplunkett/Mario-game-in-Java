@@ -7,16 +7,14 @@ public class KTEstadoCaparazon extends EstadoKoopaTroopa{
 	
 	public KTEstadoCaparazon(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
-		koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon());
-		koopatroopa.notificarObserver();
-
-	}
+		koopatroopa.setSprite(koopatroopa.getFabricaSpriteKT().getKoopaTroopaModoCaparazon());
+		}
 
 	public void cambiarOrientacion() {
 		Sprite sprite = koopatroopa.getSprite();
-		if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() == 0) {
-			sprite = koopatroopa.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha();
-	    }
+	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
+			sprite = koopatroopa.getFabricaSpriteKT().getKoopaTroopaModoCaparazon();
+	//    }
 		koopatroopa.setSprite(sprite);
 		koopatroopa.notificarObserver();
 	}

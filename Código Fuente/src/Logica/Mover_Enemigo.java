@@ -36,9 +36,9 @@ public class Mover_Enemigo implements Runnable {
 					miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
 					miMovimientoEntidad.mover();
 				}
-				//Puede que falte el cambiar orientacion  para los enemigos
+				e.cambiarOrientacion();
+				e.notificarObserver();
 				e.getObserver().actualizar();
-				
 			}
 			
 			miPantallaAsociada.repaint();

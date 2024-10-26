@@ -40,4 +40,10 @@ public class PiranhaPlant extends Enemigo {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+	@Override
+	public void cambiarOrientacion() {
+		// TODO Auto-generated method stub
+		
+	}
 }
