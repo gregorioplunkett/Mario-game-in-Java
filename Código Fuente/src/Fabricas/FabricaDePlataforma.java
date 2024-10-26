@@ -19,12 +19,12 @@ public class FabricaDePlataforma {
 	
 	private FabricaDeSprite miFabricaSprite;
 	private ControladorDeVistas MiControladorDeVistas;
-//	private Mapa miMapa;
+	//private Mapa miMapa;
 	
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorvista) {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorvista;
-		  // miMapa = mapaRecibido;
+		   //miMapa = mapaRecibido;
 	}
 	
 	public BloqueDePregunta getBloqueDePregunta(int x, int y,PowerUp powerup) {
@@ -88,9 +88,15 @@ public class FabricaDePlataforma {
 	}
 	
 	public Vacio getVacio(int x, int y) {
-		   Vacio vacio = new Vacio(null, x, y,57,57);
+		   Sprite spriteDeVacio = miFabricaSprite.getVacio();
+		   Vacio vacio = new Vacio(spriteDeVacio, x, y,160,40);
 		   return vacio;
 	}
 	
+	public BloquePiso getBloquePiso(int x, int y) {
+		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloquePiso();
+		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 11312,200);
+		   return bloquepiso;
+	}
 
 }

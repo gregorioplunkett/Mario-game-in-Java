@@ -47,14 +47,18 @@ public class Mover_Jugador implements Runnable {
 		ControladorInputFlechas controlInput = new ControladorInputFlechas(mapeo,mov,oyente,pantallaAsociada);
 		controlInput.setearTeclasComoNoPresionadas();
 		while(true) {
-			if(mov.getPosFuturaY()>=535 || miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
+			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
 				oyente.setSaltando(false); 
 			}	
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        
 	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov, mov.getEntidad().getPosX());    
 	        mov.getEntidad().setPosX(posX);
-			miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
+	        System.out.println("Posicion de personaje jugable " + miMapa.getPersonajeJugable().getX());
+	        if (mov.getEntidad().getPosX() >= 4000) {
+	            System.out.println("¡Mario ha alcanzado o superado el límite de 4000 en el eje X!");
+	        }
+	        miMapa.getPersonajeJugable().getEstadoDelPersonaje().cambiarOrientacion();
 			mov.aplicarGravedad();
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());			
