@@ -6,6 +6,7 @@ import java.util.Iterator;
 
 import Entidades.Enemigo;
 import Logica.Mapa;
+import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
@@ -15,12 +16,14 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 	private ArrayList<PowerUp> MisPowerUps;
 	private ArrayList<Enemigo> MisEnemigos;
 	private Mapa miMapa;
+	private ArrayList<BloquePiso> piso;
 
 
     public ControladorDeColisionesParaEnemigo (Mapa mapa) {
         MisPlataformas = mapa.getPlataformas();
         MisPowerUps = mapa.getPowerUps();
         miMapa = mapa;
+        piso = mapa.getBloquePiso();
     }
     
     
@@ -29,11 +32,29 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+        hayColision = verificarColisionConPiso(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
 
         
         return hayColision; 
     }
+       
+    
+    private boolean verificarColisionConPiso(Rectangle futuraHitbox) {
+    	boolean hayColision = false;
+    	Iterator<BloquePiso> itBloquePiso = piso.iterator();
+    	        
+		while (itBloquePiso.hasNext() && !hayColision) {
+			BloquePiso power = itBloquePiso.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				hayColision = true;
+			}
+		}
+		
+      return hayColision; 
+      
+    }
+     
     
     private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
         boolean hayColision = false; 
