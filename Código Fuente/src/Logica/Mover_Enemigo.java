@@ -14,30 +14,26 @@ public class Mover_Enemigo implements Runnable {
 	public Mover_Enemigo(PantallaDeJuego PantallaDeJuegoRecibida, Mapa MapaRecibido) {
 		miPantallaAsociada = PantallaDeJuegoRecibida;
 		miMapa = MapaRecibido;		
-		coleccionEnemigos = miMapa.getEnemigos();
+	
 	}
 		
 	public void run() {
-        // Inicializar la velocidad de todos los enemigos
-        for (Enemigo e : coleccionEnemigos) {
-            MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
-            miMovimientoEntidad.setVelocidad(-1, 0); // Mover hacia la izquierda inicialmente
-        }
 
         while (true) {
+        	coleccionEnemigos = miMapa.getEnemigos();
             for (Enemigo e : coleccionEnemigos) {
                 MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
-                miMovimientoEntidad.mover();
-                miMovimientoEntidad.aplicarGravedad();
+                
 
                 if (miMovimientoEntidad.getControladorDeColisiones().HayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
                     miMovimientoEntidad.setVelocidadHorizontal(-miMovimientoEntidad.getVelocidadHorizontal());
-                    miMovimientoEntidad.mover();
+                    System.out.println("me colisione con una pared-----------------------------------------------------------------" + -miMovimientoEntidad.getVelocidadHorizontal());
                     e.cambiarOrientacion();
                 } else {
-                	miMovimientoEntidad.setVelocidadHorizontal(-1);
+                	miMovimientoEntidad.setVelocidadHorizontal(miMovimientoEntidad.getVelocidadHorizontal());
                 }
-
+                miMovimientoEntidad.mover();
+                miMovimientoEntidad.aplicarGravedad();
                 e.notificarObserver();
                 e.getObserver().actualizar();
             }
@@ -50,4 +46,5 @@ public class Mover_Enemigo implements Runnable {
             }
         }
     }
+
 }

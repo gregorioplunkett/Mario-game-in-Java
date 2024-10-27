@@ -42,6 +42,7 @@ public class Mapa {
 	
 	public void AgregarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.add(EnemigoObtenido);
+		System.out.println(EnemigoObtenido);
 	}
 	
 	public void AgregarPiso(BloquePiso bloquepiso){

@@ -20,6 +20,8 @@ public class KoopaTroopa extends Enemigo {
 		MiEstado = new KTNormal(this);
 		vidasKT = 2;
 		fabricaSprite = fabricasprite;
+		controladorDeMovimientoEnemigo.setVelocidad(1,1);
+		
 	}
 	
 	public void SetEstado(EstadoKoopaTroopa estado){

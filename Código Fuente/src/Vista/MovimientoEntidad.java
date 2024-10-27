@@ -48,40 +48,41 @@ public class MovimientoEntidad {
 	}
 	
 	public int getPosFuturaY() {
-		return (EntidadAMover.getPosY()+velocidad.getY());
+		return (EntidadAMover.getPosY() + velocidad.getY());
 	}
 	 
 	public void mover() {
 		//checkColision();	
-		int nuevaX = EntidadAMover.getPosX()+velocidad.getX();
-        int nuevaY = EntidadAMover.getPosY()+velocidad.getY();
+		int nuevaX = EntidadAMover.getPosX() + velocidad.getX();
+        int nuevaY = EntidadAMover.getPosY() + velocidad.getY();
 
-        if (miControlador.HayColision(nuevaX, EntidadAMover.getPosY() , EntidadAMover.getAncho(), EntidadAMover.getAlto()) ==  false) {
+        if (!miControlador.HayColision(nuevaX, EntidadAMover.getPosY() , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
         	
         			EntidadAMover.setPosX(nuevaX);
-        		
+        			
        	} else {
         		
-       				setVelocidadHorizontal(0);
+       			//setVelocidadHorizontal(0);
         		
         }
 
 
-        if (miControlador.HayColision(EntidadAMover.getPosX(), nuevaY , EntidadAMover.getAncho(), EntidadAMover.getAlto()) == false) {
+        if (!miControlador.HayColision(EntidadAMover.getPosX(), nuevaY , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
             	
             		EntidadAMover.setPosY(nuevaY); 
             		
-        } else {	
-        
-        			setVelocidadVertical(0);
+            		
+        } else {	 
+        		
+        		setVelocidadVertical(0);
         			
         }	
         
 	}
 	
 	private void checkColision() {
-		int posFuturaY = EntidadAMover.getPosY()+velocidad.getY();
-		if(posFuturaY > 535 && velocidad.getY()>0) {
+		int posFuturaY = EntidadAMover.getPosY() + velocidad.getY();
+		if(posFuturaY > 535 && velocidad.getY() > 0) {
 			
 			setVelocidadVertical(0);
 
@@ -91,6 +92,7 @@ public class MovimientoEntidad {
 	public void aplicarGravedad() {
 
 			velocidad.setY(velocidad.getY() + gravedad);
+			
 
 	}
 	

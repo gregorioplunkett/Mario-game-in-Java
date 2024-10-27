@@ -80,7 +80,7 @@ public class FabricaDeEntidad {
 	
 	public Lakitu getLakitu(int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
-		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,40, 40, this);
+		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y, 40, 40, this);
 		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
 		   lakituIzquierda.setObserver(observerLakituIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLakituIzquierda);

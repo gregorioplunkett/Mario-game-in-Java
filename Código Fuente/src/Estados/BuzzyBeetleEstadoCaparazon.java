@@ -39,9 +39,6 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 		//if(buzzyBeetle.estaVivo()) {
 			tiempoDeVolverAestadoNormal = new Timer(4000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
-//	               String ruta = "/Imagenes/BuzzyBeetleCaminandoAIzquierda.gif";
-//	               buzzybeetle.setSprite(new Sprite(ruta,buzzybeetle.getX(), buzzybeetle.getY()));
-//	               buzzybeetle.getObserver().actualizar();
 	            	buzzyBeetle.setEstado(new BuzzyBeetleNormal(buzzyBeetle));
 	            }
 	        });

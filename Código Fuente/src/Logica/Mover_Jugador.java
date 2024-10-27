@@ -41,7 +41,7 @@ public class Mover_Jugador implements Runnable {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
-	//	OyenteTeclas oyente = new OyenteTeclas(controlInput.getMapeoDeTeclasPresionadas());
+		//OyenteTeclas oyente = new OyenteTeclas(controlInput.getMapeoDeTeclasPresionadas());
 		//controlInput.setOyenteTeclas(oyente);
 		//pantallaAsociada.addKeyListener(oyente); 
 		controlInput.getOyenteTeclas().setSaltando(true);

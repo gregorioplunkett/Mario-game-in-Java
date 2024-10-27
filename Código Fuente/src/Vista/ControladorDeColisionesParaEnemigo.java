@@ -36,7 +36,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPiso(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPiso(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo);
 
         return hayColision; 
     }
@@ -47,8 +47,8 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
-
+        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo);
+        System.out.println(hayColision + "COLISIONOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
         return hayColision; 
     }
        
@@ -81,8 +81,10 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
                 hayColision = true;
+                System.out.println("daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
             }
         }
+        System.out.println(hayColision + "colision o me voyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy");
         return hayColision; 
     }
     
@@ -109,44 +111,30 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         return hayColision;
     }
     
-    private boolean verificarColisionConPowerUps(Rectangle futuraHitbox) {
-        boolean hayColision = false;
-        Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
-        
-        while (itPowerUp.hasNext() && !hayColision) {
-            PowerUp power = itPowerUp.next();
-            Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto()); 
-
-            if (futuraHitbox.intersects(hitboxPowerUp)) {
-                hayColision = true;
-            }
-        }
-        return hayColision; 
-    }
     
-    private boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
-    	
-        return enemigo.y + enemigo.height <= objeto.y + 10; 
-        
-    }
-    
-    private boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.y >= objeto.y + objeto.height - 10;
-        
-    }
-
-    private boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.x + enemigo.width <= objeto.x + 10;
-        
-    }
-
-    private boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.x >= objeto.x + objeto.width - 10;
-        
-    }
+//    private boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
+//    	
+//        return enemigo.y + enemigo.height <= objeto.y + 10; 
+//        
+//    }
+//    
+//    private boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
+//    	
+//        return enemigo.y >= objeto.y + objeto.height - 10;
+//        
+//    }
+//
+//    private boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
+//    	
+//        return enemigo.x + enemigo.width <= objeto.x + 10;
+//        
+//    }
+//
+//    private boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
+//    	
+//        return enemigo.x >= objeto.x + objeto.width - 10;
+//        
+//    }
     
     public void setMapa(Mapa mapa) {
     	miMapa = mapa;

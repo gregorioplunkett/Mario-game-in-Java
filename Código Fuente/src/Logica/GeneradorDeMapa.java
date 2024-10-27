@@ -41,6 +41,7 @@ public class GeneradorDeMapa {
 					    int tieneOnoElementoEspecial = Integer.parseInt(PartesDeLaLinea[3].trim());
 					    AgregarElementosLeidosAlMapa(mapa,TipoEntidad,posX,posY,tieneOnoElementoEspecial);
 				}
+				
         } catch (NumberFormatException | IOException e) {
             e.printStackTrace();
         } 	 

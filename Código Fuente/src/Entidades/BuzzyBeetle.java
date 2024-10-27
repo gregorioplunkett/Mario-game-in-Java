@@ -18,6 +18,7 @@ public class BuzzyBeetle extends Enemigo{
 		vidasBuzzyBeetle = 2;
 		fabricaSprite = fabricaSpriteRecibida;
 		MiEstado = new BuzzyBeetleNormal(this);
+		controladorDeMovimientoEnemigo.setVelocidad(1,1);
 	}
 
 	public void setEstado(EstadoBuzzyBeetle estado){

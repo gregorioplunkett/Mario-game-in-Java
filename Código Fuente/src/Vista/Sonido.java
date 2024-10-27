@@ -72,8 +72,9 @@ public class Sonido {
     	ReproducirSonidoDeAccion("src/Sonido/SonidoRecoleccionDePowerUp.wav");
     }
     
+    //comente la musica solo para no estar escuchandola simpre que abro el juego
     public void IniciarReproducirCancionDelJuego() {
-    	reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
+    	//reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
 	}
     
     public void detenerMusicaDelJuego() {
