@@ -27,6 +27,7 @@ public class PantallaDeJuego extends JPanel {
     private JLabel mensajeCentral;
     
     private JLabel puntaje;
+    private JLabel vidas;
   
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
@@ -97,6 +98,20 @@ public class PantallaDeJuego extends JPanel {
         puntaje.setFont(new Font("Arial", Font.BOLD, 24));
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje); // Añadir el puntaje al panel
+        
+        
+       //  creo un jpanel para las vidas
+        JPanel panelVidas = new JPanel();
+        panelVidas.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        panelVidas.setOpaque(false);
+        panelVidas.setBounds(-50, 10, 1200, 50);
+        
+        // creo un jlabel para las vidas
+       vidas = new JLabel("Vidas: ");
+       vidas.setFont(new Font("Arial", Font.BOLD, 24));
+       vidas.setForeground(Color.WHITE);
+       panelVidas.add(vidas);
+        
 
         // creo jlabel para el timer
         mensajeCentral = new JLabel("Timer");
@@ -113,6 +128,7 @@ public class PantallaDeJuego extends JPanel {
 
         layeredPane.add(panelPuntaje, Integer.valueOf(1)); // capa para el puntaje
         layeredPane.add(panelCentral, Integer.valueOf(2)); // capa para el temporizador
+        layeredPane.add(panelVidas, Integer.valueOf(1));
 
 		
 		//this.setLayout(null);
