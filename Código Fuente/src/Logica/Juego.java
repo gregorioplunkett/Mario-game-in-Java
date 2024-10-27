@@ -24,7 +24,8 @@ public class Juego {
      
 
 	private Juego() {
-		ControladorDeVistas = new ControladorDeVistas();
+		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
+		ControladorDeVistas = new ControladorDeVistas(MiRanking);
 		miMapa = new Mapa();
 		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas, miMapa);

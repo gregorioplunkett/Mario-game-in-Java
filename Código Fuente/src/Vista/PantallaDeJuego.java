@@ -2,18 +2,18 @@ package Vista;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.awt.event.KeyAdapter;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import Entidades.PersonajeJugable;
 
 public class PantallaDeJuego extends JPanel {
     private ControladorDeVistas ControladorDeVistasAsociado;
@@ -24,8 +24,10 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private PantallaDePausa miPantallaDePausa;
     private JScrollPane  scrollPane;
+    private JLabel mensajeCentral;
     
     private JLabel puntaje;
+    private JLabel vidas;
   
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
@@ -72,20 +74,67 @@ public class PantallaDeJuego extends JPanel {
 	    FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    FondoDelJuego.setLayout(null);
 	    FondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
-	    
-	    puntaje = new JLabel("Puntos: ");
-	    puntaje.setFont(new Font("Arial", Font.BOLD, 24));
-	    puntaje.setForeground(Color.WHITE);
-	    puntaje.setBounds(10, 10, 200, 30);
-	    FondoDelJuego.add(puntaje);
+		
+		JLayeredPane layeredPane = new JLayeredPane();
+		layeredPane.setLayout(null); 
+		layeredPane.setBounds(0, 0, 1200, 700); 
 
-	    scrollPane = new JScrollPane(FondoDelJuego);
-	    scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
-	    scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
-	    scrollPane.setBounds(0, 0, 1200, 700);
-	    this.add(scrollPane, BorderLayout.CENTER);
-	    camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);
-	    
+		FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
+		FondoDelJuego.setLayout(null);
+		scrollPane = new JScrollPane(FondoDelJuego);
+		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+		scrollPane.setBounds(0, 0, 1200, 700); 
+		layeredPane.add(scrollPane, Integer.valueOf(0)); // pongo en la capa 0 el scrollpane con el fondo
+
+		// creo un jpanel para el puntaje
+        JPanel panelPuntaje = new JPanel();
+        panelPuntaje.setLayout(new FlowLayout(FlowLayout.LEFT)); // lo pongo a la izquierda extrema
+        panelPuntaje.setOpaque(false); // hago transparente el jpanel
+        panelPuntaje.setBounds(0, 10, 1200, 50); 
+
+        // creo el jlabel del puntaje
+        puntaje = new JLabel("Puntos: 0");
+        puntaje.setFont(new Font("Arial", Font.BOLD, 24));
+        puntaje.setForeground(Color.WHITE);
+        panelPuntaje.add(puntaje); // Añadir el puntaje al panel
+        
+        
+       //  creo un jpanel para las vidas
+        JPanel panelVidas = new JPanel();
+        panelVidas.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        panelVidas.setOpaque(false);
+        panelVidas.setBounds(-50, 10, 1200, 50);
+        
+        // creo un jlabel para las vidas
+       vidas = new JLabel("Vidas: ");
+       vidas.setFont(new Font("Arial", Font.BOLD, 24));
+       vidas.setForeground(Color.WHITE);
+       panelVidas.add(vidas);
+        
+
+        // creo jlabel para el timer
+        mensajeCentral = new JLabel("Timer");
+        mensajeCentral.setFont(new Font("Arial", Font.BOLD, 28));
+        mensajeCentral.setForeground(Color.WHITE);
+
+        // creo panel para timer SOLO PARA PROBAR, aca tendria que ir el verdadero.
+        JPanel panelCentral = new JPanel();
+        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER)); // lo pongo en el medio
+        panelCentral.setOpaque(false); // hago transparente el panel
+        panelCentral.setBounds(0, 10, 1200, 50); 
+        panelCentral.add(mensajeCentral); 
+
+
+        layeredPane.add(panelPuntaje, Integer.valueOf(1)); // capa para el puntaje
+        layeredPane.add(panelCentral, Integer.valueOf(2)); // capa para el temporizador
+        layeredPane.add(panelVidas, Integer.valueOf(1));
+
+		
+		//this.setLayout(null);
+        //agrego el layeredPane al panel
+		this.add(layeredPane);
+		camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);			    
     }
 	    		
 	public void actualizarScrollBar(int posicionActualDeMarioEnX) {

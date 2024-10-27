@@ -9,6 +9,8 @@ import java.awt.Dimension;
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 
+import Datos.Ranking;
+
 
 public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	
@@ -22,8 +24,8 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	private Mapa mapaJuego;
 	private PantallaDePausa miPantallaDePausa;
 	
-	public ControladorDeVistas() {
-		pantallaRankingAsociada = new PantallaDeRanking(this);
+	public ControladorDeVistas(Ranking ranking) {
+		pantallaRankingAsociada = new PantallaDeRanking(this,ranking);
 		pantallaInicioAsociada = new PantallaDeInicio(this);
 		pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
 		pantallaGameOverAsociada = new PantallaGameOver(this);

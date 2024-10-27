@@ -24,7 +24,6 @@ public class BloqueDePregunta extends BloqueSolido{
 			this.setSprite(fabricasprite.getBloqueSolido());
 			this.notificarObserver();
 			
-			
 	}
 	
 	public boolean EstaRoto() {
