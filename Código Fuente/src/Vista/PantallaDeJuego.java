@@ -24,10 +24,10 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private PantallaDePausa miPantallaDePausa;
     private JScrollPane  scrollPane;
-    private JLabel mensajeCentral;
-    
+    private JLabel mensajeCentral;   
     private JLabel puntaje;
     private JLabel vidas;
+    private JLayeredPane capasSobrePantalla;
   
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
@@ -75,9 +75,9 @@ public class PantallaDeJuego extends JPanel {
 	    FondoDelJuego.setLayout(null);
 	    FondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
 		
-		JLayeredPane layeredPane = new JLayeredPane();
-		layeredPane.setLayout(null); 
-		layeredPane.setBounds(0, 0, 1200, 700); 
+	    capasSobrePantalla = new JLayeredPane();
+	    capasSobrePantalla.setLayout(null); 
+	    capasSobrePantalla.setBounds(0, 0, 1200, 700); 
 
 		FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 		FondoDelJuego.setLayout(null);
@@ -85,58 +85,61 @@ public class PantallaDeJuego extends JPanel {
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		scrollPane.setBounds(0, 0, 1200, 700); 
-		layeredPane.add(scrollPane, Integer.valueOf(0)); // pongo en la capa 0 el scrollpane con el fondo
-
-		// creo un jpanel para el puntaje
+		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); // pongo en la capa 0 el scrollpane con el fondo
+	       
+        // Agregar paneles al JLayeredPane
+    	agregarPanelPuntaje();
+        agregarPanelTimer();
+        agregarPanelVidas();
+	
+		this.add(capasSobrePantalla);
+		camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);			    
+    }
+	    		
+	
+	
+    private void agregarPanelPuntaje() {
         JPanel panelPuntaje = new JPanel();
-        panelPuntaje.setLayout(new FlowLayout(FlowLayout.LEFT)); // lo pongo a la izquierda extrema
-        panelPuntaje.setOpaque(false); // hago transparente el jpanel
-        panelPuntaje.setBounds(0, 10, 1200, 50); 
+        panelPuntaje.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panelPuntaje.setOpaque(false);
+        panelPuntaje.setBounds(0, 10, 1200, 50);
 
-        // creo el jlabel del puntaje
         puntaje = new JLabel("Puntos: 0");
         puntaje.setFont(new Font("Arial", Font.BOLD, 24));
         puntaje.setForeground(Color.WHITE);
-        panelPuntaje.add(puntaje); // Añadir el puntaje al panel
-        
-        
-       //  creo un jpanel para las vidas
+        panelPuntaje.add(puntaje);
+
+        capasSobrePantalla.add(panelPuntaje, Integer.valueOf(1));
+    }
+
+    private void agregarPanelTimer() {
+        JPanel panelCentral = new JPanel();
+        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER));
+        panelCentral.setOpaque(false);
+        panelCentral.setBounds(0, 10, 1200, 50);
+
+        mensajeCentral = new JLabel("Timer");
+        mensajeCentral.setFont(new Font("Arial", Font.BOLD, 28));
+        mensajeCentral.setForeground(Color.WHITE);
+        panelCentral.add(mensajeCentral);
+
+        capasSobrePantalla.add(panelCentral, Integer.valueOf(2));
+    }
+
+    private void agregarPanelVidas() {
         JPanel panelVidas = new JPanel();
         panelVidas.setLayout(new FlowLayout(FlowLayout.RIGHT));
         panelVidas.setOpaque(false);
         panelVidas.setBounds(-50, 10, 1200, 50);
-        
-        // creo un jlabel para las vidas
-       vidas = new JLabel("Vidas: ");
-       vidas.setFont(new Font("Arial", Font.BOLD, 24));
-       vidas.setForeground(Color.WHITE);
-       panelVidas.add(vidas);
-        
 
-        // creo jlabel para el timer
-        mensajeCentral = new JLabel("Timer");
-        mensajeCentral.setFont(new Font("Arial", Font.BOLD, 28));
-        mensajeCentral.setForeground(Color.WHITE);
+        vidas = new JLabel("Vidas: ");
+        vidas.setFont(new Font("Arial", Font.BOLD, 24));
+        vidas.setForeground(Color.WHITE);
+        panelVidas.add(vidas);
 
-        // creo panel para timer SOLO PARA PROBAR, aca tendria que ir el verdadero.
-        JPanel panelCentral = new JPanel();
-        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER)); // lo pongo en el medio
-        panelCentral.setOpaque(false); // hago transparente el panel
-        panelCentral.setBounds(0, 10, 1200, 50); 
-        panelCentral.add(mensajeCentral); 
-
-
-        layeredPane.add(panelPuntaje, Integer.valueOf(1)); // capa para el puntaje
-        layeredPane.add(panelCentral, Integer.valueOf(2)); // capa para el temporizador
-        layeredPane.add(panelVidas, Integer.valueOf(1));
-
-		
-		//this.setLayout(null);
-        //agrego el layeredPane al panel
-		this.add(layeredPane);
-		camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);			    
+        capasSobrePantalla.add(panelVidas, Integer.valueOf(3));
     }
-	    		
+	
 	public void actualizarScrollBar(int posicionActualDeMarioEnX) {
         camaraAsociadaAlJugador.actualizarScrollBar(posicionActualDeMarioEnX);
     }
