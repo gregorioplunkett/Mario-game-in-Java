@@ -36,7 +36,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPiso(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo);
+        hayColision = verificarColisionConPiso(futuraHitboxDeEnemigo);
 
         return hayColision; 
     }
@@ -47,8 +47,8 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
 
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConPlataformas(futuraHitboxDeEnemigo);
-        System.out.println(hayColision + "COLISIONOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
+        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo);
+
         return hayColision; 
     }
        
@@ -81,10 +81,8 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
                 hayColision = true;
-                System.out.println("daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
             }
         }
-        System.out.println(hayColision + "colision o me voyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy");
         return hayColision; 
     }
     
