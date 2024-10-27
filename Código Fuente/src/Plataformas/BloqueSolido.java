@@ -1,10 +1,10 @@
 package Plataformas;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class BloqueSolido extends Plataforma {
 	protected boolean PuedenRomperme;

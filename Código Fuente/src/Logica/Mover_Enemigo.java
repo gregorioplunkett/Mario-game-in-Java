@@ -27,7 +27,6 @@ public class Mover_Enemigo implements Runnable {
 
                 if (miMovimientoEntidad.getControladorDeColisiones().HayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
                     miMovimientoEntidad.setVelocidadHorizontal(-miMovimientoEntidad.getVelocidadHorizontal());
-                    System.out.println("me colisione con una pared-----------------------------------------------------------------" + -miMovimientoEntidad.getVelocidadHorizontal());
                     e.cambiarOrientacion();
                 } else {
                 	miMovimientoEntidad.setVelocidadHorizontal(miMovimientoEntidad.getVelocidadHorizontal());

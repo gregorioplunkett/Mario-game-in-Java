@@ -1,7 +1,7 @@
 package Entidades;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Goomba extends Enemigo {
 	

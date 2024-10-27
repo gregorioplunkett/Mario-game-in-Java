@@ -1,0 +1,146 @@
+package ControladoraDeColisiones;
+
+
+
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import Entidades.Enemigo;
+import Entidades.PersonajeJugable;
+import Logica.Mapa;
+import Plataformas.BloquePiso;
+import Plataformas.Plataforma;
+import PowerUps.PowerUp;
+
+public class ControladorDeColisionesBolaDeFuego {
+	
+		private CopyOnWriteArrayList<Enemigo> MisEnemigos;
+		private ArrayList<Plataforma> MisPlataformas;
+		private PersonajeJugable personajejugable;
+		private Mapa miMapa;
+		
+	    public ControladorDeColisionesBolaDeFuego  (Mapa mapa) {
+	        MisEnemigos = mapa.getEnemigos();
+	        MisPlataformas = mapa.getPlataformas();
+	        personajejugable = mapa.getPersonajeJugable();
+	        miMapa = mapa;
+	        
+	    }
+	    
+	    public void setMapa(Mapa mapa) {
+	    	miMapa = mapa;
+	    }
+	    
+	    public PersonajeJugable getPersonajeJugable() {
+	    	return personajejugable;
+	    }
+	    
+	    public enum DireccionColision {
+	        ARRIBA, ABAJO, IZQUIERDA, DERECHA;
+	    }
+	 
+//	    public boolean HayColisionBolaDeFuego(int x, int y, int anchoJugador, int altoJugador) {
+//	    	boolean hayColision = false;
+//	    	Rectangle futuraHitboxDeJugador = new Rectangle(x, y, anchoJugador, altoJugador);
+//	    	
+//	    	// Verifico colisiones con todos los objetos del mapa
+//	    	hayColision = verificarColisionConPlataformas(futuraHitboxDeJugador)|| verificarColisionConEnemigos(futuraHitboxDeJugador);
+//	    	        
+//	        return hayColision; 
+//	        
+//	    }
+	    
+	    public boolean HayColision2(int x, int y, int anchoJugador, int altoJugador) {  
+	    	return false;
+	    }
+	    	    
+	    	    
+//	    private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
+//	    	boolean hayColision = false;
+//	    	Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
+//	    	        
+//			while (itPlataforma.hasNext() && !hayColision) {
+//				Plataforma plataforma = itPlataforma.next();
+//				Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(),
+//						plataforma.getAlto());
+//
+//				if (futuraHitbox.intersects(hitboxPlataforma)) {
+//					if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
+//						plataforma.accept(personajejugable, DireccionColision.ABAJO);
+//						
+//						if(plataforma.EstaRoto()) {
+//							MisPlataformas.remove(plataforma);
+//							miMapa.EliminarPlataforma(plataforma);
+//							personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
+//						}
+//					} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
+//						
+//						plataforma.accept(personajejugable, DireccionColision.ARRIBA);
+//						
+//					}
+//					hayColision = true;
+//				}
+//			}
+//			
+//	    	return hayColision; 
+//	    	
+//	    }
+//	    	    
+//	    	    
+//	    private boolean verificarColisionConEnemigos(Rectangle futuraHitbox) {
+//	    	boolean hayColision = false;
+//	    	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+//	    	        
+//			while (itEnemigo.hasNext() && !hayColision) {
+//				Enemigo enemigo = itEnemigo.next();
+//				Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
+//
+//				if (futuraHitbox.intersects(hitboxEnemigo)) {
+//					
+//					if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
+//						
+//						enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+//						
+//						personajejugable.rebotar();
+//						
+//						System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
+//						
+//					} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+//						enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);
+//						
+//					} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
+//						enemigo.accept(personajejugable, DireccionColision.DERECHA);
+//						
+//					} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+//						enemigo.accept(personajejugable, DireccionColision.ABAJO);
+//					}
+//					hayColision = true;
+//				
+//				}
+//			}
+//		
+//	       return hayColision; 
+//	       
+//	    }
+	    	    	   	    
+	    
+	    private boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 	
+	    	return personaje.y + personaje.height <= objeto.y + 10;      
+	    }	    
+	    	    
+	    public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
+	        return personaje.y >= objeto.y + objeto.height - 20;
+	    }
+
+	    public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
+	        return personaje.x + personaje.width <= objeto.x + 10;
+	    }
+
+	    public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
+	        return personaje.x >= objeto.x + objeto.width - 10;
+	    }
+	    
+}
+

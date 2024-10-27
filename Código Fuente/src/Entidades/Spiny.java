@@ -1,9 +1,9 @@
 package Entidades;
 
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Spiny extends Enemigo {
 	
@@ -24,9 +24,7 @@ public class Spiny extends Enemigo {
 		return false;
 	}
 
-	@Override
 	public void cambiarOrientacion() {
-		// TODO Auto-generated method stub
 		
 	}
 	

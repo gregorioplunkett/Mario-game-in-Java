@@ -1,35 +1,17 @@
 package Estados;
 
-import Entidades.BolaDeFuego;
-import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
-import Entidades.PersonajeJugable;
-import Entidades.PiranhaPlant;
-import Entidades.Spiny;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
+import Entidades.*;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
-import Plataformas.Bandera;
-import Plataformas.BloqueDePregunta;
-import Plataformas.BloquePiso;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
-import Plataformas.Vacio;
-import PowerUps.Estrella;
-import PowerUps.FlorDeFuego;
-import PowerUps.Hongo;
-import PowerUps.HongoDeVida;
-import PowerUps.Moneda;
-import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
+import Logica.ControladorInputTeclas;
+import Plataformas.*;
+import PowerUps.*;
 
 public class PersonajeFuego extends EstadoPersonaje {
 	
 	private FabricaDeEntidad fabricaBolasDeFuego;
+
 	
 	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
 		super(personajejugable);
@@ -38,13 +20,11 @@ public class PersonajeFuego extends EstadoPersonaje {
 		tirarBolaDeFuego();
 	}
 
-	private void tirarBolaDeFuego() {
+	public void tirarBolaDeFuego(){
 		BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 20, PersonajeJugable.getY());
 		fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
-		bolaDeFuegoCreada.getMovimientoBolaDeFuego().mover();
-		bolaDeFuegoCreada.getMovimientoBolaDeFuego().setVelocidadHorizontal(200);
-        //SpinyCreado.getControladorDeMovimientoEnemigo().aplicarGravedad();
-        
+		bolaDeFuegoCreada.getMovimientoBolaDeFuego().setVelocidad(2, 0);
+		System.out.println(bolaDeFuegoCreada + "Se creo una bola --------------------");
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {

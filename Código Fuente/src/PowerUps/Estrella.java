@@ -1,9 +1,9 @@
 package PowerUps;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.ObserverGrafico;
 
 

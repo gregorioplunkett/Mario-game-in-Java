@@ -1,8 +1,8 @@
 package Plataformas;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 import Logica.*;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Bandera extends Plataforma {
 	private boolean CheckPointCambioDeMapa;

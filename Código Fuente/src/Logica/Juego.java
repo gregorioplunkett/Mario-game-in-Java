@@ -2,14 +2,14 @@ package Logica;
 
 import javax.swing.JFrame;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Datos.Ranking;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
-
-import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.ControladorDeVistas;
+
 
 public class Juego {
 	private Mapa miMapa; 
@@ -22,7 +22,9 @@ public class Juego {
 	private boolean JuegoEnPausa;
 	private GeneradorDeMapa GeneradorMapaAsociado;
 	 
-     
+	private int tiempoRestante;
+    private Timer timer;
+    private Thread hiloTimer;
 
 	private Juego() {
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
@@ -47,6 +49,14 @@ public class Juego {
 	
 	public void IniciarJuego() {
 		JuegoCorriendo = true;
+		
+		// Iniciar el temporizador
+        timer = new Timer(350);	
+        timer.setListener(ControladorDeVistas.getPantallaDeJuego());  // Asigna el listener a PantallaDeJuego
+        hiloTimer = new Thread(timer);
+        hiloTimer.start();
+
+		
 		hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(),miMapa));
 		hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
 		hiloJugador.start();

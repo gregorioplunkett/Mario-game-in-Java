@@ -14,8 +14,11 @@ import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
+import Logica.Timer;
+import Logica.TimerListener;
 
-public class PantallaDeJuego extends JPanel {
+public class PantallaDeJuego extends JPanel implements TimerListener {
     private ControladorDeVistas ControladorDeVistasAsociado;
     private JLabel FondoDelJuego;
     private int LimiteMapIzquierdo;
@@ -28,10 +31,16 @@ public class PantallaDeJuego extends JPanel {
     private JLabel puntaje;
     private JLabel vidas;
     private JLayeredPane capasSobrePantalla;
-  
+    private Timer timer;
+    private JLabel timerLabel;
+    private int tiempoRestante;
+    
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
+        
+       
+        
         agregar_imagen_fondo();
         // agregarPausa();
         setFocusable(true);
@@ -113,16 +122,19 @@ public class PantallaDeJuego extends JPanel {
     }
 
     private void agregarPanelTimer() {
+       	timerLabel = new JLabel();
+        timerLabel.setText("Timer: "+ tiempoRestante);
+        timerLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        timerLabel.setForeground(Color.WHITE);
+        timerLabel.setBounds(50, 30, 100, 40);
+        timerLabel.setVisible(true);
+        
         JPanel panelCentral = new JPanel();
-        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER));
-        panelCentral.setOpaque(false);
-        panelCentral.setBounds(0, 10, 1200, 50);
-
-        mensajeCentral = new JLabel("Timer");
-        mensajeCentral.setFont(new Font("Arial", Font.BOLD, 28));
-        mensajeCentral.setForeground(Color.WHITE);
-        panelCentral.add(mensajeCentral);
-
+        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER)); // lo pongo en el medio
+        panelCentral.setOpaque(false); // hago transparente el panel
+        panelCentral.setBounds(0, 10, 1200, 50); 
+        panelCentral.add(timerLabel);
+        
         capasSobrePantalla.add(panelCentral, Integer.valueOf(2));
     }
 
@@ -131,7 +143,7 @@ public class PantallaDeJuego extends JPanel {
         panelVidas.setLayout(new FlowLayout(FlowLayout.RIGHT));
         panelVidas.setOpaque(false);
         panelVidas.setBounds(-50, 10, 1200, 50);
-
+        
         vidas = new JLabel("Vidas: ");
         vidas.setFont(new Font("Arial", Font.BOLD, 24));
         vidas.setForeground(Color.WHITE);
@@ -162,5 +174,14 @@ public class PantallaDeJuego extends JPanel {
     public Sonido getReproductorSonido() {
     	return reproductor;
     }
-    
+    public void onTimeChange(int segundosRestantes) {
+        SwingUtilities.invokeLater(() -> {
+            tiempoRestante = segundosRestantes;
+            if (timerLabel != null) {
+                timerLabel.setText(String.format("%d s", segundosRestantes));
+            }
+            repaint();
+        });
+    }
+
 }

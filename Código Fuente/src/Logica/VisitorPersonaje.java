@@ -1,5 +1,6 @@
 package Logica;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
 import Entidades.Goomba;
@@ -22,7 +23,6 @@ import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public interface VisitorPersonaje {
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion);

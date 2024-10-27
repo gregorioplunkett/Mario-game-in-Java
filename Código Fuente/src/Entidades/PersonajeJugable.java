@@ -1,5 +1,6 @@
 package Entidades;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.*;
 
 import Fabricas.Sprite;
@@ -18,7 +19,6 @@ import PowerUps.FlorDeFuego;
 import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Vista.MovimientoEntidad;
 import Estados.PersonajeEstrella;
 import Estados.PersonajeFuego;
@@ -37,9 +37,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private int orientacion; // 0 si el personaje mira a la izquierda
 							// 1 si mira a la derecha
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
-	private boolean estaSaltando;
 	private FabricaDeSprite fabricaSprite;
-	
+	private boolean estaSaltando;
 	
 	/////////////////////////////////provisiorio
 	private FabricaDeEntidad fabricaBolasDeFuego;
@@ -52,6 +51,10 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		fabricaBolasDeFuego = fabricaRecibida;
 	}
      
+	public void tirarBolaDeFuego() {
+		estadoPersonajeJugable.tirarBolaDeFuego();
+	}
+	
     public void setNombreJugador(String NombreObtenido) {
     	nombreJugador = NombreObtenido;  	
     }

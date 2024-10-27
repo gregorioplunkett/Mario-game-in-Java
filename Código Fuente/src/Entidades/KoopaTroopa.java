@@ -1,12 +1,12 @@
 package Entidades;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.EstadoKoopaTroopa;
 import Estados.KTNormal;
 import Estados.KoopaTroopaEstadoCaparazon;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa MiEstado;

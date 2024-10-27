@@ -4,7 +4,7 @@ import Estados.EstadoBuzzyBeetle;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.BuzzyBeetleEstadoCaparazon;
 import Estados.BuzzyBeetleNormal;
 

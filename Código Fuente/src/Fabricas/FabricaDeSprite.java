@@ -14,7 +14,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class FabricaDeSprite {
-	private BufferedImage ImagenSprites;
 	private String RutaDeCarpeta;
 	
 	public  FabricaDeSprite(String RutaDeCarpeta) {

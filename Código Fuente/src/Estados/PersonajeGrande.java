@@ -1,5 +1,6 @@
 package Estados;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
 import Entidades.Goomba;
@@ -23,7 +24,6 @@ import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class PersonajeGrande extends EstadoPersonaje{
 
@@ -33,6 +33,9 @@ public class PersonajeGrande extends EstadoPersonaje{
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
 	}
 
+	public void tirarBolaDeFuego() {
+		
+	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));

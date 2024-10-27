@@ -1,4 +1,4 @@
-package Vista;
+package ControladoraDeColisiones;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -105,8 +105,6 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
 					
 					personajejugable.rebotar();
-					
-					System.out.println("choque de ARRIBA con el enemigo ----------------------------------------------");
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);

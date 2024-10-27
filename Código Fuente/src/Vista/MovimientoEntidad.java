@@ -2,6 +2,7 @@
 package Vista;
 import java.awt.Rectangle;
 
+import ControladoraDeColisiones.ControladorDeColisiones;
 import Datos.Par;
 import Entidades.Entidad;
 import Fabricas.Sprite;

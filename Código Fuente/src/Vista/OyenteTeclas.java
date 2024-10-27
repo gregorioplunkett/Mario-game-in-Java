@@ -18,32 +18,28 @@ public class OyenteTeclas extends KeyAdapter {
 	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
-		if (key == KeyEvent.VK_A) {
-			//System.out.println("se presiono la flecha de izq");
+		
+		if (key == KeyEvent.VK_A)
 			estadoTeclas.put(key,true);
-		}
-		if (key == KeyEvent.VK_D) {
-			//System.out.println("se presiono la flecha de der");
+		
+		if (key == KeyEvent.VK_D) 
 			estadoTeclas.put(key,true);
-    	}
-		if(key==KeyEvent.VK_W && !estaSaltando) {
-			//System.out.println("se presiono la flecha de arriba");
+  
+		if(key==KeyEvent.VK_W && !estaSaltando) 
 			estadoTeclas.put(key,true);
-		}
-		if(key==KeyEvent.VK_ESCAPE && !elJuegoEstaEnPausa) {
-			//System.out.println("se presiono el escape");
+		
+		if(key==KeyEvent.VK_ESCAPE && !elJuegoEstaEnPausa) 
 			estadoTeclas.put(key,true);
-		}
+		
 		if(key==KeyEvent.VK_SPACE && !tiroBolaDeFuego) {
 			System.out.println("se tiro una bola de fuego!");
 			estadoTeclas.put(key,true);
 		}
-		
 	}
 	
 	public void keyReleased(KeyEvent e) {
-		
 		int key = e.getKeyCode();
+		
 		if (key == KeyEvent.VK_A) {
 			System.out.println("se solto la flecha de izq");
 			estadoTeclas.put(key, false);
@@ -59,7 +55,7 @@ public class OyenteTeclas extends KeyAdapter {
 	}
 	
 	public boolean estaTirandoBolas() {
-		return estaSaltando;
+		return tiroBolaDeFuego;
 	}
 	
 	public void setTirarBolas(boolean s) {
