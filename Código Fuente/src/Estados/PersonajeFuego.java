@@ -108,9 +108,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 		case IZQUIERDA:
 		case DERECHA:
 		case ARRIBA:
-			break;
 		case ABAJO: 
-			ladrillosolido.desaparecePlataforma();
 			break;
 		}
 			
