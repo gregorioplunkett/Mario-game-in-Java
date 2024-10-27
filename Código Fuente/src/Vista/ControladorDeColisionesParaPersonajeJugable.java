@@ -52,6 +52,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         return hayColision; 
         
     }
+    
+    public boolean HayColision2(int x, int y, int anchoJugador, int altoJugador) {  
+    	return false;
+    }
     	    
     	    
     private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {

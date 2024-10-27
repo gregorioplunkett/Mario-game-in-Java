@@ -40,6 +40,18 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
         return hayColision; 
     }
+    
+    
+    public boolean HayColision2(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+        boolean hayColision = false;
+        Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+
+        // Verifico colisiones con todos los objetos del mapa
+        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo) || verificarColisionConPowerUps(futuraHitboxDeEnemigo);
+
+        return hayColision; 
+    }
+       
        
     
     private boolean verificarColisionConPiso(Rectangle futuraHitbox) {

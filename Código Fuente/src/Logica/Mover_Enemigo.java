@@ -1,14 +1,8 @@
 package Logica;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import Entidades.Enemigo;
-import Vista.ControladorDeColisiones;
 import Vista.MovimientoEntidad;
-import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Enemigo implements Runnable {
@@ -16,7 +10,6 @@ public class Mover_Enemigo implements Runnable {
 	private PantallaDeJuego miPantallaAsociada;
 	private Mapa miMapa;
 	private CopyOnWriteArrayList<Enemigo> coleccionEnemigos; 
-	private MovimientoEntidad miMovimientoEntidad;
 	
 	public Mover_Enemigo(PantallaDeJuego PantallaDeJuegoRecibida, Mapa MapaRecibido) {
 		miPantallaAsociada = PantallaDeJuegoRecibida;
@@ -25,31 +18,36 @@ public class Mover_Enemigo implements Runnable {
 	}
 		
 	public void run() {
-		while(true) {
+        // Inicializar la velocidad de todos los enemigos
         for (Enemigo e : coleccionEnemigos) {
-	            miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
-	            miMovimientoEntidad.setVelocidad(1, 0);
-	            miMovimientoEntidad.mover();
-	            miMovimientoEntidad.aplicarGravedad();
+            MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
+            miMovimientoEntidad.setVelocidad(-1, 0); // Mover hacia la izquierda inicialmente
+        }
 
-//	            if (miMovimientoEntidad.getControladorDeColisiones().HayColision(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
-//	                miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
-//	                miMovimientoEntidad.mover();
-//	            }
+        while (true) {
+            for (Enemigo e : coleccionEnemigos) {
+                MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
+                miMovimientoEntidad.mover();
+                miMovimientoEntidad.aplicarGravedad();
 
-	            e.cambiarOrientacion();
-	            e.notificarObserver();
-	            e.getObserver().actualizar();
-	        }
-	        
-			miPantallaAsociada.repaint();
-			try {
-				Thread.sleep(10);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-						
-		}
-		
-	}
+                if (miMovimientoEntidad.getControladorDeColisiones().HayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
+                    miMovimientoEntidad.setVelocidadHorizontal(-miMovimientoEntidad.getVelocidadHorizontal());
+                    miMovimientoEntidad.mover();
+                    e.cambiarOrientacion();
+                } else {
+                	miMovimientoEntidad.setVelocidadHorizontal(-1);
+                }
+
+                e.notificarObserver();
+                e.getObserver().actualizar();
+            }
+
+            miPantallaAsociada.repaint();
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
 }
