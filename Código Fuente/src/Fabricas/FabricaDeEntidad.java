@@ -42,7 +42,7 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerKoopaTroopaIzquierda);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,koopatroopaIzquierda);
 		   koopatroopaIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   koopatroopaIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
@@ -56,7 +56,7 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerGoomba = new ObserverGrafico(goomba);
 		   goomba.setObserver(observerGoomba);
 		   MiControladorDeVistas.registrarObserverGrafico(observerGoomba);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,goomba);
 		   goomba.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   goomba.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
@@ -66,16 +66,15 @@ public class FabricaDeEntidad {
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
-		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,40, 40, miFabricaSprite);
+		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,40, 40,miFabricaSprite);
 		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
 		   MiControladorDeVistas.registrarObserverGrafico(observerBuzzybeetleIzquierda);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   buzzybeetleIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
-		   System.out.println("se creo el bb" + buzzybeetleIzquierda);
 		   return buzzybeetleIzquierda;
 	}
 	
@@ -85,7 +84,7 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
 		   lakituIzquierda.setObserver(observerLakituIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerLakituIzquierda);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,lakituIzquierda);
 		   lakituIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   
 		   ////////////PROVISORIO////////////
@@ -100,7 +99,7 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
 		   spinyIzquierda.setObserver(observerSpinyIzquierda);
 		   MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,spinyIzquierda);
 		   spinyIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   
 		   ////////////PROVISORIO////////////
@@ -115,7 +114,7 @@ public class FabricaDeEntidad {
 		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
 		   piranhaplant.setObserver(observerPiranhaPlant);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPiranhaPlant);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa , piranhaplant);
 		   piranhaplant.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   piranhaplant.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
@@ -149,9 +148,10 @@ public class FabricaDeEntidad {
 	}
 	
 	
-	private ControladorDeColisionesParaEnemigo setearControladorDeColisiones() {
-	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
-	return controladorColisionesParaAsignar;
+	private ControladorDeColisionesParaPersonajeJugable setearControladorDeColisiones() {
+		//Tuve que comentar lo anterior ya que ahora el controladordecolisionesparaenemigos requiere pasar por parametro el enemigo actual que lo usa
+		//ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa);
+		ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(miMapa);
+		return controladorColisionesParaAsignar;
 	}
 }
-

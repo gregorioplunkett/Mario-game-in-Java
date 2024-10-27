@@ -59,6 +59,7 @@ public class Mover_Jugador implements Runnable {
 	        mov.getEntidad().setPosX(posX);
 	        miMapa.getPersonajeJugable().cambiarAnimacionMovimiento();
 			mov.aplicarGravedad();
+			System.out.println("Posicion de mario " + miMapa.getPersonajeJugable().getX());
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());						
 			

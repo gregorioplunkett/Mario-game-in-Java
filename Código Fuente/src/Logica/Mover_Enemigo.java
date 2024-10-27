@@ -26,23 +26,22 @@ public class Mover_Enemigo implements Runnable {
 		
 	public void run() {
 		while(true) {
-			
-			for(Enemigo e: coleccionEnemigos) {
-				miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
-				miMovimientoEntidad.setVelocidad(1,0);
-				miMovimientoEntidad.mover();
-				miMovimientoEntidad.aplicarGravedad();
+        for (Enemigo e : coleccionEnemigos) {
+	            miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
+	            miMovimientoEntidad.setVelocidad(1, 0);
+	            miMovimientoEntidad.mover();
+	            miMovimientoEntidad.aplicarGravedad();
 
-				if(miMovimientoEntidad.getControladorDeColisiones().HayColision(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {	//No funciona todavia, pero la idea es la correcta
-					miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
-					miMovimientoEntidad.mover();
-				}
-				
-				e.cambiarOrientacion();
-				e.notificarObserver();
-				e.getObserver().actualizar();
-			}
-			
+//	            if (miMovimientoEntidad.getControladorDeColisiones().HayColision(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
+//	                miMovimientoEntidad.setVelocidadHorizontal(-1 * miMovimientoEntidad.getVelocidadHorizontal());
+//	                miMovimientoEntidad.mover();
+//	            }
+
+	            e.cambiarOrientacion();
+	            e.notificarObserver();
+	            e.getObserver().actualizar();
+	        }
+	        
 			miPantallaAsociada.repaint();
 			try {
 				Thread.sleep(10);
