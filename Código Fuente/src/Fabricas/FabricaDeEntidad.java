@@ -127,11 +127,12 @@ public class FabricaDeEntidad {
 	
 	public BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
 		Sprite SpriteDeBolaDeFuego = miFabricaSprite.getBolaDeFuego();
-		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionXrecibida, 50, 50);
+		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida, 40, 40);
 		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
 		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
 		MiControladorDeVistas.registrarObserverGrafico(observerBolaDeFuego);
-		//nuevaBolaDeFuego.getMovimientoDeBolaDeFuego().setControladorDeColisiones(setearControladorDeColisiones());
+		ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(miMapa);
+		nuevaBolaDeFuego.getMovimientoDeBolaDeFuego().setControladorDeColisiones(controladorColisionesParaAsignar);
 		
 		////////////PROVISORIO////////////
 		nuevaBolaDeFuego.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());

@@ -183,5 +183,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
             repaint();
         });
     }
-
+    
+    public ControladorDeVistas getControladorDeVistas() {
+    	return ControladorDeVistasAsociado;
+    }
 }

@@ -17,14 +17,14 @@ public class PersonajeFuego extends EstadoPersonaje {
 		super(personajejugable);
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 		fabricaBolasDeFuego = fabricaRecibida;
-		tirarBolaDeFuego();
+		//this.tirarBolaDeFuego();
 	}
 
-	public void tirarBolaDeFuego(){
-		BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 20, PersonajeJugable.getY());
-		fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
-		bolaDeFuegoCreada.getMovimientoBolaDeFuego().setVelocidad(2, 0);
-		System.out.println(bolaDeFuegoCreada + "Se creo una bola --------------------");
+	public void tirarBolaDeFuego() {
+		
+		 BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() - 50, PersonajeJugable.getY());
+		 fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
+		 bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(2,0);
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
@@ -66,7 +66,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case IZQUIERDA:	
 			case DERECHA:	
 			case ARRIBA:				
-				break;				
+				break;
 			case ABAJO:				
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
@@ -88,7 +88,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 		case IZQUIERDA:
 		case DERECHA:
 		case ARRIBA:
+			break;
 		case ABAJO: 
+			ladrillosolido.desaparecePlataforma();
 			break;
 		}
 			

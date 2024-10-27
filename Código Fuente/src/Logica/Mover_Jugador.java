@@ -6,6 +6,7 @@ import java.util.Map;
 
 import ControladoraDeColisiones.ControladorDeColisiones;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
+import Entidades.BolaDeFuego;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
@@ -42,15 +43,26 @@ public class Mover_Jugador implements Runnable {
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
 		controlInput.getOyenteTeclas().setSaltando(true);
-		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
+		int i =0;
 		while(true) {
 			
 			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
 				controlInput.getOyenteTeclas().setSaltando(false); 
 			}	
 			
+			controlInput.getOyenteTeclas().setTirarBolas(false);
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
+			controlInput.chequeoBolaDeFuego();
+			
+			for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
+				bf.getMovimientoDeBolaDeFuego().mover();
+				bf.notificarObserver();
+				i++;
+				controlInput.getOyenteTeclas().setTirarBolas(false);
+				System.out.println("Se ejecuto tantas veces" + i);
+			}
+			
 			mov.mover();	        
 	        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX());    
 	        mov.getEntidad().setPosX(posX);
@@ -59,7 +71,6 @@ public class Mover_Jugador implements Runnable {
 			System.out.println("Posicion de mario " + miMapa.getPersonajeJugable().getX());
 			miMapa.getPersonajeJugable().notificarObserver();
 			pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());						
-			
 			try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {

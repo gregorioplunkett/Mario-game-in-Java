@@ -14,6 +14,7 @@ public class OyenteTeclas extends KeyAdapter {
 	
 	public OyenteTeclas(Map<Integer, Boolean> mapeo) {
 		estadoTeclas = mapeo;
+		
 	}
 	
 	public void keyPressed(KeyEvent e) {
@@ -33,6 +34,7 @@ public class OyenteTeclas extends KeyAdapter {
 		
 		if(key==KeyEvent.VK_SPACE && !tiroBolaDeFuego) {
 			System.out.println("se tiro una bola de fuego!");
+			tiroBolaDeFuego = true;
 			estadoTeclas.put(key,true);
 		}
 	}
@@ -48,8 +50,10 @@ public class OyenteTeclas extends KeyAdapter {
 			System.out.println("se solto la flecha de derecha");
 			estadoTeclas.put(key, false);
     	}
+		
 		if (key == KeyEvent.VK_SPACE) {
 			System.out.println("se solto la barra de espacio");
+			tiroBolaDeFuego = false;
 			estadoTeclas.put(key, false);
     	}
 	}
