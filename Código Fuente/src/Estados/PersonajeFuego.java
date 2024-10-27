@@ -104,6 +104,15 @@ public class PersonajeFuego extends EstadoPersonaje {
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 	//	if(personajejugable.ColisionBolaFuego(ladrillosolido))
 	//		ladrillosolido.desaparecePlataforma();
+		switch(direccion) {
+		case IZQUIERDA:
+		case DERECHA:
+		case ARRIBA:
+			break;
+		case ABAJO: 
+			ladrillosolido.desaparecePlataforma();
+			break;
+		}
 			
 	}
 
@@ -249,7 +258,7 @@ public class PersonajeFuego extends EstadoPersonaje {
         }
 
         PersonajeJugable.setSprite(sprite);
-        PersonajeJugable.setAlto(32);
+        PersonajeJugable.setAlto(64);
 
    }
 
