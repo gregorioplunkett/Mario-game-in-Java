@@ -14,8 +14,12 @@ import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
 
-public class PantallaDeJuego extends JPanel {
+import Logica.Timer;
+import Logica.TimerListener;
+
+public class PantallaDeJuego extends JPanel implements TimerListener {
     private ControladorDeVistas ControladorDeVistasAsociado;
     private JLabel FondoDelJuego;
     private int LimiteMapIzquierdo;
@@ -29,9 +33,16 @@ public class PantallaDeJuego extends JPanel {
     private JLabel puntaje;
     private JLabel vidas;
   
+    private Timer timer;
+    private JLabel timerLabel;
+    private int tiempoRestante;
+    
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         ControladorDeVistasAsociado = controladorDeVistasRecibido;
+        
+       
+        
         agregar_imagen_fondo();
         // agregarPausa();
         setFocusable(true);
@@ -114,18 +125,22 @@ public class PantallaDeJuego extends JPanel {
         
 
         // creo jlabel para el timer
-        mensajeCentral = new JLabel("Timer");
-        mensajeCentral.setFont(new Font("Arial", Font.BOLD, 28));
-        mensajeCentral.setForeground(Color.WHITE);
+       	timerLabel = new JLabel();
+        timerLabel.setText("Timer: "+ tiempoRestante);
+        timerLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        timerLabel.setForeground(Color.WHITE);
+        timerLabel.setBounds(50, 30, 100, 40);
+        timerLabel.setVisible(true);
 
         // creo panel para timer SOLO PARA PROBAR, aca tendria que ir el verdadero.
         JPanel panelCentral = new JPanel();
         panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER)); // lo pongo en el medio
         panelCentral.setOpaque(false); // hago transparente el panel
         panelCentral.setBounds(0, 10, 1200, 50); 
-        panelCentral.add(mensajeCentral); 
-
-
+        panelCentral.add(timerLabel);
+        
+        
+        
         layeredPane.add(panelPuntaje, Integer.valueOf(1)); // capa para el puntaje
         layeredPane.add(panelCentral, Integer.valueOf(2)); // capa para el temporizador
         layeredPane.add(panelVidas, Integer.valueOf(1));
@@ -159,5 +174,14 @@ public class PantallaDeJuego extends JPanel {
     public Sonido getReproductorSonido() {
     	return reproductor;
     }
-    
+    public void onTimeChange(int segundosRestantes) {
+        SwingUtilities.invokeLater(() -> {
+            tiempoRestante = segundosRestantes;
+            if (timerLabel != null) {
+                timerLabel.setText(String.format("%d s", segundosRestantes));
+            }
+            repaint();
+        });
+    }
+
 }
