@@ -50,4 +50,5 @@ public abstract class EstadoPersonaje{
 	public abstract void visitarSpiny(Spiny spiny, DireccionColision direccion);
 	
 	public abstract void cambiarAnimacionMovimiento();
+	public abstract void tirarBolaDeFuego();
 }

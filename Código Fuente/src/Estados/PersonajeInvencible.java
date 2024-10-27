@@ -33,7 +33,10 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		super(personajejugable);
 		//personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
-
+	
+	public void tirarBolaDeFuego() {
+		
+	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable,new PersonajePequeño(PersonajeJugable)));

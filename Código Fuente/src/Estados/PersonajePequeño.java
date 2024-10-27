@@ -31,6 +31,10 @@ public class PersonajePequeño extends EstadoPersonaje{
 	public PersonajePequeño(PersonajeJugable personajeJugable) {
 		super(personajeJugable);
 	}	
+	
+	public void tirarBolaDeFuego() {
+		
+	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));

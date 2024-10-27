@@ -55,7 +55,7 @@ public class OyenteTeclas extends KeyAdapter {
 	}
 	
 	public boolean estaTirandoBolas() {
-		return estaSaltando;
+		return tiroBolaDeFuego;
 	}
 	
 	public void setTirarBolas(boolean s) {

@@ -38,7 +38,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 							// 1 si mira a la derecha
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
 	private FabricaDeSprite fabricaSprite;
-	private boolean estaSaltando, ModoFuego;
+	private boolean estaSaltando;
 	
 	/////////////////////////////////provisiorio
 	private FabricaDeEntidad fabricaBolasDeFuego;
@@ -51,16 +51,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		fabricaBolasDeFuego = fabricaRecibida;
 	}
      
-	public void elPersonajeEstaModoFuego() {
-			ModoFuego = true;
-		}
-		
-	public void elPersonajeNOEstaModoFuego() {
-		ModoFuego = false;
-	}
-		
-	public boolean personajeEstaModoFuego() {
-		return ModoFuego;
+	public void tirarBolaDeFuego() {
+		estadoPersonajeJugable.tirarBolaDeFuego();
 	}
 	
     public void setNombreJugador(String NombreObtenido) {

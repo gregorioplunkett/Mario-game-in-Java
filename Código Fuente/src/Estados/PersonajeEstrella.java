@@ -35,6 +35,10 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
 	}
 
+	public void tirarBolaDeFuego() {
+		
+	}
+	
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.AgregarPuntos(35);
 		estrella.desaparecePowerUp();
@@ -177,6 +181,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		}
 	}
 
+	
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
 	}
 
