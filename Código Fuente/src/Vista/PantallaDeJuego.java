@@ -1,6 +1,8 @@
 package Vista;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.KeyAdapter;
@@ -22,6 +24,8 @@ public class PantallaDeJuego extends JPanel {
     private Sonido reproductor;
     private PantallaDePausa miPantallaDePausa;
     private JScrollPane  scrollPane;
+    
+    private JLabel puntaje;
   
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
@@ -68,6 +72,12 @@ public class PantallaDeJuego extends JPanel {
 	    FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    FondoDelJuego.setLayout(null);
 	    FondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
+	    
+	    puntaje = new JLabel("Puntos: ");
+	    puntaje.setFont(new Font("Arial", Font.BOLD, 24));
+	    puntaje.setForeground(Color.WHITE);
+	    puntaje.setBounds(10, 10, 200, 30);
+	    FondoDelJuego.add(puntaje);
 
 	    scrollPane = new JScrollPane(FondoDelJuego);
 	    scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
