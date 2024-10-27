@@ -17,11 +17,10 @@ public class Ranking {
 		this.rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
 		this.listaDeJugadores = new ArrayList();
 		LeerRanking(); //tenes que cargar el ranking
+		
 	}
 	
 	public void AgregarJugador(JugadorRanking Personajejugable) {
-		//String nombre = personajejugable.getNombreJugador();
-		//int puntosdelPersonajeJugable = personajejugable.getPuntos();  No es necesario
 		listaDeJugadores.add(Personajejugable);
 		
 		OrdenarRanking();
@@ -57,8 +56,12 @@ public class Ranking {
     	listaDeJugadores.sort(Comparator.comparingInt(JugadorRanking::getPuntos).reversed());
     }
     
+    public List<JugadorRanking> getListaJugadores() {
+    	return listaDeJugadores;
+    }
     
-    private static class JugadorRanking {
+    
+    public static class JugadorRanking {
         private String nombre;
         private int puntos;
 
@@ -69,6 +72,10 @@ public class Ranking {
 
         public int getPuntos() {
             return puntos;
+        }
+        
+        public String getNombre() {
+        	return nombre;
         }
     }
         	
