@@ -2,13 +2,12 @@ package Logica;
 
 import javax.swing.JFrame;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Datos.Ranking;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
-
-import Vista.ControladorDeColisionesParaPersonajeJugable;
 import Vista.ControladorDeVistas;
 
 public class Juego {

@@ -1,5 +1,7 @@
 package Fabricas;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Entidades.*;
 import Logica.HitBox;
 import Logica.Mapa;

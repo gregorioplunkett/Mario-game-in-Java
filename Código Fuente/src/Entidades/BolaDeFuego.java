@@ -12,15 +12,13 @@ public class BolaDeFuego extends Entidad {
 	
 	public BolaDeFuego(Sprite SpriteBolaDeFuego,int PosicionX, int PosicionY,int ancho, int alto) {
 		super(SpriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
-		
-		MovimientoBolaDeFuego = new MovimientoEntidad(0,0,this.miHitbox);
+		MovimientoBolaDeFuego = new MovimientoEntidad(4,0,this.miHitbox);
 	}
 	
 	public MovimientoEntidad getMovimientoDeBolaDeFuego() {
 		return MovimientoBolaDeFuego;
 	}
-	
-	
+
 	//////////////////////////Reveer//////////////////////////////
 	
 	public MovimientoEntidad getMovimientoBolaDeFuego() {

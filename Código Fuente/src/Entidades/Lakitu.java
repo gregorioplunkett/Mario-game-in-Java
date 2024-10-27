@@ -5,12 +5,12 @@ import java.awt.event.ActionListener;
 
 import javax.swing.Timer;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaEnemigo;
 import Vista.ObserverGrafico;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 
 public class Lakitu extends Enemigo {

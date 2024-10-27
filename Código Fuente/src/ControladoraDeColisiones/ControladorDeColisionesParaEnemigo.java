@@ -1,16 +1,16 @@
-package Vista;
+package ControladoraDeColisiones;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.Enemigo;
 import Logica.Mapa;
 import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class ControladorDeColisionesParaEnemigo implements ControladorDeColisiones {
 	private ArrayList<Plataforma> MisPlataformas;

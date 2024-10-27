@@ -2,12 +2,12 @@ package Plataformas;
 
 import javax.swing.JLabel;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
 import Vista.ObserverGrafico;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class LadrilloSolido extends BloqueSolido {
 	//protected JLabel miFondo;

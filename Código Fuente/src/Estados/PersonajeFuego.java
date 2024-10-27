@@ -1,5 +1,6 @@
 package Estados;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BolaDeFuego;
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
@@ -25,7 +26,6 @@ import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class PersonajeFuego extends EstadoPersonaje {
 	
@@ -39,11 +39,11 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 
 	private void tirarBolaDeFuego() {
+		
 		BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 20, PersonajeJugable.getY());
 		fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
 		bolaDeFuegoCreada.getMovimientoBolaDeFuego().mover();
 		bolaDeFuegoCreada.getMovimientoBolaDeFuego().setVelocidadHorizontal(200);
-        //SpinyCreado.getControladorDeMovimientoEnemigo().aplicarGravedad();
         
 	}
 

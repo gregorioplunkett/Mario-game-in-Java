@@ -4,8 +4,8 @@ import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-import Vista.ControladorDeColisiones;
-import Vista.ControladorDeColisionesParaPersonajeJugable;
+import ControladoraDeColisiones.ControladorDeColisiones;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
@@ -41,9 +41,9 @@ public class Mover_Jugador implements Runnable {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
-		//OyenteTeclas oyente = new OyenteTeclas(controlInput.getMapeoDeTeclasPresionadas());
-		//controlInput.setOyenteTeclas(oyente);
-		//pantallaAsociada.addKeyListener(oyente); 
+		OyenteTeclas oyente = new OyenteTeclas(controlInput.getMapeoDeTeclasPresionadas());
+		controlInput.setOyenteTeclas(oyente);
+		pantallaAsociada.addKeyListener(oyente); 
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
@@ -52,6 +52,10 @@ public class Mover_Jugador implements Runnable {
 			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
 				controlInput.getOyenteTeclas().setSaltando(false); 
 			}	
+			
+			if(miMapa.getPersonajeJugable().personajeEstaModoFuego() == false) {
+				oyente.setTirarBolas(false);
+			}
 			
 			controlInput.aplicarVelocidadDeTeclasPresionadas();
 			mov.mover();	        

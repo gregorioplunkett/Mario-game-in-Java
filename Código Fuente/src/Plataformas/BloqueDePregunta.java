@@ -1,11 +1,11 @@
 package Plataformas;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
 import PowerUps.PowerUp;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp PowerUpAsociado;

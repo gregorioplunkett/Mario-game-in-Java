@@ -1,7 +1,7 @@
 package Plataformas;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 public class Vacio extends Plataforma {
     

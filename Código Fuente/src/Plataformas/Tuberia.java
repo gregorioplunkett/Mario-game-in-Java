@@ -1,11 +1,11 @@
 package Plataformas;
 
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.PiranhaPlant;
 
 import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 public class Tuberia extends Plataforma{
 	private PiranhaPlant MiPiranha;

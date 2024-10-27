@@ -1,4 +1,5 @@
 package Estados;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BuzzyBeetle;
 import Entidades.Goomba;
 import Entidades.KoopaTroopa;
@@ -19,7 +20,6 @@ import PowerUps.FlorDeFuego;
 import PowerUps.Hongo;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
-import Vista.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 
 
 public abstract class EstadoPersonaje{
