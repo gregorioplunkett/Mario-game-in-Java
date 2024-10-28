@@ -1,5 +1,11 @@
 package Estados;
 
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.*;
 import Fabricas.FabricaDeEntidad;
@@ -11,21 +17,42 @@ import PowerUps.*;
 public class PersonajeFuego extends EstadoPersonaje {
 	
 	private FabricaDeEntidad fabricaBolasDeFuego;
+    private static final int TIEMPO_ENTRE_BOLAS = 600;
+    private Timer tiempoDeLanzamiento;
+    private boolean puedeTirar;
 
 	
 	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
 		super(personajejugable);
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 		fabricaBolasDeFuego = fabricaRecibida;
-		//this.tirarBolaDeFuego();
+		this.puedeTirar = true;
+	}
+	
+	public void tirarBolaDeFuego() {		
+        if (puedeTirar) {
+        	BolaDeFuego bolaDeFuegoCreada;
+        	if (PersonajeJugable.getOrientacion() == 1) {
+        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 50, PersonajeJugable.getY());
+        	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(4, 0);
+        	} else {
+        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() - 50, PersonajeJugable.getY());
+        	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-4, 0);
+        	}
+            fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
+            
+            puedeTirar = false; 
+            
+            tiempoDeLanzamiento = new Timer(TIEMPO_ENTRE_BOLAS, new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    puedeTirar = true;
+                    tiempoDeLanzamiento.stop(); 
+                }
+            });
+            tiempoDeLanzamiento.start();
+        }
 	}
 
-	public void tirarBolaDeFuego() {
-		
-		 BolaDeFuego bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() - 50, PersonajeJugable.getY());
-		 fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
-		 bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(2,0);
-	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
