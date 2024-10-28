@@ -1,39 +1,49 @@
 package Estados;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
-import Entidades.PersonajeJugable;
-import Entidades.PiranhaPlant;
-import Entidades.Spiny;
+import Entidades.*;
 import Fabricas.Sprite;
-import Plataformas.Bandera;
-import Plataformas.BloqueDePregunta;
-import Plataformas.BloquePiso;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
-import Plataformas.Vacio;
-import PowerUps.Estrella;
-import PowerUps.FlorDeFuego;
-import PowerUps.Hongo;
-import PowerUps.HongoDeVida;
-import PowerUps.Moneda;
-import PowerUps.PowerUp;
+import Plataformas.*;
+import PowerUps.*;
 
 public class PersonajeEstrella extends EstadoPersonaje{
-	
-	public EstadoPersonaje estadoanterior;
-	
-	public PersonajeEstrella(PersonajeJugable personajejugable,EstadoPersonaje estadoanterior) {
-		super(personajejugable);
-		this.estadoanterior=estadoanterior;
-		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
-	}
+	    
+    private EstadoPersonaje miEstadoAnterior;
+    private Timer tiempoDeLanzamiento;
+    private Timer tiempoDeInvencibilidad;
+    
+    public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
+        super(personajeJugableRecibido);
+        this.miEstadoAnterior = estadoAnteriorRecibido;
+        
+        personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+        personajeJugableRecibido.setInvencible(true);
+
+        tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+                if (personajeJugableRecibido.esInvencible()) { 
+                    personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
+                    personajeJugableRecibido.setInvencible(false);
+                }
+            }
+        }); 
+        tiempoDeLanzamiento.start();
+        
+        tiempoDeInvencibilidad = new Timer(2000, new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajeInvencible(personajeJugableRecibido));
+            }
+        }); 
+        tiempoDeInvencibilidad.start();
+        
+        personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
+    }
 
 	public void tirarBolaDeFuego() {
 		
@@ -127,27 +137,63 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:			
-			case DERECHA:
-			case ARRIBA:
-			case ABAJO:
-				buzzybeetle.recibirUnGolpe();	
+			case IZQUIERDA:{		
+				buzzybeetle.morir();	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
 			}
+			
+			case DERECHA:{
+				buzzybeetle.morir();	
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
+			
+			case ARRIBA:{
+				buzzybeetle.morir();	
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
+				
+			case ABAJO:{
+				buzzybeetle.morir();	
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
+		}
 	}
 
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:	
-			case DERECHA:
-			case ARRIBA:
-			case ABAJO:
+			
+			case IZQUIERDA:{
+			
+				goomba.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case DERECHA:{
 				
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}	
+				
+			case ARRIBA:{
+				
+				goomba.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ABAJO:{
+				
+				goomba.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
 		}
 	}
 
@@ -155,12 +201,25 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 		
-			case IZQUIERDA:
-			case DERECHA:
-			case ARRIBA:
+			case IZQUIERDA:{
+				koopatroopa.morir();
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
+			
+			case DERECHA:{
+				koopatroopa.morir();
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
+				
+			case ARRIBA:{
+				koopatroopa.morir();
+				PersonajeJugable.AgregarPuntos(90);
+				break;
+			}
 			case ABAJO:{
-				koopatroopa.recibirUnGolpe();
-				//System.out.println("se recibe el golpe");	
+				koopatroopa.morir();
 				PersonajeJugable.AgregarPuntos(90);
 				break;
 			}
@@ -171,22 +230,94 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:
-			case ARRIBA:
-			case ABAJO:
-			case DERECHA:
-				
+		
+			case IZQUIERDA:{
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}
+			
+			case ARRIBA:{
+				lakitu.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ABAJO:{
+				lakitu.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case DERECHA:{
+				lakitu.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
 		}
 	}
 
 	
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
+		
+		switch(direccion) {
+			
+			case IZQUIERDA:{
+				piranhaplant.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ARRIBA:{
+				piranhaplant.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ABAJO:{
+				piranhaplant.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case DERECHA:{
+				piranhaplant.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+		}
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {	
+		
+			
+		switch(direccion) {
+			
+			case IZQUIERDA:{
+				spiny.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ARRIBA:{
+				spiny.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case ABAJO:{
+				spiny.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+			
+			case DERECHA:{
+				spiny.morir();
+				PersonajeJugable.AgregarPuntos(60);
+				break;
+			}
+		}
+		
 	}
 	
 	

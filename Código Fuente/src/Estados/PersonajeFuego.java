@@ -75,7 +75,6 @@ public class PersonajeFuego extends EstadoPersonaje {
 		}
 	}
 
-
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion) {
 	}
 

@@ -73,15 +73,23 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		
 		switch(direccion) {
+		
 			case IZQUIERDA:	
-			case DERECHA:	
+				break;
+				
+			case DERECHA:
+				break;
+				
 			case ARRIBA:				
 				break;
 				
-			case ABAJO:
+
+			case ABAJO:{
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+			}
+		
 				
 		}
 	}
@@ -96,35 +104,40 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		
 		switch(direccion) {
+		
 			case IZQUIERDA:	
-			case DERECHA:
-			case ARRIBA:				
 				break;
 				
-			case ABAJO: 
+			case DERECHA:
+				break;
+			case ARRIBA:				
+				break;
+		
+			case ABAJO: {
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					ladrillosolido.desaparecePlataforma();
 				break;
-				
-		}
-
+			}
+			
+		}		
 	}
+	
 
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
 	}
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+		
 		switch(direccion) {
+		
 			case IZQUIERDA:	
 			case DERECHA:	
 			case ABAJO: 
-				break;
-				
-			case ARRIBA:
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
-				 				 
+			}
 		}		
 	}
 
@@ -139,10 +152,11 @@ public class PersonajeGrande extends EstadoPersonaje{
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:				
+			case ARRIBA:{			
 				buzzybeetle.recibirUnGolpe();	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
+			}
 		
 		}
 		
@@ -151,26 +165,31 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
 		
 		switch(direccion) {
+		
 			case IZQUIERDA:	
 			case DERECHA:
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
-			case ARRIBA:				
+				
+			case ARRIBA:{				
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}
 		}
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
 		
 		switch(direccion) {
+		
 			case IZQUIERDA:	
 			case DERECHA:
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;	
+				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				PersonajeJugable.AgregarPuntos(90);
@@ -182,17 +201,18 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
 		
 		switch(direccion) {
+		
 			case IZQUIERDA:		
 			case DERECHA:		
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:
-				
+			case ARRIBA:{
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}
 			
 		}
 	}
@@ -204,11 +224,10 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:
 			case ARRIBA:	
 			case DERECHA:	
-			case ABAJO:
-				
+			case ABAJO:{
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;	
-			
+			}
 		}
 	}
 
@@ -217,10 +236,11 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:
 			case ARRIBA:
 			case DERECHA:
-			case ABAJO:
+			case ABAJO:{
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
-			}	
+			}
+		}	
 	}
 		
 	public void cambiarAnimacionMovimiento() {
