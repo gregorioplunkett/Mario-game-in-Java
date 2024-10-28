@@ -173,9 +173,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
       return hayColision; 
       
     }
-        		   	    
-    
-    private boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
+        	
+ 
+    public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
     	    	
     	        return personaje.y + personaje.height <= objeto.y + 10; 
     	        
@@ -199,5 +199,54 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         		return personaje.x >= objeto.x + objeto.width - 10;
         
     }
+
+	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+    	boolean hayColision = false;
+    	Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
+		while (itPlataforma.hasNext() && !hayColision) {
+			Plataforma plataforma = itPlataforma.next();
+			Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(),
+					plataforma.getAlto());
+
+			if (futuraHitbox.intersects(hitboxPlataforma)) {
+				hayColision = true;
+			}
+		}
+		
+    	return hayColision; 
+	}
+
+	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+    	boolean hayColision = false;
+    	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);      
+		while (itEnemigo.hasNext() && !hayColision) {
+			Enemigo enemigo = itEnemigo.next();
+			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
+
+			if (futuraHitbox.intersects(hitboxEnemigo)) {
+				hayColision = true;
+			
+			}
+		}
+	
+       return hayColision; 
+	}
+
+	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
+    	boolean hayColision = false;
+    	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
+		while (itPowerUp.hasNext() && !hayColision) {
+			PowerUp power = itPowerUp.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());			
+			if (futuraHitbox.intersects(hitboxPowerUp)) {
+				hayColision = true;
+			}
+		}
+		
+      return hayColision; 
+	}
     
 }

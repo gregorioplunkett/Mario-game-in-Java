@@ -8,4 +8,9 @@ public interface ControladorDeColisiones {
 	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador);
 	public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador);
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador);
+	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador);
+	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador);
+	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador);
+
+	
 }
