@@ -149,7 +149,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 				break;
 			case ARRIBA:         
 				buzzybeetle.recibirUnGolpe();	
-				PersonajeJugable.AgregarPuntos(90);
+				if(buzzybeetle.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 				
 			case BOLA:
@@ -185,7 +186,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case ARRIBA:
 			case BOLA:
 				koopatroopa.recibirUnGolpe();
-				PersonajeJugable.AgregarPuntos(90);
+				if(koopatroopa.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 			
 		}

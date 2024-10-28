@@ -123,7 +123,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ARRIBA:
 				
 				buzzybeetle.recibirUnGolpe();	
-				PersonajeJugable.AgregarPuntos(90);
+				if(buzzybeetle.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 		}
 	}
@@ -153,7 +154,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 				break;
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				PersonajeJugable.AgregarPuntos(90);
+				if(koopatroopa.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 			}
 		}

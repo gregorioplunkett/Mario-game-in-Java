@@ -5,6 +5,7 @@ import Fabricas.Sprite;
 
 public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 	
+	
 	public KoopaTroopaEstadoCaparazon(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
 		koopatroopa.setSprite(koopatroopa.getFabricaSpriteKT().getKoopaTroopaModoCaparazon());
@@ -23,6 +24,12 @@ public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 	public void recibioUnGolpe() {
 		//System.out.println("se muere");
 		koopatroopa.morir();
+		DebeMorir = true;
+		
+	}
+	
+	public boolean DebeMorir() {
+		return DebeMorir;
 	}
 
 }
