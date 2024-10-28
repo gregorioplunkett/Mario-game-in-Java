@@ -12,7 +12,6 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
     protected MovimientoEntidad controladorDeMovimientoEnemigo;
     protected JLabel miFondo;
-    protected Mapa miMapa;
 
     public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
         super(sprite, x, y,ancho,alto);
@@ -25,13 +24,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
         miFondo = fondoRecibido;
     }
 
-    public void setMapa(Mapa mapaRecibido) {
-        miMapa = mapaRecibido;
-    }
-
-    public Mapa getMapa() {
-        return miMapa;
-    }
+   
 
     public JLabel getFondo() { 
         return miFondo;

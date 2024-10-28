@@ -1,7 +1,7 @@
 package Plataformas;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Fabricas.FabricaDeSprite;
+import Fabricas.FabricaDePlataforma;
 import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
@@ -10,20 +10,22 @@ import PowerUps.PowerUp;
 public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp PowerUpAsociado;
 	private boolean EsGolpeado;
-	private FabricaDeSprite fabricasprite;
+	private FabricaDePlataforma fabricaPlataforma;
 	
-	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDeSprite fabricadesprite){
+	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDePlataforma fabricaPlataformaRecibida){
 		super(sprite,x,y,ancho,alto);
 		PowerUpAsociado = powerup;
 		PuedenRomperme = false;
-		fabricasprite = fabricadesprite;
+		fabricaPlataforma = fabricaPlataformaRecibida;
 	}
 	
 	public void PasarASolido(){
+			//System.out.println("se pasa a solido"); funciona
 			this.SoltarPowerUp();
-			this.setSprite(fabricasprite.getBloqueSolido());
-			this.notificarObserver();
-			
+			BloqueSolido bloqueQueReemplazara =  fabricaPlataforma.getBloqueSolido(getX(), getY());
+			this.miMapa.AgregarPlataforma(bloqueQueReemplazara);
+			this.miMapa.EliminarPlataforma(this);
+			//this.notificarObserver();
 	}
 	
 	public boolean EstaRoto() {

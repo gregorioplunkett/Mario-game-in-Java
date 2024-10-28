@@ -38,4 +38,8 @@ public class PiranhaPlant extends Enemigo {
 	
 		
 	}
+
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+	}
 }

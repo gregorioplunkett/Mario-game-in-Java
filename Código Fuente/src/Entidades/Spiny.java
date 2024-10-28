@@ -27,5 +27,10 @@ public class Spiny extends Enemigo {
 	public void cambiarOrientacion() {
 		
 	}
+
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+		controladorDeMovimientoEnemigo.aplicarGravedad();
+	}
 	
 }

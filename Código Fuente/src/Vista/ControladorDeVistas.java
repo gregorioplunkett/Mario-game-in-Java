@@ -40,7 +40,6 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	
 	public void setMapa(Mapa mapa) {
 		mapaJuego = mapa;
-		mapaJuego.setPantallaJuego(pantallaJuegoAsociada);
 	}
 	
 	public Mapa getMapa() {
@@ -137,6 +136,12 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();
 		
+	}
+	
+	public void eliminarObserverGrafico(ObserverGrafico observer) {
+		pantallaJuegoAsociada.getFondo().remove(observer);
+		pantallaJuegoAsociada.repaint();
+		pantallaJuegoAsociada.revalidate();
 	}
 	
 

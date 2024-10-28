@@ -58,5 +58,11 @@ public class BuzzyBeetle extends Enemigo{
 		MiEstado.recibioUnGolpe();
 	}
 
+	
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+		controladorDeMovimientoEnemigo.aplicarGravedad();
+	}
+
 
 }

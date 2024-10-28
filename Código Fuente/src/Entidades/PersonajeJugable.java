@@ -214,5 +214,12 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {
 		estadoPersonajeJugable.visitarSpiny(spiny, direccion);
 	}
+
+	public void moverEntidad() {
+		controladorDeMovimientoPersonaje.mover();
+		controladorDeMovimientoPersonaje.aplicarGravedad();
+		cambiarAnimacionMovimiento();
+		notificarObserver();
+	}
 	
 }

@@ -28,4 +28,9 @@ public class BolaDeFuego extends Entidad {
 	public JLabel getFondo() {
 		return miFondo;
 	}
+
+	
+	public void moverEntidad() {
+		MovimientoBolaDeFuego.mover();
+	}
 }

@@ -52,4 +52,8 @@ public class ObserverGrafico extends JLabel implements Observer{
 		setBounds(EntidadGrafica.getX(), EntidadGrafica.getY(), EntidadGrafica.getSprite().getAncho(),EntidadGrafica.getSprite().getAlto());
 	
 	}
+	
+	public void setEntidadObservada(EntidadGrafica entidadRecibida) {
+		EntidadGrafica = entidadRecibida;
+	}
 }
