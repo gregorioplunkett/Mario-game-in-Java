@@ -48,8 +48,12 @@ public class Mover_Jugador implements Runnable {
 		controlInput.setearTeclasComoNoPresionadas();
 		int i =0;
 		while(true) {
-			
-			if(miControlador.HayColision(mov.getEntidad().getPosX(),mov.getPosFuturaY(), mov.getEntidad().getAncho(), mov.getEntidad().getAlto())) {
+			int posFuturaX = mov.getEntidad().getPosX();
+			int posFuturaY = mov.getPosFuturaY();
+			int ancho =  mov.getEntidad().getAncho();
+			int alto = mov.getEntidad().getAlto();
+			//chequar la colision evita el salto extra, pero se cae y enseguida rompe el coso
+			if(miControlador.HayColision(posFuturaX, posFuturaY, ancho, alto) ){//&& !miControlador.hayColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
 				controlInput.getOyenteTeclas().setSaltando(false); 
 			}	
 			

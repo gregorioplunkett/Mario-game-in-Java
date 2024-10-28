@@ -142,4 +142,31 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         ARRIBA, ABAJO, IZQUIERDA, DERECHA;
     }
 
+	@Override
+	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+
+	@Override
+	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+
+	@Override
+	public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+
+	@Override
+	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 }
