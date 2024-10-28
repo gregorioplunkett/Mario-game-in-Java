@@ -32,8 +32,6 @@ public class Mover_Jugador implements Runnable {
 		return posX;
 	}
 	
-	
-	
 	public void run() {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
@@ -42,7 +40,7 @@ public class Mover_Jugador implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
-		int i =0;
+		
 		while(true) {			
 				int posFuturaX = mov.getEntidad().getPosX();
 				int posFuturaY = mov.getPosFuturaY();
@@ -63,9 +61,9 @@ public class Mover_Jugador implements Runnable {
 				for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
 					bf.getMovimientoDeBolaDeFuego().mover();
 					bf.notificarObserver();
-					i++;
 					controlInput.getOyenteTeclas().setTirarBolas(false);
 				}
+				
 				personajeJugable.moverEntidad();
 		        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 		        mov.getEntidad().setPosX(posX);

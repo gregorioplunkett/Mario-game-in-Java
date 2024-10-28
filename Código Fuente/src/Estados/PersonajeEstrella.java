@@ -25,9 +25,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
 
-        tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
+        tiempoDeLanzamiento = new Timer(9000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-        		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
                 if (personajeJugableRecibido.EstoyEnModoEstrella()) { 
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
@@ -37,7 +36,6 @@ public class PersonajeEstrella extends EstadoPersonaje{
         }); 
         
         tiempoDeLanzamiento.start();
-        
     }
 
 	public void tirarBolaDeFuego() {
@@ -50,7 +48,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		PersonajeJugable.AgregarPuntos(50);
+		PersonajeJugable.AgregarPuntos(30);
 		flordefuego.desaparecePowerUp();
 	}
 
@@ -89,9 +87,10 @@ public class PersonajeEstrella extends EstadoPersonaje{
 				
 				break;
 				
-			case ABAJO: 
+			case ABAJO: {
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+			}
 		}
 	}
 
@@ -118,13 +117,13 @@ public class PersonajeEstrella extends EstadoPersonaje{
 				
 				break;
 				
-			case ARRIBA:
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
+			}
 				 				 
 			case ABAJO: 
-				
 				break;	
 		}		
 	}
@@ -132,24 +131,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		
 		switch(direccion) {
-			case IZQUIERDA:{		
-				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-			
-			case DERECHA:{
-				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-			
-			case ARRIBA:{
-				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-				
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
 			case ABAJO:{
 				buzzybeetle.morir();	
 				PersonajeJugable.AgregarPuntos(30);
@@ -162,29 +146,10 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 			
-			case IZQUIERDA:{
-			
-				goomba.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case DERECHA:{
-				
-				goomba.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}	
-				
-			case ARRIBA:{
-				
-				goomba.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
 			case ABAJO:{
-				
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -196,23 +161,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 		
-			case IZQUIERDA:{
-				koopatroopa.morir();
-				PersonajeJugable.AgregarPuntos(90);
-				break;
-			}
-			
-			case DERECHA:{
-				koopatroopa.morir();
-				PersonajeJugable.AgregarPuntos(90);
-				break;
-			}
-				
-			case ARRIBA:{
-				koopatroopa.morir();
-				PersonajeJugable.AgregarPuntos(90);
-				break;
-			}
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
 			case ABAJO:{
 				koopatroopa.morir();
 				PersonajeJugable.AgregarPuntos(90);
@@ -226,24 +177,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 		
-			case IZQUIERDA:{
-				lakitu.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ARRIBA:{
-				lakitu.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ABAJO:{
-				lakitu.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case ARRIBA:
+			case ABAJO:
 			case DERECHA:{
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
@@ -256,25 +192,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
 		
 		switch(direccion) {
-			
-			case IZQUIERDA:{
-				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-			
-			case ARRIBA:{
-				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-			
-			case ABAJO:{
-				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case ARRIBA:
+			case ABAJO:
 			case DERECHA:{
 				piranhaplant.morir();
 				PersonajeJugable.AgregarPuntos(30);
@@ -288,24 +208,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			
 		switch(direccion) {
 			
-			case IZQUIERDA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ARRIBA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ABAJO:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case ARRIBA:
+			case ABAJO:
 			case DERECHA:{
 				spiny.morir();
 				PersonajeJugable.AgregarPuntos(60);
@@ -331,7 +236,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    	 sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();	//se mueve
 	    	 PersonajeJugable.setOrientacion(0);
 	    }
-		
+	    
 	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
 	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
 	         PersonajeJugable.setOrientacion(1);        
