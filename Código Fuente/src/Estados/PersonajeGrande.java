@@ -83,10 +83,14 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ARRIBA:				
 				break;
 				
-			case ABAJO:{			
-				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+
+			case ABAJO:{
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 			}
+		
+				
 		}
 	}
 
@@ -108,13 +112,16 @@ public class PersonajeGrande extends EstadoPersonaje{
 				break;
 			case ARRIBA:				
 				break;
-				
-			case ABAJO:{ 
-				ladrillosolido.desaparecePlataforma();
+		
+			case ABAJO: {
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					ladrillosolido.desaparecePlataforma();
 				break;
-			}		
-		}
+			}
+			
+		}		
 	}
+	
 
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
 	}

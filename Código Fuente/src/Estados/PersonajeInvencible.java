@@ -83,8 +83,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ARRIBA:
 				break;
 				
-			case ABAJO: 			
-				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+			case ABAJO: 	
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 		}
 	}
