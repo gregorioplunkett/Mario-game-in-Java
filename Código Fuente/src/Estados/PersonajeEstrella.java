@@ -16,33 +16,28 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    
     private EstadoPersonaje miEstadoAnterior;
     private Timer tiempoDeLanzamiento;
-    private Timer tiempoDeInvencibilidad;
+  
     
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
         this.miEstadoAnterior = estadoAnteriorRecibido;
         
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
-        personajeJugableRecibido.setInvencible(true);
+        personajeJugableRecibido.setEstoyEnModoEstrella(true);
 
         tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-                if (personajeJugableRecibido.esInvencible()) { 
+        		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
+                if (personajeJugableRecibido.EstoyEnModoEstrella()) { 
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
-                    personajeJugableRecibido.setInvencible(false);
+                    personajeJugableRecibido.setEstoyEnModoEstrella(false);
+                    tiempoDeLanzamiento.stop();
                 }
             }
         }); 
+        
         tiempoDeLanzamiento.start();
         
-        tiempoDeInvencibilidad = new Timer(2000, new ActionListener() {
-        	public void actionPerformed(ActionEvent e) {
-        		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajeInvencible(personajeJugableRecibido));
-            }
-        }); 
-        tiempoDeInvencibilidad.start();
-        
-        personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
     }
 
 	public void tirarBolaDeFuego() {
@@ -94,8 +89,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 				break;
 				
 			case ABAJO: 
-				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 		}
 	}
