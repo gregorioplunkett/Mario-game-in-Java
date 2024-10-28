@@ -49,10 +49,13 @@ public class Mover_Jugador implements Runnable {
 				int ancho =  mov.getEntidad().getAncho();
 				int alto = mov.getEntidad().getAlto();
 				//chequar la colision evita el salto extra, pero se cae y enseguida rompe el coso
-				if(miControlador.buscarYAplicarColision(posFuturaX, posFuturaY, ancho, alto) ){//&& !miControlador.hayColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
+				if(miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto) ){//&& !miControlador.hayColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
+					System.out.println("se entra");
 					controlInput.getOyenteTeclas().setSaltando(false); 
 				}	
-				
+				if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
+					System.out.println("Se entra al col enemigos");
+				}
 				controlInput.getOyenteTeclas().setTirarBolas(false);
 				controlInput.aplicarVelocidadDeTeclasPresionadas();
 				controlInput.chequeoBolaDeFuego();

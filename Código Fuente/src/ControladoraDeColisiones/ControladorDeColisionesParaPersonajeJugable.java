@@ -213,7 +213,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				hayColision = true;
 			}
 		}
-		
+	//	System.out.println("hay colision:"+" "+hayColision);
     	return hayColision; 
 	}
 
@@ -249,10 +249,19 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
       return hayColision; 
 	}
 
-	@Override
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
+		boolean hayColision = false;
+    	Iterator<BloquePiso> itBloquePiso = piso.iterator();
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
+		while (itBloquePiso.hasNext() && !hayColision) {
+			BloquePiso piso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(piso.getX(), piso.getY(), piso.getAncho(), piso.getAlto());
+			if (futuraHitbox.intersects(hitboxPiso)) { 
+				hayColision = true;
+			}
+		}
+		
+      return hayColision; 
 	}
     
 }
