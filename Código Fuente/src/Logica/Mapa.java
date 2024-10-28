@@ -6,6 +6,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.*;
 import Plataformas.*;
 import PowerUps.PowerUp;
+import Vista.ControladorDeVistas;
 import Vista.PantallaDeJuego;
 import Entidades.PersonajeJugable;
 
@@ -17,7 +18,8 @@ public class Mapa {
 	private ArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
-	private PantallaDeJuego pantallaJuego;
+	//private PantallaDeJuego pantallaJuego;
+	private ControladorDeVistas miControladorDeVistas;
 
 	public Mapa(){
 		MisEnemigos = new CopyOnWriteArrayList<>();
@@ -28,13 +30,17 @@ public class Mapa {
 	}
 	
 	
-	public void setPantallaJuego(PantallaDeJuego pantallajuego) {
+	/*public void setPantallaJuego(PantallaDeJuego pantallajuego) {
 		pantallaJuego = pantallajuego;
+	}*/
+	
+	public void setControladorDeVistas(ControladorDeVistas controladorDeVistasRecibido) {
+		miControladorDeVistas = controladorDeVistasRecibido;
 	}
 	
-	public  PantallaDeJuego getPantallaJuego() {
+	/*public  PantallaDeJuego getPantallaJuego() {
 		return pantallaJuego;
-	}
+	}*/
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
@@ -62,18 +68,22 @@ public class Mapa {
 	
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.remove(EnemigoObtenido);
+		miControladorDeVistas.eliminarObserverGrafico(EnemigoObtenido.getObserver());
 	}
 
 	public void EliminarPlataforma(Plataforma PlataformaObtenida){
 		MisPlataformas.remove(PlataformaObtenida);
+		miControladorDeVistas.eliminarObserverGrafico(PlataformaObtenida.getObserver());
 	}
 
 	public void EliminarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.remove(PowerUpObtenido);
+		miControladorDeVistas.eliminarObserverGrafico(PowerUpObtenido.getObserver());
 	}
 	
 	public void EliminarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida){
 		BolasDeFuego.remove(BolaDeFuegoRecibida);
+		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
 	}
 	
 	public PersonajeJugable getPersonajeJugable() {

@@ -34,6 +34,7 @@ public class FabricaDeEntidad {
 		   MiControladorDeVistas.registrarObserverGrafico(observerPersonajeJugable);
 		   ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(miMapa);
 		   personajejugable.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);
+		   personajejugable.setMapa(miMapa);
 		   return personajejugable;
 	}
 	
@@ -48,6 +49,7 @@ public class FabricaDeEntidad {
 		   koopatroopaIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   koopatroopaIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+		   koopatroopaIzquierda.setMapa(miMapa);
 		   ////////////
 		   return koopatroopaIzquierda;
 	}
@@ -63,6 +65,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   goomba.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   goomba.setMapa(miMapa);
 		   return goomba;
 	}
 	
@@ -77,6 +80,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   buzzybeetleIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   buzzybeetleIzquierda.setMapa(miMapa);
 		   return buzzybeetleIzquierda;
 	}
 	
@@ -92,6 +96,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   lakituIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   lakituIzquierda.setMapa(miMapa);
 		   return lakituIzquierda;
 	}
 	
@@ -107,6 +112,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   piranhaplant.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   piranhaplant.setMapa(miMapa);
 		   return piranhaplant;
 	}
 	
@@ -122,6 +128,7 @@ public class FabricaDeEntidad {
 		   ////////////PROVISORIO////////////
 		   spinyIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
+		   spinyIzquierda.setMapa(miMapa);
 		   return spinyIzquierda;
 	}
 	
@@ -137,6 +144,7 @@ public class FabricaDeEntidad {
 		////////////PROVISORIO////////////
 		nuevaBolaDeFuego.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		/////////////////////////////////
+		nuevaBolaDeFuego.setMapa(miMapa);
 		return nuevaBolaDeFuego;
 	}
 	

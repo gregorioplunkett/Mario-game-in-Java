@@ -3,12 +3,14 @@ package Vista;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.HitBox;
+import Logica.Mapa;
 public abstract class  EntidadGrafica {
 	
 	protected Sprite spriteEntidad;
-	protected Observer observerEntidad;
+	protected ObserverGrafico observerEntidad;
 	protected HitBox miHitbox;
 	protected FabricaDeSprite fabricaSprite;
+	protected Mapa miMapa;
 	
 	public Sprite getSprite() {
 		return spriteEntidad;
@@ -22,11 +24,11 @@ public abstract class  EntidadGrafica {
 		observerEntidad.actualizar();
 	}
 	
-	public void setObserver(Observer observerRecibido) {
+	public void setObserver(ObserverGrafico observerRecibido) {
 		observerEntidad = observerRecibido;
 	}
 	
-	public Observer getObserver() {
+	public ObserverGrafico getObserver() {
 		return observerEntidad;
 	}
 	
@@ -71,4 +73,11 @@ public abstract class  EntidadGrafica {
 		spriteEntidad = spriteRecibido;
 	}
 	
+	public void setMapa(Mapa mapaRecibido) {
+		miMapa = mapaRecibido;
+	}
+	
+	public Mapa getMapa() {
+		return miMapa;
+	}
 }

@@ -8,6 +8,7 @@ import java.util.Map;
 import ControladoraDeColisiones.ControladorDeColisiones;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Entidades.BolaDeFuego;
+import Entidades.PersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
@@ -35,6 +36,7 @@ public class Mover_Jugador implements Runnable {
 	
 	public void run() {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
+		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
 		controlInput.getOyenteTeclas().setSaltando(true);
@@ -67,7 +69,6 @@ public class Mover_Jugador implements Runnable {
 				pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 				miMapa.getPersonajeJugable().notificarObserver();
 				pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());					
-			
 			try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {

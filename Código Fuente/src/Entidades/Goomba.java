@@ -23,5 +23,10 @@ public class Goomba extends Enemigo {
 		// TODO Auto-generated method stub
 		
 	}
+
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+		controladorDeMovimientoEnemigo.aplicarGravedad();
+	}
 	
 }

@@ -14,12 +14,12 @@ public class FabricaDePowerUp {
 	
 	private FabricaDeSprite MiFabricaSprite;
 	private ControladorDeVistas miControladorDeVistas;
-	//private Mapa miMapa;
-	
-	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite, ControladorDeVistas controladorDeVistasRecibido) {
+	private Mapa miMapa;
+	// TO DO :SETEAR MAPAS
+	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite, ControladorDeVistas controladorDeVistasRecibido, Mapa mapaRecibido) {
 		MiFabricaSprite = FabricaDeSprite;
 		miControladorDeVistas = controladorDeVistasRecibido ;
-		//miMapa = mapaRecibido;
+		miMapa = mapaRecibido;
 	}
 	
 	

@@ -62,4 +62,8 @@ public class Lakitu extends Enemigo {
 	
 
 	}
+
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+	}
 }

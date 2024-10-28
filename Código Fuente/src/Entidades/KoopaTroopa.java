@@ -66,6 +66,12 @@ public class KoopaTroopa extends Enemigo {
 		MiEstado.cambiarOrientacion();
 	}
 
+	
+	public void moverEntidad() {
+		controladorDeMovimientoEnemigo.mover();
+		controladorDeMovimientoEnemigo.aplicarGravedad();
+	}
+
 /*	public boolean estaVivo() {
 		boolean vivo = false;
 		if (vidasKT>0)

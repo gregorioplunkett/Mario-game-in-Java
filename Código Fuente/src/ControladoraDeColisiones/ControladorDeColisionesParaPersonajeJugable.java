@@ -44,10 +44,8 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
  
     public boolean HayColision(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
-    	Rectangle futuraHitboxDeJugador = new Rectangle(x, y, anchoJugador, altoJugador);
-    	
     	// Verifico colisiones con todos los objetos del mapa
-    	hayColision = verificarColisionConPiso(futuraHitboxDeJugador) || verificarColisionConPlataformas(futuraHitboxDeJugador)|| verificarColisionConEnemigos(futuraHitboxDeJugador) || verificarColisionConPowerUps(futuraHitboxDeJugador);
+    	hayColision = hayColisionConPiso(x, y, anchoJugador, altoJugador) || hayColisionConPlataformas(x, y, anchoJugador, altoJugador)|| hayColisionConEnemigos(x, y, anchoJugador, altoJugador) || hayColisionConPowerUps(x, y, anchoJugador, altoJugador);
     	        
         return hayColision; 
         
@@ -58,10 +56,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
+    public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
-    	        
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
 		while (itPlataforma.hasNext() && !hayColision) {
 			Plataforma plataforma = itPlataforma.next();
 			Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(),
@@ -90,10 +88,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    private boolean verificarColisionConEnemigos(Rectangle futuraHitbox) {
+    public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
-    	        
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);      
 		while (itEnemigo.hasNext() && !hayColision) {
 			Enemigo enemigo = itEnemigo.next();
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
@@ -103,7 +101,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
 					
 					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
-					
+					System.out.println("se rebota");
 					personajejugable.rebotar();
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
@@ -125,10 +123,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    private boolean verificarColisionConPowerUps(Rectangle futuraHitbox) {
+    public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
-    	        
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
 		while (itPowerUp.hasNext() && !hayColision) {
 			PowerUp power = itPowerUp.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
@@ -160,10 +158,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     
     
-    private boolean verificarColisionConPiso(Rectangle futuraHitbox) {
+    public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<BloquePiso> itBloquePiso = piso.iterator();
-    	        
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
 		while (itBloquePiso.hasNext() && !hayColision) {
 			BloquePiso power = itBloquePiso.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
