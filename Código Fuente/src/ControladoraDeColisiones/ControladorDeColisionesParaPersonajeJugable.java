@@ -39,8 +39,8 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     
     public enum DireccionColision {
-        ARRIBA, ABAJO, IZQUIERDA, DERECHA;
-    }
+        ARRIBA, ABAJO, IZQUIERDA, DERECHA, BOLA; //YO CREO QUE SERIA MEJOR QUE LA DIRECCION SE LLAME "BOLA" PQ DA IGUAL DE QUE LADO PEGA, Y SI LO MEZCLAS CON ARRIBA O ABAJO SE MEZCLA CON LAS COLISIONES DEL JUGADOR
+    }  
  
     public boolean HayColision(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
