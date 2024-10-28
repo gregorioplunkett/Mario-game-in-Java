@@ -1,37 +1,34 @@
 package Estados;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BuzzyBeetle;
 import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
-import Entidades.PersonajeJugable;
-import Entidades.PiranhaPlant;
-import Entidades.Spiny;
+import Entidades.*;
 import Fabricas.Sprite;
-import Plataformas.Bandera;
-import Plataformas.BloqueDePregunta;
-
-import Plataformas.BloquePiso;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
-import Plataformas.Vacio;
-import PowerUps.Estrella;
-import PowerUps.FlorDeFuego;
-import PowerUps.Hongo;
-import PowerUps.HongoDeVida;
-import PowerUps.Moneda;
-import PowerUps.PowerUp;
+import Plataformas.*;
+import PowerUps.*;
 
 public class PersonajeInvencible extends EstadoPersonaje{
+	private Timer tiempoDeInvencibilidad;
 	
-	
-	public PersonajeInvencible(PersonajeJugable personajejugable) {
-		super(personajejugable);
-		//personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
+	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
+		super(personajeJugableRecibido);
+		
+		tiempoDeInvencibilidad = new Timer(5000, new ActionListener() {
+    	public void actionPerformed(ActionEvent e) {
+    		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
+    		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajePequeño(personajeJugableRecibido));
+    		tiempoDeInvencibilidad.stop();    	
+    		}
+    }); 
+		
+    tiempoDeInvencibilidad.start();
+    
 	}
 	
 	public void tirarBolaDeFuego() {
@@ -201,29 +198,29 @@ public class PersonajeInvencible extends EstadoPersonaje{
 
 	
 
-	public void cambiarAnimacionMovimiento(){
-			Sprite sprite = PersonajeJugable.getSprite();
+	public void cambiarAnimacionMovimiento() {
+		Sprite sprite = PersonajeJugable.getSprite();
 		
-			if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-
-				//esta quieto
-					
-					sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
-		    }
-			
-		    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-
-		         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
-			}
-			
-		    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-
-		         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
-		    }
-			
-		    PersonajeJugable.setSprite(sprite);
-		    PersonajeJugable.setAlto(64);
-		    PersonajeJugable.notificarObserver();
+		if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
+				if(PersonajeJugable.getOrientacion() == 1) {
+					sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+				} else {
+					sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionIzquierda();
+				}	
+	    }
+		
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         PersonajeJugable.setOrientacion(0);		     
+	    }
+		
+	    if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
+	         sprite = PersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	         PersonajeJugable.setOrientacion(1);        
+	    }
+		
+	    PersonajeJugable.setSprite(sprite);
+	    PersonajeJugable.setAlto(32);
 
 	}
 }

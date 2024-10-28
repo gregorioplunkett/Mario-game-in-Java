@@ -53,12 +53,12 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 
 
-    public boolean esInvencible() {
+    public boolean EstoyEnModoEstrella() {
         return esInvencible;
     }
 
-    public void setInvencible(boolean invencible) {
-        this.esInvencible = invencible;
+    public void setEstoyEnModoEstrella(boolean invencible) {
+        esInvencible = invencible;
     }
      
 	public void tirarBolaDeFuego() {
@@ -96,10 +96,13 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public EstadoPersonaje getEstadoDelPersonaje() {
 		return estadoPersonajeJugable;
 	}
-	public void AgregarPuntos(int puntos) {
-		PuntosAsociados += puntos;
-	}
 	
+	public void AgregarPuntos(int puntos) {
+        PuntosAsociados += puntos;
+        if(PuntosAsociados < 0) {
+            PuntosAsociados = 0;
+        }
+    }
 	public int getPuntosDelPersonajeJugable() {
 		return PuntosAsociados;
 	}

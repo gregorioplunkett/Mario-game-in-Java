@@ -170,7 +170,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:	
 			case DERECHA:
 			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
 				
 			case ARRIBA:{				
