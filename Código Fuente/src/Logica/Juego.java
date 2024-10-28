@@ -1,5 +1,8 @@
 package Logica;
 
+import java.util.Arrays;
+import java.util.List;
+
 import javax.swing.JFrame;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
@@ -25,6 +28,13 @@ public class Juego {
 	private int tiempoRestante;
     private Timer timer;
     private Thread hiloTimer;
+    
+    private List<String> niveles = Arrays.asList(
+		    "src/NivelesDelJuego/nivel1.txt",
+		    "src/NivelesDelJuego/nivel2.txt",
+		    "src/NivelesDelJuego/nivel3.txt"
+		);
+		private int nivelActual = 1; //arranca en el nivel 1
 
 	private Juego() {
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
@@ -39,7 +49,30 @@ public class Juego {
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
-		
+	}
+	
+	public void avanzarAlSiguienteNivel() {
+	    String rutaSiguienteNivel = obtenerRutaSiguienteNivel();
+	    if (rutaSiguienteNivel != null) {
+	        cargarNivel(rutaSiguienteNivel);
+	    } else {
+	        System.out.println("GG ganaste");
+	    }
+	}
+	
+	private String obtenerRutaSiguienteNivel() {
+		nivelActual++;
+		if (nivelActual < niveles.size()) {
+		        return niveles.get(nivelActual);
+		}
+		    return null;
+	}
+	
+	public void cargarNivel(String ruta) {
+		//miMapa.resetear();
+		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
+		ControladorDeVistas.setMapa(miMapa);
+		miMapa.setControladorDeVistas(ControladorDeVistas);
 	}
 	
 	public static Juego getInstancia() {

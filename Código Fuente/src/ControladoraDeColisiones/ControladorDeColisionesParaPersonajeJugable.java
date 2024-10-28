@@ -42,10 +42,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         ARRIBA, ABAJO, IZQUIERDA, DERECHA, BOLA; //YO CREO QUE SERIA MEJOR QUE LA DIRECCION SE LLAME "BOLA" PQ DA IGUAL DE QUE LADO PEGA, Y SI LO MEZCLAS CON ARRIBA O ABAJO SE MEZCLA CON LAS COLISIONES DEL JUGADOR
     }  
  
-    public boolean HayColision(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean buscarYAplicarColision(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	// Verifico colisiones con todos los objetos del mapa
-    	hayColision = hayColisionConPiso(x, y, anchoJugador, altoJugador) || hayColisionConPlataformas(x, y, anchoJugador, altoJugador)|| hayColisionConEnemigos(x, y, anchoJugador, altoJugador) || hayColisionConPowerUps(x, y, anchoJugador, altoJugador);
+    	hayColision = buscarYAplicarColisionConPiso(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPlataformas(x, y, anchoJugador, altoJugador)|| buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPowerUps(x, y, anchoJugador, altoJugador);
     	        
         return hayColision; 
         
@@ -56,7 +56,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean buscarYAplicarColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
@@ -88,7 +88,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);      
@@ -123,7 +123,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     	    
     	    
-    public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean buscarYAplicarColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
@@ -158,7 +158,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     }
     
     
-    public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean buscarYAplicarColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<BloquePiso> itBloquePiso = piso.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
@@ -200,7 +200,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         
     }
 
-	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
@@ -213,11 +213,11 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				hayColision = true;
 			}
 		}
-		
+	//	System.out.println("hay colision:"+" "+hayColision);
     	return hayColision; 
 	}
 
-	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);      
@@ -234,7 +234,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
        return hayColision; 
 	}
 
-	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
+	public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
@@ -242,6 +242,21 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			PowerUp power = itPowerUp.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());			
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
+				hayColision = true;
+			}
+		}
+		
+      return hayColision; 
+	}
+
+	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
+		boolean hayColision = false;
+    	Iterator<BloquePiso> itBloquePiso = piso.iterator();
+    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
+		while (itBloquePiso.hasNext() && !hayColision) {
+			BloquePiso piso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(piso.getX(), piso.getY(), piso.getAncho(), piso.getAlto());
+			if (futuraHitbox.intersects(hitboxPiso)) { 
 				hayColision = true;
 			}
 		}

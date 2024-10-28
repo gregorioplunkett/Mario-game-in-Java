@@ -66,6 +66,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 	}
 
 	public void visitarBandera(Bandera bandera,DireccionColision direccion) {
+		//avanzarAlSiguienteNivel()
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {	
@@ -127,8 +128,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 			}
 			
 			case ARRIBA:  
-				buzzybeetle.recibirUnGolpe();	
-				PersonajeJugable.AgregarPuntos(90);
+				buzzybeetle.recibirUnGolpe();
+				if(buzzybeetle.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 				
 		}
@@ -167,7 +169,8 @@ public class PersonajePequeño extends EstadoPersonaje{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				PersonajeJugable.AgregarPuntos(90);
+				if(koopatroopa.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
 			}
 		}

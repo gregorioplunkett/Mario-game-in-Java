@@ -19,4 +19,9 @@ public class KTNormal extends EstadoKoopaTroopa{
 		koopatroopa.SetEstado(new KoopaTroopaEstadoCaparazon(koopatroopa));
 	}
 
+	
+	public boolean DebeMorir() {
+		return false;
+	}
+
 }

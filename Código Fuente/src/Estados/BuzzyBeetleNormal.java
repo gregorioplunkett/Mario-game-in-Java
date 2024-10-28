@@ -18,4 +18,8 @@ public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 	
 	public void volverAEstadoNormal() {
 	}
+
+	public boolean DebeMorir() {
+		return false;
+	}
 }

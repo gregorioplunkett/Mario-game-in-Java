@@ -108,7 +108,6 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
-		if(Vidas<=2)
 		Vidas++;
 	}
 		
@@ -129,6 +128,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	}	
+
 
 	public void CaerAlVacio() {
 	
