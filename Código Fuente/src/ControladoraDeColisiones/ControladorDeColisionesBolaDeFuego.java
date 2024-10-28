@@ -37,9 +37,6 @@ public class ControladorDeColisionesBolaDeFuego {
 	    	return personajejugable;
 	    }
 	    
-	    public enum DireccionColision {
-	        ARRIBA, ABAJO, IZQUIERDA, DERECHA;
-	    }
 	 
 //	    public boolean HayColisionBolaDeFuego(int x, int y, int anchoJugador, int altoJugador) {
 //	    	boolean hayColision = false;

@@ -171,7 +171,6 @@ public class PersonajeGrande extends EstadoPersonaje{
 				break;	
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				//System.out.println("se recibe el golpe");	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
 			}	

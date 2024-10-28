@@ -67,7 +67,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case DERECHA:	
 			case ARRIBA:				
 				break;
-			case ABAJO:				
+			case ABAJO:
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 				
@@ -90,6 +90,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 		case ARRIBA:
 			break;
 		case ABAJO: 
+		case BOLA:
 			ladrillosolido.desaparecePlataforma();
 			break;
 		}
@@ -124,6 +125,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 				buzzybeetle.recibirUnGolpe();	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
+				
+			case BOLA:
+				buzzybeetle.morir();
 		}
 	}
 
@@ -136,7 +140,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 			case ARRIBA:  
-				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+			case BOLA:
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -152,13 +156,12 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:{
-				//FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+			case ARRIBA:
+			case BOLA:
 				koopatroopa.recibirUnGolpe();
-				//System.out.println("se recibe el golpe");	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
-			}
+			
 		}
 	}
 
@@ -172,7 +175,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+			case ARRIBA:  
+			case BOLA:
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -189,9 +193,10 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			//SI COLISIONA CON LA BOLA DE FUEGO case APARTE
-			//piranhaplant.morir();
-			//personajejugable.AgregarPuntos(30);
+				
+			case BOLA:
+				piranhaplant.morir();
+				PersonajeJugable.AgregarPuntos(30);
 				
 		}
 	}
@@ -207,9 +212,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			//SI COLISIONA CON LA BOLA DE FUEGO
-			//spiny.morir();
-			//personajejugable.AgregarPuntos(60);
+			case BOLA:
+				spiny.morir();
+				PersonajeJugable.AgregarPuntos(60);
 				
 		}
 	}
