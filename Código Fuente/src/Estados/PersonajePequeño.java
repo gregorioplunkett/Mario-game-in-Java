@@ -76,8 +76,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case ARRIBA:				
 				break;
 				 				 
-			case ABAJO: 				
-				bloquedepregunta.PasarASolido();
+			case ABAJO :
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido();
 				break;
 				
 		}

@@ -68,7 +68,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case ARRIBA:				
 				break;
 			case ABAJO:
-				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 				
 		}
@@ -91,7 +92,8 @@ public class PersonajeFuego extends EstadoPersonaje {
 			break;
 		case ABAJO: 
 		case BOLA:
-			ladrillosolido.desaparecePlataforma();
+			if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+				ladrillosolido.desaparecePlataforma();
 			break;
 		}
 			
