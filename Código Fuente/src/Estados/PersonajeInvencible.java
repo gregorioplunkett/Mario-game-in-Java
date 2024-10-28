@@ -83,8 +83,9 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ARRIBA:
 				break;
 				
-			case ABAJO: 			
-				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+			case ABAJO: 	
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
 		}
 	}
@@ -136,8 +137,8 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case DERECHA:
 			case ABAJO:
 				break;
-			case ARRIBA:
 				
+			case ARRIBA:
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -154,7 +155,6 @@ public class PersonajeInvencible extends EstadoPersonaje{
 				break;
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				//System.out.println("se recibe el golpe");	
 				PersonajeJugable.AgregarPuntos(90);
 				break;
 			}
@@ -170,7 +170,6 @@ public class PersonajeInvencible extends EstadoPersonaje{
 				break;
 				
 			case ARRIBA:
-				
 				lakitu.morir(); 
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -178,10 +177,26 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	}
 
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
+		
+		switch(direccion) {		
+			case IZQUIERDA:
+			case DERECHA:
+			case ABAJO:				
+			case ARRIBA:
+				break;
+		}
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {
+		switch(direccion) {		
+			case IZQUIERDA:
+			case DERECHA:
+			case ABAJO:				
+			case ARRIBA:
+				break;
+		}
 	}
+	
 
 	
 
@@ -210,12 +225,6 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		    PersonajeJugable.notificarObserver();
 
 	}
-	
-
-	
-
-
-
 }
 
 

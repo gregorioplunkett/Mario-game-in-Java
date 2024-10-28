@@ -76,8 +76,9 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case ARRIBA:				
 				break;
 				 				 
-			case ABAJO: 				
-				bloquedepregunta.PasarASolido();
+			case ABAJO :
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					bloquedepregunta.PasarASolido();
 				break;
 				
 		}
@@ -104,14 +105,13 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:	
-				break;
-				
-			case ARRIBA:
+			case ABAJO:
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
-	}
+			}
+		}
 		
 	}
 
@@ -120,10 +120,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:				
 			case DERECHA:	
-			case ABAJO:
+			case ABAJO:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
-				break;				
+				break;	
+			}
+			
 			case ARRIBA:  
 				buzzybeetle.recibirUnGolpe();	
 				PersonajeJugable.AgregarPuntos(90);
@@ -137,16 +139,17 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion){
 			case IZQUIERDA:			
 			case DERECHA:
-			case ABAJO:	
+			case ABAJO:	{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-30);
-				break;					
-			case ARRIBA:
-				
+				break;	
+			}
+			
+			case ARRIBA:{
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
-				
+			}
 		}
 		
 	}
@@ -156,10 +159,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:
+			case ABAJO:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-45);
-				break;								
+				break;	
+			}
+			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				PersonajeJugable.AgregarPuntos(90);
@@ -174,10 +179,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:
+			case ABAJO:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;
-				
+			}
+			
 			case ARRIBA:
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
@@ -191,11 +197,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:
-			case ABAJO:				
+			case ABAJO:	{			
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-30);
 				break;
-				
+			}
 		}
 		
 	}
@@ -206,11 +212,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:
-			case ABAJO:				
+			case ABAJO:{				
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-30);
 				break;
-				
+			}
 	    }	
 		
 	}

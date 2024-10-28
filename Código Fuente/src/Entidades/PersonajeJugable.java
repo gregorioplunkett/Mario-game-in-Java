@@ -38,7 +38,9 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
 	private FabricaDeSprite fabricaSprite;
 	private boolean estaSaltando;
+	private boolean esInvencible;
 	private boolean vidaPerdida;
+
 	/////////////////////////////////provisiorio
 	private FabricaDeEntidad fabricaBolasDeFuego;
 
@@ -49,6 +51,15 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		fabricaSprite = fabricasprite;
 		fabricaBolasDeFuego = fabricaRecibida;
 	}
+
+
+    public boolean esInvencible() {
+        return esInvencible;
+    }
+
+    public void setInvencible(boolean invencible) {
+        this.esInvencible = invencible;
+    }
      
 	public void tirarBolaDeFuego() {
 		estadoPersonajeJugable.tirarBolaDeFuego();

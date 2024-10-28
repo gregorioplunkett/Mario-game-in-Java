@@ -49,7 +49,7 @@ public class PantallaDeRanking extends JPanel {
 
 		 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
-        titulo.setFont(new Font("Arial", Font.BOLD, 32));
+        titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
         titulo.setForeground(Color.WHITE);
         add(titulo, BorderLayout.NORTH);
         
@@ -74,7 +74,7 @@ public class PantallaDeRanking extends JPanel {
 
 	        // Crear la tabla con el modelo
 	        tablaRanking = new JTable(modeloTabla);
-	        tablaRanking.setFont(new Font("Arial", Font.PLAIN, 18));
+	        tablaRanking.setFont(new Font("Snap ITC", Font.PLAIN, 18));
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
@@ -82,7 +82,7 @@ public class PantallaDeRanking extends JPanel {
 	        
 	        // Personalizar el encabezado de la tabla
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
-	        encabezado.setFont(new Font("Arial", Font.BOLD, 20));
+	        encabezado.setFont(new Font("Snap ITC", Font.BOLD, 20));
 	        encabezado.setForeground(Color.WHITE);
 	        encabezado.setBackground(new Color(0, 51, 102));  // Color oscuro para el encabezado
 	        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));

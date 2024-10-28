@@ -31,8 +31,7 @@ public class Mover_Enemigo implements Runnable {
                 } else {
                 	miMovimientoEntidad.setVelocidadHorizontal(miMovimientoEntidad.getVelocidadHorizontal());
                 }
-                miMovimientoEntidad.mover();
-                miMovimientoEntidad.aplicarGravedad();
+                e.moverEntidad();
                 e.notificarObserver();
                 e.getObserver().actualizar();
             }
