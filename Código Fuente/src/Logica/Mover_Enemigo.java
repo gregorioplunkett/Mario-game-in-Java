@@ -40,7 +40,7 @@ public class Mover_Enemigo implements Runnable {
             try {
                 Thread.sleep(10);
             } catch (InterruptedException ex) {
-                ex.printStackTrace();
+                System.out.println("El hilo del jugador fue interrumpido.");
             }
         }
     }

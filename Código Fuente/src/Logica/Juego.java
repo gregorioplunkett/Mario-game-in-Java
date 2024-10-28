@@ -35,10 +35,11 @@ public class Juego {
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel3.txt",miMapa); 
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		
 	}
 	
 	public static Juego getInstancia() {
@@ -47,6 +48,45 @@ public class Juego {
         }
         return InstanciaJuego;
 	}
+	
+	
+//	public void ReiniciarNivel() {
+//	    if (hiloJugador != null && hiloJugador.isAlive()) {
+//	        hiloJugador.interrupt(); 
+//	        try {
+//	            hiloJugador.join(); 
+//	        } catch (InterruptedException e) {
+//	            Thread.currentThread().interrupt(); // 
+//	        }
+//	    }
+//
+//	    if (hiloEnemigo != null && hiloEnemigo.isAlive()) {
+//	        hiloEnemigo.interrupt(); 
+//	        try {
+//	            hiloEnemigo.join();
+//	        } catch (InterruptedException e) {
+//	            Thread.currentThread().interrupt();
+//	        }
+//	    }
+//
+//	    miMapa = new Mapa();
+//		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
+//		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
+//		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
+//		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
+//		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
+//		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
+//		ControladorDeVistas.setMapa(miMapa);
+//		miMapa.setControladorDeVistas(ControladorDeVistas);
+//		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+//		ControladorDeVistas.SeAccionoElBotonDeIniciarJuego();
+//		//ControladorDeVistas.getPantallaDeJuego().agregar_imagen_fondo();
+//	    hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(), miMapa));
+//	    hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
+//	    hiloJugador.start(); 
+//	    hiloEnemigo.start(); 	    
+//	}
+//	
 	
 	public void IniciarJuego() {
 		JuegoCorriendo = true;
@@ -62,8 +102,8 @@ public class Juego {
 		hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
 		hiloJugador.start();
 		hiloEnemigo.start();
-		//hiloJugador.run();
-		//hiloEnemigo.run();
+		
+		//loopJuego(); 
 	
 	}
 	
@@ -93,6 +133,21 @@ public class Juego {
 		}
 	}
 	*/
+	
+//	private void loopJuego() {
+//		 System.out.println(" Booleano de Juego " + JuegoCorriendo);
+//		while(JuegoCorriendo) {
+//	        System.out.println(" Booleano de vida " + miMapa.getPersonajeJugable().haPerdidoVida());
+//	        if (miMapa.getPersonajeJugable().haPerdidoVida()) {
+//
+//	            System.out.println("Entra dentro del if ha PerdidoVida");
+//	            ReiniciarNivel(); 
+//	            continue; 
+//	        }
+//			
+//		}
+//   }	
+
 
 }
 

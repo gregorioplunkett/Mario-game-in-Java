@@ -126,18 +126,12 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void PerderUnaVidaDelPersonajeJugable() {
 		Vidas--;
 		vidaPerdida = true;
-		miHitbox.setPosX(50);
-		miHitbox.setPosY(535);
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	}
-	
-	/*public Sprite getSprite() {
-		//return fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha(); POR ESTO, se setea en 0 el sprite, cambiar
-		return 
-	}*/
+	}	
 
 	public void CaerAlVacio() {
+	
 	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
@@ -170,8 +164,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		vidaPerdida = false;
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new PersonajePequeño(this);
-		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego
-		orientacion = 1; //jugador arranca mirando a la derecha
+		nombreJugador = "Jugador1"; 
+		orientacion = 1; 
 		estaSaltando = false;
 	}
 

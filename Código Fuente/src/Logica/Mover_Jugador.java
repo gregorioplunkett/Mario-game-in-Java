@@ -33,6 +33,15 @@ public class Mover_Jugador implements Runnable {
 	}
 	
 	
+	private void reiniciarPosicion() {
+	    miMapa.getPersonajeJugable().setPosX(60);
+	    miMapa.getPersonajeJugable().setPosY(540);
+	    pantallaAsociada.getCamara().resetearCamara();
+	    miMapa.getPersonajeJugable().notificarObserver();
+	    pantallaAsociada.getCamara().setPosicionMaximaMario();
+	    pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+	}
+	
 	
 	public void run() {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
@@ -43,36 +52,40 @@ public class Mover_Jugador implements Runnable {
 		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
 		int i =0;
-		while(true) {			
-				int posFuturaX = mov.getEntidad().getPosX();
-				int posFuturaY = mov.getPosFuturaY();
-				int ancho =  mov.getEntidad().getAncho();
-				int alto = mov.getEntidad().getAlto();
-				//chequar la colision evita el salto extra, pero se cae y enseguida rompe el coso
-				if(miControlador.HayColision(posFuturaX, posFuturaY, ancho, alto) ){//&& !miControlador.hayColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
-					controlInput.getOyenteTeclas().setSaltando(false); 
-				}	
-				
-				controlInput.getOyenteTeclas().setTirarBolas(false);
-				controlInput.aplicarVelocidadDeTeclasPresionadas();
-				controlInput.chequeoBolaDeFuego();
-				
-				for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
-					bf.getMovimientoDeBolaDeFuego().mover();
-					bf.notificarObserver();
-					i++;
+		while(true) {	
+				if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
+					reiniciarPosicion();
+			        pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());	        
+				} else {
+					int posFuturaX = mov.getEntidad().getPosX();
+					int posFuturaY = mov.getPosFuturaY();
+					int ancho =  mov.getEntidad().getAncho();
+					int alto = mov.getEntidad().getAlto();
+					if(miControlador.HayColision(posFuturaX, posFuturaY, ancho, alto) ){
+						controlInput.getOyenteTeclas().setSaltando(false); 
+					}	
+					
 					controlInput.getOyenteTeclas().setTirarBolas(false);
-				}
-				personajeJugable.moverEntidad();
-		        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
-		        mov.getEntidad().setPosX(posX);
-		        pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
-				pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
-				pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());					
-			try {
+					controlInput.aplicarVelocidadDeTeclasPresionadas();
+					controlInput.chequeoBolaDeFuego();
+					
+					for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
+						bf.getMovimientoDeBolaDeFuego().mover();
+						bf.notificarObserver();
+						i++;
+						controlInput.getOyenteTeclas().setTirarBolas(false);
+					}
+					personajeJugable.moverEntidad();
+			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
+			        mov.getEntidad().setPosX(posX);
+			        pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
+					pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+					pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+			
+			} try {
 				Thread.sleep(10);
 			} catch (InterruptedException e) {
-				e.printStackTrace();
+                System.out.println("El hilo del jugador fue interrumpido.");
 			}					
 	    }				
 	}

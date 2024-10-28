@@ -20,6 +20,10 @@ public class Camara {
         posicionMaximaMario = 0; 
 
     }
+    
+    public void setPosicionMaximaMario() {
+    	posicionMaximaMario = 0;
+    }
 
     public void actualizarScrollBar(int posicionActualDeMarioEnX) {
         int anchoVista = scrollPane.getViewport().getWidth();

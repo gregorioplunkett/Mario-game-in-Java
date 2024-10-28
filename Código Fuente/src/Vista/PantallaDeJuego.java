@@ -72,7 +72,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	miPantallaDePausa = new PantallaDePausa();
     }*/
 
-	private void agregar_imagen_fondo() {
+	public void agregar_imagen_fondo() {
 		
 		LimiteMapIzquierdo = 0;
 	    LimiteMapDerecho = 11312;
@@ -104,9 +104,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 		this.add(capasSobrePantalla);
 		camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);			    
     }
-	    		
-	
-	
+	    				
     private void agregarPanelPuntaje() {
         JPanel panelPuntaje = new JPanel();
         panelPuntaje.setLayout(new FlowLayout(FlowLayout.LEFT));
