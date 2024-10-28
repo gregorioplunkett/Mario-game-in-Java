@@ -29,7 +29,7 @@ public class Lakitu extends Enemigo {
 	
 	public void LanzarSpiny() {
 	if(estaVivo()) {
-			tiempoDeLanzamiento = new Timer(2000, new ActionListener() {
+			tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
 	               Spiny SpinyCreado = fabricaSpiny.getSpiny(getX() - 10, getY() + 60);
 	               fabricaSpiny.getMapa().AgregarEnemigo(SpinyCreado);
@@ -41,6 +41,12 @@ public class Lakitu extends Enemigo {
 	        tiempoDeLanzamiento.start();
 	    }
 		  
+	}
+	
+	public void morir() {
+		super.morir();
+		tiempoDeLanzamiento.stop();
+		
 	}
 	
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
