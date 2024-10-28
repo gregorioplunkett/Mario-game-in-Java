@@ -108,7 +108,6 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
-		if(Vidas<=2)
 		Vidas++;
 	}
 		
@@ -124,14 +123,15 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-		Vidas--;
-		vidaPerdida = true;
-		miHitbox.setPosX(50);
-		miHitbox.setPosY(535);
-		estadoPersonajeJugable = new PersonajePequeño(this);
-		spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+		if(Vidas != 0) {
+			Vidas--;
+			vidaPerdida = true;
+			miHitbox.setPosX(50);
+			miHitbox.setPosY(535);
+			estadoPersonajeJugable = new PersonajePequeño(this);
+			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+		}
 	}
-	
 	/*public Sprite getSprite() {
 		//return fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha(); POR ESTO, se setea en 0 el sprite, cambiar
 		return 
