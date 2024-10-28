@@ -1,5 +1,6 @@
 package Vista;
 
+
 import java.io.File;
 
 import Entidades.Goomba;
@@ -10,6 +11,8 @@ public class MainClass {
 	public static void main(String [] args) {
 		Juego j1 = Juego.getInstancia();
 		j1.IniciarJuego();
+
 	}
-		
 }
+		
+
