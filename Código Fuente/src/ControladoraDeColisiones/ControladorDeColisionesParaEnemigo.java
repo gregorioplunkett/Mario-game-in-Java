@@ -31,31 +31,26 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     
-    public boolean HayColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
-        Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
-
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConPiso(futuraHitboxDeEnemigo);
-
+        hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
     
     
     public boolean HayColision2(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
-        Rectangle futuraHitboxDeEnemigo = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
-
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = verificarColisionConEnemigos(futuraHitboxDeEnemigo) || verificarColisionConPlataformas(futuraHitboxDeEnemigo);
-
+        hayColision =  buscarYAplicarColisionConEnemigos(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo) ||  buscarYAplicarColisionConPlataformas(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
        
        
     
-    private boolean verificarColisionConPiso(Rectangle futuraHitbox) {
+    public boolean buscarYAplicarColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
     	boolean hayColision = false;
+    	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
     	Iterator<BloquePiso> itBloquePiso = piso.iterator();
     	        
 		while (itBloquePiso.hasNext() && !hayColision) {
@@ -71,10 +66,10 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
      
     
-    private boolean verificarColisionConPlataformas(Rectangle futuraHitbox) {
+    public boolean buscarYAplicarColisionConPlataformas(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false; 
+        Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
-        
         while (itPlataforma.hasNext() && !hayColision) {
             Plataforma plataforma = itPlataforma.next();
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
@@ -87,10 +82,10 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     
-    private boolean verificarColisionConEnemigos(Rectangle futuraHitbox) {
+    public boolean buscarYAplicarColisionConEnemigos(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
+        Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
-
         while (itEnemigo.hasNext() && !hayColision) {
             Enemigo enemigo = itEnemigo.next();
 
@@ -185,5 +180,13 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+
+	@Override
+	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 
 }

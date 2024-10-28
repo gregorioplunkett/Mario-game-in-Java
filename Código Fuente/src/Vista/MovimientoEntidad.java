@@ -57,7 +57,7 @@ public class MovimientoEntidad {
 		int nuevaX = EntidadAMover.getPosX() + velocidad.getX();
         int nuevaY = EntidadAMover.getPosY() + velocidad.getY();
 
-        if (!miControlador.HayColision(nuevaX, EntidadAMover.getPosY() , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
+        if (!miControlador.buscarYAplicarColision(nuevaX, EntidadAMover.getPosY() , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
         	
         			EntidadAMover.setPosX(nuevaX);
         			
@@ -68,7 +68,7 @@ public class MovimientoEntidad {
         }
 
 
-        if (!miControlador.HayColision(EntidadAMover.getPosX(), nuevaY , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
+        if (!miControlador.buscarYAplicarColision(EntidadAMover.getPosX(), nuevaY , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
             	
             		EntidadAMover.setPosY(nuevaY); 
             		
