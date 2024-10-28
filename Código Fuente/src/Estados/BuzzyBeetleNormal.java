@@ -6,6 +6,7 @@ public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 	public BuzzyBeetleNormal(BuzzyBeetle buzzybeetle) {
 		super(buzzybeetle);
 		buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
+		buzzybeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(1);
 	}
  
 	public void cambiarOrientacion() {

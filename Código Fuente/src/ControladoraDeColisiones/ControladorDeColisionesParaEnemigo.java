@@ -110,29 +110,29 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     
-//    private boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
-//    	
-//        return enemigo.y + enemigo.height <= objeto.y + 10; 
-//        
-//    }
-//    
-//    private boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
-//    	
-//        return enemigo.y >= objeto.y + objeto.height - 10;
-//        
-//    }
-//
-//    private boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
-//    	
-//        return enemigo.x + enemigo.width <= objeto.x + 10;
-//        
-//    }
-//
-//    private boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
-//    	
-//        return enemigo.x >= objeto.x + objeto.width - 10;
-//        
-//    }
+    public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
+    	
+        return enemigo.y + enemigo.height <= objeto.y + 10; 
+        
+    }
+    
+    public boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.y >= objeto.y + objeto.height - 10;
+        
+    }
+
+    public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.x + enemigo.width <= objeto.x + 10;
+        
+    }
+
+    public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
+    	
+        return enemigo.x >= objeto.x + objeto.width - 10;
+        
+    }
     
     public void setMapa(Mapa mapa) {
     	miMapa = mapa;
@@ -142,12 +142,11 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         ARRIBA, ABAJO, IZQUIERDA, DERECHA;
     }
 
-	@Override
+    
 	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
 
 	@Override
 	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
@@ -165,6 +164,24 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
 	@Override
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	
+	
+
+	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+
+	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
 		// TODO Auto-generated method stub
 		return false;
 	}

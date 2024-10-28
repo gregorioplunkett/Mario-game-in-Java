@@ -159,6 +159,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	public JLabel getFondo() {
 		return FondoDelJuego;
 	}
+	
     public int getLimiteMapaDerecho() {
     	return LimiteMapDerecho;
     }
@@ -186,5 +187,13 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     
     public ControladorDeVistas getControladorDeVistas() {
     	return ControladorDeVistasAsociado;
+    }
+    
+    public void actualizarPuntaje(int nuevosPuntos) {
+        puntaje.setText("Puntos: " + nuevosPuntos);
+    }
+    
+    public void actualizarVida(int nuevaVida) {
+    	vidas.setText("Vidas: " + nuevaVida);
     }
 }

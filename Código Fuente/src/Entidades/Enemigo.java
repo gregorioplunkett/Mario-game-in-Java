@@ -35,8 +35,9 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
 
     public void morir() {
-        miFondo.remove((ObserverGrafico) observerEntidad);
-        miMapa.getEnemigos().remove(this);
+      //  miFondo.remove((ObserverGrafico) observerEntidad);
+      //  miMapa.getEnemigos().remove(this);
+    	miMapa.QuitarEnemigo(this);
 
     }
     ///////////////////////////////////////////////////////////////////////
