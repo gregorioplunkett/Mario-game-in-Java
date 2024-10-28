@@ -114,7 +114,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelPuntaje.setBounds(0, 10, 1200, 50);
 
         puntaje = new JLabel("Puntos: 0");
-        puntaje.setFont(new Font("Press Start", Font.BOLD, 24));
+        puntaje.setFont(new Font("Snap ITC", Font.BOLD, 24));
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje);
 
@@ -124,7 +124,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private void agregarPanelTimer() {
        	timerLabel = new JLabel();
         timerLabel.setText("Timer: "+ tiempoRestante);
-        timerLabel.setFont(new Font("Press Start", Font.BOLD, 28));
+        timerLabel.setFont(new Font("Snap ITC", Font.BOLD, 28));
         timerLabel.setForeground(Color.WHITE);
         timerLabel.setBounds(50, 30, 100, 40);
         timerLabel.setVisible(true);
@@ -145,7 +145,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelVidas.setBounds(-50, 10, 1200, 50);
         
         vidas = new JLabel("Vidas: ");
-        vidas.setFont(new Font("Press Start", Font.BOLD, 24));
+        vidas.setFont(new Font("Snap ITC", Font.BOLD, 24));
         vidas.setForeground(Color.WHITE);
         panelVidas.add(vidas);
 

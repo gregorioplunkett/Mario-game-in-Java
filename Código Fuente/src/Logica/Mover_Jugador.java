@@ -62,7 +62,6 @@ public class Mover_Jugador implements Runnable {
 					bf.notificarObserver();
 					i++;
 					controlInput.getOyenteTeclas().setTirarBolas(false);
-					System.out.println("Se ejecuto tantas veces" + i);
 				}
 				personajeJugable.moverEntidad();
 		        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
