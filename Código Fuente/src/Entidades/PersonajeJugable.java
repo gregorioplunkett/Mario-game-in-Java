@@ -34,12 +34,11 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private int Vidas, PuntosAsociados,X, Y;
 	private EstadoPersonaje estadoPersonajeJugable;
 	private String nombreJugador;
-	private int orientacion; // 0 si el personaje mira a la izquierda
-							// 1 si mira a la derecha
+	private int orientacion;
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
 	private FabricaDeSprite fabricaSprite;
 	private boolean estaSaltando;
-	
+	private boolean vidaPerdida;
 	/////////////////////////////////provisiorio
 	private FabricaDeEntidad fabricaBolasDeFuego;
 
@@ -98,9 +97,21 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		if(Vidas<=2)
 		Vidas++;
 	}
+		
+	public boolean haPerdidoVida() {
+	    boolean resultado = false; 
+	    
+	    if (vidaPerdida) {
+	        vidaPerdida = false; 
+	        resultado = true; 
+	    }
+
+	    return resultado; 
+	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 		Vidas--;
+		vidaPerdida = true;
 		miHitbox.setPosX(50);
 		miHitbox.setPosY(535);
 		estadoPersonajeJugable = new PersonajePequeño(this);
@@ -120,7 +131,6 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		
 		return colision;
 	}
-
 	
 	public void cambiarAnimacionMovimiento() {
 		estadoPersonajeJugable.cambiarAnimacionMovimiento();
@@ -140,10 +150,10 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void estaEnElsuelo() {
 		estaSaltando = false;
 	}
-	
-	
+		
 	private void establecerAtributosPersonajeJugable() {
 		Vidas = 3; 
+		vidaPerdida = false;
 		PuntosAsociados = 0;
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		nombreJugador = "Jugador1"; //establece este nombre por defecto, el jugador puede cambiar su nombre luego

@@ -18,6 +18,7 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	public BuzzyBeetleEstadoCaparazon(BuzzyBeetle buzzybeetle) {
 		super(buzzybeetle);
 		buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
+		buzzybeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(0);
 		volverAEstadoNormal();
 	}
 
