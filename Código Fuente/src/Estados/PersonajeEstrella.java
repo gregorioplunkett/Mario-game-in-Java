@@ -76,6 +76,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
+		//cargar nuevo nivel del juego
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
@@ -139,25 +140,25 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		switch(direccion) {
 			case IZQUIERDA:{		
 				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(90);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 			
 			case DERECHA:{
 				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(90);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 			
 			case ARRIBA:{
 				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(90);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 				
 			case ABAJO:{
 				buzzybeetle.morir();	
-				PersonajeJugable.AgregarPuntos(90);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 		}
@@ -264,25 +265,25 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			
 			case IZQUIERDA:{
 				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 			
 			case ARRIBA:{
 				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 			
 			case ABAJO:{
 				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 			
 			case DERECHA:{
 				piranhaplant.morir();
-				PersonajeJugable.AgregarPuntos(60);
+				PersonajeJugable.AgregarPuntos(30);
 				break;
 			}
 		}

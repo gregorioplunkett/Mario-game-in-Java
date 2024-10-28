@@ -96,7 +96,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 				break;
 			case ABAJO:
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+					bloquedepregunta.PasarASolido();
 				break;
 				
 		}
@@ -109,8 +109,6 @@ public class PersonajeFuego extends EstadoPersonaje {
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
-	//	if(personajejugable.ColisionBolaFuego(ladrillosolido))
-	//		ladrillosolido.desaparecePlataforma();
 		switch(direccion) {
 		case IZQUIERDA:
 		case DERECHA:
@@ -149,7 +147,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
-			case ARRIBA:         //FALTARIA CHEQUEAR SI COLISIONA LA BOLA DE FUEGO
+			case ARRIBA:         
 				buzzybeetle.recibirUnGolpe();	
 				PersonajeJugable.AgregarPuntos(90);
 				break;

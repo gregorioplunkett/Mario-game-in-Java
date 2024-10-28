@@ -9,6 +9,7 @@ import PowerUps.PowerUp;
 import Vista.ControladorDeVistas;
 import Vista.PantallaDeJuego;
 import Entidades.PersonajeJugable;
+import Estados.PersonajePequeño;
 
 
 public class Mapa {
@@ -41,6 +42,14 @@ public class Mapa {
 	/*public  PantallaDeJuego getPantallaJuego() {
 		return pantallaJuego;
 	}*/
+	
+	public void resetear() {
+		MisEnemigos.clear();
+		MisPlataformas.clear();
+		PowerUps.clear();
+		piso.clear();
+		//personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
+	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;

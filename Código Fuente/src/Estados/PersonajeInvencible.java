@@ -72,6 +72,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
+		//cargar nuevo nivel del juego
 		
 	}
 
