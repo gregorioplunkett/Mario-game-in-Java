@@ -118,19 +118,14 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				break;
-				
 			case DERECHA:
-				break;
-				
 			case ABAJO:
-				break;
+			case ARRIBA:
 				
-			case ARRIBA:{
 				buzzybeetle.recibirUnGolpe();	
-				PersonajeJugable.AgregarPuntos(30);
+				if(buzzybeetle.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
-			}
 		}
 	}
 
@@ -157,7 +152,6 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case DERECHA:
 			case ABAJO:			
 				break;
-				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				if(koopatroopa.getEstado().DebeMorir())
@@ -175,11 +169,10 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ABAJO:				
 				break;
 				
-			case ARRIBA:{
+			case ARRIBA:
 				lakitu.morir(); 
 				PersonajeJugable.AgregarPuntos(60);
 				break;
-			}
 		}
 	}
 

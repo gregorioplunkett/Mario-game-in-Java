@@ -263,23 +263,5 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 		
       return hayColision; 
 	}
-
-	@Override
-	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
     
 }

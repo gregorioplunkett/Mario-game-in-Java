@@ -150,18 +150,13 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
-				PersonajeJugable.AgregarPuntos(-15);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			case ARRIBA:{			
 				buzzybeetle.recibirUnGolpe();	
-<<<<<<< Updated upstream
 				if(buzzybeetle.getEstado().DebeMorir())
 					PersonajeJugable.AgregarPuntos(90);
-=======
-				PersonajeJugable.AgregarPuntos(30);
->>>>>>> Stashed changes
 				break;
 			}
 		
@@ -177,7 +172,6 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case DERECHA:
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
-				PersonajeJugable.AgregarPuntos(-30);
 				break;
 				
 			case ARRIBA:{				
@@ -195,8 +189,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:	
 			case DERECHA:
 			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
-				PersonajeJugable.AgregarPuntos(-45);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;	
 				
 			case ARRIBA:{
@@ -215,7 +208,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:		
 			case DERECHA:		
 			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
 			case ARRIBA:{
@@ -235,8 +228,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ARRIBA:	
 			case DERECHA:	
 			case ABAJO:{
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
-				PersonajeJugable.AgregarPuntos(-30);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;	
 			}
 		}
@@ -248,8 +240,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ARRIBA:
 			case DERECHA:
 			case ABAJO:{
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
-				PersonajeJugable.AgregarPuntos(-30);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 			}
 		}	

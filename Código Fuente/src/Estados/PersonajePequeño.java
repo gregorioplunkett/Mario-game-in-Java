@@ -77,11 +77,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case ARRIBA:				
 				break;
 				 				 
-			case ABAJO :{
+			case ABAJO :
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.PasarASolido();
 				break;
-			}	
+				
 		}
 
 	}
@@ -127,11 +127,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 				break;	
 			}
 			
-			case ARRIBA: {
-				buzzybeetle.recibirUnGolpe();	
-				PersonajeJugable.AgregarPuntos(30);
+			case ARRIBA:  
+				buzzybeetle.recibirUnGolpe();
+				if(buzzybeetle.getEstado().DebeMorir())
+					PersonajeJugable.AgregarPuntos(90);
 				break;
-			}
+				
 		}
 	}
 

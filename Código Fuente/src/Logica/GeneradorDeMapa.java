@@ -34,12 +34,12 @@ public class GeneradorDeMapa {
 		try (BufferedReader LectorDeArchivo = new BufferedReader(new FileReader(RutaArchivo))){ 
 	        String LineaLeida;
 				while ((LineaLeida = LectorDeArchivo.readLine()) != null) {
-					String[] PartesDeLaLinea = LineaLeida.split(",");
-				    int TipoEntidad = Integer.parseInt(PartesDeLaLinea[0].trim());
-				    int posX = Integer.parseInt(PartesDeLaLinea[1].trim());
-				    int posY = Integer.parseInt(PartesDeLaLinea[2].trim());
-				    int tieneOnoElementoEspecial = Integer.parseInt(PartesDeLaLinea[3].trim());
-				    AgregarElementosLeidosAlMapa(mapa,TipoEntidad,posX,posY,tieneOnoElementoEspecial);
+						String[] PartesDeLaLinea = LineaLeida.split(",");
+					    int TipoEntidad = Integer.parseInt(PartesDeLaLinea[0].trim());
+					    int posX = Integer.parseInt(PartesDeLaLinea[1].trim());
+					    int posY = Integer.parseInt(PartesDeLaLinea[2].trim());
+					    int tieneOnoElementoEspecial = Integer.parseInt(PartesDeLaLinea[3].trim());
+					    AgregarElementosLeidosAlMapa(mapa,TipoEntidad,posX,posY,tieneOnoElementoEspecial);
 				}
 				
         } catch (NumberFormatException | IOException e) {

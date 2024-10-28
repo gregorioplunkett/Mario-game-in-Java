@@ -1,7 +1,5 @@
 package ControladoraDeColisiones;
 
-import Entidades.BolaDeFuego;
-
 public interface ControladorDeColisiones {
 
 	public boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
@@ -14,9 +12,6 @@ public interface ControladorDeColisiones {
 	public boolean hayColisionConEnemigos(int x, int y, int ancho, int alto);
 	public boolean hayColisionConPowerUps(int x, int y, int ancho, int alto);
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador);
-	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador);
-	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador);
-	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador);
 
 	
 }

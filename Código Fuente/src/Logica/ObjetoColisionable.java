@@ -4,5 +4,4 @@ import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.Dire
 
 public interface ObjetoColisionable {
     void accept(VisitorPersonaje visitor, DireccionColision direccion);
-    
 }

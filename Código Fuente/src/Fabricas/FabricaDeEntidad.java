@@ -1,6 +1,5 @@
 package Fabricas;
 
-import ControladoraDeColisiones.ControladorDeColisionesBolaDeFuego;
 import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Entidades.*;
@@ -139,7 +138,7 @@ public class FabricaDeEntidad {
 		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
 		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
 		MiControladorDeVistas.registrarObserverGrafico(observerBolaDeFuego);
-		ControladorDeColisionesBolaDeFuego controladorColisionesParaAsignar = new ControladorDeColisionesBolaDeFuego(miMapa, nuevaBolaDeFuego);
+		ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(miMapa);
 		nuevaBolaDeFuego.getMovimientoDeBolaDeFuego().setControladorDeColisiones(controladorColisionesParaAsignar);
 		
 		////////////PROVISORIO////////////
