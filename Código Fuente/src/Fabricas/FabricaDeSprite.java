@@ -173,7 +173,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getBuzzyBeetleModoCaparazon() {
 		String ruta = "/Imagenes/BuzzyBeetleCaparazon.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,35,40);
 	}
 	
 	public Sprite getLakituOrientacionDerecha() {			
@@ -238,7 +238,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getTuberia() {
 		String ruta = "/Imagenes/Tuberia.png";
-		return new Sprite(ruta,80,80);
+		return new Sprite(ruta,70,90);
 	}
 	
 	public Sprite getLadrilloSolido() {
@@ -253,7 +253,7 @@ public class FabricaDeSprite {
 	
 	public Sprite getEstrella() {
 		String ruta = "/Imagenes/Estrella.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,33,40);
 	}
 	
 	public Sprite getHongo() {
@@ -262,24 +262,22 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getFlorDeFuego() {
-
 		String ruta = "/Imagenes/FlorDeFuego.gif";
 		return new Sprite(ruta,35,40);
 	}
 	
 	public Sprite getHongoDeVida() {
 		String ruta = "/Imagenes/HongoDeVida.png";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,35,40);
 	}
 	
 	public Sprite getMoneda() {
 		String ruta = "/Imagenes/Moneda.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,25,35);
 	}
 	
 	public Sprite getBolaDeFuego(){			
 		String ruta = "/Imagenes/BolaDeFuego.gif";
-		return new Sprite(ruta,50,50);
+		return new Sprite(ruta,25,20);
 	}
-	
 }
