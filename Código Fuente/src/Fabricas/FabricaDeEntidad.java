@@ -118,19 +118,19 @@ public class FabricaDeEntidad {
 	}
 	
 	public Spiny getSpiny(int x, int y) {
-		   Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
-		   Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,40, 40);
-		   ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
-		   spinyIzquierda.setObserver(observerSpinyIzquierda);
-		   MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
-		   ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,spinyIzquierda);
-		   spinyIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		   
-		   ////////////PROVISORIO////////////
-		   spinyIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
-		   ////////////
-		   spinyIzquierda.setMapa(miMapa);
-		   return spinyIzquierda;
+        Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
+        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,40, 40,miFabricaSprite);
+        ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
+        spinyIzquierda.setObserver(observerSpinyIzquierda);
+        MiControladorDeVistas.registrarObserverGrafico(observerSpinyIzquierda);
+        ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(miMapa,spinyIzquierda);
+        spinyIzquierda.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
+
+        ////////////PROVISORIO////////////
+        spinyIzquierda.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
+        ////////////
+        spinyIzquierda.setMapa(miMapa);
+        return spinyIzquierda;
 	}
 	
 	public BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
