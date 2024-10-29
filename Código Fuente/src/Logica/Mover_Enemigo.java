@@ -25,7 +25,7 @@ public class Mover_Enemigo implements Runnable {
                 MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
                 
 
-                if (miMovimientoEntidad.getControladorDeColisiones().HayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
+                if (miMovimientoEntidad.getControladorDeColisiones().hayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
                     miMovimientoEntidad.setVelocidadHorizontal(-miMovimientoEntidad.getVelocidadHorizontal());
                     e.cambiarOrientacion();
                 } else {

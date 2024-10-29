@@ -3,7 +3,7 @@ package ControladoraDeColisiones;
 public interface ControladorDeColisiones {
 
 	public boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
-	public boolean HayColision2(int x, int y, int ancho, int alto);
+	public boolean hayColision2(int x, int y, int ancho, int alto);
 	public boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto);
 	public boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto);
 	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto);

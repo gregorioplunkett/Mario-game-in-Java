@@ -14,26 +14,23 @@ public class Ranking {
 	public Ranking(String rutaArchivoDeJugadores) {
 		this.rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
 		this.listaDeJugadores = new ArrayList();
-		LeerRanking(); //tenes que cargar el ranking
-		
+		leerRanking(); //tenes que cargar el ranking		
 	}
 	
-	public void AgregarJugador(JugadorRanking Personajejugable) {
-		listaDeJugadores.add(Personajejugable);
-		
-		OrdenarRanking();
-		
+	public void agregarJugador(JugadorRanking personajeJugable) {
+		listaDeJugadores.add(personajeJugable);		
+		ordenarRanking();		
 		if(listaDeJugadores.size()>10) {
-			EliminarJugador();
+			eliminarJugador();
 		}
 		
 	}
 	
-    public void EliminarJugador() {
+    public void eliminarJugador() {
     	listaDeJugadores.remove(listaDeJugadores.size()-1);  	
     }
 	
-    public void LeerRanking() {
+    public void leerRanking() {
     	 try (BufferedReader LectorDelRanking = new BufferedReader(new FileReader(rutaDeRankingDeJugadores))) {
              String LineaLeida;
              while ((LineaLeida = LectorDelRanking.readLine()) != null) {
@@ -43,22 +40,21 @@ public class Ranking {
                  JugadorRanking Jugador = new JugadorRanking(nombreJugador, puntosJugador);
                  listaDeJugadores.add(Jugador);
              }
-             OrdenarRanking();
+             ordenarRanking();
          } catch (IOException e) {
              e.printStackTrace();
          }
     
     }
     
-    public void OrdenarRanking() {    	
+    public void ordenarRanking() {    	
     	listaDeJugadores.sort(Comparator.comparingInt(JugadorRanking::getPuntos).reversed());
     }
     
     public List<JugadorRanking> getListaJugadores() {
     	return listaDeJugadores;
     }
-    
-    
+       
     public static class JugadorRanking {
         private String nombre;
         private int puntos;
@@ -75,7 +71,6 @@ public class Ranking {
         public String getNombre() {
         	return nombre;
         }
-    }
-        	
+    }        	
 }
 

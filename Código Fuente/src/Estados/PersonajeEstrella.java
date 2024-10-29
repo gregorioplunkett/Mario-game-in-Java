@@ -34,7 +34,6 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
                     personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
                     personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
-                    System.out.println("posY despues de estrella:"+personajeJugableRecibido.getY());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoLanzamientoBolaDeFuego.stop();
                 }
@@ -115,6 +114,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:{
+				tiempoLanzamientoBolaDeFuego.stop();
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);
 				break;

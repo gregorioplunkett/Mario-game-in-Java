@@ -17,19 +17,19 @@ import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
 public class ControladorDeColisionesBolaDeFuego implements ControladorDeColisiones {
-	private ArrayList<Plataforma> MisPlataformas;
-	private ArrayList<PowerUp> MisPowerUps;
-	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
+	private ArrayList<Plataforma> misPlataformas;
+	private ArrayList<PowerUp> misPowerUps;
+	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 	private Mapa miMapa;
-	private ArrayList<BloquePiso> piso;
+	private ArrayList<BloquePiso> miPiso;
 	private BolaDeFuego miBola;
 	
     public ControladorDeColisionesBolaDeFuego (Mapa mapa, BolaDeFuego bolaDeFuegoRecibida) {
-        MisPlataformas = mapa.getPlataformas();
-        MisPowerUps = mapa.getPowerUps();
-        MisEnemigos = mapa.getEnemigos();
+        misPlataformas = mapa.getPlataformas();
+        misPowerUps = mapa.getPowerUps();
+        misEnemigos = mapa.getEnemigos();
         miMapa = mapa;
-        piso = mapa.getBloquePiso();
+        miPiso = mapa.getBloquePiso();
         miBola = bolaDeFuegoRecibida;
     }
    
@@ -43,9 +43,8 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
        
     public boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto) {
         boolean hayColision = false; 
-        Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
-        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);
-        
+        Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
+        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
         while (itPlataforma.hasNext() && !hayColision) {
             Plataforma plataforma = itPlataforma.next();
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
@@ -60,9 +59,8 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
     public boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto) {
         boolean hayColision = false;
         int puntosDeEnemigo = 0;
-        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);
-        
-        Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
+        Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
         while (itEnemigo.hasNext() && !hayColision) {
             Enemigo enemigo = itEnemigo.next();
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
@@ -79,35 +77,26 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
     }
     
     
-    public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
-    	
-        return enemigo.y + enemigo.height <= objeto.y + 10; 
-        
+    public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) {     	
+        return enemigo.y + enemigo.height <= objeto.y + 10;         
     }
     
-    public boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.y >= objeto.y + objeto.height - 10;
-        
+    public boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {    	
+        return enemigo.y >= objeto.y + objeto.height - 10;        
     }
     
-    public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.x + enemigo.width <= objeto.x + 10;
-        
+    public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {    	
+        return enemigo.x + enemigo.width <= objeto.x + 10;       
     }
     
-    public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
-    	
-        return enemigo.x >= objeto.x + objeto.width - 10;
-        
+    public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {    	
+        return enemigo.x >= objeto.x + objeto.width - 10;        
     }
     
     public void setMapa(Mapa mapa) {
     	miMapa = mapa;
     }
-   
-    
+      
 	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
 		return false;
 	}
@@ -121,7 +110,7 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
 		return false;
 	}
 
-	public boolean HayColision2(int x, int y, int ancho, int alto) {
+	public boolean hayColision2(int x, int y, int ancho, int alto) {
 		return false;
 	}
 
