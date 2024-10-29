@@ -16,20 +16,25 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    
     private EstadoPersonaje miEstadoAnterior;
     private Timer tiempoDeLanzamiento;
-  
     
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
+        altoDelEstado = 64;
+        anchoDelEstado = personajeJugableRecibido.getAncho();
         this.miEstadoAnterior = estadoAnteriorRecibido;
-        PersonajeJugable.setAlto(64);
+        PersonajeJugable.setAlto(altoDelEstado);
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
 
         tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
-                if (personajeJugableRecibido.EstoyEnModoEstrella()) { 
+                if (personajeJugableRecibido.EstoyEnModoEstrella()) {
+                	reajustarPosXYParaNuevoEstado(miEstadoAnterior);
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
+                    personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
+                    personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
+                    System.out.println("posY despues de estrella:"+personajeJugableRecibido.getY());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoDeLanzamiento.stop();
                 }
@@ -73,7 +78,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		//cargar nuevo nivel del juego
 	}
-
+	
+	
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		
 		switch(direccion) {

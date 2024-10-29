@@ -25,6 +25,7 @@ import PowerUps.Moneda;
 public abstract class EstadoPersonaje{
 	
 	protected PersonajeJugable PersonajeJugable;
+	protected int anchoDelEstado,altoDelEstado;
 	
 	public EstadoPersonaje(PersonajeJugable personajeJugableRecibido) {
 		PersonajeJugable = personajeJugableRecibido;
@@ -51,4 +52,24 @@ public abstract class EstadoPersonaje{
 	
 	public abstract void cambiarAnimacionMovimiento();
 	public abstract void tirarBolaDeFuego();
+	
+	public int getAnchoDelEstado() {
+		return anchoDelEstado;
+	}
+
+	public int getAltoDelEstado() {
+		return altoDelEstado;
+	}
+	
+	protected void reajustarPosXYParaNuevoEstado(EstadoPersonaje nuevoEstado) {
+		int diferenciaEntreAlturas = altoDelEstado-nuevoEstado.getAltoDelEstado();
+		//int diferenciaentreancho no se necesita ahora, pero probar añadirlo despues
+		if(diferenciaEntreAlturas>=0) { //el nuevo estado es mas bajo
+			PersonajeJugable.setPosY(PersonajeJugable.getY()+diferenciaEntreAlturas);
+		}
+		else { //el nuevo estado es mas alto
+			PersonajeJugable.setPosY(PersonajeJugable.getY()+diferenciaEntreAlturas);
+		}
+	}
+	
 }

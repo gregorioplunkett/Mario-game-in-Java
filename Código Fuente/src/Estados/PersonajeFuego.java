@@ -24,10 +24,12 @@ public class PersonajeFuego extends EstadoPersonaje {
 	
 	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
 		super(personajejugable);
+		altoDelEstado = 64;
+        anchoDelEstado = personajejugable.getAncho();
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 		fabricaBolasDeFuego = fabricaRecibida;
 		this.puedeTirar = true;
-		PersonajeJugable.setAlto(64);
+		PersonajeJugable.setAlto(altoDelEstado);
 	}
 	
 	public void tirarBolaDeFuego() {		
@@ -56,7 +58,9 @@ public class PersonajeFuego extends EstadoPersonaje {
 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		EstadoPersonaje nuevoEstadoDelPersonaje = new PersonajeEstrella(PersonajeJugable, this);
+		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
+		PersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		PersonajeJugable.AgregarPuntos(30);	
 		estrella.desaparecePowerUp();
 
