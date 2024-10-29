@@ -5,18 +5,20 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
-import Entidades.personajeJugable;
+import Entidades.PersonajeJugable;
 import Logica.Mapa;
 import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
 public class ControladorDeColisionesParaPersonajeJugable implements ControladorDeColisiones {
+
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
 	private CopyOnWriteArrayList<PowerUp> misPowerUps;
-	private personajeJugable miPersonajeJugable;
+	private PersonajeJugable miPersonajeJugable;
 	private ArrayList<BloquePiso> miPiso;
+
 	private Mapa miMapa;
 	
     public ControladorDeColisionesParaPersonajeJugable (Mapa mapa) {
@@ -26,14 +28,14 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         miPersonajeJugable = mapa.getPersonajeJugable();
         miPiso = mapa.getBloquePiso();
         miMapa = mapa;
-        
+         
     }
     
     public void setMapa(Mapa mapa) {
     	miMapa = mapa;
     }
     
-    public personajeJugable getPersonajeJugable() {
+    public PersonajeJugable getPersonajeJugable() {
     	return miPersonajeJugable;
     }
     
@@ -75,7 +77,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
-				hayColision = true;
+				hayColision = true; 
 			}
 		}		
     	return hayColision;     	
@@ -226,5 +228,6 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 		}		
       return hayColision; 
 	}
+
     
 }

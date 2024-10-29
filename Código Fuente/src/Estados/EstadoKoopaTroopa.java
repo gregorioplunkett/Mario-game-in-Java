@@ -4,7 +4,7 @@ import Entidades.KoopaTroopa;
 
 public abstract class EstadoKoopaTroopa {
 	protected KoopaTroopa koopatroopa;
-	protected boolean DebeMorir = false;
+	protected boolean debeMorir = false;
 	
 	public EstadoKoopaTroopa(KoopaTroopa koopatroopa) {
 		this.koopatroopa = koopatroopa;
@@ -14,6 +14,6 @@ public abstract class EstadoKoopaTroopa {
 	
 	public abstract void cambiarOrientacion();
 	
-	public abstract boolean DebeMorir();
+	public abstract boolean debeMorir();
 	
 }

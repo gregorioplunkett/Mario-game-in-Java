@@ -21,8 +21,8 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
     private Timer tiempoDeLanzamiento;
     private boolean puedeTirar;
 
-	
-	public PersonajeFuego(personajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
+	 
+	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
 		super(personajejugable);
 		altoDelEstado = 64;
         anchoDelEstado = personajejugable.getAncho();
@@ -99,7 +99,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case DERECHA:	
 			case ARRIBA:				
 				break;
-			case ABAJO:{
+			case ABAJO:{ 
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.pasarASolido();
 				break;
@@ -199,7 +199,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().DebeMorir())
+				if(koopatroopa.getEstado().debeMorir())
 					miPersonajeJugable.AgregarPuntos(90);
 				break;
 			}

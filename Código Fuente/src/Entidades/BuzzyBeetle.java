@@ -1,21 +1,21 @@
 package Entidades;
 
-import Estados.EstadoBuzzyBeetle;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Estados.BuzzyBeetleEstadoCaparazon;
 import Estados.BuzzyBeetleNormal;
+import Estados.EstadoBuzzyBeetle;
+
 
 public class BuzzyBeetle extends Enemigo{
 	
-	private int vidasBuzzyBeetle;	
+	private int vidasDeBuzzyBeetle;	
 	private EstadoBuzzyBeetle MiEstado;
 	
 	public BuzzyBeetle(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricaSpriteRecibida) {
 		super(sprite, x, y, ancho, alto);
-		vidasBuzzyBeetle = 2;
+		vidasDeBuzzyBeetle = 2;
 		fabricaSprite = fabricaSpriteRecibida;
 		MiEstado = new BuzzyBeetleNormal(this);
 		controladorDeMovimientoEnemigo.setVelocidad(1,1);
@@ -29,17 +29,6 @@ public class BuzzyBeetle extends Enemigo{
 	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
 		visitor.visitarBuzzyBeetle(this,direccion);
 	}
-	
-//	public int getVidas() {
-//		return vidasBuzzyBeetle;
-//	}
-//
-//	public void PerderUnaVida() {
-//			vidasBuzzyBeetle--;
-//			MiEstado = new BuzzyBeetleEstadoCaparazon(this);
-//			spriteEntidad = fabricaSprite.getBuzzyBeetleModoCaparazon();
-//		
-//	}
 	
 	public EstadoBuzzyBeetle getEstado() {
 		return MiEstado;

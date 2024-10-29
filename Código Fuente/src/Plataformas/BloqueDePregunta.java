@@ -20,7 +20,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	
 	public void pasarASolido(){
 		//System.out.println("se pasa a solido"); funciona
-		this.soltarPowerUp();
+		this.soltarPowerUp(); 
 		BloqueSolido bloqueQueReemplazara =  fabricaPlataforma.getBloqueSolido(getX(), getY());
 		this.miMapa.AgregarPlataforma(bloqueQueReemplazara);
 		this.miMapa.EliminarPlataforma(this);

@@ -2,16 +2,14 @@ package Estados;
 
 import Entidades.KoopaTroopa;
 
-public class KTNormal extends EstadoKoopaTroopa{
+public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 	
-	public KTNormal(KoopaTroopa koopatroopa) {
+	public KoopaTroopaEstadoNormal(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
 		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
 	}
 
-	@Override
 	public void cambiarOrientacion() {
-		// TODO Auto-generated method stub
 		
 	}
 	
@@ -20,7 +18,7 @@ public class KTNormal extends EstadoKoopaTroopa{
 	}
 
 	
-	public boolean DebeMorir() {
+	public boolean debeMorir() {
 		return false;
 	}
 

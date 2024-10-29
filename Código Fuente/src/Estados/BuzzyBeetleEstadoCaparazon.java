@@ -2,7 +2,6 @@ package Estados;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.Timer;
 
 import Entidades.BuzzyBeetle;
@@ -15,25 +14,25 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	
 	private Timer tiempoDeVolverAestadoNormal;
 	
-	public BuzzyBeetleEstadoCaparazon(BuzzyBeetle buzzybeetle) {
-		super(buzzybeetle);
-		buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
-		buzzybeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(0);
-		volverAEstadoNormal();
+	public BuzzyBeetleEstadoCaparazon(BuzzyBeetle buzzybeetleRecibido) {
+		super(buzzybeetleRecibido);
+		miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
+		miBuzzyBeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(0);
+		volverAEstadoNormal(); 
 	}
 
-	public void cambiarOrientacion() {
-		Sprite sprite = buzzyBeetle.getSprite();
+	public void cambiarOrientacion() { 
+		Sprite sprite = miBuzzyBeetle.getSprite();
 	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
-			sprite = buzzyBeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon();
+		sprite = miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon();
 	//}
-		buzzyBeetle.setSprite(sprite);
-		buzzyBeetle.notificarObserver();
+		miBuzzyBeetle.setSprite(sprite); 
+		miBuzzyBeetle.notificarObserver();
 		
 	}
 	
 	public void recibioUnGolpe() {
-		buzzyBeetle.morir();
+		miBuzzyBeetle.morir();
 		DebeMorir = true;
 	}
   
@@ -41,7 +40,7 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 		//if(buzzyBeetle.estaVivo()) {
 			tiempoDeVolverAestadoNormal = new Timer(4000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
-	            	buzzyBeetle.setEstado(new BuzzyBeetleNormal(buzzyBeetle));
+	            	miBuzzyBeetle.setEstado(new BuzzyBeetleNormal(miBuzzyBeetle));
 	            }
 	        });
 			tiempoDeVolverAestadoNormal.start();

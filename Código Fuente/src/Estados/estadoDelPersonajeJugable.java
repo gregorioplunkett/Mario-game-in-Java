@@ -7,10 +7,10 @@ import PowerUps.*;
 
 public abstract class estadoDelPersonajeJugable{
 	
-	protected personajeJugable miPersonajeJugable;
+	protected PersonajeJugable miPersonajeJugable;
 	protected int anchoDelEstado,altoDelEstado;
 	
-	public estadoDelPersonajeJugable(personajeJugable personajeJugableRecibido) {
+	public estadoDelPersonajeJugable(PersonajeJugable personajeJugableRecibido) {
 		miPersonajeJugable = personajeJugableRecibido;
 	}
 	

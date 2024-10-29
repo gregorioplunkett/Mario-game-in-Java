@@ -21,7 +21,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     //////////////////////////////////////////////////////////////////////////
     //metodo provisiorio que habria que cambiar a futuro
     public void setFondo(JLabel fondoRecibido) {
-        miFondo = fondoRecibido;
+        miFondo = fondoRecibido; 
     }
 
     public JLabel getFondo() { 
@@ -35,7 +35,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
     }
     ///////////////////////////////////////////////////////////////////////
-    public void notificarobserver() {
+    public void notificarObserver() {
         super.notificarObserver();
     }
 

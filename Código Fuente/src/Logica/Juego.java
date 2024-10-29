@@ -37,7 +37,7 @@ public class Juego {
 		);
 		private int nivelActual = 0;
 
-	private Juego() {
+	private Juego() { 
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
 		ControladorDeVistas = new ControladorDeVistas(MiRanking);
 		miMapa = new Mapa();

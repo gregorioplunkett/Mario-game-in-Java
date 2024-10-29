@@ -19,17 +19,16 @@ public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 	//    }
 		koopatroopa.setSprite(sprite);
 		koopatroopa.notificarObserver();
-	}
+	} 
 
 	public void recibioUnGolpe() {
-		//System.out.println("se muere");
-		koopatroopa.morir();
-		DebeMorir = true;
+		koopatroopa.morir(); 
+		debeMorir = true; 
 		
-	}
+	} 
 	
-	public boolean DebeMorir() {
-		return DebeMorir;
+	public boolean debeMorir() {
+		return debeMorir;
 	}
 
 }

@@ -9,7 +9,7 @@ import PowerUps.*;
 public class PersonajePequeño extends estadoDelPersonajeJugable{
 	
 	
-	public PersonajePequeño(personajeJugable personajeJugable) {
+	public PersonajePequeño(PersonajeJugable personajeJugable) {
 		super(personajeJugable);
 		altoDelEstado = 32;
         anchoDelEstado = personajeJugable.getAncho();
@@ -18,7 +18,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 	
 	public void tirarBolaDeFuego() {
 		
-	}
+	} 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		
@@ -112,6 +112,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		switch(direccion) {
 			case IZQUIERDA:				
 			case DERECHA:	
+				
 			case ABAJO:{
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);
@@ -160,7 +161,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().DebeMorir())
+				if(koopatroopa.getEstado().debeMorir())
 					miPersonajeJugable.AgregarPuntos(90);
 				break;
 			}

@@ -15,7 +15,7 @@ import Estados.PersonajePequeño;
 public class Mapa {
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private CopyOnWriteArrayList<Plataforma> MisPlataformas;
-	private personajeJugable personajeJugable;
+	private PersonajeJugable personajeJugable;
 	private CopyOnWriteArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
@@ -82,7 +82,7 @@ public class Mapa {
 	    
 	}
 	
-	public void AgregarPersonajeJugable(personajeJugable p){
+	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
 	}
 	
@@ -126,7 +126,7 @@ public class Mapa {
 		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
 	}
 	
-	public personajeJugable getPersonajeJugable() {
+	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;
 	}
 	

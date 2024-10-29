@@ -3,17 +3,23 @@ package Estados;
 import Entidades.BuzzyBeetle;
 
 public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
-	public BuzzyBeetleNormal(BuzzyBeetle buzzybeetle) {
-		super(buzzybeetle);
-		buzzybeetle.setSprite(buzzybeetle.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
-		buzzybeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(1);
-	}
+	
+	public BuzzyBeetleNormal(BuzzyBeetle buzzybeetleRecibido) {
+		super(buzzybeetleRecibido);
+		miBuzzyBeetle.setSprite(buzzybeetleRecibido.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
+		miBuzzyBeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(1);
+	} 
  
 	public void cambiarOrientacion() {
+//		if(miBuzzyBeetle.getControladorDeMovimientoEnemigo().getControladorDeColisiones().hayColisionConPlataformas(miBuzzyBeetle.getX(),miBuzzyBeetle.getY(), miBuzzyBeetle.getAncho(), miBuzzyBeetle.getAlto())) {
+//			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoADerecha());
+//		}
+//		else
+//			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
 	}
 	
 	public void recibioUnGolpe() {
-		buzzyBeetle.setEstado(new BuzzyBeetleEstadoCaparazon(buzzyBeetle));
+		miBuzzyBeetle.setEstado(new BuzzyBeetleEstadoCaparazon(miBuzzyBeetle));
 	}
 	
 	public void volverAEstadoNormal() {

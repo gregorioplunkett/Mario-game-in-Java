@@ -10,7 +10,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BolaDeFuego;
 import Entidades.Enemigo;
-import Entidades.personajeJugable;
+
 import Logica.Mapa;
 import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
@@ -32,7 +32,7 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
         miMapa = mapa;
         miPiso = mapa.getBloquePiso();
         miBola = bolaDeFuegoRecibida;
-    }
+    } 
    
     public boolean buscarYAplicarColision(int x, int y, int ancho, int alto) {
         boolean hayColision = false;

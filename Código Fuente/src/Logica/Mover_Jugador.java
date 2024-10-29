@@ -28,7 +28,7 @@ public class Mover_Jugador implements Runnable {
             posX = pantallaAsociada.getCamara().getPosicionCamara();               
         } else if (posX > pantallaAsociada.getLimiteMapaDerecho()) {           	
             posX = pantallaAsociada.getLimiteMapaDerecho();                      
-        }		        
+        }		         
 		return posX;
 	}
 	
@@ -45,7 +45,7 @@ public class Mover_Jugador implements Runnable {
 	
 	public void run() {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
-		personajeJugable personajeJugable = miMapa.getPersonajeJugable();
+		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
 		controlInput.getOyenteTeclas().setSaltando(true);

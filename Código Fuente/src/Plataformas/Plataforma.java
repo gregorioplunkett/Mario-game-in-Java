@@ -56,8 +56,4 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
     	    miFondo.remove((ObserverGrafico) observerEntidad);
     }
     ///////////////////////////////////////////
-
-
-
-
 }

@@ -4,7 +4,7 @@ import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-import Entidades.personajeJugable;
+import Entidades.PersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
@@ -31,7 +31,7 @@ public class ControladorInputTeclas {
 		mapeoTeclasPresionadas.put(KeyEvent.VK_ESCAPE, false);
 		mapeoTeclasPresionadas.put(KeyEvent.VK_SPACE, false);
 	}
-	
+	 
 	public void aplicarVelocidadDeTeclasPresionadas() {
 		chequeoTeclaDeMovimientoVertical();
 		chequeoTeclasDeMovimientoHorizontal();
@@ -39,7 +39,7 @@ public class ControladorInputTeclas {
 	
 	public void chequeoBolaDeFuego(){
 		if(cumpleCondicionesParaTirarFuego()) {
-			personajeJugable miPersonaje = pantallaAsociada.getControladorDeVistas().getMapa().getPersonajeJugable();
+			PersonajeJugable miPersonaje = pantallaAsociada.getControladorDeVistas().getMapa().getPersonajeJugable();
 			miPersonaje.tirarBolaDeFuego();
 		}
 		

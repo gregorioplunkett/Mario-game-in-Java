@@ -1,5 +1,7 @@
 package ControladoraDeColisiones;
 
+import java.awt.Rectangle;
+
 public interface ControladorDeColisiones {
 
 	public boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
@@ -13,5 +15,4 @@ public interface ControladorDeColisiones {
 	public boolean hayColisionConPowerUps(int x, int y, int ancho, int alto);
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador);
 
-	
 }

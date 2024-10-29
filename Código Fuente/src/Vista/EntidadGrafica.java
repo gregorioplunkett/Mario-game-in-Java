@@ -23,7 +23,7 @@ public abstract class  EntidadGrafica {
 	
 	public void notificarObserver() {
 		observerEntidad.actualizar();
-	}
+	} 
 	
 	public void setObserver(ObserverGrafico observerRecibido) {
 		observerEntidad = observerRecibido;

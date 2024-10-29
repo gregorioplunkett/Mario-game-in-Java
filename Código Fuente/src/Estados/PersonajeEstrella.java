@@ -2,11 +2,8 @@ package Estados;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.Timer;
-
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Entidades.BuzzyBeetle;
 import Entidades.*;
 import Fabricas.Sprite;
 import Plataformas.*;
@@ -17,7 +14,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
     private estadoDelPersonajeJugable miEstadoAnterior;
     private Timer tiempoLanzamientoBolaDeFuego;
     
-    public PersonajeEstrella(personajeJugable personajeJugableRecibido, estadoDelPersonajeJugable estadoAnteriorRecibido) {
+    public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, estadoDelPersonajeJugable estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
         altoDelEstado = 64;
         anchoDelEstado = personajeJugableRecibido.getAncho();
@@ -36,7 +33,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
                     personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoLanzamientoBolaDeFuego.stop();
-                }
+                } 
             }
         }); 
         
@@ -76,7 +73,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		//cargar nuevo nivel del juego
-	}
+	} 
 	
 	
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {

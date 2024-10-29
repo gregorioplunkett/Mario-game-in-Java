@@ -13,7 +13,7 @@ import Estados.*;
 import Fabricas.*;
 
 
-public class personajeJugable extends Entidad implements VisitorPersonaje{
+public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	private int vidasDelPersonaje, puntosAsociadosAlPersonaje;
 	private estadoDelPersonajeJugable estadoPersonajeJugable;
@@ -28,7 +28,7 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 	
 	private Juego juego;
 
-	public personajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite, FabricaDeEntidad fabricaRecibida) {
+	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite, FabricaDeEntidad fabricaRecibida) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
@@ -211,7 +211,7 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarKoopaTroopa(koopatroopa, direccion);
 	}
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
-		estadoPersonajeJugable.visitarLakitu(lakitu, direccion);
+		estadoPersonajeJugable.visitarLakitu(lakitu, direccion); 
 	}
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
 		estadoPersonajeJugable.visitarPiranhaPlant(piranhaplant, direccion);

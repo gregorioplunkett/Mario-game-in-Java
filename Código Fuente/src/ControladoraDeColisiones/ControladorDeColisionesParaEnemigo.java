@@ -131,6 +131,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
     public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {    	
         return enemigo.x >= objeto.x + objeto.width - 10;       
+
     }
     
     public void setMapa(Mapa mapa) {
@@ -204,5 +205,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 		}
 		return hayColision;
 	}
+
+
 
 }

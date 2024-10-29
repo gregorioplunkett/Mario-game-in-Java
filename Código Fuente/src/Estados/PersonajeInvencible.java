@@ -6,8 +6,6 @@ import java.awt.event.ActionListener;
 import javax.swing.Timer;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
 import Entidades.*;
 import Fabricas.Sprite;
 import Plataformas.*;
@@ -16,7 +14,7 @@ import PowerUps.*;
 public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	private Timer tiempoDeInvencibilidad;
 	
-	public PersonajeInvencible(personajeJugable personajeJugableRecibido) {
+	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
 		super(personajeJugableRecibido);
 		
 		tiempoDeInvencibilidad = new Timer(5000, new ActionListener() {
@@ -25,7 +23,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
     		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajePequeño(personajeJugableRecibido));
     		tiempoDeInvencibilidad.stop();    	
     		}
-    }); 
+    });  
 		
     tiempoDeInvencibilidad.start();
     
@@ -160,7 +158,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().DebeMorir())
+				if(koopatroopa.getEstado().debeMorir())
 					miPersonajeJugable.AgregarPuntos(90);
 				break;
 			}

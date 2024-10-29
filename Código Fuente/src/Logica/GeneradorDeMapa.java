@@ -43,7 +43,7 @@ public class GeneradorDeMapa {
 				}
 				
         } catch (NumberFormatException | IOException e) {
-            e.printStackTrace();
+            e.printStackTrace(); 
         } 	 
 
 	}
@@ -52,7 +52,7 @@ public class GeneradorDeMapa {
 	    Plataforma plataformaDeMapa;
 	    Enemigo enemigoDeMapa;
 	    PowerUp powerUpSueltoEnMapa;
-	    personajeJugable personajeJugableDeMapa;
+	    PersonajeJugable personajeJugableDeMapa;
 	    PiranhaPlant piranhaDeTuberia;
 	    
 	    if (TipoEntidad == 20) { 

@@ -1,34 +1,15 @@
 package Estados;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Entidades.BuzzyBeetle;
-import Entidades.Enemigo;
-import Entidades.Goomba;
-import Entidades.KoopaTroopa;
-import Entidades.Lakitu;
-import Entidades.PiranhaPlant;
-import Entidades.Spiny;
-import Entidades.personajeJugable;
+import Entidades.*;
 import Fabricas.Sprite;
-import Plataformas.Bandera;
-import Plataformas.BloqueDePregunta;
-import Plataformas.BloquePiso;
-import Plataformas.BloqueSolido;
-import Plataformas.LadrilloSolido;
-import Plataformas.Plataforma;
-import Plataformas.Tuberia;
-import Plataformas.Vacio;
-import PowerUps.Estrella;
-import PowerUps.FlorDeFuego;
-import PowerUps.Hongo;
-import PowerUps.HongoDeVida;
-import PowerUps.Moneda;
-import PowerUps.PowerUp;
+import Plataformas.*;
+import PowerUps.*;
 
 public class PersonajeGrande extends estadoDelPersonajeJugable{
 
 	
-	public PersonajeGrande(personajeJugable personajejugable) {
+	public PersonajeGrande(PersonajeJugable personajejugable) {
 		super(personajejugable);
 		altoDelEstado = 64;
         anchoDelEstado = personajejugable.getAncho();
@@ -38,7 +19,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 
 	public void tirarBolaDeFuego() {
 		
-	}
+	} 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
@@ -205,7 +186,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().DebeMorir())
+				if(koopatroopa.getEstado().debeMorir())
 					miPersonajeJugable.AgregarPuntos(90);
 				break;
 			}	
