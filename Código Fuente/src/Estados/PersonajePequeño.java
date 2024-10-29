@@ -81,11 +81,11 @@ public class PersonajePequeño extends EstadoPersonaje{
 			case ARRIBA:				
 				break;
 				 				 
-			case ABAJO :
+			case ABAJO :{
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.PasarASolido();
 				break;
-				
+			}
 		}
 
 	}
@@ -107,10 +107,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 	}
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+		
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
+				
 			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
@@ -131,12 +133,12 @@ public class PersonajePequeño extends EstadoPersonaje{
 				break;	
 			}
 			
-			case ARRIBA:  
+			case ARRIBA:  {
 				buzzybeetle.recibirUnGolpe();
 				if(buzzybeetle.getEstado().DebeMorir())
 					PersonajeJugable.AgregarPuntos(90);
 				break;
-				
+			}
 		}
 	}
 
@@ -191,9 +193,10 @@ public class PersonajePequeño extends EstadoPersonaje{
 				break;
 			}
 			
-			case ARRIBA:
+			case ARRIBA:{
 				lakitu.morir();
 				PersonajeJugable.AgregarPuntos(60);
+			}
 		}
 		
 	}

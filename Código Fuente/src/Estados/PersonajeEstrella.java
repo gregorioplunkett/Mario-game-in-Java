@@ -21,13 +21,13 @@ public class PersonajeEstrella extends EstadoPersonaje{
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
         this.miEstadoAnterior = estadoAnteriorRecibido;
+        ////////////////////////seteo PROVISORIO/////////////////////////////////////////////
         PersonajeJugable.setAlto(64);
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
-
+        
         tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-        		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
                 if (personajeJugableRecibido.EstoyEnModoEstrella()) { 
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
@@ -78,20 +78,14 @@ public class PersonajeEstrella extends EstadoPersonaje{
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
 				break;
 				
-			case ABAJO: 
+			case ABAJO: {
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+			}
 		}
 	}
 
@@ -109,23 +103,16 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+		
 		switch(direccion) {
+			case ABAJO:
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
+			}		
 		}		
 	}
 																							
@@ -151,7 +138,6 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:{
-			
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -211,24 +197,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			
 		switch(direccion) {
 			
-			case IZQUIERDA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ARRIBA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ABAJO:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case ARRIBA:
+			case ABAJO:
 			case DERECHA:{
 				spiny.morir();
 				PersonajeJugable.AgregarPuntos(60);

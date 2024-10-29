@@ -26,7 +26,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 	
 	public BolaDeFuego(Sprite SpriteBolaDeFuego,int PosicionX, int PosicionY,int ancho, int alto) {
 		super(SpriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
-		MovimientoBolaDeFuego = new MovimientoEntidad(1,0,this.miHitbox);
+		MovimientoBolaDeFuego = new MovimientoEntidad(10,0,this.miHitbox);
 	}
 	
 	public MovimientoEntidad getMovimientoDeBolaDeFuego() {
@@ -48,7 +48,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 		MovimientoBolaDeFuego.mover();
 	}
 	
-public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
+	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
 		
 	}
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego, DireccionColision direccion) {
@@ -89,10 +89,12 @@ public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
-			case ARRIBA:
+			case ARRIBA:{
 				buzzybeetle.morir();
 				miMapa.getPersonajeJugable().AgregarPuntos(30);
 			}
+		
+		}
 		
 	}
 	
@@ -118,7 +120,7 @@ public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
 			case ABAJO:
 			case ARRIBA:{
 				koopatroopa.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(60);
+				miMapa.getPersonajeJugable().AgregarPuntos(90);
 			}
 		}
 		

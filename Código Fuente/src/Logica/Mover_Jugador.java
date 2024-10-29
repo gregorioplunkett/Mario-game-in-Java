@@ -61,11 +61,11 @@ public class Mover_Jugador implements Runnable {
 					int posFuturaY = mov.getPosFuturaY();
 					int ancho =  mov.getEntidad().getAncho();
 					int alto = mov.getEntidad().getAlto();
-					if(miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto)){
+					if( miControlador.buscarYAplicarColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || (miControlador.buscarYAplicarColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto))){
 							controlInput.getOyenteTeclas().setSaltando(false); 
 				    }	
 					if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
-	                         System.out.println("Se entra al col enemigos");
+	                        
 	                }
 					controlInput.getOyenteTeclas().setTirarBolas(false);
 					controlInput.aplicarVelocidadDeTeclasPresionadas();
