@@ -130,8 +130,8 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     
 	public void registrarObserverGrafico(ObserverGrafico observer) {
 		//cambiar para ver la imagen, cambie para que sea vean las hitbox
-		observer.setOpaque(true);
-		observer.setBackground(Color.GREEN);
+		//observer.setOpaque(true);
+		//observer.setBackground(Color.GREEN);
 		pantallaJuegoAsociada.getFondo().add(observer);
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();
