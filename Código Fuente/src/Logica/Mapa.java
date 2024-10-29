@@ -41,6 +41,10 @@ public class Mapa {
 		miControladorDeVistas = controladorDeVistasRecibido;
 	}
 	
+	public ControladorDeVistas getControladorDeVistas() {
+		return miControladorDeVistas;
+	}
+	
 	/*public  PantallaDeJuego getPantallaJuego() {
 		return pantallaJuego;
 	}*/
@@ -67,6 +71,9 @@ public class Mapa {
 	    for (Plataforma plataforma : plataformasAEliminar) {
 	        this.EliminarPlataforma(plataforma);
 	    }
+	    for(BloquePiso piso : piso) {
+	    	this.EliminarPlataforma(piso);
+	    }
 		moverjugador.reiniciarPosicion();
 		
 		MisEnemigos.clear();
@@ -74,6 +81,8 @@ public class Mapa {
 		PowerUps.clear();
 		piso.clear();
 		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
+			// this.getControladorDeVistas().setMapa(this);     CAPAZ HAY QUE USAR ALGO DE ESTO PARA QUE DESPAWNEEN LOS BLOQUES QUE QUEDAN
+			//	this.getControladorDeVistas().notify();
 		
 		System.out.println("Resetear: Después de eliminar");
 	    System.out.println("Enemigos: " + MisEnemigos.size());

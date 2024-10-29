@@ -4,9 +4,11 @@ import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Datos.Ranking;
+import Datos.Ranking.JugadorRanking;
 import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
@@ -28,6 +30,8 @@ public class Juego {
 	private int tiempoRestante;
     private Timer timer;
     private Thread hiloTimer;
+    
+    private String nombreJugador;
     
     
     private List<String> niveles = Arrays.asList(
@@ -51,16 +55,22 @@ public class Juego {
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		miMapa.getPersonajeJugable().setJuego(this); 
+		this.nombreJugador = solicitarNombreJugador();
 	}
 	
+	private String solicitarNombreJugador() {
+        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
+    }
+
 	public void avanzarAlSiguienteNivel() {
-	    String rutaSiguienteNivel = obtenerRutaSiguienteNivel();
-	    if (rutaSiguienteNivel != null) {
-	        cargarNivel(rutaSiguienteNivel);
-	    } else {
-	        System.out.println("GG ganaste");
-	    }
-	}
+		String rutaSiguienteNivel = obtenerRutaSiguienteNivel();
+		if (rutaSiguienteNivel != null) {
+			cargarNivel(rutaSiguienteNivel);
+		} else {
+			TerminarJuego();
+			MiRanking.agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+		}
+}
 	
 	private String obtenerRutaSiguienteNivel() {
 		nivelActual++;
