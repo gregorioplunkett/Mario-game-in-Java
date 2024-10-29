@@ -101,7 +101,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 				break;
 			case ABAJO:{
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.PasarASolido();
+					bloquedepregunta.pasarASolido();
 				break;
 			}
 				

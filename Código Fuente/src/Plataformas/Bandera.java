@@ -5,14 +5,14 @@ import Fabricas.Sprite;
 import Logica.*;
 
 public class Bandera extends Plataforma {
-	private boolean CheckPointCambioDeMapa;
+	private boolean checkPointCambioDeMapa;
 	
 	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
 		super(sprite,x,y,ancho,alto);
-		PuedenRomperme = false;
+		puedenRomperme = false;
 	}
 	
-	public void TransicionMarioEntraAlCastillo() {
+	public void transicionMarioEntraAlCastillo() {
 		
 	}
 
@@ -20,8 +20,7 @@ public class Bandera extends Plataforma {
 		visitor.visitarBandera(this,direccion);
 	}
 
-	public boolean EstaRoto() {
-
+	public boolean estaRoto() {
 		return false;
 	}
 	

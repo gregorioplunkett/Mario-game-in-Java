@@ -69,7 +69,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(personajejugable, DireccionColision.ABAJO);
 					
-					if(plataforma.EstaRoto()) {
+					if(plataforma.estaRoto()) {
 						MisPlataformas.remove(plataforma);
 						miMapa.EliminarPlataforma(plataforma);
 						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
