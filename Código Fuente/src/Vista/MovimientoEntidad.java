@@ -20,7 +20,7 @@ public class MovimientoEntidad {
 	public void setControladorDeColisiones(ControladorDeColisiones controladorRecibido) {
 	    miControlador = controladorRecibido;
 	}
-	
+	 
 	public int getVelocidadHorizontal() {
 		return velocidad.getX();
 	}

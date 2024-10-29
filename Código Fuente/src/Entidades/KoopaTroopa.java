@@ -42,14 +42,14 @@ public class KoopaTroopa extends Enemigo {
 
 	public void PerderUnaVida() {
 			vidasKT--;
-
+ 
 		//	perdiovida = true;
 			MiEstado = new KoopaTroopaEstadoCaparazon(this);
 
 		
 	}
 	
-	public FabricaDeSprite getFabricaSpriteKT() {
+	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
 	}
 	

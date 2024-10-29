@@ -3,11 +3,11 @@ package Estados;
 import Entidades.KoopaTroopa;
 
 public abstract class EstadoKoopaTroopa {
-	protected KoopaTroopa koopatroopa;
+	protected KoopaTroopa miKoopatroopa;
 	protected boolean debeMorir = false;
 	
 	public EstadoKoopaTroopa(KoopaTroopa koopatroopa) {
-		this.koopatroopa = koopatroopa;
+		miKoopatroopa = koopatroopa;
 	}
 	
 	public abstract void recibioUnGolpe();

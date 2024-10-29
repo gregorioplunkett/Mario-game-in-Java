@@ -11,12 +11,11 @@ public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 	} 
  
 	public void cambiarOrientacion() {
-//		if(miBuzzyBeetle.getControladorDeMovimientoEnemigo().getControladorDeColisiones().hayColisionConPlataformas(miBuzzyBeetle.getX(),miBuzzyBeetle.getY(), miBuzzyBeetle.getAncho(), miBuzzyBeetle.getAlto())) {
-//			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoADerecha());
-//		}
-//		else
-//			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
-	}
+		if(miBuzzyBeetle.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() < 0) 
+			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
+		else
+			miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleCaminandoADerecha());
+	} 
 	
 	public void recibioUnGolpe() {
 		miBuzzyBeetle.setEstado(new BuzzyBeetleEstadoCaparazon(miBuzzyBeetle));

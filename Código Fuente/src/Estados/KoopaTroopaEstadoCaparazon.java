@@ -8,21 +8,21 @@ public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 	
 	public KoopaTroopaEstadoCaparazon(KoopaTroopa koopatroopa) {
 		super(koopatroopa);
-		koopatroopa.setSprite(koopatroopa.getFabricaSpriteKT().getKoopaTroopaModoCaparazon());
+		koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon());
 		koopatroopa.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(0);
 		}
 	
 	public void cambiarOrientacion() {
-		Sprite sprite = koopatroopa.getSprite();
+		Sprite sprite = miKoopatroopa.getSprite();
 	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
-			sprite = koopatroopa.getFabricaSpriteKT().getKoopaTroopaModoCaparazon();
+			sprite = miKoopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon();
 	//    }
-		koopatroopa.setSprite(sprite);
-		koopatroopa.notificarObserver();
+		miKoopatroopa.setSprite(sprite);
+		miKoopatroopa.notificarObserver();
 	} 
 
 	public void recibioUnGolpe() {
-		koopatroopa.morir(); 
+		miKoopatroopa.morir(); 
 		debeMorir = true; 
 		
 	} 

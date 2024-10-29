@@ -11,10 +11,15 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 
 	public void cambiarOrientacion() {
 		
+		if(miKoopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() < 0) 
+			miKoopatroopa.setSprite(miKoopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAizquierda());
+		else
+			miKoopatroopa.setSprite(miKoopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
 	}
 	
+	
 	public void recibioUnGolpe() {
-		koopatroopa.SetEstado(new KoopaTroopaEstadoCaparazon(koopatroopa));
+		miKoopatroopa.SetEstado(new KoopaTroopaEstadoCaparazon(miKoopatroopa));
 	}
 
 	
