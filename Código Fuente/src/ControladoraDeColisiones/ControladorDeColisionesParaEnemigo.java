@@ -61,7 +61,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 			}
 		}
 		
-      return hayColision; 
+		return hayColision; 
       
     }
      
@@ -104,6 +104,21 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         return hayColision;
     }
     
+	public boolean buscarYAplicarColisionConPowerUps(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    	boolean hayColision = false;
+    	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+    	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
+    	        
+		while (itPowerUp.hasNext() && !hayColision) {
+			PowerUp power = itPowerUp.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				hayColision = true;
+			}
+		}
+		return hayColision;
+	}
+    
     
     public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) { 
     	
@@ -138,55 +153,73 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
 
     
-	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean hayColisionConPlataformas(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+        boolean hayColision = false; 
+        Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+        Iterator<Plataforma> itPlataforma = MisPlataformas.iterator();
+        while (itPlataforma.hasNext() && !hayColision) {
+            Plataforma plataforma = itPlataforma.next();
+            Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
+
+            if (futuraHitbox.intersects(hitboxPlataforma)) {
+                hayColision = true;
+            }
+        }
+        return hayColision; 
 	}
 
-	@Override
-	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+	public boolean hayColisionConEnemigos(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+        boolean hayColision = false;
+        Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+        Iterator<Enemigo> itEnemigo = MisEnemigos.iterator();
+        while (itEnemigo.hasNext() && !hayColision) {
+            Enemigo enemigo = itEnemigo.next();
 
+            //Ignorar el enemigo actual
+            if (enemigo == enemigoactual) {
+                continue;
+            }
 
-	@Override
-	public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+            Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
 
+            if (futuraHitbox.intersects(hitboxEnemigo)) {
+                hayColision = true;
+            }
+        }
 
-	@Override
-	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-	
-	
-
-	public boolean chequeoSoloColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-
-	public boolean chequeoSoloColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	public boolean chequeoSoloColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
-		// TODO Auto-generated method stub
-		return false;
+        return hayColision;
 	}
 
 
-	@Override
-	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean hayColisionConPowerUps(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    	boolean hayColision = false;
+    	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+    	Iterator<PowerUp> itPowerUp = MisPowerUps.iterator();
+    	        
+		while (itPowerUp.hasNext() && !hayColision) {
+			PowerUp power = itPowerUp.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				hayColision = true;
+			}
+		}
+		return hayColision;
 	}
 
+
+	public boolean hayColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    	boolean hayColision = false;
+    	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+    	Iterator<BloquePiso> itBloquePiso = piso.iterator();
+    	        
+		while (itBloquePiso.hasNext() && !hayColision) {
+			BloquePiso power = itBloquePiso.next();
+			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				hayColision = true;
+			}
+		}
+		return hayColision;
+	}
 
 }

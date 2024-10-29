@@ -151,7 +151,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case DERECHA:
 			case ABAJO:				
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
-				break;
+				break; 
 				
 			case ARRIBA:{			
 				buzzybeetle.recibirUnGolpe();	
