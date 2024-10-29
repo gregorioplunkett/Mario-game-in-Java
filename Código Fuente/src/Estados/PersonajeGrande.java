@@ -30,8 +30,10 @@ public class PersonajeGrande extends EstadoPersonaje{
 	
 	public PersonajeGrande(PersonajeJugable personajejugable) {
 		super(personajejugable);
+		altoDelEstado = 64;
+        anchoDelEstado = personajejugable.getAncho();
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
-		PersonajeJugable.setAlto(64);
+		PersonajeJugable.setAlto(altoDelEstado);
 	}
 
 	public void tirarBolaDeFuego() {
@@ -39,13 +41,17 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		EstadoPersonaje nuevoEstadoDelPersonaje = new PersonajeEstrella(PersonajeJugable, this);
+		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
+		PersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		PersonajeJugable.AgregarPuntos(30);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		PersonajeJugable.setEstadoDelPersonaje(new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades()));
+		EstadoPersonaje nuevoEstadoDelPersonaje = new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades());
+		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
+		PersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		PersonajeJugable.AgregarPuntos(30);
 		flordefuego.desaparecePowerUp();
 	}
