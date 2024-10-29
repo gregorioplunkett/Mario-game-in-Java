@@ -21,7 +21,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
         this.miEstadoAnterior = estadoAnteriorRecibido;
-        
+        PersonajeJugable.setAlto(64);
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
 
@@ -261,7 +261,7 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    }	
 	    
 	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.setAlto(64);
+	    
 	 }
 
 }

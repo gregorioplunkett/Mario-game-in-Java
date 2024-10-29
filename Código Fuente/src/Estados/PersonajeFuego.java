@@ -27,6 +27,7 @@ public class PersonajeFuego extends EstadoPersonaje {
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
 		fabricaBolasDeFuego = fabricaRecibida;
 		this.puedeTirar = true;
+		PersonajeJugable.setAlto(64);
 	}
 	
 	public void tirarBolaDeFuego() {		
@@ -277,8 +278,6 @@ public class PersonajeFuego extends EstadoPersonaje {
         }
 
         PersonajeJugable.setSprite(sprite);
-        PersonajeJugable.setAlto(64);
-
    }
 
 }
