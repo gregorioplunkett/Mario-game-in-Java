@@ -28,10 +28,8 @@ public class PersonajeEstrella extends EstadoPersonaje{
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
         
-        tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
+        tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
- 
-        		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
                 if (personajeJugableRecibido.EstoyEnModoEstrella()) {
                 	reajustarPosXYParaNuevoEstado(miEstadoAnterior);
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
