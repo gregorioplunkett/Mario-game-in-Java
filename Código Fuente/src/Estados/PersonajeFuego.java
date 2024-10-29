@@ -33,10 +33,10 @@ public class PersonajeFuego extends EstadoPersonaje {
         if (puedeTirar) {
         	BolaDeFuego bolaDeFuegoCreada;
         	if (PersonajeJugable.getOrientacion() == 1) {
-        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 50, PersonajeJugable.getY());
+        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() + 50, PersonajeJugable.getY() + 20);
         	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(4, 0);
         	} else {
-        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() - 50, PersonajeJugable.getY());
+        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(PersonajeJugable.getX() - 50, PersonajeJugable.getY() + 20);
         	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-4, 0);
         	}
             fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
@@ -94,10 +94,11 @@ public class PersonajeFuego extends EstadoPersonaje {
 			case DERECHA:	
 			case ARRIBA:				
 				break;
-			case ABAJO:
+			case ABAJO:{
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.PasarASolido();
 				break;
+			}
 				
 		}
 	}
@@ -110,15 +111,16 @@ public class PersonajeFuego extends EstadoPersonaje {
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		switch(direccion) {
-		case IZQUIERDA:
-		case DERECHA:
-		case ARRIBA:
-			break;
-		case ABAJO: 
-		case BOLA:
-			if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-				ladrillosolido.desaparecePlataforma();
-			break;
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
+				break;
+			case ABAJO: 
+			case BOLA:{
+				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+					ladrillosolido.desaparecePlataforma();
+				break;
+			}
 		}
 			
 	}
@@ -144,17 +146,18 @@ public class PersonajeFuego extends EstadoPersonaje {
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:{
+				PersonajeJugable.AgregarPuntos(-15);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
+			}
+			
 			case ARRIBA:         
 				buzzybeetle.recibirUnGolpe();	
 				if(buzzybeetle.getEstado().DebeMorir())
 					PersonajeJugable.AgregarPuntos(90);
 				break;
 				
-			case BOLA:
-				buzzybeetle.morir();
 		}
 	}
 
@@ -163,14 +166,17 @@ public class PersonajeFuego extends EstadoPersonaje {
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:	
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:{
+				PersonajeJugable.AgregarPuntos(-30);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
-			case ARRIBA:  
-			case BOLA:
+			}
+			
+			case ARRIBA: {
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}
 		}
 	}
 
@@ -183,12 +189,12 @@ public class PersonajeFuego extends EstadoPersonaje {
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
 				break;
 				
-			case ARRIBA:
-			case BOLA:
+			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				if(koopatroopa.getEstado().DebeMorir())
 					PersonajeJugable.AgregarPuntos(90);
 				break;
+			}
 			
 		}
 	}
@@ -198,11 +204,11 @@ public class PersonajeFuego extends EstadoPersonaje {
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:
-				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:{
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
-				
+			}
+			
 			case ARRIBA:  
 			case BOLA:
 				lakitu.morir();

@@ -42,7 +42,7 @@ public class Mover_Jugador implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirarBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
-		int i =0;
+		
 		while(true) {			
 				int posFuturaX = mov.getEntidad().getPosX();
 				int posFuturaY = mov.getPosFuturaY();
@@ -50,21 +50,21 @@ public class Mover_Jugador implements Runnable {
 				int alto = mov.getEntidad().getAlto();
 				//chequar la colision evita el salto extra, pero se cae y enseguida rompe el coso
 				if(miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto) ){//&& !miControlador.hayColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
-					System.out.println("se entra");
+					
 					controlInput.getOyenteTeclas().setSaltando(false); 
 				}	
 				if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
-					System.out.println("Se entra al col enemigos");
 				}
+				
 				controlInput.getOyenteTeclas().setTirarBolas(false);
 				controlInput.aplicarVelocidadDeTeclasPresionadas();
-				controlInput.chequeoBolaDeFuego();
+				controlInput.chequeoBolaDeFuego(); 
 				
 				for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
 					bf.getMovimientoDeBolaDeFuego().mover();
 					bf.notificarObserver();
-					i++;
 					controlInput.getOyenteTeclas().setTirarBolas(false);
+					
 				}
 				personajeJugable.moverEntidad();
 		        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
