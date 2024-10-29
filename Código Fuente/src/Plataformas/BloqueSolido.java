@@ -2,16 +2,14 @@ package Plataformas;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
-
-import Logica.HitBox;
 import Logica.VisitorPersonaje;
 
 public class BloqueSolido extends Plataforma {
-	protected boolean PuedenRomperme;
+	protected boolean puedenRomperme;
 
 	public BloqueSolido(Sprite sprite, int x, int y,int ancho,int alto){
 		super(sprite, x, y,ancho,alto);
-		PuedenRomperme = false;
+		puedenRomperme = false;
 	}
 
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
@@ -19,8 +17,8 @@ public class BloqueSolido extends Plataforma {
 	}
 
 
-	public boolean EstaRoto() {
-		return estaroto;
+	public boolean estaRoto() {
+		return estaRoto;
 	}
 	
 }

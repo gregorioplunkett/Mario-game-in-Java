@@ -4,7 +4,6 @@ import javax.swing.JLabel;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
-
 import Logica.HitBox;
 import Logica.VisitorPersonaje;
 import Vista.ObserverGrafico;
@@ -14,7 +13,7 @@ public class LadrilloSolido extends BloqueSolido {
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
-		PuedenRomperme = true;
+		puedenRomperme = true;
 	}
 
 //    public void Destruirse(){                               NO ES NECESARIO, BORRAR
@@ -45,9 +44,8 @@ public class LadrilloSolido extends BloqueSolido {
 		return miFondo;
 	}
 	
-	public boolean EstaRoto() {
-		
-		return estaroto;
+	public boolean estaRoto() {		
+		return estaRoto;
 	}
 	
 	public void notificarobserver() {

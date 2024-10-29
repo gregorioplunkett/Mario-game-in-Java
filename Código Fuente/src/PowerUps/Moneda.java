@@ -1,10 +1,8 @@
 package PowerUps;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Estados.*;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
-import Vista.ObserverGrafico;
 
 public class Moneda extends PowerUp {
 	private static int PuntosMoneda = 5;

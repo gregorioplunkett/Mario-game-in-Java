@@ -8,7 +8,7 @@ public class BloquePiso extends Plataforma {
 	
 	public BloquePiso(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
-		PuedenRomperme = false;
+		puedenRomperme = false;
 	}
 	
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
@@ -16,7 +16,7 @@ public class BloquePiso extends Plataforma {
 	}
 
 
-	public boolean EstaRoto() {
+	public boolean estaRoto() {
 		return false;
 	}
 }

@@ -15,12 +15,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class PantallaGameOver extends JPanel{
-	private ControladorDeVistas ControladorDeVistasAsociado;
-	private Image FondoDePantalla;
+	private ControladorDeVistas controladorDeVistasAsociado;
+	private Image fondoDePantalla;
 	public PantallaGameOver(ControladorDeVistas controladorDeVistasRecibido) {
-		ControladorDeVistasAsociado = controladorDeVistasRecibido;
+		this.controladorDeVistasAsociado = controladorDeVistasRecibido;
 		setLayout(null);
-		//agregar_imagen_Fondo();
-		
+		//agregarImagenFondo();		
 	}
 }

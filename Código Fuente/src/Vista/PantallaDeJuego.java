@@ -19,29 +19,24 @@ import Logica.Timer;
 import Logica.TimerListener;
 
 public class PantallaDeJuego extends JPanel implements TimerListener {
-    private ControladorDeVistas ControladorDeVistasAsociado;
-    private JLabel FondoDelJuego;
-    private int LimiteMapIzquierdo;
-    private int LimiteMapDerecho;
+    private ControladorDeVistas controladorDeVistasAsociado;
+    private JLabel fondoDelJuego;
+    private int limiteMapIzquierdo;
+    private int limiteMapDerecho;
     private Camara camaraAsociadaAlJugador;
     private Sonido reproductor;
     private PantallaDePausa miPantallaDePausa;
     private JScrollPane  scrollPane;
-    private JLabel mensajeCentral;   
     private JLabel puntaje;
     private JLabel vidas;
     private JLayeredPane capasSobrePantalla;
-    private Timer timer;
     private JLabel timerLabel;
     private int tiempoRestante;
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
-        ControladorDeVistasAsociado = controladorDeVistasRecibido;
-        
-       
-        
-        agregar_imagen_fondo();
+        controladorDeVistasAsociado = controladorDeVistasRecibido;
+        agregarImagenFondo();
         // agregarPausa();
         setFocusable(true);
         ReproducirMusicaDelJuego();
@@ -52,8 +47,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         super.paintComponent(g);     
    }
     
-    public Image cargarImagen(String ruta) {
-  
+    public Image cargarImagen(String ruta) { 
         try {
         	String rutaImagen = "./Recursos";
             return ImageIO.read(new File(rutaImagen + ruta));
@@ -72,25 +66,24 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	miPantallaDePausa = new PantallaDePausa();
     }*/
 
-	public void agregar_imagen_fondo() {
-		
-		LimiteMapIzquierdo = 0;
-	    LimiteMapDerecho = 11312;
+	public void agregarImagenFondo() {		
+		limiteMapIzquierdo = 0;
+	    limiteMapDerecho = 11312;
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+"/Imagenes/FondoDelJuego2.png"));
 	    //ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego2.png"));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
 	   
-	    FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
-	    FondoDelJuego.setLayout(null);
-	    FondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
+	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
+	    fondoDelJuego.setLayout(null);
+	    fondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
 		
 	    capasSobrePantalla = new JLayeredPane();
 	    capasSobrePantalla.setLayout(null); 
 	    capasSobrePantalla.setBounds(0, 0, 1200, 700); 
 
-		FondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
-		FondoDelJuego.setLayout(null);
-		scrollPane = new JScrollPane(FondoDelJuego);
+		fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
+		fondoDelJuego.setLayout(null);
+		scrollPane = new JScrollPane(fondoDelJuego);
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		scrollPane.setBounds(0, 0, 1200, 700); 
@@ -102,7 +95,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         agregarPanelVidas();
 	
 		this.add(capasSobrePantalla);
-		camaraAsociadaAlJugador = new Camara(scrollPane, FondoDelJuego);			    
+		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
     }
 	    				
     private void agregarPanelPuntaje() {
@@ -155,15 +148,15 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
 	
 	public JLabel getFondo() {
-		return FondoDelJuego;
+		return fondoDelJuego;
 	}
 	
     public int getLimiteMapaDerecho() {
-    	return LimiteMapDerecho;
+    	return limiteMapDerecho;
     }
 
     public int getLimiteMapaIzquierdo() {
-    	return LimiteMapIzquierdo;
+    	return limiteMapIzquierdo;
     }
     
     public Camara getCamara() {
@@ -184,7 +177,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     
     public ControladorDeVistas getControladorDeVistas() {
-    	return ControladorDeVistasAsociado;
+    	return controladorDeVistasAsociado;
     }
     
     public void actualizarPuntaje(int nuevosPuntos) {

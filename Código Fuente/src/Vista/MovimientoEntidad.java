@@ -1,29 +1,24 @@
-
 package Vista;
-import java.awt.Rectangle;
 
 import ControladoraDeColisiones.ControladorDeColisiones;
 import Datos.Par;
-import Entidades.Entidad;
-import Fabricas.Sprite;
 import Logica.HitBox;
-import Logica.Mapa;
 
 public class MovimientoEntidad {
 	
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
 	private ControladorDeColisiones miControlador;
-	private HitBox EntidadAMover;
+	private HitBox entidadAMover;
 		
 	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical,HitBox entidadRecibida) {
-		velocidad = new Par<Integer, Integer>(velocidadHorizontal,velocidadVertical);
-		EntidadAMover = entidadRecibida;
+	    velocidad = new Par<Integer, Integer>(velocidadHorizontal,velocidadVertical);
+	    entidadAMover = entidadRecibida;
 		
 	}
 		
 	public void setControladorDeColisiones(ControladorDeColisiones controladorRecibido) {
-		miControlador = controladorRecibido;
+	    miControlador = controladorRecibido;
 	}
 	
 	public int getVelocidadHorizontal() {
@@ -40,8 +35,7 @@ public class MovimientoEntidad {
 	}
 	
 	public void setVelocidadHorizontal(int x) {
-		velocidad.setX(x);
-		
+		velocidad.setX(x);		
 	}
 	
 	public void setVelocidadVertical(int y) {
@@ -49,18 +43,15 @@ public class MovimientoEntidad {
 	}
 	
 	public int getPosFuturaY() {
-		return (EntidadAMover.getPosY() + velocidad.getY());
+		return (entidadAMover.getPosY() + velocidad.getY());
 	}
 	 
-	public void mover() {
-		//checkColision();	
-		int nuevaX = EntidadAMover.getPosX() + velocidad.getX();
-        int nuevaY = EntidadAMover.getPosY() + velocidad.getY();
+	public void mover() {	
+		int nuevaX = entidadAMover.getPosX() + velocidad.getX();
+        int nuevaY = entidadAMover.getPosY() + velocidad.getY();
 
-        if (!miControlador.buscarYAplicarColision(nuevaX, EntidadAMover.getPosY() , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
-        	
-        			EntidadAMover.setPosX(nuevaX);
-        			
+        if (!miControlador.buscarYAplicarColision(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto())) {     	
+        		    entidadAMover.setPosX(nuevaX);       			
        	} else {
         		
        			//setVelocidadHorizontal(0);
@@ -68,43 +59,30 @@ public class MovimientoEntidad {
         }
 
 
-        if (!miControlador.buscarYAplicarColision(EntidadAMover.getPosX(), nuevaY , EntidadAMover.getAncho(), EntidadAMover.getAlto())) {
-            	
-            		EntidadAMover.setPosY(nuevaY); 
-            		
-            		
-        } else {	 
-        		
-        		setVelocidadVertical(0);
-        			
-        }	
-        
+        if (!miControlador.buscarYAplicarColision(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto())) {            	
+            		entidadAMover.setPosY(nuevaY);             		            		
+        } else {	 		
+        			setVelocidadVertical(0);       			
+        }	        
 	}
 	
 	private void checkColision() {
-		int posFuturaY = EntidadAMover.getPosY() + velocidad.getY();
-		if(posFuturaY > 535 && velocidad.getY() > 0) {
-			
+		int posFuturaY = entidadAMover.getPosY() + velocidad.getY();
+		if(posFuturaY > 535 && velocidad.getY() > 0) {	
 			setVelocidadVertical(0);
-
 		}
 	}
 
 	public void aplicarGravedad() {
-
-			velocidad.setY(velocidad.getY() + gravedad);
-			
-
+			velocidad.setY(velocidad.getY() + gravedad);			
 	}
 	
     public HitBox getEntidad() {
-    	return EntidadAMover;
+    	return entidadAMover;
     }
     
     public ControladorDeColisiones getControladorDeColisiones() {
 		return miControlador;
 	}
-    
-    
 	
 }

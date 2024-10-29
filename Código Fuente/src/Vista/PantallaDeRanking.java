@@ -1,5 +1,4 @@
 package Vista;
-import Logica.Juego;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -7,66 +6,48 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.awt.image.RasterFormatException;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.List;
-
-import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
-
 import Datos.Ranking;
 import Datos.Ranking.JugadorRanking;
 
 public class PantallaDeRanking extends JPanel {
-	private ControladorDeVistas ControladorDeVistasAsociado;
-	private JButton Regresar;
+	private ControladorDeVistas controladorDeVistasAsociado;
+	private JButton regresar;
 	private JTable tablaRanking;
 	private DefaultTableModel modeloTabla;
 	private Image imagenFondo; 
 	
 	
 	public PantallaDeRanking (ControladorDeVistas controladorDeVistasRecibido,Ranking ranking) {
-		ControladorDeVistasAsociado = controladorDeVistasRecibido;
-		
+		controladorDeVistasAsociado = controladorDeVistasRecibido;	
 		cargarImagenFondo();
 		setLayout(new BorderLayout());
-		
-		
-
-		 
+	 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
         titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
         titulo.setForeground(Color.WHITE);
-        add(titulo, BorderLayout.NORTH);
-        
+        add(titulo, BorderLayout.NORTH);        
         configurarTabla(ranking);
 	        
-		Regresar = new JButton("Regresar");
-        Regresar.addActionListener(e -> ControladorDeVistasAsociado.mostrarPantallaDeInicio());
-        add(Regresar, BorderLayout.SOUTH);
-        
-
+		regresar = new JButton("Regresar");
+        regresar.addActionListener(e -> controladorDeVistasAsociado.mostrarPantallaDeInicio());
+        add(regresar, BorderLayout.SOUTH);       
 	}
     
 	 private void configurarTabla(Ranking ranking) {
 	        // Crear el modelo de la tabla y asignar columnas
 	        String[] columnas = {"Posición", "Nombre", "Puntos"};
 	        modeloTabla = new DefaultTableModel(columnas, 0) {
-	            @Override
 	            public boolean isCellEditable(int row, int column) {
 	                return false;  // Hacer todas las celdas no editables
 	            }
@@ -78,8 +59,7 @@ public class PantallaDeRanking extends JPanel {
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
-	        
-	        
+	        	        
 	        // Personalizar el encabezado de la tabla
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
 	        encabezado.setFont(new Font("Snap ITC", Font.BOLD, 20));
@@ -112,7 +92,6 @@ public class PantallaDeRanking extends JPanel {
 	        imagenFondo = iconoImagen.getImage().getScaledInstance(1500, 700, Image.SCALE_SMOOTH);
 	    }
 
-	    @Override
 	 protected void paintComponent(Graphics g) {
 	      super.paintComponent(g);
 

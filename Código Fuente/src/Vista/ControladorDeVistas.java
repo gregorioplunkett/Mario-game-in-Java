@@ -1,14 +1,8 @@
 package Vista;
-import Logica.Juego;
+
 import Logica.Mapa;
-
-import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-
 import javax.swing.JFrame;
-import javax.swing.JScrollPane;
-
 import Datos.Ranking;
 
 
@@ -36,8 +30,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		configurarVentanaJuego();
 		pantallaJuegoAsociada.requestFocus();
 	}
-	
-	
+		
 	public void setMapa(Mapa mapa) {
 		mapaJuego = mapa;
 	}
@@ -77,7 +70,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     	miPantallaDePausa.hacerinvisible();
     }
     
-	public void SeAccionoElBotonDeIniciarJuego() {
+	public void seAccionoElBotonDeIniciarJuego() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaJuegoAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -85,7 +78,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
         pantallaJuegoAsociada.requestFocusInWindow();
     }
 
-    public void SeAccionoElBotonDelRanking() {
+    public void seAccionoElBotonDelRanking() {
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaRankingAsociada); 
         ventanaPrincipal.revalidate(); 
@@ -143,32 +136,6 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();
 	}
-	
-
-
-    
-    //Metodos de controladorentrejuegovista
-//  @Override
-//	public Observer registrarEntidad(EntidadGrafica entidadRecibida) {
-//		Observer observerEntidad = pantallaJuegoAsociada.incorporar_entidad(entidadRecibida);
-//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-//		return observerEntidad;
-//	}
-//
-//	@Override
-//	public Observer registrarPowerUp(EntidadGrafica powerUpRecibido) {
-//		Observer observerPowerUp = pantallaJuegoAsociada.incorporar_entidad(powerUpRecibido);
-//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-//		return observerPowerUp;
-//	}
-//
-//	@Override
-//	public Observer registrarBloque(EntidadGrafica bloqueRecibido) {
-//		Observer observerBloque = pantallaJuegoAsociada.incorporar_entidad(bloqueRecibido);
-//		refrescar();																			//Ver el incorporar entidad como hacerlo/resolverlo
-//		return observerBloque;
-//	}
-
 	
 }
 

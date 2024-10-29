@@ -69,15 +69,13 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);
 					
-					if(plataforma.EstaRoto()) {
+					if(plataforma.estaRoto()) {
 						MisPlataformas.remove(plataforma);
 						miMapa.EliminarPlataforma(plataforma);
 						miPersonajeJugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
 					}
-				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
-					
-					plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);
-					
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
+						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
 				hayColision = true;
 			}
@@ -166,6 +164,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			BloquePiso power = itBloquePiso.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				System.out.println("Estoy chocando con el piso desde arriba");
 				hayColision = true;
 			}
 		}

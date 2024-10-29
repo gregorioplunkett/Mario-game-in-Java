@@ -89,7 +89,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 				break;
 				
 			case ABAJO: {
-				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
+				bloquedepregunta.pasarASolido(); //suelta el powerup y pasa a solido
 				break;
 			}
 		}

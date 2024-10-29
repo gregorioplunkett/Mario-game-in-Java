@@ -48,7 +48,7 @@ public class Mover_Jugador implements Runnable {
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
 		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,pantallaAsociada);
 		controlInput.getOyenteTeclas().setSaltando(true);
-		controlInput.getOyenteTeclas().setTirarBolas(true);
+		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
 		int i =0;
 		while(true) {	
@@ -66,7 +66,7 @@ public class Mover_Jugador implements Runnable {
 					if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
 	                        
 	                }
-					controlInput.getOyenteTeclas().setTirarBolas(false);
+					controlInput.getOyenteTeclas().setTirandoBolas(false);
 					controlInput.aplicarVelocidadDeTeclasPresionadas();
 					controlInput.chequeoBolaDeFuego();
 					
@@ -74,7 +74,7 @@ public class Mover_Jugador implements Runnable {
 						bf.getMovimientoDeBolaDeFuego().mover();
 						bf.notificarObserver();
 						i++;
-						controlInput.getOyenteTeclas().setTirarBolas(false);
+						controlInput.getOyenteTeclas().setTirandoBolas(false);
 					}
 					personajeJugable.moverEntidad();
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 

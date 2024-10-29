@@ -2,7 +2,6 @@ package Vista;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.HashMap;
 import java.util.Map;
 
 public class OyenteTeclas extends KeyAdapter {
@@ -60,7 +59,7 @@ public class OyenteTeclas extends KeyAdapter {
 		return tiroBolaDeFuego;
 	}
 	
-	public void setTirarBolas(boolean s) {
+	public void setTirandoBolas(boolean s) {
 		tiroBolaDeFuego = s;
 	}
 	
@@ -80,5 +79,4 @@ public class OyenteTeclas extends KeyAdapter {
 		elJuegoEstaEnPausa = estadoMenu;
 	}
 	
-
 }

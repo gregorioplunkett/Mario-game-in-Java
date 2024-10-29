@@ -66,11 +66,10 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:	
 			case ARRIBA:				
-				break;
-				 				 
+				break;				 				 
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.PasarASolido();
+					bloquedepregunta.pasarASolido();
 				break;
 			}
 		}
@@ -99,7 +98,6 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
-				
 			case ARRIBA:{
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);
