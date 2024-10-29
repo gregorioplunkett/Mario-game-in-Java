@@ -30,6 +30,7 @@ public class PersonajePequeño extends EstadoPersonaje{
 	
 	public PersonajePequeño(PersonajeJugable personajeJugable) {
 		super(personajeJugable);
+		PersonajeJugable.setAlto(32);
 	}	
 	
 	public void tirarBolaDeFuego() {
@@ -38,18 +39,21 @@ public class PersonajePequeño extends EstadoPersonaje{
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		PersonajeJugable.setPosY(PersonajeJugable.getY()-32);
 		PersonajeJugable.AgregarPuntos(20);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades()));
+		PersonajeJugable.setPosY(PersonajeJugable.getY()-32);//provisorio
 		PersonajeJugable.AgregarPuntos(5);
 		flordefuego.desaparecePowerUp();
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		PersonajeJugable.setEstadoDelPersonaje(new PersonajeGrande(PersonajeJugable));
+		PersonajeJugable.setPosY(PersonajeJugable.getY()-32);//provisorio
 		PersonajeJugable.AgregarPuntos(10);
 		hongo.desaparecePowerUp();
 	}
@@ -247,7 +251,6 @@ public class PersonajePequeño extends EstadoPersonaje{
 	    }
 		
 	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.setAlto(32);
 
 	}
 

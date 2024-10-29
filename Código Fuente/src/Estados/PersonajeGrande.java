@@ -31,6 +31,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public PersonajeGrande(PersonajeJugable personajejugable) {
 		super(personajejugable);
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
+		PersonajeJugable.setAlto(64);
 	}
 
 	public void tirarBolaDeFuego() {
@@ -268,7 +269,6 @@ public class PersonajeGrande extends EstadoPersonaje{
 	    }	
 	    
 	    PersonajeJugable.setSprite(sprite);
-	    PersonajeJugable.setAlto(64);
 	}
 
 }
