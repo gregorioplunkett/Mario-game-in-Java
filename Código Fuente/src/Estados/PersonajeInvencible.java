@@ -79,11 +79,12 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:
-				break;
-			case ABAJO: 	
+				break;				
+			case ABAJO: {	
 				if(PersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
 					bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+			}
 		}
 	}
 
@@ -100,16 +101,19 @@ public class PersonajeInvencible extends EstadoPersonaje{
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
 	}
 
-	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+	public void visitarVacio(Vacio vacio, DireccionColision direccion) {	
+		
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO: 				
-				break;		
-			case ARRIBA:
+				break;	
+				
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
+			}
 		}		
 	}
 
@@ -119,12 +123,14 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:
-			case ARRIBA:
+				break;
 				
+			case ARRIBA:{
 				buzzybeetle.recibirUnGolpe();	
 				if(buzzybeetle.getEstado().DebeMorir())
 					PersonajeJugable.AgregarPuntos(90);
 				break;
+			}
 		}
 	}
 
@@ -136,11 +142,11 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ABAJO:
 				break;
 				
-			case ARRIBA:
+			case ARRIBA:{
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
-				
+			}
 		}
 	}
 
@@ -151,6 +157,7 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case DERECHA:
 			case ABAJO:			
 				break;
+				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				if(koopatroopa.getEstado().DebeMorir())
@@ -168,10 +175,11 @@ public class PersonajeInvencible extends EstadoPersonaje{
 			case ABAJO:				
 				break;
 				
-			case ARRIBA:
+			case ARRIBA:{
 				lakitu.morir(); 
 				PersonajeJugable.AgregarPuntos(60);
 				break;
+			}
 		}
 	}
 
@@ -196,9 +204,6 @@ public class PersonajeInvencible extends EstadoPersonaje{
 		}
 	}
 	
-
-	
-
 	public void cambiarAnimacionMovimiento() {
 		Sprite sprite = PersonajeJugable.getSprite();
 		

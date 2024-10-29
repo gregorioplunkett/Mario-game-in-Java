@@ -16,20 +16,28 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	    
     private EstadoPersonaje miEstadoAnterior;
     private Timer tiempoDeLanzamiento;
-  
     
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoPersonaje estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
+        altoDelEstado = 64;
+        anchoDelEstado = personajeJugableRecibido.getAncho();
         this.miEstadoAnterior = estadoAnteriorRecibido;
-        PersonajeJugable.setAlto(64);
+
+        PersonajeJugable.setAlto(altoDelEstado);
+
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
-
+        
         tiempoDeLanzamiento = new Timer(3000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+ 
         		System.out.println("ENTRE A EL PERSONAJE ESTRELLA--------------------------");
-                if (personajeJugableRecibido.EstoyEnModoEstrella()) { 
+                if (personajeJugableRecibido.EstoyEnModoEstrella()) {
+                	reajustarPosXYParaNuevoEstado(miEstadoAnterior);
                     personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
+                    personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
+                    personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
+                    System.out.println("posY despues de estrella:"+personajeJugableRecibido.getY());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoDeLanzamiento.stop();
                 }
@@ -73,25 +81,20 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		//cargar nuevo nivel del juego
 	}
-
+	
+	
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		
 		switch(direccion) {
 			case IZQUIERDA:
-				
-				break;
-			
 			case DERECHA:
-				
-				break;
-			
 			case ARRIBA:
-				
 				break;
 				
-			case ABAJO: 
+			case ABAJO: {
 				bloquedepregunta.PasarASolido(); //suelta el powerup y pasa a solido
 				break;
+			}
 		}
 	}
 
@@ -109,23 +112,16 @@ public class PersonajeEstrella extends EstadoPersonaje{
 	}
 
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {		
+		
 		switch(direccion) {
+			case ABAJO:
 			case IZQUIERDA:
-				
-				break;
-				
 			case DERECHA:
-				
-				break;
-				
-			case ARRIBA:
+			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
 				break;
-				 				 
-			case ABAJO: 
-				
-				break;	
+			}		
 		}		
 	}
 																							
@@ -151,7 +147,6 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:{
-			
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
 				break;
@@ -211,24 +206,9 @@ public class PersonajeEstrella extends EstadoPersonaje{
 			
 		switch(direccion) {
 			
-			case IZQUIERDA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ARRIBA:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
-			case ABAJO:{
-				spiny.morir();
-				PersonajeJugable.AgregarPuntos(60);
-				break;
-			}
-			
+			case IZQUIERDA:
+			case ARRIBA:
+			case ABAJO:
 			case DERECHA:{
 				spiny.morir();
 				PersonajeJugable.AgregarPuntos(60);

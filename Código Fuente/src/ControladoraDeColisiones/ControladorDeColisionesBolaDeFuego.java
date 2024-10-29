@@ -90,11 +90,13 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
         return enemigo.y >= objeto.y + objeto.height - 10;
         
     }
+    
     public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {
     	
         return enemigo.x + enemigo.width <= objeto.x + 10;
         
     }
+    
     public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {
     	
         return enemigo.x >= objeto.x + objeto.width - 10;
@@ -119,22 +121,15 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
 		return false;
 	}
 
-
-	@Override
 	public boolean HayColision2(int x, int y, int ancho, int alto) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
-	@Override
 	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
-	@Override
 	public boolean buscarYAplicarColisionConPiso(int x, int y, int ancho, int alto) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 	    

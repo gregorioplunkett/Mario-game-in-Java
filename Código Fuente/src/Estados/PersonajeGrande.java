@@ -30,8 +30,10 @@ public class PersonajeGrande extends EstadoPersonaje{
 	
 	public PersonajeGrande(PersonajeJugable personajejugable) {
 		super(personajejugable);
+		altoDelEstado = 64;
+        anchoDelEstado = personajejugable.getAncho();
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableSuperOrientacionAderecha());
-		PersonajeJugable.setAlto(64);
+		PersonajeJugable.setAlto(altoDelEstado);
 	}
 
 	public void tirarBolaDeFuego() {
@@ -39,13 +41,17 @@ public class PersonajeGrande extends EstadoPersonaje{
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		PersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(PersonajeJugable, this));
+		EstadoPersonaje nuevoEstadoDelPersonaje = new PersonajeEstrella(PersonajeJugable, this);
+		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
+		PersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		PersonajeJugable.AgregarPuntos(30);
 		estrella.desaparecePowerUp();
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		PersonajeJugable.setEstadoDelPersonaje(new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades()));
+		EstadoPersonaje nuevoEstadoDelPersonaje = new PersonajeFuego(PersonajeJugable, PersonajeJugable.getFabricaEntidades());
+		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
+		PersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		PersonajeJugable.AgregarPuntos(30);
 		flordefuego.desaparecePowerUp();
 	}
@@ -106,12 +112,12 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
 		
 		switch(direccion) {
-		
 			case IZQUIERDA:	
 				break;
 				
 			case DERECHA:
 				break;
+				
 			case ARRIBA:				
 				break;
 		
@@ -137,23 +143,22 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ABAJO: 
 				break;
 			case ARRIBA:{
-				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);
+				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 			}
 		}		
 	}
 
-	
-	
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
-			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:	{
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break; 
+			}
 				
 			case ARRIBA:{			
 				buzzybeetle.recibirUnGolpe();	
@@ -172,10 +177,12 @@ public class PersonajeGrande extends EstadoPersonaje{
 		
 			case IZQUIERDA:	
 			case DERECHA:
-			case ABAJO:				
+			case ABAJO:{		
+				PersonajeJugable.AgregarPuntos(-30);
 				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
-				
+			}
+			
 			case ARRIBA:{				
 				goomba.morir();
 				PersonajeJugable.AgregarPuntos(60);
@@ -190,9 +197,11 @@ public class PersonajeGrande extends EstadoPersonaje{
 		
 			case IZQUIERDA:	
 			case DERECHA:
-			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:{		
+				PersonajeJugable.AgregarPuntos(-45);
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;	
+			}
 				
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
@@ -206,12 +215,12 @@ public class PersonajeGrande extends EstadoPersonaje{
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
 		
 		switch(direccion) {
-		
 			case IZQUIERDA:		
 			case DERECHA:		
-			case ABAJO:				
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+			case ABAJO:	{			
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
+			}
 				
 			case ARRIBA:{
 				lakitu.morir();
@@ -230,7 +239,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ARRIBA:	
 			case DERECHA:	
 			case ABAJO:{
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;	
 			}
 		}
@@ -242,7 +251,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case ARRIBA:
 			case DERECHA:
 			case ABAJO:{
-				PersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(PersonajeJugable));
+				PersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(PersonajeJugable));
 				break;
 			}
 		}	
