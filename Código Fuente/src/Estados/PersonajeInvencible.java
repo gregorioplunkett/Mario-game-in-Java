@@ -208,29 +208,32 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	
 	
 	public void cambiarAnimacionMovimiento() {
-		Sprite spriteDelPersonaje = miPersonajeJugable.getSprite();
+		Sprite sprite = miPersonajeJugable.getSprite();
+		
 		
 		if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() == 0) {
-			if(miPersonajeJugable.getOrientacion() == 1) {
-				spriteDelPersonaje = miPersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();
-			} else {
-				spriteDelPersonaje = miPersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();
-			}	
+				if(miPersonajeJugable.getOrientacion() == 1) {
+					sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha();
+				} else {
+					sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugablePequeñoOrientacionIzquierda();
+				}	
 	    }
 		
 	    if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-	    	spriteDelPersonaje = miPersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAizquierda();	//se mueve
-	    	 miPersonajeJugable.setOrientacion(0);
+	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         miPersonajeJugable.setOrientacion(0);		     
 	    }
 		
 	    if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-	    	spriteDelPersonaje = miPersonajeJugable.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha();//se mueve
+	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
 	         miPersonajeJugable.setOrientacion(1);        
-	    }	
-	    
-	   miPersonajeJugable.setSprite(spriteDelPersonaje);
-	    
-	 }
+	    }
+		
+	    miPersonajeJugable.setSprite(sprite);
+	    miPersonajeJugable.setAlto(32);
+
+
+	}
 }
 
 

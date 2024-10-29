@@ -147,7 +147,7 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable = new PersonajePequeño(this);
 		nombreDelJugador = "Jugador1"; 
 		orientacionDelPersonaje = 1; 
-		estaSaltandoElPersonaje = false;
+		estaSaltandoElPersonaje = false; 
 	}
 
 	public MovimientoEntidad getControladorDeMovimientoPersonaje() {

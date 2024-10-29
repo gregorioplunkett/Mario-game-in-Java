@@ -24,15 +24,9 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
         miFondo = fondoRecibido;
     }
 
-   
-
     public JLabel getFondo() { 
         return miFondo;
     }
-
-
-
-
 
     public void morir() {
       //  miFondo.remove((ObserverGrafico) observerEntidad);
