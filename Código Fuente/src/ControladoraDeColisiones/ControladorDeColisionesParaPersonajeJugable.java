@@ -14,8 +14,8 @@ import PowerUps.PowerUp;
 
 public class ControladorDeColisionesParaPersonajeJugable implements ControladorDeColisiones {
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
-	private ArrayList<Plataforma> MisPlataformas;
-	private ArrayList<PowerUp> MisPowerUps;
+	private CopyOnWriteArrayList<Plataforma> MisPlataformas;
+	private CopyOnWriteArrayList<PowerUp> MisPowerUps;
 	private personajeJugable miPersonajeJugable;
 	private ArrayList<BloquePiso> piso;
 	private Mapa miMapa;

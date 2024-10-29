@@ -29,12 +29,13 @@ public class Juego {
     private Timer timer;
     private Thread hiloTimer;
     
+    
     private List<String> niveles = Arrays.asList(
 		    "src/NivelesDelJuego/nivel1.txt",
 		    "src/NivelesDelJuego/nivel2.txt",
 		    "src/NivelesDelJuego/nivel3.txt"
 		);
-		private int nivelActual = 1; //arranca en el nivel 1
+		private int nivelActual = 0;
 
 	private Juego() {
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
@@ -49,6 +50,7 @@ public class Juego {
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		miMapa.getPersonajeJugable().setJuego(this); 
 	}
 	
 	public void avanzarAlSiguienteNivel() {
@@ -69,10 +71,11 @@ public class Juego {
 	}
 	
 	public void cargarNivel(String ruta) {
-		//miMapa.resetear();
+		miMapa.resetear();
 		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
+		
 	}
 	
 	public static Juego getInstancia() {

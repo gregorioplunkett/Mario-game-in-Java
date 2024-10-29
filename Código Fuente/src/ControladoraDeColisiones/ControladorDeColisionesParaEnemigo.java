@@ -13,8 +13,8 @@ import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
 public class ControladorDeColisionesParaEnemigo implements ControladorDeColisiones {
-	private ArrayList<Plataforma> MisPlataformas;
-	private ArrayList<PowerUp> MisPowerUps;
+	private CopyOnWriteArrayList<Plataforma> MisPlataformas;
+	private CopyOnWriteArrayList<PowerUp> MisPowerUps;
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private Mapa miMapa;
 	private ArrayList<BloquePiso> piso;

@@ -3,6 +3,7 @@ package Entidades;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.*;
 import Fabricas.Sprite;
+import Logica.Juego;
 import Logica.ObjetoColisionable;
 import Logica.VisitorPersonaje;
 import Plataformas.*;
@@ -24,6 +25,8 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean esInvencibleElPersonaje;
 	private boolean vidaPerdidaDelPersonaje;
 	private FabricaDeEntidad fabricaBolasDeFuego;
+	
+	private Juego juego;
 
 	public personajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite, FabricaDeEntidad fabricaRecibida) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
@@ -33,6 +36,9 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 		fabricaBolasDeFuego = fabricaRecibida;
 	}
 
+	public void setJuego(Juego juego){
+		this.juego = juego;
+	}
 
     public boolean EstoyEnModoEstrella() {
         return esInvencibleElPersonaje;
@@ -174,7 +180,7 @@ public class personajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarMoneda(moneda,direccion);
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		estadoPersonajeJugable.visitarBandera(bandera, direccion);
+		juego.avanzarAlSiguienteNivel();
 	}
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
 		estadoPersonajeJugable.visitarBloqueDePregunta(bloquedepregunta, direccion);

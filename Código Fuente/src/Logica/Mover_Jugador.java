@@ -19,6 +19,7 @@ public class Mover_Jugador implements Runnable {
 	public Mover_Jugador(PantallaDeJuego p, Mapa m) {
 		pantallaAsociada = p;
 		miMapa = m;
+		miMapa.setMoverJugador(this);
 	}
 	
 	private int chequeoPersonajeJugableNoSalgaDelMapa (int posXdeEntidad) {
@@ -32,7 +33,7 @@ public class Mover_Jugador implements Runnable {
 	}
 	
 	
-	private void reiniciarPosicion() {
+	public void reiniciarPosicion() {
 	    miMapa.getPersonajeJugable().setPosX(60);
 	    miMapa.getPersonajeJugable().setPosY(540);
 	    pantallaAsociada.getCamara().resetearCamara();

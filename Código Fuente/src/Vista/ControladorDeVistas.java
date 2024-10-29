@@ -132,9 +132,11 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
 	}
 	
 	public void eliminarObserverGrafico(ObserverGrafico observer) {
+		if(observer != null) {
 		pantallaJuegoAsociada.getFondo().remove(observer);
 		pantallaJuegoAsociada.repaint();
 		pantallaJuegoAsociada.revalidate();
+		}
 	}
 	
 }
