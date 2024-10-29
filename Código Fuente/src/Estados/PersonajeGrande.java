@@ -135,6 +135,7 @@ public class PersonajeGrande extends EstadoPersonaje{
 			case IZQUIERDA:	
 			case DERECHA:	
 			case ABAJO: 
+				break;
 			case ARRIBA:{
 				PersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				PersonajeJugable.AgregarPuntos(-15);

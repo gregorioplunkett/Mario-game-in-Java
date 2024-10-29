@@ -4,6 +4,7 @@ import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.HitBox;
 import Logica.Mapa;
+
 public abstract class  EntidadGrafica {
 	
 	protected Sprite spriteEntidad;
@@ -49,7 +50,6 @@ public abstract class  EntidadGrafica {
 	}
 	
 	public void setPosX(int x) {
-
 		miHitbox.setPosX(x);
 	}
 	

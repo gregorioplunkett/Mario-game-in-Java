@@ -9,7 +9,7 @@ import javax.swing.JLabel;
 public class PantallaDePausa extends JLabel {
 
 	private JLabel imagenPausa;
-	private int posicionX, posiciony, ancho, largo;
+	private int posicionX, posicionY, ancho, largo;
 	private ControladorDeVistas miControladorDeVistas;
 	private PantallaDeJuego miPantallaDeJuego;
 	
@@ -24,8 +24,8 @@ public class PantallaDePausa extends JLabel {
 		imagenPausa = new JLabel();
 		ImageIcon iconoDeImagenDePausa = new ImageIcon(this.getClass().getResource("/Imagenes/Pausa.png"));
 		Image imagenEscalada = iconoDeImagenDePausa.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
-		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
-		imagenPausa.setIcon(IconoDeimagenEscalado);
+		Icon iconoDeimagenEscalado = new ImageIcon(imagenEscalada);
+		imagenPausa.setIcon(iconoDeimagenEscalado);
 		imagenPausa.setBounds(0,0,1200, 700);
 		miPantallaDeJuego.add(imagenPausa);
 		imagenPausa.setVisible(false);

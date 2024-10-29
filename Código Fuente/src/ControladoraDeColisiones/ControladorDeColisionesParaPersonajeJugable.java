@@ -75,7 +75,8 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
 					}
 				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
-					
+					System.out.println("Estoy chocando con alguna plataforma");
+
 					plataforma.accept(personajejugable, DireccionColision.ARRIBA);
 					
 				}
@@ -166,6 +167,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			BloquePiso power = itBloquePiso.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+				System.out.println("Estoy chocando con el piso desde arriba");
 				hayColision = true;
 			}
 		}

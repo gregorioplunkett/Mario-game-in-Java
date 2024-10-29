@@ -1,39 +1,33 @@
 package Vista;
 
 import javax.sound.sampled.*;
-
 import java.io.File;
 import java.io.IOException;
 
-
-
-public class Sonido {
-	
+public class Sonido {	
 	private Clip reproducirSonido;
     private Clip musicaDelJuego; 
-	
+    
     public Sonido() {
 		
 	}
 	
-    public void ReproducirSonidoDeAccion(String RutaDelArchivoDelSonido) {
-    	
+    public void ReproducirSonidoDeAccion(String rutaDelArchivoDelSonido) {   	
         try {
-            AudioInputStream AudioAReproducir = AudioSystem.getAudioInputStream(new File(RutaDelArchivoDelSonido));
+            AudioInputStream audioAReproducir = AudioSystem.getAudioInputStream(new File(rutaDelArchivoDelSonido));
             reproducirSonido = AudioSystem.getClip();
-            reproducirSonido.open(AudioAReproducir);
+            reproducirSonido.open(audioAReproducir);
             reproducirSonido.start(); 
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
         }
     }
 
-
-    public void reproducirMusicaDelJuegoEnBucle(String RutaDelArchivoDelSonido) {
+    public void reproducirMusicaDelJuegoEnBucle(String rutaDelArchivoDelSonido) {
         try {
-            AudioInputStream AudioAReproducir = AudioSystem.getAudioInputStream(new File(RutaDelArchivoDelSonido));
+            AudioInputStream audioAReproducir = AudioSystem.getAudioInputStream(new File(rutaDelArchivoDelSonido));
             musicaDelJuego = AudioSystem.getClip();
-            musicaDelJuego.open(AudioAReproducir);
+            musicaDelJuego.open(audioAReproducir);
             musicaDelJuego.loop(Clip.LOOP_CONTINUOUSLY);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
@@ -84,7 +78,7 @@ public class Sonido {
         }
     }
 
-    public void DetenerSonidoDeAccion() {
+    public void detenerSonidoDeAccion() {
         if (reproducirSonido != null && reproducirSonido.isRunning()) {
             reproducirSonido.stop();
             reproducirSonido.close();
