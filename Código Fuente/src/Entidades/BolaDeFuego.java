@@ -21,16 +21,16 @@ import Vista.MovimientoEntidad;
 
 public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 	
-	private MovimientoEntidad MovimientoBolaDeFuego;
+	private MovimientoEntidad movimientoBolaDeFuego;
 	private JLabel miFondo;
 	
-	public BolaDeFuego(Sprite SpriteBolaDeFuego,int PosicionX, int PosicionY,int ancho, int alto) {
-		super(SpriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
-		MovimientoBolaDeFuego = new MovimientoEntidad(10,0,this.miHitbox);
+	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY,int ancho, int alto) {
+		super(spriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
+		movimientoBolaDeFuego = new MovimientoEntidad(10,0,this.miHitbox);
 	}
 	
 	public MovimientoEntidad getMovimientoDeBolaDeFuego() {
-		return MovimientoBolaDeFuego;
+		return movimientoBolaDeFuego;
 	}
 
 	//////////////////////////Reveer//////////////////////////////
@@ -45,7 +45,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 
 	
 	public void moverEntidad() {
-		MovimientoBolaDeFuego.mover();
+		movimientoBolaDeFuego.mover();
 	}
 	
 	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {

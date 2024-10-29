@@ -5,8 +5,6 @@ import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-import Entidades.PersonajeJugable;
-
 public class OyenteTeclas extends KeyAdapter {
 
 	private Map<Integer,Boolean> estadoTeclas;

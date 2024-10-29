@@ -3,7 +3,7 @@ package Vista;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 
-import Entidades.PersonajeJugable;
+
 
 public class Camara {
 

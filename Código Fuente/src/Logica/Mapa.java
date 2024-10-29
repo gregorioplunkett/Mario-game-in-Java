@@ -8,14 +8,13 @@ import Plataformas.*;
 import PowerUps.PowerUp;
 import Vista.ControladorDeVistas;
 import Vista.PantallaDeJuego;
-import Entidades.PersonajeJugable;
 import Estados.PersonajePequeño;
 
 
 public class Mapa {
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private ArrayList<Plataforma> MisPlataformas;
-	private PersonajeJugable personajeJugable;
+	private personajeJugable personajeJugable;
 	private ArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
@@ -51,7 +50,7 @@ public class Mapa {
 		//personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
 	}
 	
-	public void AgregarPersonajeJugable(PersonajeJugable p){
+	public void AgregarPersonajeJugable(personajeJugable p){
 		personajeJugable = p;
 	}
 	
@@ -95,7 +94,7 @@ public class Mapa {
 		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
 	}
 	
-	public PersonajeJugable getPersonajeJugable() {
+	public personajeJugable getPersonajeJugable() {
 		return personajeJugable;
 	}
 	
