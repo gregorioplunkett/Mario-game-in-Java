@@ -25,10 +25,10 @@ public class FabricaDeEntidad {
 		   
 	}
 	
-	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
+	public personajeJugable getPersonajeJugable(int x, int y, int vida) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 
-		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,32,64, miFabricaSprite,this);
+		   personajeJugable personajejugable = new personajeJugable(spriteDePersonajeJugable, x, y,32,64, miFabricaSprite,this);
 
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
 		   personajejugable.setObserver(observerPersonajeJugable);

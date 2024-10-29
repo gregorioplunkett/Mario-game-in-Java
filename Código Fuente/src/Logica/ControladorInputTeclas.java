@@ -4,7 +4,7 @@ import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-import Entidades.PersonajeJugable;
+import Entidades.personajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
@@ -39,7 +39,7 @@ public class ControladorInputTeclas {
 	
 	public void chequeoBolaDeFuego(){
 		if(cumpleCondicionesParaTirarFuego()) {
-			PersonajeJugable miPersonaje = pantallaAsociada.getControladorDeVistas().getMapa().getPersonajeJugable();
+			personajeJugable miPersonaje = pantallaAsociada.getControladorDeVistas().getMapa().getPersonajeJugable();
 			miPersonaje.tirarBolaDeFuego();
 		}
 		

@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import Entidades.Enemigo;
-import Entidades.PersonajeJugable;
+import Entidades.personajeJugable;
 import Logica.Mapa;
 import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
@@ -16,7 +16,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
 	private ArrayList<Plataforma> MisPlataformas;
 	private ArrayList<PowerUp> MisPowerUps;
-	private PersonajeJugable personajejugable;
+	private personajeJugable miPersonajeJugable;
 	private ArrayList<BloquePiso> piso;
 	private Mapa miMapa;
 	
@@ -24,7 +24,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         MisEnemigos = mapa.getEnemigos();
         MisPlataformas = mapa.getPlataformas();
         MisPowerUps = mapa.getPowerUps();
-        personajejugable = mapa.getPersonajeJugable();
+        miPersonajeJugable = mapa.getPersonajeJugable();
         piso = mapa.getBloquePiso();
         miMapa = mapa;
         
@@ -34,8 +34,8 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
     	miMapa = mapa;
     }
     
-    public PersonajeJugable getPersonajeJugable() {
-    	return personajejugable;
+    public personajeJugable getPersonajeJugable() {
+    	return miPersonajeJugable;
     }
     
     public enum DireccionColision {
@@ -67,18 +67,15 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
-					plataforma.accept(personajejugable, DireccionColision.ABAJO);
+					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);
 					
 					if(plataforma.estaRoto()) {
 						MisPlataformas.remove(plataforma);
 						miMapa.EliminarPlataforma(plataforma);
-						personajejugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
+						miPersonajeJugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
 					}
-				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
-					System.out.println("Estoy chocando con alguna plataforma");
-
-					plataforma.accept(personajejugable, DireccionColision.ARRIBA);
-					
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
+						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
 				hayColision = true;
 			}
@@ -101,18 +98,18 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
 					
-					enemigo.accept(personajejugable, DireccionColision.ARRIBA);
+					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
 					System.out.println("se rebota");
-					personajejugable.rebotar();
+					miPersonajeJugable.rebotar();
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					enemigo.accept(personajejugable, DireccionColision.IZQUIERDA);
+					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
 					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-					enemigo.accept(personajejugable, DireccionColision.DERECHA);
+					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);
 					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					enemigo.accept(personajejugable, DireccionColision.ABAJO);
+					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
 				}
 				hayColision = true;
 			
@@ -135,18 +132,18 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
 				if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
 
-					power.accept(personajejugable, DireccionColision.ARRIBA);
+					power.accept(miPersonajeJugable, DireccionColision.ARRIBA);
 					MisPowerUps.remove(power);
 					miMapa.EliminarPowerUp(power);
 
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
 
-					power.accept(personajejugable, DireccionColision.IZQUIERDA);
+					power.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
 					MisPowerUps.remove(power);
 					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
 
-					power.accept(personajejugable, DireccionColision.DERECHA);
+					power.accept(miPersonajeJugable, DireccionColision.DERECHA);
 					MisPowerUps.remove(power);
 					miMapa.EliminarPowerUp(power);
 				} 

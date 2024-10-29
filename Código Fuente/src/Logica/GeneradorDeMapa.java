@@ -52,7 +52,7 @@ public class GeneradorDeMapa {
 	    Plataforma plataformaDeMapa;
 	    Enemigo enemigoDeMapa;
 	    PowerUp powerUpSueltoEnMapa;
-	    PersonajeJugable personajeJugableDeMapa;
+	    personajeJugable personajeJugableDeMapa;
 	    PiranhaPlant piranhaDeTuberia;
 	    
 	    if (TipoEntidad == 20) { 

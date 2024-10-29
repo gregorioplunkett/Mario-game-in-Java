@@ -10,7 +10,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BolaDeFuego;
 import Entidades.Enemigo;
-import Entidades.PersonajeJugable;
+import Entidades.personajeJugable;
 import Logica.Mapa;
 import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
