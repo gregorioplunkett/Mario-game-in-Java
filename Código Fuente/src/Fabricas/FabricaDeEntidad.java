@@ -17,7 +17,7 @@ public class FabricaDeEntidad {
 	private ControladorDeVistas MiControladorDeVistas;
 	private Mapa miMapa;
 	
-	
+	 
 	public FabricaDeEntidad(FabricaDeSprite fabricaSprite, ControladorDeVistas controladorDeVistasRecibido, Mapa mapaRecibido) {
 		   miFabricaSprite = fabricaSprite;
 		   MiControladorDeVistas = controladorDeVistasRecibido;

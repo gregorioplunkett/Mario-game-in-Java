@@ -1,6 +1,7 @@
 package Logica;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import Entidades.*;
@@ -13,18 +14,20 @@ import Estados.PersonajePequeño;
 
 public class Mapa {
 	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
-	private ArrayList<Plataforma> MisPlataformas;
+	private CopyOnWriteArrayList<Plataforma> MisPlataformas;
 	private personajeJugable personajeJugable;
-	private ArrayList<PowerUp> PowerUps;
+	private CopyOnWriteArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
 	//private PantallaDeJuego pantallaJuego;
 	private ControladorDeVistas miControladorDeVistas;
+	
+	private Mover_Jugador moverjugador;
 
 	public Mapa(){
 		MisEnemigos = new CopyOnWriteArrayList<>();
-		MisPlataformas = new ArrayList<>();
-		PowerUps = new ArrayList<>();
+		MisPlataformas = new CopyOnWriteArrayList<>();
+		PowerUps = new CopyOnWriteArrayList<>();
 		piso = new ArrayList<>();
 		BolasDeFuego = new CopyOnWriteArrayList<>();
 	}
@@ -41,13 +44,42 @@ public class Mapa {
 	/*public  PantallaDeJuego getPantallaJuego() {
 		return pantallaJuego;
 	}*/
+	public void setMoverJugador(Mover_Jugador mj) {
+		moverjugador = mj;
+	}
 	
 	public void resetear() {
+		 System.out.println("Resetear: Antes de eliminar");
+		    System.out.println("Enemigos: " + MisEnemigos.size());
+		    System.out.println("PowerUps: " + PowerUps.size());
+		    System.out.println("Plataformas: " + MisPlataformas.size());
+		    
+		List<Enemigo> enemigosAEliminar = new ArrayList<>(MisEnemigos);
+	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(PowerUps);
+	    List<Plataforma> plataformasAEliminar = new ArrayList<>(MisPlataformas);
+	    for (Enemigo enemigo : enemigosAEliminar) {
+	        this.QuitarEnemigo(enemigo);
+	    }
+	    for (PowerUp powerUp : powerUpsAEliminar) {
+	        this.EliminarPowerUp(powerUp);
+	    }
+	    
+	    for (Plataforma plataforma : plataformasAEliminar) {
+	        this.EliminarPlataforma(plataforma);
+	    }
+		moverjugador.reiniciarPosicion();
+		
 		MisEnemigos.clear();
 		MisPlataformas.clear();
 		PowerUps.clear();
 		piso.clear();
-		//personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
+		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
+		
+		System.out.println("Resetear: Después de eliminar");
+	    System.out.println("Enemigos: " + MisEnemigos.size());
+	    System.out.println("PowerUps: " + PowerUps.size());
+	    System.out.println("Plataformas: " + MisPlataformas.size());
+	    
 	}
 	
 	public void AgregarPersonajeJugable(personajeJugable p){
@@ -102,10 +134,10 @@ public class Mapa {
 		return MisEnemigos;
 	}	
 	
-	public ArrayList<Plataforma> getPlataformas(){
+	public CopyOnWriteArrayList<Plataforma> getPlataformas(){
 		return MisPlataformas;
 	}
-	public ArrayList<PowerUp> getPowerUps(){
+	public CopyOnWriteArrayList<PowerUp> getPowerUps(){
 		return PowerUps;
 	}
 	
