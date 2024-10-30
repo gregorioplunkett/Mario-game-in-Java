@@ -80,7 +80,7 @@ public class Juego {
 			cargarNivel(rutaSiguienteNivel);
 		} else {
 			TerminarJuego();
-			MiRanking.agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+			ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
 			//ControladorDeVistas.mostrarPantallaDeInicio();
 			reiniciarJuego();
 		}
