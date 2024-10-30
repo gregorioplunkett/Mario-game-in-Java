@@ -29,6 +29,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private JScrollPane  scrollPane;
     private JLabel puntaje;
     private JLabel vidas;
+    private JLabel nivelActual;
     private JLayeredPane capasSobrePantalla;
     private JLabel timerLabel;
     private int tiempoRestante;
@@ -93,6 +94,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	agregarPanelPuntaje();
         agregarPanelTimer();
         agregarPanelVidas();
+        agregarPanelNivel(); 
 	
 		this.add(capasSobrePantalla);
 		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
@@ -110,6 +112,21 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelPuntaje.add(puntaje);
 
         capasSobrePantalla.add(panelPuntaje, Integer.valueOf(1));
+    }
+    
+    private void agregarPanelNivel() {
+        JPanel panelNivel = new JPanel();
+        panelNivel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        panelNivel.setOpaque(false);
+        panelNivel.setBounds(0, 45, 1200, 50); 
+
+        nivelActual = new JLabel("Nivel actual: ");
+        nivelActual.setFont(new Font("Snap ITC", Font.BOLD, 24));
+        nivelActual.setForeground(Color.WHITE);
+        panelNivel.add(nivelActual);
+
+
+        capasSobrePantalla.add(panelNivel, Integer.valueOf(4)); 
     }
 
     private void agregarPanelTimer() {
@@ -186,5 +203,9 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     
     public void actualizarVida(int nuevaVida) {
     	vidas.setText("Vidas: " + nuevaVida);
+    }
+    
+    public void actualizarNivel(int nuevaVida) {
+    	nivelActual.setText("Nivel actual: " + nuevaVida);
     }
 }

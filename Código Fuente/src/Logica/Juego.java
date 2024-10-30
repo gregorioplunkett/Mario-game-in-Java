@@ -49,12 +49,12 @@ public class Juego {
 //    }
 	
 	private void inicializarControladorDeVistas() {
-		ControladorDeVistas = new ControladorDeVistas();
+		ControladorDeVistas = new ControladorDeVistas(this);
 	} 
 	
 	private void inicializarMapaDelJuego() {
 		miMapa = new Mapa();
-		miFabricaSprite = new FabricaSecundaria();
+		miFabricaSprite = new FabricaOriginal();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -89,6 +89,10 @@ public class Juego {
 	
 	private void reiniciarJuego() {
 		
+	}
+	
+	public int getNivelActual() {
+		return nivelActual;
 	}
 	
 	private String obtenerRutaSiguienteNivel() {
