@@ -12,10 +12,12 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
     protected MovimientoEntidad controladorDeMovimientoEnemigo;
     protected JLabel miFondo;
+    protected boolean estaVivo;
 
     public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
         super(sprite, x, y,ancho,alto);
         controladorDeMovimientoEnemigo = new MovimientoEntidad(-1,0,this.miHitbox);
+        estaVivo = true;
     } 
 
     //////////////////////////////////////////////////////////////////////////
@@ -31,6 +33,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     public void morir() {
       //  miFondo.remove((ObserverGrafico) observerEntidad);
       //  miMapa.getEnemigos().remove(this);
+    	estaVivo = false;
     	miMapa.QuitarEnemigo(this);
 
     }
@@ -44,6 +47,15 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     }
 
     public abstract void cambiarOrientacion();
+    
+    public void setEstadoVivo(boolean estadovivo) {
+    	estaVivo = estadovivo;
+    }
+    
+    public boolean getEstadoVivo() {
+    	return estaVivo;
+    }
+    
 
 
 }

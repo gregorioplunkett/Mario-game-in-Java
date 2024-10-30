@@ -21,17 +21,12 @@ public class PiranhaPlant extends Enemigo {
 		visitor.visitarPiranhaPlant(this,direccion);
 	}
 	
-	
 	public boolean EsInvulnerable() {
 		if (this.Aparicion()) {
 			esInvulnerable = true;
 		}
 		else esInvulnerable = false;
 		return esInvulnerable;
-	}
-
-	public boolean estaVivo() {
-		return false;
 	}
 	
 	public void cambiarOrientacion() {

@@ -113,8 +113,8 @@ public class Mapa {
 	
 	public void AgregarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.add(PowerUpObtenido);
-	}
-	
+	}	
+		
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.remove(EnemigoObtenido);
 		miControladorDeVistas.eliminarObserverGrafico(EnemigoObtenido.getObserver());

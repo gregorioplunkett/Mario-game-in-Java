@@ -137,8 +137,8 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 
 		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
-		    	    //	System.out.println("Se creo una pirania --------------------" + piranhaDeTuberia);
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
+		    	        //	System.out.println("Se creo una pirania --------------------" + piranhaDeTuberia);
+		    	    	//plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 10:		    	

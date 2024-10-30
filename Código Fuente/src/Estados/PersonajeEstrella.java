@@ -182,17 +182,6 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 	
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
 		
-		switch(direccion) {
-			
-			case IZQUIERDA:
-			case ARRIBA:
-			case ABAJO:
-			case DERECHA:{
-				piranhaplant.morir();
-				miPersonajeJugable.AgregarPuntos(30);
-				break;
-			}
-		}
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {	
