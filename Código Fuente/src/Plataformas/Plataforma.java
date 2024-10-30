@@ -53,6 +53,7 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
 
     public void desaparecePlataforma() {
     		estaRoto = true;
+    		miMapa.EliminarPlataforma(this);
     	    miFondo.remove((ObserverGrafico) observerEntidad);
     }
     ///////////////////////////////////////////
