@@ -29,7 +29,7 @@ public class GeneradorDeMapa {
 		MiFabricaPowerUp = FabricaPowerUp; 
 	}
 		
-	public void generadorMapa(String RutaArchivo,Mapa mapa) {
+	public void generadorMapa(String RutaArchivo,Mapa mapa) { 
 
 		try (BufferedReader LectorDeArchivo = new BufferedReader(new FileReader(RutaArchivo))){ 
 	        String LineaLeida;

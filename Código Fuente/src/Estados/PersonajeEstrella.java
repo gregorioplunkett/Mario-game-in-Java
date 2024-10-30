@@ -33,8 +33,9 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
                     personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoLanzamientoBolaDeFuego.stop();
+                    System.out.println("Entre al modo estrella");
                 } 
-            }
+            } 
         }); 
         
         tiempoLanzamientoBolaDeFuego.start();
@@ -119,14 +120,14 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 		}		
 	}
 																							
-	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
+	public void visitarBuzzyBeetle(BuzzyBeetle buzzyBeetle, DireccionColision direccion) {
 		
 		switch(direccion) {
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:{
-				buzzybeetle.morir();	
+				buzzyBeetle.morir();	
 				miPersonajeJugable.AgregarPuntos(30);
 				break;
 			}
@@ -180,15 +181,25 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 	}
 
 	
-	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
-		
+	public void visitarPiranhaPlant(PiranhaPlant piranhaPlant, DireccionColision direccion) {
+		switch(direccion) {
+		 
+		case IZQUIERDA:
+		case ARRIBA:
+		case ABAJO:
+		case DERECHA:{
+			piranhaPlant.morir();
+			miPersonajeJugable.AgregarPuntos(60);
+			break;
+		}
+	}
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {	
 		
 			
 		switch(direccion) {
-			
+			 
 			case IZQUIERDA:
 			case ARRIBA:
 			case ABAJO:

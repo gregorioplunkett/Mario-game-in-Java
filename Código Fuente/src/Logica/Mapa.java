@@ -19,7 +19,6 @@ public class Mapa {
 	private CopyOnWriteArrayList<PowerUp> PowerUps;
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
-	//private PantallaDeJuego pantallaJuego;
 	private ControladorDeVistas miControladorDeVistas;
 	
 	private Mover_Jugador moverjugador;
@@ -46,6 +45,7 @@ public class Mapa {
 	}
 	 
 	public void resetear() {
+		
 		System.out.println("Resetear: Antes de eliminar");
 	    System.out.println("Enemigos: " + MisEnemigos.size());
 	    System.out.println("PowerUps: " + PowerUps.size());
@@ -68,15 +68,12 @@ public class Mapa {
 	    for(BloquePiso piso : piso) {
 	    	EliminarPlataforma(piso);
 	    }
-		
+	    
 	    moverjugador.reiniciarPosicion();
-//		MisEnemigos.clear();
-//		MisPlataformas.clear();
-//		PowerUps.clear();
-//		piso.clear();
 		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
-			// this.getControladorDeVistas().setMapa(this);     CAPAZ HAY QUE USAR ALGO DE ESTO PARA QUE DESPAWNEEN LOS BLOQUES QUE QUEDAN
-			//	this.getControladorDeVistas().notify();
+		
+		// this.getControladorDeVistas().setMapa(this);     CAPAZ HAY QUE USAR ALGO DE ESTO PARA QUE DESPAWNEEN LOS BLOQUES QUE QUEDAN
+		//	this.getControladorDeVistas().notify();
 		
 		System.out.println("Resetear: Después de eliminar");
 	    System.out.println("Enemigos: " + MisEnemigos.size());

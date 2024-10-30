@@ -35,20 +35,19 @@ public class Juego {
 	private int nivelActual; 
 
 	private Juego() { 
-		inicializarRankingDelJuego();
+		inicializarControladorDeVistas();
 		inicializarMapaDelJuego();
 		inicializarNivelesDelJuego();
-		this.nombreJugador = solicitarNombreJugador();
+//		nombreJugador = solicitarNombreJugador();
 	}
 	
-	private String solicitarNombreJugador() {
-        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
-    }
+//	private String solicitarNombreJugador() {
+//        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
+//    }
 	
-	private void inicializarRankingDelJuego() {
-		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
-		ControladorDeVistas = new ControladorDeVistas(MiRanking);
-	}
+	private void inicializarControladorDeVistas() {
+		ControladorDeVistas = new ControladorDeVistas();
+	} 
 	
 	private void inicializarMapaDelJuego() {
 		miMapa = new Mapa();
@@ -72,10 +71,6 @@ public class Juego {
 		nivelesDelJuego[2] = "src/NivelesDelJuego/nivel3.txt";
 	}
 
-	
-//	private String solicitarNombreJugador() {
-//        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
-
 	public void avanzarAlSiguienteNivel() {
 		String rutaSiguienteNivel = obtenerRutaSiguienteNivel();
 		 
@@ -84,9 +79,14 @@ public class Juego {
 		} else {
 			TerminarJuego();
 			MiRanking.agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-			ControladorDeVistas.mostrarPantallaDeInicio();
+			//ControladorDeVistas.mostrarPantallaDeInicio();
+			reiniciarJuego();
 		}
-}
+	}
+	
+	private void reiniciarJuego() {
+		
+	}
 	
 	private String obtenerRutaSiguienteNivel() {
 		nivelActual++;
@@ -105,7 +105,6 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
-		
 	}
 	
 	public static Juego getInstancia() { //singelton
@@ -139,6 +138,7 @@ public class Juego {
 	public void TerminarJuego() {
 		nivelActual = 0;
 		JuegoCorriendo = false;
+		
 	}
 	
 	public void PausarJuego() {
