@@ -1,5 +1,9 @@
 package Fabricas;
 
-public class FabricaOriginal {
+public class FabricaOriginal extends FabricaDeSprite{
 	
+  public FabricaOriginal() {
+	  super("/Imagenes/");
+  }	
+  
 }

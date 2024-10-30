@@ -14,6 +14,8 @@ import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDePowerUp;
 import Fabricas.FabricaDeSprite;
+import Fabricas.FabricaOriginal;
+import Fabricas.FabricaSecundaria;
 import Vista.ControladorDeVistas;
 
 
@@ -52,7 +54,7 @@ public class Juego {
 	
 	private void inicializarMapaDelJuego() {
 		miMapa = new Mapa();
-		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
+		FabricaDeSprite miFabricaSprite = new FabricaOriginal();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
