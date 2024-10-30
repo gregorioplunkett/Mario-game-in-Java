@@ -70,9 +70,19 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     	miPantallaDePausa.hacerinvisible();
     }
     
+    public void iniciarJuegoModo(String modo) {
+        System.out.println("Modo seleccionado: " + modo);
+
+        ventanaPrincipal.getContentPane().removeAll(); 
+        ventanaPrincipal.add(pantallaJuegoAsociada);
+        ventanaPrincipal.revalidate(); 
+        ventanaPrincipal.repaint(); 
+        pantallaJuegoAsociada.requestFocusInWindow(); 
+    }
+    
 	public void seAccionoElBotonDeIniciarJuego() {
         ventanaPrincipal.getContentPane().removeAll(); 
-        ventanaPrincipal.add(pantallaJuegoAsociada); 
+        ventanaPrincipal.add(pantallaModoSeleccionAsociada);
         ventanaPrincipal.revalidate(); 
         ventanaPrincipal.repaint(); 
         pantallaJuegoAsociada.requestFocusInWindow();
