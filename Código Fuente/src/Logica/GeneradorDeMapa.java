@@ -26,7 +26,7 @@ public class GeneradorDeMapa {
 	public GeneradorDeMapa(FabricaDeEntidad FabricaEntidades, FabricaDePlataforma FabricaPlataformas, FabricaDePowerUp FabricaPowerUp) {	
 		MiFabricaEntidad = FabricaEntidades;
 		MiFabricaPlataforma = FabricaPlataformas;
-		MiFabricaPowerUp = FabricaPowerUp;
+		MiFabricaPowerUp = FabricaPowerUp; 
 	}
 		
 	public void generadorMapa(String RutaArchivo,Mapa mapa) {
@@ -134,7 +134,10 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    case 9:
 		    	    	piranhaDeTuberia = MiFabricaEntidad.getPiranhaPlant(posX, posY);
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
+
 		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
+		    	    //	System.out.println("Se creo una pirania --------------------" + piranhaDeTuberia);
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
@@ -167,7 +170,7 @@ public class GeneradorDeMapa {
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    case 17:
-		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY);
+		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY); 
 		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    case 18:

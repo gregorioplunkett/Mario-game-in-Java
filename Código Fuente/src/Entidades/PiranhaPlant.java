@@ -15,7 +15,7 @@ public class PiranhaPlant extends Enemigo {
 
 	public boolean Aparicion(){
 		return true;		//falta
-	}
+	} 
 
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarPiranhaPlant(this,direccion);
@@ -40,6 +40,6 @@ public class PiranhaPlant extends Enemigo {
 	}
 
 	public void moverEntidad() {
-		controladorDeMovimientoEnemigo.mover();
+		//controladorDeMovimientoEnemigo.mover();
 	}
 }

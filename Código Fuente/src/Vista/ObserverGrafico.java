@@ -26,7 +26,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	private void actualizarImagen(){
 		String rutaImagen = entidadGrafica.getSprite().getRutaDeSprite();		
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
-		setIcon(icono);
+		setIcon(icono); 
 	}
 		 	
 	private void actualizarPosicionTamaño(){		

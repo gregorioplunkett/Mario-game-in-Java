@@ -25,7 +25,7 @@ public class Lakitu extends Enemigo {
 		LanzarSpiny();
 	}
 
-	
+	 
 	
 	public void LanzarSpiny() {
 	if(estaVivo()) {

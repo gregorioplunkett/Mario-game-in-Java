@@ -67,7 +67,7 @@ public class FabricaDeEntidad {
 		   goomba.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
 		   ////////////
 		   goomba.setMapa(miMapa);
-		   return goomba;
+		   return goomba; 
 	}
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
@@ -104,7 +104,7 @@ public class FabricaDeEntidad {
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
-		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,40, 40);
+		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,70, 70);
 		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
 		   piranhaplant.setObserver(observerPiranhaPlant);
 		   MiControladorDeVistas.registrarObserverGrafico(observerPiranhaPlant);
@@ -112,7 +112,7 @@ public class FabricaDeEntidad {
 		   piranhaplant.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		   ////////////PROVISORIO////////////
 		   piranhaplant.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());
-		   ////////////
+		   //////////// 
 		   piranhaplant.setMapa(miMapa);
 		   return piranhaplant;
 	}
@@ -150,7 +150,7 @@ public class FabricaDeEntidad {
 	}
 	
 	
-	
+	 
 	////////////////////////////////////////////////REEVEER/////////////////////////////////////////////////////////////
 	public Mapa getMapa() {
 		return miMapa;

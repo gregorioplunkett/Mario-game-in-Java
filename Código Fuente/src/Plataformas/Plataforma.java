@@ -25,7 +25,7 @@ public abstract class Plataforma extends EntidadGrafica implements ObjetoColisio
 
     public boolean hayColision(HitBox hb){
         return true;
-    }
+    } 
 
     public Sprite getSprite() {
         return spriteEntidad;

@@ -23,7 +23,7 @@ public class FabricaDeSprite {
 	public Sprite getPersonajeJugablePequeñoOrientacionDerecha() {
 		String ruta = "/Imagenes/MarioPequeñoOrientacionDerecha.png";
         return new Sprite(ruta,25,35);
-	}
+	} 
 	
 	public Sprite getPersonajeJugablePequeñoOrientacionIzquierda() {
 		String ruta = "/Imagenes/MarioPequeñoOrientacionIzquierda.png";
@@ -212,7 +212,7 @@ public class FabricaDeSprite {
 	}
 	
 	public Sprite getPiranhaPlant() {	
-		String ruta = "/Imagenes/PiranhaPlant.gif";
+		String ruta = "/Imagenes/PiranaPlant.gif";
 		return new Sprite(ruta,30,50);
 	}
 	

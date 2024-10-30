@@ -55,7 +55,7 @@ public class Juego {
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		miMapa.getPersonajeJugable().setJuego(this); 
-		this.nombreJugador = solicitarNombreJugador();
+		//this.nombreJugador = solicitarNombreJugador(); 
 	}
 	
 	private String solicitarNombreJugador() {

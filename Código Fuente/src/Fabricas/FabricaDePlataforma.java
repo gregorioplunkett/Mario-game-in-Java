@@ -57,7 +57,7 @@ public class FabricaDePlataforma {
 		   Sprite spriteTuberia = miFabricaSprite.getTuberia();
 		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,57,57 ,piranhaplant);
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
-		   tuberia.setObserver(observerTuberia);
+		   tuberia.setObserver(observerTuberia); 
 		   MiControladorDeVistas.registrarObserverGrafico(observerTuberia);
 		   ////////////PROVISORIO////////////
 		   tuberia.setFondo(MiControladorDeVistas.getPantallaDeJuego().getFondo());

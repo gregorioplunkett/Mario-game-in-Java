@@ -55,7 +55,7 @@ public class MovimientoEntidad {
        	} else {
         		
        			//setVelocidadHorizontal(0);
-        		
+        		 
         }
 
 

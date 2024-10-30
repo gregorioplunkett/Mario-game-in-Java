@@ -34,7 +34,7 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     	miMapa.QuitarEnemigo(this);
 
     }
-    ///////////////////////////////////////////////////////////////////////
+    /////////////////////// ////////////////////////////////////////////////
     public void notificarObserver() {
         super.notificarObserver();
     }
