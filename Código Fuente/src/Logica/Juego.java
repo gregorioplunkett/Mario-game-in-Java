@@ -35,6 +35,7 @@ public class Juego {
     private String nombreJugador;
     private String[] nivelesDelJuego;
 	private int nivelActual; 
+	private FabricaDeSprite miFabricaSprite;
 
 	private Juego() { 
 		inicializarControladorDeVistas();
@@ -53,7 +54,7 @@ public class Juego {
 	
 	private void inicializarMapaDelJuego() {
 		miMapa = new Mapa();
-		FabricaDeSprite miFabricaSprite = new FabricaOriginal();
+		miFabricaSprite = new FabricaSecundaria();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -151,6 +152,8 @@ public class Juego {
 		return miMapa;
 	}
 
-
+	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
+		miFabricaSprite = fabricaSpriteObtenida;
+	}
 }
 

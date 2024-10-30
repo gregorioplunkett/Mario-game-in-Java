@@ -47,13 +47,13 @@ public class PantallaDeSeleccionModo extends JPanel {
 	
 	private void decorarBotonModo1() {
 		hacerBotonInvisible(BotonModo1);										
-		BotonModo1.setBounds(300, 415, 500, 50);
+		BotonModo1.setBounds(300, 470, 500, 50);
 		
 	}
 	
 	private void decorarBotonModo2() {
 		hacerBotonInvisible(BotonModo2);
-		BotonModo2.setBounds(200, 507, 730, 50);
+		BotonModo2.setBounds(200, 565, 730, 50);
 	}
 	
 	private void registrarOyenteDelModo2() {

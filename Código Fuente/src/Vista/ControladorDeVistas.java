@@ -1,10 +1,13 @@
 package Vista;
 
+import Logica.Juego;
 import Logica.Mapa;
 import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import Datos.Ranking;
+import Fabricas.FabricaOriginal;
+import Fabricas.FabricaSecundaria;
 
 public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     
@@ -18,6 +21,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private Mapa mapaJuego;
     private Ranking miRanking;
     private PantallaDePausa miPantallaDePausa;
+    private Juego miJuego;
     
     public ControladorDeVistas() {
         miRanking = new Ranking("src/Datos/archivoRanking.txt");
@@ -82,6 +86,15 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
 
     public void iniciarJuegoModo(String modo) { //
         System.out.println("Modo seleccionado: " + modo);
+
+        if(modo == "modo 1") {
+        	miJuego.getInstancia().setFabricaSprite(new FabricaOriginal());
+        	System.out.println("Modo seleccionado: " + modo); 
+        } else if(modo == "modo 2") {
+        	miJuego.getInstancia().setFabricaSprite(new FabricaSecundaria());
+        	System.out.println("Modo seleccionado: " + modo); 
+        }
+        
         actualizarContenido(pantallaJuegoAsociada);
     }
     
