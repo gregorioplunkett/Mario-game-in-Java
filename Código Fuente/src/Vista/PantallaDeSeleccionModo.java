@@ -31,43 +31,43 @@ public class PantallaDeSeleccionModo extends JPanel {
         agregarBotonModo2();
     }
     
-    private void  agregarBotonModo2() {
-    	BotonModo2 = new JButton();
-		decorarBotonRanking();
-		registrarOyenteDelBotonRanking();
-		add(BotonModo2);
-	}
-
-	private void agregarBotonModo1() {
-		BotonModo1 = new JButton();
-		decorarBotonIniciar();
-		registrarOyenteDelBotonIniciar();
+    private void  agregarBotonModo1() {
+    	BotonModo1 = new JButton();
+		decorarBotonModo1();
+		registrarOyenteDelModo1();
 		add(BotonModo1);
 	}
+
+	private void agregarBotonModo2() {
+		BotonModo2 = new JButton();
+		decorarBotonModo2();
+		registrarOyenteDelModo2();
+		add(BotonModo2);
+	}
 	
-	private void decorarBotonIniciar() {
+	private void decorarBotonModo1() {
 		hacerBotonInvisible(BotonModo1);										
 		BotonModo1.setBounds(350, 415, 500, 50);
 		
 	}
 	
-	private void decorarBotonRanking() {
+	private void decorarBotonModo2() {
 		hacerBotonInvisible(BotonModo2);
 		BotonModo2.setBounds(250, 507, 730, 50);
 	}
 	
-	private void registrarOyenteDelBotonRanking() {
+	private void registrarOyenteDelModo2() {
 		BotonModo2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.iniciarJuegoModo("modo 1");
+				controladorDeVistasAsociado.iniciarJuegoModo("modo 2");
 			}
 		});
 	}
 	
-	private void registrarOyenteDelBotonIniciar() {
+	private void registrarOyenteDelModo1() {
 		BotonModo1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.iniciarJuegoModo("modo 2");
+				controladorDeVistasAsociado.iniciarJuegoModo("modo 1");
 			}
 		});
 	}
