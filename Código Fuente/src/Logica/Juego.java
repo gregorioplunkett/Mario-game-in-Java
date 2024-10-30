@@ -69,6 +69,7 @@ public class Juego {
 		} else {
 			TerminarJuego();
 			MiRanking.agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+			ControladorDeVistas.mostrarPantallaDeInicio();
 		}
 }
 	
