@@ -71,7 +71,7 @@ public class ControladorDeVistas implements ControladorEntreJuegoVista{
     }
     
     public void iniciarJuegoModo(String modo) {
-        System.out.println("Modo seleccionado: " + modo);
+        System.out.println("Modo seleccionado: " + modo);      //FALTARIA VER COMO USAR LAS FABRICAS DE SPRITES EN CADA MODO
 
         ventanaPrincipal.getContentPane().removeAll(); 
         ventanaPrincipal.add(pantallaJuegoAsociada);

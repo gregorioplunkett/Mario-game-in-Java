@@ -83,20 +83,6 @@ public class PantallaDeSeleccionModo extends JPanel {
 		add(imagenDeModo);
     }
     
-
-    private void iniciarJuegoConModo1() {
-        iniciarJuego("modo 1");
-    }
-
-    private void iniciarJuegoConModo2() {
-
-        iniciarJuego("modo 2");
-    }
-
-    private void iniciarJuego(String modo) {
-    	controladorDeVistasAsociado.iniciarJuegoModo(modo);
-    }
-    
     protected void hacerBotonInvisible(JButton boton) {
 		boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
