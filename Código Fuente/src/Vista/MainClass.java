@@ -13,6 +13,6 @@ public class MainClass {
 		j1.IniciarJuego();
 
 	}
-}
+} 
 		 
 
