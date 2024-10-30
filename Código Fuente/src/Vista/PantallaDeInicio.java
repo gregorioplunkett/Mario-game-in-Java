@@ -26,7 +26,7 @@ public class PantallaDeInicio extends JPanel {
 	}
 	
 	private void agregarBotonDeRanking() {
-		botonIniciarRanking = new JButton();
+		botonIniciarRanking = new JButton(); 
 		decorarBotonRanking();
 		registrarOyenteDelBotonRanking();
 		add(botonIniciarRanking);
@@ -76,7 +76,7 @@ public class PantallaDeInicio extends JPanel {
 		add(imagenDeFondo);
 	}
 	
-	protected void hacerBotonInvisible(JButton boton) {
+	private void hacerBotonInvisible(JButton boton) {
 		boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);

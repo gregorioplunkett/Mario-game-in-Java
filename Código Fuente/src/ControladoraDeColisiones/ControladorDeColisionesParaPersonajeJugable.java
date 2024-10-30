@@ -68,12 +68,6 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
-					if(plataforma.estaRoto()) {
-						///////////Porque removemos dos veces la misma plataforma del mismo mapa?//////
-						misPlataformas.remove(plataforma);
-						miMapa.EliminarPlataforma(plataforma);
-						miPersonajeJugable.getControladorDeMovimientoPersonaje().setVelocidadVertical(0);
-					}
 				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
