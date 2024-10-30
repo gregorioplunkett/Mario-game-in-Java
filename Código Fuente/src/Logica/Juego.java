@@ -38,7 +38,12 @@ public class Juego {
 		inicializarRankingDelJuego();
 		inicializarMapaDelJuego();
 		inicializarNivelesDelJuego();
+		this.nombreJugador = solicitarNombreJugador();
 	}
+	
+	private String solicitarNombreJugador() {
+        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
+    }
 	
 	private void inicializarRankingDelJuego() {
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
