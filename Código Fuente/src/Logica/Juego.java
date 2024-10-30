@@ -1,5 +1,6 @@
 package Logica;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -26,24 +27,25 @@ public class Juego {
 	private boolean JuegoCorriendo;
 	private boolean JuegoEnPausa;
 	private GeneradorDeMapa GeneradorMapaAsociado;
-	 
 	private int tiempoRestante;
     private Timer timer;
     private Thread hiloTimer;
-    
     private String nombreJugador;
-    
-    
-    private List<String> niveles = Arrays.asList(
-		    "src/NivelesDelJuego/nivel1.txt",
-		    "src/NivelesDelJuego/nivel2.txt",
-		    "src/NivelesDelJuego/nivel3.txt"
-		);
-		private int nivelActual = 0;
+    private String[] nivelesDelJuego;
+	private int nivelActual; 
 
 	private Juego() { 
+		inicializarRankingDelJuego();
+		inicializarMapaDelJuego();
+		inicializarNivelesDelJuego();
+	}
+	
+	private void inicializarRankingDelJuego() {
 		MiRanking = new Ranking("src/Datos/archivoRanking.txt");
 		ControladorDeVistas = new ControladorDeVistas(MiRanking);
+	}
+	
+	private void inicializarMapaDelJuego() {
 		miMapa = new Mapa();
 		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -55,16 +57,24 @@ public class Juego {
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		miMapa.getPersonajeJugable().setJuego(this); 
-		//this.nombreJugador = solicitarNombreJugador(); 
 	}
 	
-	private String solicitarNombreJugador() {
-        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
-    }
+	private void inicializarNivelesDelJuego() {
+		nivelActual = 0;
+		nivelesDelJuego = new String[3];
+		nivelesDelJuego[0] = "src/NivelesDelJuego/nivel1.txt";
+		nivelesDelJuego[1] = "src/NivelesDelJuego/nivel2.txt";
+		nivelesDelJuego[2] = "src/NivelesDelJuego/nivel3.txt";
+	}
+
+	
+//	private String solicitarNombreJugador() {
+//        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
 
 	public void avanzarAlSiguienteNivel() {
 		String rutaSiguienteNivel = obtenerRutaSiguienteNivel();
-		if (rutaSiguienteNivel != null) {
+		 
+		if (rutaSiguienteNivel != "JuegoFinalizado") {
 			cargarNivel(rutaSiguienteNivel);
 		} else {
 			TerminarJuego();
@@ -75,10 +85,14 @@ public class Juego {
 	
 	private String obtenerRutaSiguienteNivel() {
 		nivelActual++;
-		if (nivelActual < niveles.size()) {
-		        return niveles.get(nivelActual);
+		String nivelACargar = "JuegoFinalizado";
+		if (nivelActual < 3) {
+			
+			nivelACargar =  nivelesDelJuego[nivelActual];
+			System.out.println(nivelACargar);
 		}
-		    return null;
+		
+		return nivelACargar;
 	}
 	
 	public void cargarNivel(String ruta) {
@@ -89,7 +103,7 @@ public class Juego {
 		
 	}
 	
-	public static Juego getInstancia() {
+	public static Juego getInstancia() { //singelton
 		if (InstanciaJuego == null) {
 			InstanciaJuego = new Juego();
         }
@@ -97,103 +111,38 @@ public class Juego {
 	}
 	
 	
-//	public void ReiniciarNivel() {
-//	    if (hiloJugador != null && hiloJugador.isAlive()) {
-//	        hiloJugador.interrupt(); 
-//	        try {
-//	            hiloJugador.join(); 
-//	        } catch (InterruptedException e) {
-//	            Thread.currentThread().interrupt(); // 
-//	        }
-//	    }
-//
-//	    if (hiloEnemigo != null && hiloEnemigo.isAlive()) {
-//	        hiloEnemigo.interrupt(); 
-//	        try {
-//	            hiloEnemigo.join();
-//	        } catch (InterruptedException e) {
-//	            Thread.currentThread().interrupt();
-//	        }
-//	    }
-//
-//	    miMapa = new Mapa();
-//		FabricaDeSprite miFabricaSprite = new FabricaDeSprite("ruta");
-//		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
-//		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
-//		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
-//		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-//		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
-//		ControladorDeVistas.setMapa(miMapa);
-//		miMapa.setControladorDeVistas(ControladorDeVistas);
-//		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
-//		ControladorDeVistas.SeAccionoElBotonDeIniciarJuego();
-//		//ControladorDeVistas.getPantallaDeJuego().agregar_imagen_fondo();
-//	    hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(), miMapa));
-//	    hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
-//	    hiloJugador.start(); 
-//	    hiloEnemigo.start(); 	    
-//	}
-//	
-	
 	public void IniciarJuego() {
+		inicializarTemporizador();
+		inicializarHilosDelJuego();
+	}
+	
+	private void inicializarTemporizador() {
 		JuegoCorriendo = true;
-		
-		// Iniciar el temporizador
         timer = new Timer(350);	
-        timer.setListener(ControladorDeVistas.getPantallaDeJuego());  // Asigna el listener a PantallaDeJuego
+        timer.setListener(ControladorDeVistas.getPantallaDeJuego());  
         hiloTimer = new Thread(timer);
         hiloTimer.start();
-
-		
+	}
+	
+	private void inicializarHilosDelJuego() {
 		hiloJugador = new Thread(new Mover_Jugador(ControladorDeVistas.getPantallaDeJuego(),miMapa));
 		hiloEnemigo = new Thread(new Mover_Enemigo(ControladorDeVistas.getPantallaDeJuego(), miMapa));
 		hiloJugador.start();
-		hiloEnemigo.start();
-		
-		//loopJuego(); 
-	
+		hiloEnemigo.start(); 
 	}
 	
 	public void TerminarJuego() {
+		nivelActual = 0;
 		JuegoCorriendo = false;
 	}
 	
 	public void PausarJuego() {
-		JuegoEnPausa = !JuegoEnPausa; //cambia entre pausar/reanudar
+		JuegoEnPausa = !JuegoEnPausa; 
 	}
 	
 	public Mapa getMapaDelJuego() {
 		return miMapa;
 	}
-	
-	/*private void loopJuego() {
-		while(JuegoCorriendo) {
-			if(JuegoEnPausa == false) {
-			//	ControladorDeVistas.actualizar(); el jugador se actualiza solo cuando no esta en pausa. 
-			//	miMapa.ActualizarEnemigos();
-			//	miMapa.ActualizarPlataformas();
-			//	miMapa.ActualizarPowerUps();
-			//	
-			}
-			//ControladorDeVistas.renderizar();
-			
-		}
-	}
-	*/
-	
-//	private void loopJuego() {
-//		 System.out.println(" Booleano de Juego " + JuegoCorriendo);
-//		while(JuegoCorriendo) {
-//	        System.out.println(" Booleano de vida " + miMapa.getPersonajeJugable().haPerdidoVida());
-//	        if (miMapa.getPersonajeJugable().haPerdidoVida()) {
-//
-//	            System.out.println("Entra dentro del if ha PerdidoVida");
-//	            ReiniciarNivel(); 
-//	            continue; 
-//	        }
-//			
-//		}
-//   }	
 
 
 }

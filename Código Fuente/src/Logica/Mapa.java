@@ -33,53 +33,47 @@ public class Mapa {
 	}
 	
 	
-	/*public void setPantallaJuego(PantallaDeJuego pantallajuego) {
-		pantallaJuego = pantallajuego;
-	}*/
-	
 	public void setControladorDeVistas(ControladorDeVistas controladorDeVistasRecibido) {
 		miControladorDeVistas = controladorDeVistasRecibido;
 	}
 	
 	public ControladorDeVistas getControladorDeVistas() {
-		return miControladorDeVistas;
+		return miControladorDeVistas; 
 	}
 	
-	/*public  PantallaDeJuego getPantallaJuego() {
-		return pantallaJuego;
-	}*/
 	public void setMoverJugador(Mover_Jugador mj) {
 		moverjugador = mj;
 	}
-	
+	 
 	public void resetear() {
-		 System.out.println("Resetear: Antes de eliminar");
-		    System.out.println("Enemigos: " + MisEnemigos.size());
-		    System.out.println("PowerUps: " + PowerUps.size());
-		    System.out.println("Plataformas: " + MisPlataformas.size());
+		System.out.println("Resetear: Antes de eliminar");
+	    System.out.println("Enemigos: " + MisEnemigos.size());
+	    System.out.println("PowerUps: " + PowerUps.size());
+	    System.out.println("Plataformas: " + MisPlataformas.size());
 		    
 		List<Enemigo> enemigosAEliminar = new ArrayList<>(MisEnemigos);
 	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(PowerUps);
 	    List<Plataforma> plataformasAEliminar = new ArrayList<>(MisPlataformas);
+	    
 	    for (Enemigo enemigo : enemigosAEliminar) {
-	        this.QuitarEnemigo(enemigo);
+	        QuitarEnemigo(enemigo);
 	    }
 	    for (PowerUp powerUp : powerUpsAEliminar) {
-	        this.EliminarPowerUp(powerUp);
+	        EliminarPowerUp(powerUp);
 	    }
 	    
 	    for (Plataforma plataforma : plataformasAEliminar) {
-	        this.EliminarPlataforma(plataforma);
+	        EliminarPlataforma(plataforma);
 	    }
 	    for(BloquePiso piso : piso) {
-	    	this.EliminarPlataforma(piso);
+	    	EliminarPlataforma(piso);
 	    }
-		moverjugador.reiniciarPosicion();
 		
-		MisEnemigos.clear();
-		MisPlataformas.clear();
-		PowerUps.clear();
-		piso.clear();
+	    moverjugador.reiniciarPosicion();
+//		MisEnemigos.clear();
+//		MisPlataformas.clear();
+//		PowerUps.clear();
+//		piso.clear();
 		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
 			// this.getControladorDeVistas().setMapa(this);     CAPAZ HAY QUE USAR ALGO DE ESTO PARA QUE DESPAWNEEN LOS BLOQUES QUE QUEDAN
 			//	this.getControladorDeVistas().notify();
