@@ -54,6 +54,7 @@ public class Juego {
 	public void inicializarModo1() {
 		miMapa = new Mapa();
 		miFabricaSprite = new FabricaOriginal();
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -71,6 +72,7 @@ public class Juego {
 	public void inicializarModo2() {
 		miMapa = new Mapa();
 		miFabricaSprite = new FabricaSecundaria();
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -179,6 +181,9 @@ public class Juego {
 
 	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
 		miFabricaSprite = fabricaSpriteObtenida;
+	}
+	public FabricaDeSprite getFabricaSprite() {
+		return miFabricaSprite;
 	}
 }
 
