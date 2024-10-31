@@ -126,8 +126,8 @@ public class Juego {
 	public void cargarNivel(String ruta) {
 		miMapa.resetear();
 		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
-		ControladorDeVistas.setMapa(miMapa);
-		miMapa.setControladorDeVistas(ControladorDeVistas);
+//		ControladorDeVistas.setMapa(miMapa);
+//		miMapa.setControladorDeVistas(ControladorDeVistas);
 	}
 	
 	public static Juego getInstancia() { //singelton
@@ -161,7 +161,6 @@ public class Juego {
 	public void TerminarJuego() {
 		nivelActual = 0;
 		JuegoCorriendo = false;
-		
 	}
 	
 	public void PausarJuego() {

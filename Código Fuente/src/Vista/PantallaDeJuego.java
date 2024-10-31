@@ -208,7 +208,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	vidas.setText("Vidas: " + nuevaVida);
     }
     
-    public void actualizarNivel(int nuevaVida) {
-    	nivelActual.setText("Nivel actual: " + nuevaVida);
+    public void actualizarNivel(int nivel) {
+    	nivel++;
+    	nivelActual.setText("Nivel actual: " + nivel);
     }
 }

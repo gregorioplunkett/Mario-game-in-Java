@@ -34,8 +34,8 @@ public class Lakitu extends Enemigo {
 	               Spiny SpinyCreado = fabricaSpiny.getSpiny(getX() - 10, getY() + 60);
 	               fabricaSpiny.getMapa().AgregarEnemigo(SpinyCreado);
 	               SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
-	               
-	               //SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	               SpinyCreado.cambiarOrientacion();
+	               SpinyCreado.controladorDeMovimientoEnemigo.mover();
 	            }
 	        });
 	        tiempoDeLanzamiento.start();

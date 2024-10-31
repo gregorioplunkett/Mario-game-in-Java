@@ -42,6 +42,7 @@ public class GeneradorDeMapa {
 					    AgregarElementosLeidosAlMapa(mapa,TipoEntidad,posX,posY,tieneOnoElementoEspecial);
 				}
 				
+				
         } catch (NumberFormatException | IOException e) {
             e.printStackTrace(); 
         } 	 
@@ -59,36 +60,36 @@ public class GeneradorDeMapa {
 	    	switch(TipoPowerUp) {
 			    	case 0:
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
-			    		mapa.AgregarPlataforma(MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null));
+			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 1:
-			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY-1000);
+			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY - 1000);
 			    		mapa.AgregarPowerUp(hongo);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongo);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 2:
-			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY-1000);
+			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY - 1000);
 			    		mapa.AgregarPowerUp(flordefuego);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 3:
-			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY-1000);
+			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY - 1000);
 			    		mapa.AgregarPowerUp(hongodevida);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongodevida);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 4:
-			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY-1000);
+			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY - 1000);
 			    		mapa.AgregarPowerUp(Moneda);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Moneda);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 5: 
-			    		Estrella Estrella = MiFabricaPowerUp.getEstrella(posX, posY-1000);
-			    		mapa.AgregarPowerUp(Estrella);
-			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Estrella);
+			    		Estrella EstrellaCreada = MiFabricaPowerUp.getEstrella(posX, posY - 1000);
+			    		mapa.AgregarPowerUp(EstrellaCreada);
+			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, EstrellaCreada);
 			    		mapa.AgregarPlataforma(plataformaDeMapa);
 			    		break;			    	
 	    	}            	
@@ -126,24 +127,21 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    case 7:
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
-		    	    	mapa.AgregarPlataforma(MiFabricaPlataforma.getBloqueSolido(posX, posY));
+		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 8:
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
-		    	    	mapa.AgregarPlataforma(MiFabricaPlataforma.getTuberia(posX, posY, null));
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
+		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 9:
 		    	    	piranhaDeTuberia = MiFabricaEntidad.getPiranhaPlant(posX, posY);
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
-
 		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
-		    	        //	System.out.println("Se creo una pirania --------------------" + piranhaDeTuberia);
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 10:		    	
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getLadrilloSolido(posX, posY);
-		    	    	mapa.AgregarPlataforma(MiFabricaPlataforma.getLadrilloSolido(posX, posY));
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getLadrilloSolido(posX, posY);
+		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 11:
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBandera(posX, posY);
