@@ -82,7 +82,7 @@ public class Juego {
 		} else {
 			TerminarJuego();
 			ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-			//ControladorDeVistas.mostrarPantallaDeInicio();
+			ControladorDeVistas.mostrarPantallaDeInicio();
 			reiniciarJuego();
 		}
 	}
