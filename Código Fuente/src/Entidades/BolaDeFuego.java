@@ -22,27 +22,17 @@ import Vista.MovimientoEntidad;
 public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 	
 	private MovimientoEntidad movimientoBolaDeFuego;
-	private JLabel miFondo;
+	private PersonajeJugable miPersonajeJugable;
 	
-	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY,int ancho, int alto) {
+	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY,int ancho, int alto, PersonajeJugable personajeJugableRecibido) {
 		super(spriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
 		movimientoBolaDeFuego = new MovimientoEntidad(10,0,this.miHitbox);
+		miPersonajeJugable = personajeJugableRecibido;
 	}  
 	
 	public MovimientoEntidad getMovimientoDeBolaDeFuego() {
 		return movimientoBolaDeFuego;
 	}
-
-	//////////////////////////Reveer//////////////////////////////
-	
-	public void setFondo(JLabel FondoRecibido) {
-		miFondo = FondoRecibido;
-	}
-	
-	public JLabel getFondo() {
-		return miFondo;
-	}
-
 	
 	public void moverEntidad() {
 		movimientoBolaDeFuego.mover();
@@ -91,7 +81,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				buzzybeetle.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(30);
+				miPersonajeJugable.AgregarPuntos(30);
 			}
 		
 		}
@@ -106,7 +96,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				goomba.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(60);
+				miPersonajeJugable.AgregarPuntos(60);
 			}
 		}
 		
@@ -120,7 +110,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				koopatroopa.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(90);
+				miPersonajeJugable.AgregarPuntos(90);
 			}
 		}
 		
@@ -134,7 +124,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				lakitu.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(60);
+				miPersonajeJugable.AgregarPuntos(60);
 			}
 		
 	}
@@ -147,7 +137,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				piranhaplant.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(30);
+				miPersonajeJugable.AgregarPuntos(30);
 			}
 	}
 	
@@ -159,7 +149,7 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				spiny.morir();
-				miMapa.getPersonajeJugable().AgregarPuntos(60);
+				miPersonajeJugable.AgregarPuntos(60);
 			}
 		
 	}

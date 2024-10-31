@@ -13,7 +13,6 @@ public class LadrilloSolido extends BloqueSolido {
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
-		puedenRomperme = true;
 	}
 
 //    public void Destruirse(){                               NO ES NECESARIO, BORRAR
@@ -36,17 +35,11 @@ public class LadrilloSolido extends BloqueSolido {
 		visitor.visitarLadrilloSolido(this,direccion);
 	}
 	
-//	public void setFondo(JLabel fondoRecibido) {
-//		miFondo = fondoRecibido;
-//	}
 	
 	public JLabel getFondo() {
 		return miFondo;
 	}
-	
-	public boolean estaRoto() {		
-		return estaRoto;
-	}
+
 	
 	public void notificarobserver() {
 		super.notificarObserver();

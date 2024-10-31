@@ -8,7 +8,7 @@ import Fabricas.Sprite;
 public class Vacio extends Plataforma {
     
     public Vacio(Sprite sprite, int x, int y,int ancho,int alto){
-        super(sprite, x,y, ancho, alto);
+        super(null, x,y, ancho, alto);
     }
   
     public boolean hayColision(HitBox hb) {

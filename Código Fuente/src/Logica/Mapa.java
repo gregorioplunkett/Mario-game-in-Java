@@ -84,26 +84,35 @@ public class Mapa {
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
+		miControladorDeVistas.registrarObserverGrafico(personajeJugable.getObserver());
 	}
 	
 	public void AgregarEnemigo(Enemigo EnemigoObtenido){
 		MisEnemigos.add(EnemigoObtenido);
+		miControladorDeVistas.registrarObserverGrafico(EnemigoObtenido.getObserver());
 	}
 	
+	public void AgregarVacio(Vacio vacio) {
+		MisPlataformas.add(vacio);
+	}
 	public void AgregarPiso(BloquePiso bloquepiso){
 		piso.add(bloquepiso);
+		//miControladorDeVistas.registrarObserverGrafico(bloquepiso.getObserver());
 	}
 
 	public void AgregarPlataforma(Plataforma PlataformaObtenida){
 		MisPlataformas.add(PlataformaObtenida);
+		miControladorDeVistas.registrarObserverGrafico(PlataformaObtenida.getObserver());
 	}
 	
 	public void agregarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida) {
 		BolasDeFuego.add(BolaDeFuegoRecibida);
+		miControladorDeVistas.registrarObserverGrafico(BolaDeFuegoRecibida.getObserver());
 	}
 	
 	public void AgregarPowerUp(PowerUp PowerUpObtenido){
 		PowerUps.add(PowerUpObtenido);
+		miControladorDeVistas.registrarObserverGrafico(PowerUpObtenido.getObserver());
 	}	
 		
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){

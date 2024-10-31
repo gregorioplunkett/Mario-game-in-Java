@@ -26,15 +26,15 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(20);
-		estrella.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(estrella);
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeFuego(miPersonajeJugable, miPersonajeJugable.getFabricaEntidades());
+		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeFuego(miPersonajeJugable);
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(5);
-		flordefuego.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
@@ -42,18 +42,18 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(10);
-		hongo.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongo);
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
 		miPersonajeJugable.AgregarPuntos(100);
-		hongodevida.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongodevida);
 	}
 
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(5);
-		moneda.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
 
 	public void visitarBandera(Bandera bandera,DireccionColision direccion) {
@@ -68,8 +68,11 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case ARRIBA:				
 				break;				 				 
 			case ABAJO :{
-				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.pasarASolido();
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
+					if(!bloquedepregunta.fueGolpeado()) {
+						bloquedepregunta.pasarASolido();
+					}
+				}
 				break;
 			}
 		}
@@ -121,8 +124,10 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:  {
 				buzzybeetle.recibirUnGolpe();
-				if(buzzybeetle.getEstado().DebeMorir())
+				if(buzzybeetle.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
+				}
 				break;
 			}
 		}
@@ -142,6 +147,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case ARRIBA:{
 				goomba.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
 		}
@@ -161,8 +167,10 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().debeMorir())
+				if(koopatroopa.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.eliminarEnemigo(koopatroopa);
+				}
 				break;
 			}
 		}
@@ -182,6 +190,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case ARRIBA:{
 				lakitu.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(lakitu);
 			}
 		}
 		

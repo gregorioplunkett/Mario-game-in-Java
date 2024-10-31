@@ -9,7 +9,6 @@ public class Bandera extends Plataforma {
 	
 	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
 		super(sprite,x,y,ancho,alto);
-		puedenRomperme = false;
 	}
 	
 	public void transicionMarioEntraAlCastillo() {

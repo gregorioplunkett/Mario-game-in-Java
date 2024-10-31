@@ -16,10 +16,8 @@ public class FabricaDePowerUp {
 	private ControladorDeVistas miControladorDeVistas;
 	private Mapa miMapa;
 	// TO DO :SETEAR MAPAS
-	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite, ControladorDeVistas controladorDeVistasRecibido, Mapa mapaRecibido) {
+	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
 		MiFabricaSprite = FabricaDeSprite;
-		miControladorDeVistas = controladorDeVistasRecibido ;
-		miMapa = mapaRecibido;
 	}
 	
 	
@@ -28,10 +26,6 @@ public class FabricaDePowerUp {
 		Estrella estrella = new Estrella(spriteDeEstrella,x,y,50,50);
 		ObserverGrafico observerEstrella =  new ObserverGrafico(estrella);
 		estrella.setObserver(observerEstrella);
-		miControladorDeVistas.registrarObserverGrafico(observerEstrella);
-		////////////PROVISORIO////////////
-		estrella.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
-	    ////////////
 		return estrella;
 	}
 	
@@ -40,10 +34,6 @@ public class FabricaDePowerUp {
 		Hongo hongo = new Hongo(spriteDeHongo,x,y,50,50);
 		ObserverGrafico observerHongo =  new ObserverGrafico(hongo);
 		hongo.setObserver(observerHongo);
-		miControladorDeVistas.registrarObserverGrafico(observerHongo);
-		////////////PROVISORIO////////////
-		hongo.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
-	    ////////////
 		return hongo;
 	}
 	
@@ -52,10 +42,6 @@ public class FabricaDePowerUp {
 		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y,50,50);
 		ObserverGrafico observerFlorDeFuego =  new ObserverGrafico(flordefuego);
 		flordefuego.setObserver(observerFlorDeFuego);
-		miControladorDeVistas.registrarObserverGrafico(observerFlorDeFuego);
-		////////////PROVISORIO////////////
-		flordefuego.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
-	    ////////////
 		return flordefuego;
 	} 
 	
@@ -64,10 +50,6 @@ public class FabricaDePowerUp {
 		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y,50,50);
 		ObserverGrafico observerHongoDeVida =  new ObserverGrafico(hongodevida);
 		hongodevida.setObserver(observerHongoDeVida);
-		miControladorDeVistas.registrarObserverGrafico(observerHongoDeVida);
-		////////////PROVISORIO////////////
-		hongodevida.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
-	    ////////////
 		return hongodevida;
 	}
 	
@@ -76,10 +58,6 @@ public class FabricaDePowerUp {
 		Moneda moneda = new Moneda(spriteDeMoneda,x,y,50,50);
 		ObserverGrafico observerMoneda =  new ObserverGrafico(moneda);
 		moneda.setObserver(observerMoneda);
-		miControladorDeVistas.registrarObserverGrafico(observerMoneda);
-		////////////PROVISORIO////////////
-		moneda.setFondo(miControladorDeVistas.getPantallaDeJuego().getFondo());
-	    ////////////
 		return moneda;
 	}
 	

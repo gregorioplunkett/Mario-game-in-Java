@@ -18,14 +18,6 @@ public class Spiny extends Enemigo {
         visitor.visitarSpiny(this,direccion);
     }
 
-    public boolean estaVivo() {
-        return true;
-    }
-
-    public boolean perdioVida() {
-        return false;
-    }
-
     public void cambiarOrientacion() {
             if(controladorDeMovimientoEnemigo.getVelocidadHorizontal() < 0) 
                 setSprite(fabricaSprite.getSpinyOrientacionIzquierda());

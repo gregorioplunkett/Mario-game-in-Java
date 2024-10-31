@@ -24,20 +24,22 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean estaSaltandoElPersonaje;
 	private boolean esInvencibleElPersonaje;
 	private boolean vidaPerdidaDelPersonaje;
-	private FabricaDeEntidad fabricaBolasDeFuego;
 	
 	private Juego juego;
 
-	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite, FabricaDeEntidad fabricaRecibida) {
+	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 		fabricaDeSprite = fabricasprite;
-		fabricaBolasDeFuego = fabricaRecibida;
 	}
 
 	public void setJuego(Juego juego){
 		this.juego = juego;
+	}
+	
+	public Juego getJuego() {
+		return juego;
 	}
 
     public boolean EstoyEnModoEstrella() {
@@ -72,9 +74,6 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return fabricaDeSprite; 
 	}
 	
-	public FabricaDeEntidad getFabricaEntidades() {
-		return fabricaBolasDeFuego; 
-	}
 	
 	public int getVidasDelPersonajeJugable() {
 		return vidasDelPersonaje;
@@ -225,6 +224,18 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		controladorDeMovimientoPersonaje.aplicarGravedad();
 		cambiarAnimacionMovimiento();
 		notificarObserver();
+	}
+
+	public void eliminarEnemigo(Enemigo enemigo) {
+		juego.getMapaDelJuego().QuitarEnemigo(enemigo);
+	}
+	
+	public void eliminarPlataforma(Plataforma plataforma) {
+		juego.getMapaDelJuego().EliminarPlataforma(plataforma);
+	}
+	
+	public void eliminarPowerUp(PowerUp powerup) {
+		juego.getMapaDelJuego().EliminarPowerUp(powerup);
 	}
 	
 }
