@@ -77,7 +77,7 @@ public class Tuberia extends Plataforma{
 	        tiempoDeSubidaPiranha = new Timer(1000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
 	            	if (miPiranha != null) {
-	                    System.out.println("Mi piranha sigue existiendo");
+	                    //System.out.println("Mi piranha sigue existiendo");
 	                }	               
 	            	
 	            	if (miPiranha.getEstadoVivo() == false) {
@@ -96,7 +96,7 @@ public class Tuberia extends Plataforma{
 	                        subiendo = true; 
 	                    }
 	                }
-	                System.out.println("Posición de la piranha: " + miPiranha.getY());
+	                //System.out.println("Posición de la piranha: " + miPiranha.getY());
 	            }
 	        });
 	        tiempoDeSubidaPiranha.start();

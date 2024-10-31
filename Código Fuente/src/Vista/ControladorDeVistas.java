@@ -46,6 +46,11 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     	return miJuego;
     }
     
+    public void setPantallaDeJuego() {
+    	pantallaJuegoAsociada = new PantallaDeJuego(this);
+    }
+    
+    
     public Mapa getMapa() {
         return mapaJuego;
     }

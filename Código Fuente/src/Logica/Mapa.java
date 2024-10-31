@@ -108,6 +108,7 @@ public class Mapa {
 	}	
 		
 	public void QuitarEnemigo(Enemigo EnemigoObtenido){
+		EnemigoObtenido.setEstadoVivo(false);
 		MisEnemigos.remove(EnemigoObtenido);
 		miControladorDeVistas.eliminarObserverGrafico(EnemigoObtenido.getObserver());
 	}
