@@ -74,6 +74,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
+					else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
+						plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+					}
 				hayColision = true; 
 			}
 		

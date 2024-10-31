@@ -59,9 +59,9 @@ public class FabricaDePlataforma {
 	
 	public Bandera getBandera(int x, int y) {
 		   Sprite spriteDeBandera = miFabricaSprite.getBandera();
-		   Bandera bandera = new Bandera(spriteDeBandera, x, y,57,57);
+		   Bandera bandera = new Bandera(spriteDeBandera, x, y,57,1000);
 		   ObserverGrafico observerBandera = new ObserverGrafico(bandera);
-		   bandera.setObserver(observerBandera);
+		   bandera.setObserver(observerBandera);		   
 		   return bandera;
 	}
 	

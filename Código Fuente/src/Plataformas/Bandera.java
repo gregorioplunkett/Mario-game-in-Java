@@ -11,6 +11,7 @@ public class Bandera extends Plataforma {
 		super(sprite,x,y,ancho,alto);
 	}
 	
+	
 	public void transicionMarioEntraAlCastillo() {
 		
 	}
