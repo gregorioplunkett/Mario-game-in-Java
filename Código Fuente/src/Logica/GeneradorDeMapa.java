@@ -150,7 +150,8 @@ public class GeneradorDeMapa {
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 12:
-		    	    	mapa.AgregarVacio(MiFabricaPlataforma.getVacio(posX, posY));
+		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
+		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    case 13:
 		    	    	powerUpSueltoEnMapa= MiFabricaPowerUp.getMoneda(posX, posY);

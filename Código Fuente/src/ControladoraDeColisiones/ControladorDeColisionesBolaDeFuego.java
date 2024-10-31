@@ -101,12 +101,15 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
 	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
 		return false;
 	}
+	
 	public boolean hayColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
 		return false;
 	}
+	
 	public boolean hayColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
 		return false;
 	}
+	
 	public boolean hayColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
 		return false;
 	}

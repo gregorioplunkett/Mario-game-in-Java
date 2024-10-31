@@ -20,7 +20,6 @@ public class Mapa {
 	private ArrayList<BloquePiso> piso;
 	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
 	private ControladorDeVistas miControladorDeVistas;
-	private CopyOnWriteArrayList<Vacio> bloquesvacio;
 	
 	private Mover_Jugador moverjugador;
 
@@ -30,7 +29,6 @@ public class Mapa {
 		PowerUps = new CopyOnWriteArrayList<>();
 		piso = new ArrayList<>();
 		BolasDeFuego = new CopyOnWriteArrayList<>();
-		bloquesvacio = new CopyOnWriteArrayList<>();
 	}
 	
 	
@@ -58,21 +56,18 @@ public class Mapa {
 	    List<Plataforma> plataformasAEliminar = new ArrayList<>(MisPlataformas);
 	    
 	    for (Enemigo enemigo : enemigosAEliminar) {
-	    	System.out.println("Mi observer es: " +enemigo.getObserver() + "y soy un bloque: "+enemigo.getClass());
 	        QuitarEnemigo(enemigo);
 	    }
 	    for (PowerUp powerUp : powerUpsAEliminar) {
-	    	System.out.println("Mi observer es: " +powerUp.getObserver() + "y soy un bloque: "+powerUp.getClass());
 	        EliminarPowerUp(powerUp);
 	    }
 	    
 	    for (Plataforma plataforma : plataformasAEliminar) {
-	        EliminarPlataforma(plataforma);
+	    	EliminarPlataforma(plataforma);
 	    }
-	    
-	    piso.clear();
-	    bloquesvacio.clear();
-	    
+	    for(BloquePiso piso : piso) {
+	    	EliminarPlataforma(piso);
+	    }
 	    
 	    moverjugador.reiniciarPosicion();
 		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
@@ -85,10 +80,6 @@ public class Mapa {
 	    System.out.println("PowerUps: " + PowerUps.size());
 	    System.out.println("Plataformas: " + MisPlataformas.size());
 	    
-	}
-	
-	public void AgregarVacio(Vacio vacio) {
-		bloquesvacio.add(vacio);
 	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
@@ -134,7 +125,6 @@ public class Mapa {
 		BolasDeFuego.remove(BolaDeFuegoRecibida);
 		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
 	}
-	
 	
 	public PersonajeJugable getPersonajeJugable() {
 		return personajeJugable;
