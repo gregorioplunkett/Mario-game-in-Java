@@ -123,7 +123,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     }
     
     private void configurarVentanaJuego() {
-        ventanaPrincipal = new JFrame();
+        ventanaPrincipal = new JFrame("Super Mario Bros - Comision 11");
         ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventanaPrincipal.setLocationRelativeTo(null);
