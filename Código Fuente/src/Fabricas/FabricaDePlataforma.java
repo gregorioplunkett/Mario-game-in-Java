@@ -67,16 +67,17 @@ public class FabricaDePlataforma {
 	
 	public Vacio getVacio(int x, int y) {
 		   Vacio vacio = new Vacio(null, x, y,160,40);
-		   ObserverGrafico observerVacio = new ObserverGrafico(vacio);
-		   vacio.setObserver(observerVacio);
+		   System.out.println("EL VACIO ESTA EN X:"+" "+x+","+" "+"Y:"+" "+y);
+		//   ObserverGrafico observerVacio = new ObserverGrafico(vacio);
+		//   vacio.setObserver(observerVacio);
 		   return vacio;
 	}
 	
 	public BloquePiso getBloquePiso(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloquePiso();
-		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 11312,200);
-		   ObserverGrafico observerPiso = new ObserverGrafico(bloquepiso);
-		   bloquepiso.setObserver(observerPiso);
+		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 1200,200);
+		//   ObserverGrafico observerPiso = new ObserverGrafico(bloquepiso);
+		//   bloquepiso.setObserver(observerPiso);
 		   //bloquepiso.setMapa(miMapa);
 		   return bloquepiso;
 	}

@@ -68,11 +68,12 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
-				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
 				hayColision = true; 
 			}
+		
 		}		
     	return hayColision;     	
     }
@@ -142,6 +143,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
+				System.out.println("hay colision con piso"+" "+power.getX()+" "+power.getY());
 			}
 		}
 		

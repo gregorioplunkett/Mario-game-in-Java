@@ -173,9 +173,11 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    }
 		    	    case 12:{
-		    	    	plataformaDeMapa = MiFabricaPlataforma.getVacio(posX, posY);
+
+		    	    	Vacio vacio = MiFabricaPlataforma.getVacio(posX, posY);
 		    	    //	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	  //  	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.AgregarVacio(vacio);
 		    	    	break;
 		    	    }
 		    	    case 13:{

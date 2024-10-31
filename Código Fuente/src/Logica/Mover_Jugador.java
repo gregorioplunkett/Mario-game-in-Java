@@ -1,12 +1,9 @@
-
 package Logica;
 
 import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
-
-import ControladoraDeColisiones.ControladorDeColisiones;
-import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
+import ControladoraDeColisiones.*;
 import Entidades.*;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
@@ -78,6 +75,7 @@ public class Mover_Jugador implements Runnable {
 						controlInput.getOyenteTeclas().setTirandoBolas(false);
 					}
 					personajeJugable.moverEntidad();
+					System.out.println(personajeJugable.getX()+" "+personajeJugable.getY());
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 			        mov.getEntidad().setPosX(posX);
 			        pantallaAsociada.actualizarNivel(pantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());

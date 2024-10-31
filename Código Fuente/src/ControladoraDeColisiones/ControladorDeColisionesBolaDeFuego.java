@@ -66,10 +66,10 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
             Enemigo enemigo = itEnemigo.next();
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
             if (futuraHitbox.intersects(hitboxEnemigo)) {
-            	enemigo.accept(miBola, DireccionColision.ABAJO);
-//            	enemigo.getPuntos();
-//            	enemigo.morir();
-            	
+            	enemigo.accept(miBola, DireccionColision.ABAJO);        	
+            	if(!enemigo.estaVivo()) {
+            		miMapa.QuitarEnemigo(enemigo);
+            	}
             	miMapa.EliminarBolaDeFuego(miBola);
                 hayColision = true;
             }
