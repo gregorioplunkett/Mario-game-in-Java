@@ -280,4 +280,6 @@ public class FabricaDeSprite {
 		String ruta = RutaDeCarpeta + "BolaDeFuego.gif";
 		return new Sprite(ruta,25,20);
 	}
+	
+	
 }
