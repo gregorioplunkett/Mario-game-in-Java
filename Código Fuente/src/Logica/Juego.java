@@ -159,5 +159,9 @@ public class Juego {
 	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
 		miFabricaSprite = fabricaSpriteObtenida;
 	}
+	
+	public FabricaDeSprite getFabricaSprite() {
+		return miFabricaSprite;
+	}
 }
 

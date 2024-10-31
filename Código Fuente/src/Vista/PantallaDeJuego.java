@@ -70,7 +70,10 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	public void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
-	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+"/Imagenes/FondoDelJuego2.png"));
+	    
+	    //String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
+	    
+	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ "/Imagenes/FondoDelJuego2.png"));		//iria rutaFondo
 	    //ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego2.png"));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
 	   

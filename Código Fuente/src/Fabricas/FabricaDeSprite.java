@@ -281,5 +281,8 @@ public class FabricaDeSprite {
 		return new Sprite(ruta,25,20);
 	}
 	
-	
+	public Sprite getFondoDeJuego() {
+		String ruta = RutaDeCarpeta + "FondoDelJuego2.png";
+		return new Sprite(ruta,25,20);
+	}
 }
