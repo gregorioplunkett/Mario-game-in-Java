@@ -39,7 +39,6 @@ public class Juego {
 
 	private Juego() { 
 		inicializarControladorDeVistas();
-		inicializarMapaDelJuego();
 		inicializarNivelesDelJuego();
 //		nombreJugador = solicitarNombreJugador();
 	}
@@ -52,7 +51,7 @@ public class Juego {
 		ControladorDeVistas = new ControladorDeVistas(this);
 	} 
 	
-	private void inicializarMapaDelJuego() {
+	public void inicializarModo1() {
 		miMapa = new Mapa();
 		miFabricaSprite = new FabricaOriginal();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
@@ -64,6 +63,23 @@ public class Juego {
 		miMapa.setControladorDeVistas(ControladorDeVistas);
 		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		miMapa.getPersonajeJugable().setJuego(this); 
+		IniciarJuego();
+	}
+	
+	
+	public void inicializarModo2() {
+		miMapa = new Mapa();
+		miFabricaSprite = new FabricaSecundaria();
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
+		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
+		ControladorDeVistas.setMapa(miMapa);
+		miMapa.setControladorDeVistas(ControladorDeVistas);
+		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		miMapa.getPersonajeJugable().setJuego(this); 
+		IniciarJuego();
 	}
 	
 	private void inicializarNivelesDelJuego() {
@@ -158,10 +174,6 @@ public class Juego {
 
 	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
 		miFabricaSprite = fabricaSpriteObtenida;
-	}
-	
-	public FabricaDeSprite getFabricaSprite() {
-		return miFabricaSprite;
 	}
 }
 

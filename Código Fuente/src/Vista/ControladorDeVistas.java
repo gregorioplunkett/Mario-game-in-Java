@@ -92,10 +92,10 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         System.out.println("Modo seleccionado: " + modo);
 
         if(modo == "modo 1") {
-        	miJuego.getInstancia().setFabricaSprite(new FabricaOriginal());
+        	miJuego.inicializarModo1();
         	System.out.println("Modo seleccionado: " + modo); 
         } else if(modo == "modo 2") {
-        	miJuego.getInstancia().setFabricaSprite(new FabricaSecundaria());
+        	miJuego.inicializarModo2();
         	System.out.println("Modo seleccionado: " + modo); 
         }
         
