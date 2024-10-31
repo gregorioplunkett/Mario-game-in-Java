@@ -21,6 +21,7 @@ import javax.swing.table.TableColumnModel;
 
 import Datos.Ranking;
 import Datos.Ranking.JugadorRanking;
+import Fuente.ManagerFuente;
 
 public class PantallaDeRanking extends JPanel {
 	private ControladorDeVistas controladorDeVistasAsociado;
@@ -28,15 +29,18 @@ public class PantallaDeRanking extends JPanel {
 	private JTable tablaRanking;
 	private DefaultTableModel modeloTabla;
 	private Image imagenFondo; 
-	
+	private ManagerFuente managerFuente;
 	
 	public PantallaDeRanking (ControladorDeVistas controladorDeVistasRecibido,Ranking ranking) {
 		controladorDeVistasAsociado = controladorDeVistasRecibido;	
+		managerFuente = new ManagerFuente();
+		
 		cargarImagenFondo();
 		setLayout(new BorderLayout());
 	 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
-        titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
+        //titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
+        titulo.setFont(managerFuente.getFont(30));
         titulo.setForeground(Color.WHITE);
         add(titulo, BorderLayout.NORTH);        
         configurarTabla(ranking);
@@ -46,7 +50,7 @@ public class PantallaDeRanking extends JPanel {
         regresar.setBackground(new Color(50, 120, 220));  
         regresar.setForeground(Color.BLUE);              
         regresar.setOpaque(true);   
-        regresar.setFont(new Font("Snap ITC", Font.BOLD, 16));
+        regresar.setFont(managerFuente.getFont(14));
         
         regresar.setBorder(BorderFactory.createRaisedBevelBorder());
         add(regresar, BorderLayout.SOUTH);       
@@ -64,7 +68,7 @@ public class PantallaDeRanking extends JPanel {
 	        // Crear la tabla con el modelo
 	        tablaRanking = new JTable(modeloTabla);
 	        tablaRanking.getTableHeader().setReorderingAllowed(false);
-	        tablaRanking.setFont(new Font("Snap ITC", Font.PLAIN, 18));
+	        tablaRanking.setFont(managerFuente.getFont(16));
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
@@ -84,7 +88,7 @@ public class PantallaDeRanking extends JPanel {
 	        
 	        // Personalizar el encabezado de la tabla
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
-	        encabezado.setFont(new Font("Snap ITC", Font.BOLD, 20));
+	        encabezado.setFont(managerFuente.getFont(18));
 	        encabezado.setForeground(Color.WHITE);
 	        encabezado.setBackground(new Color(0, 51, 102));  // Color oscuro para el encabezado
 	        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));
