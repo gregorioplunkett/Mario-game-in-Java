@@ -26,6 +26,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         misPlataformas = mapa.getPlataformas();
         misPowerUps = mapa.getPowerUps();
         miPersonajeJugable = mapa.getPersonajeJugable();
+        if(miPersonajeJugable==null) {
+        	System.out.println("es nulo");
+        }
         miPiso = mapa.getBloquePiso();
         miMapa = mapa;
          
@@ -116,16 +119,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
 				if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.ARRIBA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.DERECHA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} 
 				hayColision = true;
 			}

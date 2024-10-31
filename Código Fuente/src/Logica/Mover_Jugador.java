@@ -49,7 +49,7 @@ public class Mover_Jugador implements Runnable {
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
 		int i =0;
-		while(true) {	
+		while(pantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {	
 				if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
 					reiniciarPosicion();
 			        pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());	        

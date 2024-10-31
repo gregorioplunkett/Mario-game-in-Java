@@ -45,41 +45,42 @@ public class Mapa {
 	}
 	 
 	public void resetear() {
-		
-		System.out.println("Resetear: Antes de eliminar");
-	    System.out.println("Enemigos: " + MisEnemigos.size());
-	    System.out.println("PowerUps: " + PowerUps.size());
-	    System.out.println("Plataformas: " + MisPlataformas.size());
 		    
+		System.out.println("La cantidad de enemigos a eliminar son: ++++++++++++++" + MisEnemigos.size());
+		System.out.println("La cantidad de PowerUps a eliminar son:++++++++++" + PowerUps.size());
+		System.out.println("La cantidad de Plataformas a eliminar son:+++++++++++" + MisPlataformas.size());
+		System.out.println("La cantidad de pisos a eliminar son:+++++++++++++" + piso.size());
+
+		
 		List<Enemigo> enemigosAEliminar = new ArrayList<>(MisEnemigos);
 	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(PowerUps);
 	    List<Plataforma> plataformasAEliminar = new ArrayList<>(MisPlataformas);
-	    
+	    List<BloquePiso> bloquesDePisoAEliminar = new ArrayList<>(piso);
+
 	    for (Enemigo enemigo : enemigosAEliminar) {
 	        QuitarEnemigo(enemigo);
 	    }
+	    
 	    for (PowerUp powerUp : powerUpsAEliminar) {
 	        EliminarPowerUp(powerUp);
 	    }
 	    
 	    for (Plataforma plataforma : plataformasAEliminar) {
-	        EliminarPlataforma(plataforma);
+	    	EliminarPlataforma(plataforma);
 	    }
-	    for(BloquePiso piso : piso) {
-	    	EliminarPlataforma(piso);
+	    
+	    for(BloquePiso piso : bloquesDePisoAEliminar) {
+	    	EliminarBloquesDePiso(piso);
 	    }
 	    
 	    moverjugador.reiniciarPosicion();
 		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
 		
-		// this.getControladorDeVistas().setMapa(this);     CAPAZ HAY QUE USAR ALGO DE ESTO PARA QUE DESPAWNEEN LOS BLOQUES QUE QUEDAN
-		//	this.getControladorDeVistas().notify();
 		
-		System.out.println("Resetear: Después de eliminar");
-	    System.out.println("Enemigos: " + MisEnemigos.size());
-	    System.out.println("PowerUps: " + PowerUps.size());
-	    System.out.println("Plataformas: " + MisPlataformas.size());
-	    
+		System.out.println("La cantidad de enemigos a eliminados son--------:" + MisEnemigos.size());
+		System.out.println("La cantidad de powerUps a eliminados son-----------:" + PowerUps.size());
+		System.out.println("La cantidad de plataforma a eliminados son----------:" + MisPlataformas.size());
+		System.out.println("La cantidad de pisos a eliminados son:---------" + piso.size());
 	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
@@ -133,6 +134,10 @@ public class Mapa {
 	public void EliminarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida){
 		BolasDeFuego.remove(BolaDeFuegoRecibida);
 		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
+	}
+	
+	public void EliminarBloquesDePiso(BloquePiso BloquePisoRecibido) {
+		piso.remove(BloquePisoRecibido);
 	}
 	
 	public PersonajeJugable getPersonajeJugable() {

@@ -39,7 +39,6 @@ public class Juego {
 
 	private Juego() { 
 		inicializarControladorDeVistas();
-		inicializarMapaDelJuego();
 		inicializarNivelesDelJuego();
 //		nombreJugador = solicitarNombreJugador();
 	}
@@ -52,18 +51,38 @@ public class Juego {
 		ControladorDeVistas = new ControladorDeVistas(this);
 	} 
 	
-	private void inicializarMapaDelJuego() {
+	public void inicializarModo1() {
 		miMapa = new Mapa();
-		ControladorDeVistas.setMapa(miMapa);
-		miMapa.setControladorDeVistas(ControladorDeVistas);
+		miFabricaSprite = new FabricaOriginal();
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
 		miFabricaSprite = new FabricaOriginal();
 		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
 		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
 		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
+		ControladorDeVistas.setMapa(miMapa);
+		miMapa.setControladorDeVistas(ControladorDeVistas);
 		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
-		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
 		miMapa.getPersonajeJugable().setJuego(this); 
+		JuegoCorriendo = true;
+		IniciarJuego();
+	}
+	
+	
+	public void inicializarModo2() {
+		miMapa = new Mapa();
+		miFabricaSprite = new FabricaSecundaria();
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
+		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
+		ControladorDeVistas.setMapa(miMapa);
+		miMapa.setControladorDeVistas(ControladorDeVistas);
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
+		miMapa.getPersonajeJugable().setJuego(this); 
+		JuegoCorriendo = true;
+		IniciarJuego();
 	}
 	
 	private void inicializarNivelesDelJuego() {
@@ -80,15 +99,20 @@ public class Juego {
 		if (rutaSiguienteNivel != "JuegoFinalizado") {
 			cargarNivel(rutaSiguienteNivel);
 		} else {
-			TerminarJuego();
-			ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-			//ControladorDeVistas.mostrarPantallaDeInicio();
 			reiniciarJuego();
 		}
 	}
 	
+	public boolean getJuegoCorriendo() {
+		return JuegoCorriendo;
+	}
 	private void reiniciarJuego() {
-		
+		miMapa.resetear();
+		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+		ControladorDeVistas.setPantallaDeJuego();
+		ControladorDeVistas.mostrarPantallaDeInicio();
+		JuegoCorriendo = false;
+		nivelActual = 0;
 	}
 	
 	public int getNivelActual() {
@@ -110,11 +134,11 @@ public class Juego {
 	public void cargarNivel(String ruta) {
 		miMapa.resetear();
 		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
-		ControladorDeVistas.setMapa(miMapa);
-		miMapa.setControladorDeVistas(ControladorDeVistas);
+//		ControladorDeVistas.setMapa(miMapa);
+//		miMapa.setControladorDeVistas(ControladorDeVistas);
 	}
 	
-	public static Juego getInstancia() { //singelton
+	public static Juego getInstancia() { 
 		if (InstanciaJuego == null) {
 			InstanciaJuego = new Juego();
         }
@@ -128,7 +152,6 @@ public class Juego {
 	}
 	
 	private void inicializarTemporizador() {
-		JuegoCorriendo = true;
         timer = new Timer(350);	
         timer.setListener(ControladorDeVistas.getPantallaDeJuego());  
         hiloTimer = new Thread(timer);
@@ -141,12 +164,11 @@ public class Juego {
 		hiloJugador.start();
 		hiloEnemigo.start(); 
 	}
-	
-	public void TerminarJuego() {
-		nivelActual = 0;
-		JuegoCorriendo = false;
-		
-	}
+
+//	public void TerminarJuego() {
+//		nivelActual = 0;
+//		JuegoCorriendo = false;
+//	}
 	
 	public void PausarJuego() {
 		JuegoEnPausa = !JuegoEnPausa; 
@@ -159,7 +181,6 @@ public class Juego {
 	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
 		miFabricaSprite = fabricaSpriteObtenida;
 	}
-	
 	public FabricaDeSprite getFabricaSprite() {
 		return miFabricaSprite;
 	}

@@ -24,6 +24,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private Juego miJuego;
     
     public ControladorDeVistas(Juego juego) {
+        miJuego = juego;
         miRanking = new Ranking("src/Datos/archivoRanking.txt");
         pantallaRankingAsociada = new PantallaDeRanking(this, miRanking);
         pantallaInicioAsociada = new PantallaDeInicio(this);
@@ -33,7 +34,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         miPantallaDePausa = new PantallaDePausa(pantallaJuegoAsociada);
         pantallaJuegoAsociada.setLayout(null);
         sonidoAsociado = new Sonido();
-        miJuego = juego;
         configurarVentanaJuego();
         pantallaJuegoAsociada.requestFocus();
     }
@@ -45,6 +45,11 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     public Juego getJuego() {
     	return miJuego;
     }
+    
+    public void setPantallaDeJuego() {
+    	pantallaJuegoAsociada = new PantallaDeJuego(this);
+    }
+    
     
     public Mapa getMapa() {
         return mapaJuego;
@@ -92,10 +97,10 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         System.out.println("Modo seleccionado: " + modo);
 
         if(modo == "modo 1") {
-        	miJuego.getInstancia().setFabricaSprite(new FabricaOriginal());
+        	miJuego.inicializarModo1();
         	System.out.println("Modo seleccionado: " + modo); 
         } else if(modo == "modo 2") {
-        	miJuego.getInstancia().setFabricaSprite(new FabricaSecundaria());
+        	miJuego.inicializarModo2();
         	System.out.println("Modo seleccionado: " + modo); 
         }
         
@@ -161,10 +166,10 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     }
     
     public void eliminarObserverGrafico(ObserverGrafico observer) { 
-        if(observer != null) {
+         if(observer!=null) {
             pantallaJuegoAsociada.getFondo().remove(observer);
             pantallaJuegoAsociada.repaint();
             pantallaJuegoAsociada.revalidate();
-        }
+         }
     }
 }

@@ -38,16 +38,22 @@ public class Lakitu extends Enemigo {
 	if(estaVivo()) {
 			tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
-	               Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
-	               adaptadorMapaSpiny.AgregarEnemigo(SpinyCreado);
-	               SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
-	          
-	               //SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	               System.out.println("ESTADO VIVO DE LAKITU " + estaVivo());
+	               if(!estaVivo()) {
+	            	   tiempoDeLanzamiento.stop();
+	               }
+	               else {
+	            	   System.out.println("Sigo andando TIRANDO SPINY ------------");
+	            	   Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
+	            	   adaptadorMapaSpiny.AgregarEnemigo(SpinyCreado);
+	            	   SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
+	            	   SpinyCreado.cambiarOrientacion();
+	            	   SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	               }
 	            }
 	        });
 	        tiempoDeLanzamiento.start();
 	    }
-		  
 	}
 	
 	public void morir() {
@@ -69,12 +75,9 @@ public class Lakitu extends Enemigo {
 		
 	}
 
-	public boolean estaVivo() {
-
-		return true;
-	
-
-	}
+//	public boolean estaVivo() {
+//		return true;	
+//	}
 
 	public void moverEntidad() {
 		controladorDeMovimientoEnemigo.mover();
