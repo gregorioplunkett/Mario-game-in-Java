@@ -17,6 +17,8 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.TableColumnModel;
+
 import Datos.Ranking;
 import Datos.Ranking.JugadorRanking;
 
@@ -41,6 +43,12 @@ public class PantallaDeRanking extends JPanel {
 	        
 		regresar = new JButton("Regresar");
         regresar.addActionListener(e -> controladorDeVistasAsociado.mostrarPantallaDeInicio());
+        regresar.setBackground(new Color(50, 120, 220));  
+        regresar.setForeground(Color.BLUE);              
+        regresar.setOpaque(true);   
+        regresar.setFont(new Font("Snap ITC", Font.BOLD, 16));
+        
+        regresar.setBorder(BorderFactory.createRaisedBevelBorder());
         add(regresar, BorderLayout.SOUTH);       
 	}
     
@@ -52,14 +60,28 @@ public class PantallaDeRanking extends JPanel {
 	                return false;  // Hacer todas las celdas no editables
 	            }
 	        };
-
+	        
 	        // Crear la tabla con el modelo
 	        tablaRanking = new JTable(modeloTabla);
+	        tablaRanking.getTableHeader().setReorderingAllowed(false);
 	        tablaRanking.setFont(new Font("Snap ITC", Font.PLAIN, 18));
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
-	        	        
+	        
+	        // Establecer anchos fijos para las columnas
+	        TableColumnModel columnModel = tablaRanking.getColumnModel();
+
+	        // Establecer ancho para cada columna
+	        columnModel.getColumn(0).setPreferredWidth(100);  // Posición
+	        columnModel.getColumn(1).setPreferredWidth(200);  // Nombre
+	        columnModel.getColumn(2).setPreferredWidth(100);  // Puntos
+
+	        // Opcional: Deshabilitar el redimensionamiento de columnas
+	        columnModel.getColumn(0).setResizable(false);
+	        columnModel.getColumn(1).setResizable(false);
+	        columnModel.getColumn(2).setResizable(false);
+	        
 	        // Personalizar el encabezado de la tabla
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
 	        encabezado.setFont(new Font("Snap ITC", Font.BOLD, 20));
