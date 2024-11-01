@@ -31,7 +31,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     
-    public boolean buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public synchronized boolean  buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
         // Verifico colisiones con todos los objetos del mapa
         hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);

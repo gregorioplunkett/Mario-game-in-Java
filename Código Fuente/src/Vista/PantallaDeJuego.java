@@ -39,7 +39,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
-        //agregarImagenFondo();
+       // agregarImagenFondo();
         // agregarPausa();
         setFocusable(true);
         ReproducirMusicaDelJuego();
@@ -72,7 +72,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }*/
 
     public void inicializarFondo() {
-    	agregarImagenFondo();
+    	if(fondoDelJuego==null)
+    		agregarImagenFondo();
     }
     
 	public void agregarImagenFondo() {		

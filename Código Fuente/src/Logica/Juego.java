@@ -108,10 +108,22 @@ public class Juego {
 	}
 	
 	private void reiniciarJuego() {
-		
+		if(this.ControladorDeVistas.getPantallaDeJuego().getFondo()==null)
+			System.out.println("es nulo");
+		else {
+			System.out.println("no es nulo");
+		}
 		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+		//aca esta el error
         ControladorDeVistas.setPantallaDeJuego();
+        ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
+        //
         ControladorDeVistas.mostrarPantallaDeInicio();
+        if(this.ControladorDeVistas.getPantallaDeJuego().getFondo()==null)
+			System.out.println("es nulo 3");
+		else {
+			System.out.println("no es nulo 3");
+		}
         miMapa.resetear();
         JuegoCorriendo = false;
         nivelActual = 0;
