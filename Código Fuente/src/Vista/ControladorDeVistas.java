@@ -152,6 +152,8 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     	if(observer==null) {
     		System.out.println("es nulo el observer");
     	}
+    	observer.setOpaque(true);
+		observer.setBackground(Color.GREEN);
     	pantallaJuegoAsociada.getFondo().add(observer);
         pantallaJuegoAsociada.repaint();
         pantallaJuegoAsociada.revalidate();

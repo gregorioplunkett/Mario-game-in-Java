@@ -52,10 +52,19 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(5);
-		miPersonajeJugable.eliminarPowerUp(moneda);
-	}
+		switch(direccion){
+		case IZQUIERDA:
+		case DERECHA:	
+		case ARRIBA:							 				 
+		case ABAJO:
+			miPersonajeJugable.AgregarPuntos(5);
+			miPersonajeJugable.eliminarPowerUp(moneda);
+			break;
+			
+		}
 
+	}
+	
 	public void visitarBandera(Bandera bandera,DireccionColision direccion) {
 		//avanzarAlSiguienteNivel()
 	}

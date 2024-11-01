@@ -62,7 +62,7 @@ public class MovimientoEntidad {
         if (!miControlador.buscarYAplicarColision(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto())) {            	
             		entidadAMover.setPosY(nuevaY);             		            		
         } else {	 		
-        			setVelocidadVertical(0);       			
+        		setVelocidadVertical(0);       			
         }	        
 	}
 	
