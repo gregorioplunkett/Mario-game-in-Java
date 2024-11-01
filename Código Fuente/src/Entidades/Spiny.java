@@ -1,6 +1,5 @@
 package Entidades;
 
-
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;

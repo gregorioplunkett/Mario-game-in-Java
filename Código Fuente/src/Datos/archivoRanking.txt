@@ -3,8 +3,8 @@ null,1565
 null,840
 null,830
 Joaquin,680
+null,630
 null,570
 null,330
+null,135
 null,110
-null,90
-null,90

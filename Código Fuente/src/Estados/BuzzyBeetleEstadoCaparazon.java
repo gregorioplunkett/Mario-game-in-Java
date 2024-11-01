@@ -5,12 +5,10 @@ import java.awt.event.ActionListener;
 import javax.swing.Timer;
 
 import Entidades.BuzzyBeetle;
-import Entidades.Spiny;
 import Fabricas.Sprite;
 
 
 public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
-	
 	
 	private Timer tiempoDeVolverAestadoNormal;
 	
@@ -23,9 +21,7 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 
 	public void cambiarOrientacion() { 
 		Sprite sprite = miBuzzyBeetle.getSprite();
-	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
 		sprite = miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon();
-	//}
 		miBuzzyBeetle.setSprite(sprite); 
 		miBuzzyBeetle.notificarObserver();
 		
@@ -36,7 +32,6 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	}
   
 	public void volverAEstadoNormal() {
-		//if(buzzyBeetle.estaVivo()) {
 			tiempoDeVolverAestadoNormal = new Timer(4000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
 	            	miBuzzyBeetle.setEstado(new BuzzyBeetleNormal(miBuzzyBeetle));

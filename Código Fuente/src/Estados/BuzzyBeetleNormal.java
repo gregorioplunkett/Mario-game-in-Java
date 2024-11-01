@@ -21,5 +21,4 @@ public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 		miBuzzyBeetle.setEstado(new BuzzyBeetleEstadoCaparazon(miBuzzyBeetle));
 	}
 	
-
 }

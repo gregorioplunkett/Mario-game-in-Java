@@ -9,7 +9,6 @@ import Logica.VisitorPersonaje;
 import Plataformas.*;
 import PowerUps.*;
 import Vista.MovimientoEntidad;
-import Estados.*;
 import Fabricas.*;
 
 

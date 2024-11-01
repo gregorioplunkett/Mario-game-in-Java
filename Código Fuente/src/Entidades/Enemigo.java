@@ -1,12 +1,8 @@
 package Entidades;
-import javax.swing.JLabel;
 
 import Fabricas.Sprite;
-import Logica.Mapa;
 import Logica.ObjetoColisionable;
 import Vista.MovimientoEntidad;
-import Vista.ObserverGrafico;
-
 
 public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 

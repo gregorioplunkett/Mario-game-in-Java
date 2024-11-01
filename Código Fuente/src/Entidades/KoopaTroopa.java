@@ -2,7 +2,6 @@ package Entidades;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Estados.EstadoKoopaTroopa;
-import Estados.KoopaTroopaEstadoCaparazon;
 import Estados.KoopaTroopaEstadoNormal;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;

@@ -2,25 +2,18 @@ package Entidades;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.Timer;
-
-import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Fabricas.FabricaDeEntidad;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.AdaptadorMapaEnemigos;
 import Logica.VisitorPersonaje;
-import Vista.ObserverGrafico;
-
 
 public class Lakitu extends Enemigo {
 	
-	private FabricaDeEntidad fabricaSpiny; // dudoso
 	private Timer tiempoDeLanzamiento;
 	private AdaptadorMapaEnemigos adaptadorMapaSpiny;
-	//p //lista de enemigos
+
 	
 	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricaSpritesRecibida) {
 		super(sprite, x, y,ancho,alto);
@@ -67,10 +60,6 @@ public class Lakitu extends Enemigo {
 	public void cambiarOrientacion() {
 		
 	}
-
-//	public boolean estaVivo() {
-//		return true;	
-//	}
 
 	public void moverEntidad() {
 		controladorDeMovimientoEnemigo.mover();

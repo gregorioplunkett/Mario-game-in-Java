@@ -9,14 +9,16 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import Datos.Ranking.JugadorRanking;
+
 public class Ranking {
 	private String rutaDeRankingDeJugadores;
 	private List<JugadorRanking> listaDeJugadores;
 	
 	public Ranking(String rutaArchivoDeJugadores) {
 		this.rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
-		this.listaDeJugadores = new ArrayList();
-		leerRanking(); //tenes que cargar el ranking		
+		this.listaDeJugadores = new ArrayList<JugadorRanking>();
+		leerRanking();	
 	}
 	
 	public void agregarJugador(JugadorRanking personajeJugable) {
@@ -69,6 +71,7 @@ public class Ranking {
     	return listaDeJugadores;
     }
        
+    
     public static class JugadorRanking {
         private String nombre;
         private int puntos;

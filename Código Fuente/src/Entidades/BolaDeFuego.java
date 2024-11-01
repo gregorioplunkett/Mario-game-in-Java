@@ -19,7 +19,7 @@ import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
 import Vista.MovimientoEntidad;
 
-public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
+public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 	
 	private MovimientoEntidad movimientoBolaDeFuego;
 	private PersonajeJugable miPersonajeJugable;
@@ -151,6 +151,5 @@ public class BolaDeFuego extends Entidad  implements VisitorPersonaje{
 				spiny.morir();
 				miPersonajeJugable.AgregarPuntos(60);
 			}
-		
 	}
 }

@@ -2,9 +2,8 @@ package Entidades;
 
 import Logica.HitBox;
 import Vista.EntidadGrafica;
-import Vista.ObserverGrafico;
 import Fabricas.Sprite;
-import Logica.HitBox;
+
 
 public abstract class Entidad extends EntidadGrafica{
 	

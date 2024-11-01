@@ -18,7 +18,6 @@ import PowerUps.PowerUp;
 public class ControladorDeColisionesBolaDeFuego implements ControladorDeColisiones {
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
-
 	private Mapa miMapa;
 	private BolaDeFuego miBola;
 	

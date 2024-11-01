@@ -20,8 +20,7 @@ public class Goomba extends Enemigo {
 	}
 
 	public void cambiarOrientacion() {
-		// TODO Auto-generated method stub
-		
+
 	}
 
 	public void moverEntidad() {
