@@ -162,8 +162,9 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,piranhaDeTuberia);
 		    	    	piranhaDeTuberia.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
 		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
+		    	    	
 		    	    	break;
 		    	    }
 		    	    case 10:{    	
