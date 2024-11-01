@@ -63,7 +63,7 @@ public class FabricaDeEntidad {
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
-		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,70, 70);
+		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,45, 70);
 		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
 		   piranhaplant.setObserver(observerPiranhaPlant);
 		   return piranhaplant;

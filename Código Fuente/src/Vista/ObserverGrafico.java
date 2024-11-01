@@ -1,5 +1,7 @@
 package Vista;
 
+import java.awt.Color;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import Logica.HitBox;
@@ -36,12 +38,17 @@ public class ObserverGrafico extends JLabel implements Observer{
 		}*/
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
 		setIcon(icono); 
+		// para ver hitboxes y jlabels
+		this.setOpaque(true);
+		this.setForeground(Color.RED);
+		//
 	}
 		 	
 	private void actualizarPosicionTamaño(){		
 		if(entidadGrafica.getSprite()!=null) {
-			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
-			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getSprite().getAncho(),entidadGrafica.getSprite().getAlto());
+			
+			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());// usaremos este
+			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); solo usar para mostrar hitbox real
 		}
 		else {
 			//setBounds(entidadGrafica.getX(),entidadGrafica.getY(),entidadGrafica.getAncho(),entidadGrafica.getAlto());

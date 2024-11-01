@@ -73,7 +73,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
 				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
-				}
+				} 
 					else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
 						plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
 					}
@@ -126,7 +126,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 					power.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.DERECHA);
-				} 
+				} else if (esColisionDesdeAbajo(futuraHitbox,hitboxPowerUp)) {
+					power.accept(miPersonajeJugable, DireccionColision.ABAJO);
+				}
 				hayColision = true;
 			}
 		}		

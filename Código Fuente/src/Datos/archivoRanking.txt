@@ -5,6 +5,6 @@ null,830
 Joaquin,680
 null,630
 null,570
+null,520
 null,330
 null,260
-null,225
