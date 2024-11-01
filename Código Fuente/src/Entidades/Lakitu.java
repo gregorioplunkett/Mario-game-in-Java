@@ -8,44 +8,45 @@ import javax.swing.Timer;
 import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.FabricaDeEntidad;
+import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
+import Logica.AdaptadorMapaEnemigos;
 import Logica.VisitorPersonaje;
 import Vista.ObserverGrafico;
 
 
 public class Lakitu extends Enemigo {
 	
-	private FabricaDeEntidad fabricaSpiny;
+	private FabricaDeEntidad fabricaSpiny; // dudoso
 	private Timer tiempoDeLanzamiento;
+	private AdaptadorMapaEnemigos adaptadorMapaSpiny;
+	//p //lista de enemigos
 	
-	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto, FabricaDeEntidad fabricaRecibida) {
+	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricaSpritesRecibida) {
 		super(sprite, x, y,ancho,alto);
-		fabricaSpiny = fabricaRecibida;
+		fabricaSprite= fabricaSpritesRecibida;
 		controladorDeMovimientoEnemigo.setVelocidad(1,0);
 		LanzarSpiny();
 	}
 
+	public void setAdaptadorMapa(AdaptadorMapaEnemigos adaptadorMapa) {
+		adaptadorMapaSpiny = adaptadorMapa;
+	}
 	 
 	
 	public void LanzarSpiny() {
-		if(getEstadoVivo()) {
-				tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
-		            public void actionPerformed(ActionEvent e) {
-		               System.out.println("ESTADO VIVO DE LAKITU " + getEstadoVivo() );	
-		               if(getEstadoVivo() == false) {		            	   
-					           tiempoDeLanzamiento.stop();
-					   } else {
-				               System.out.println("Sigo andando TIRANDO SPINY ------------");	
-				               Spiny SpinyCreado = fabricaSpiny.getSpiny(getX() - 10, getY() + 60);
-				               fabricaSpiny.getMapa().AgregarEnemigo(SpinyCreado);
-				               SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
-				               SpinyCreado.cambiarOrientacion();
-				               SpinyCreado.controladorDeMovimientoEnemigo.mover();
-					   }
-		            }
-		        });
-		        tiempoDeLanzamiento.start();
-		}		  
+	if(estaVivo()) {
+			tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
+	            public void actionPerformed(ActionEvent e) {	            	
+	            	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
+	            	 adaptadorMapaSpiny.AgregarEnemigo(SpinyCreado);
+	            	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
+	            	 SpinyCreado.cambiarOrientacion();
+	            	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	            }
+	        });
+	        tiempoDeLanzamiento.start();
+	    }
 	}
 	
 	public void morir() {

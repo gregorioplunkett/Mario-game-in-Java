@@ -11,7 +11,6 @@ public abstract class  EntidadGrafica {
 	protected ObserverGrafico observerEntidad;
 	protected HitBox miHitbox;
 	protected FabricaDeSprite fabricaSprite;
-	protected Mapa miMapa;
 	
 	public Sprite getSprite() {
 		return spriteEntidad;
@@ -42,11 +41,11 @@ public abstract class  EntidadGrafica {
 	}
 	
 	public int getAncho() {
-		return spriteEntidad.getAncho();
+		return miHitbox.getAncho();
 	}
 	
 	public int getAlto() {
-		return spriteEntidad.getAlto();
+		return miHitbox.getAlto();
 	}
 	
 	public void setPosX(int x) {
@@ -73,11 +72,4 @@ public abstract class  EntidadGrafica {
 		spriteEntidad = spriteRecibido;
 	}
 	
-	public void setMapa(Mapa mapaRecibido) {
-		miMapa = mapaRecibido;
-	}
-	
-	public Mapa getMapa() {
-		return miMapa;
-	}
 }

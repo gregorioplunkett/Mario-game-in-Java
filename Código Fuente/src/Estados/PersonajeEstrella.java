@@ -48,28 +48,28 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 	
 	public void visitarEstrella(Estrella estrella ,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(35);
-		estrella.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(estrella);
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(30);
-		flordefuego.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(50);
-		hongo.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongo);
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
 		miPersonajeJugable.AgregarPuntos(100);
-		hongodevida.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongodevida);
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(5);
-		moneda.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
@@ -85,8 +85,12 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case ARRIBA:
 				break;
 				
-			case ABAJO: {
-				bloquedepregunta.pasarASolido(); //suelta el powerup y pasa a solido
+			case ABAJO :{
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
+					if(!bloquedepregunta.fueGolpeado()) {
+						bloquedepregunta.pasarASolido();
+					}
+				}
 				break;
 			}
 		}
@@ -129,6 +133,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case ABAJO:{
 				buzzyBeetle.morir();	
 				miPersonajeJugable.AgregarPuntos(30);
+				miPersonajeJugable.eliminarEnemigo(buzzyBeetle);
 				break;
 			}
 		}
@@ -144,6 +149,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case ABAJO:{
 				goomba.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
 		}
@@ -159,6 +165,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case ABAJO:{
 				koopatroopa.morir();
 				miPersonajeJugable.AgregarPuntos(90);
+				miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				break;
 			}
 		}
@@ -171,10 +178,11 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 		
 			case IZQUIERDA:
 			case ARRIBA:
-			case ABAJO:
+			case ABAJO: 
 			case DERECHA:{
 				lakitu.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(lakitu);
 				break;
 			}
 		}
@@ -190,6 +198,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 		case DERECHA:{
 			piranhaPlant.morir();
 			miPersonajeJugable.AgregarPuntos(60);
+			miPersonajeJugable.eliminarEnemigo(piranhaPlant);
 			break;
 		}
 	}
@@ -206,6 +215,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
 			case DERECHA:{
 				spiny.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(spiny);
 				break;
 			}
 		}

@@ -17,8 +17,11 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.TableColumnModel;
+
 import Datos.Ranking;
 import Datos.Ranking.JugadorRanking;
+import Fuente.ManagerFuente;
 
 public class PantallaDeRanking extends JPanel {
 	private ControladorDeVistas controladorDeVistasAsociado;
@@ -26,21 +29,30 @@ public class PantallaDeRanking extends JPanel {
 	private JTable tablaRanking;
 	private DefaultTableModel modeloTabla;
 	private Image imagenFondo; 
-	
+	private ManagerFuente managerFuente;
 	
 	public PantallaDeRanking (ControladorDeVistas controladorDeVistasRecibido,Ranking ranking) {
 		controladorDeVistasAsociado = controladorDeVistasRecibido;	
+		managerFuente = new ManagerFuente();
+		
 		cargarImagenFondo();
 		setLayout(new BorderLayout());
 	 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
-        titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
+        //titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
+        titulo.setFont(managerFuente.getFont(30));
         titulo.setForeground(Color.WHITE);
         add(titulo, BorderLayout.NORTH);        
         configurarTabla(ranking);
 	        
 		regresar = new JButton("Regresar");
         regresar.addActionListener(e -> controladorDeVistasAsociado.mostrarPantallaDeInicio());
+        regresar.setBackground(new Color(50, 120, 220));  
+        regresar.setForeground(Color.BLUE);              
+        regresar.setOpaque(true);   
+        regresar.setFont(managerFuente.getFont(14));
+        
+        regresar.setBorder(BorderFactory.createRaisedBevelBorder());
         add(regresar, BorderLayout.SOUTH);       
 	}
     
@@ -52,17 +64,31 @@ public class PantallaDeRanking extends JPanel {
 	                return false;  // Hacer todas las celdas no editables
 	            }
 	        };
-
+	        
 	        // Crear la tabla con el modelo
 	        tablaRanking = new JTable(modeloTabla);
-	        tablaRanking.setFont(new Font("Snap ITC", Font.PLAIN, 18));
+	        tablaRanking.getTableHeader().setReorderingAllowed(false);
+	        tablaRanking.setFont(managerFuente.getFont(16));
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
-	        	        
+	        
+	        // Establecer anchos fijos para las columnas
+	        TableColumnModel columnModel = tablaRanking.getColumnModel();
+
+	        // Establecer ancho para cada columna
+	        columnModel.getColumn(0).setPreferredWidth(100);  // Posición
+	        columnModel.getColumn(1).setPreferredWidth(200);  // Nombre
+	        columnModel.getColumn(2).setPreferredWidth(100);  // Puntos
+
+	        // Opcional: Deshabilitar el redimensionamiento de columnas
+	        columnModel.getColumn(0).setResizable(false);
+	        columnModel.getColumn(1).setResizable(false);
+	        columnModel.getColumn(2).setResizable(false);
+	        
 	        // Personalizar el encabezado de la tabla
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
-	        encabezado.setFont(new Font("Snap ITC", Font.BOLD, 20));
+	        encabezado.setFont(managerFuente.getFont(18));
 	        encabezado.setForeground(Color.WHITE);
 	        encabezado.setBackground(new Color(0, 51, 102));  // Color oscuro para el encabezado
 	        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));

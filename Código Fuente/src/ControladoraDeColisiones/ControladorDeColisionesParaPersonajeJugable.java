@@ -26,6 +26,9 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
         misPlataformas = mapa.getPlataformas();
         misPowerUps = mapa.getPowerUps();
         miPersonajeJugable = mapa.getPersonajeJugable();
+        if(miPersonajeJugable==null) {
+        	System.out.println("es nulo");
+        }
         miPiso = mapa.getBloquePiso();
         miMapa = mapa;
          
@@ -68,11 +71,15 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
-				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){					
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
 						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
 				}
+					else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
+						plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+					}
 				hayColision = true; 
 			}
+		
 		}		
     	return hayColision;     	
     }
@@ -115,16 +122,10 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
 				if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.ARRIBA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
 					power.accept(miPersonajeJugable, DireccionColision.DERECHA);
-					misPowerUps.remove(power);
-					miMapa.EliminarPowerUp(power);
 				} 
 				hayColision = true;
 			}
@@ -142,6 +143,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
+				System.out.println("hay colision con piso"+" "+power.getX()+" "+power.getY());
 			}
 		}
 		

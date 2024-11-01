@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.Timer;
 
+import ControladoraDeColisiones.ControladorDeColisionesBolaDeFuego;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.*;
 import Fabricas.FabricaDeEntidad;
@@ -13,21 +14,20 @@ import Fabricas.Sprite;
 import Logica.ControladorInputTeclas;
 import Plataformas.*;
 import PowerUps.*;
+import Vista.ObserverGrafico;
 
 public class PersonajeFuego extends estadoDelPersonajeJugable{
-	
-	private FabricaDeEntidad fabricaBolasDeFuego;
+
     private static final int TIEMPO_ENTRE_BOLAS = 600;
     private Timer tiempoDeLanzamiento;
     private boolean puedeTirar;
 
 	 
-	public PersonajeFuego(PersonajeJugable personajejugable, FabricaDeEntidad fabricaRecibida) {
+	public PersonajeFuego(PersonajeJugable personajejugable) {
 		super(personajejugable);
 		altoDelEstado = 64;
         anchoDelEstado = personajejugable.getAncho();
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
-		fabricaBolasDeFuego = fabricaRecibida;
 		this.puedeTirar = true;
 		miPersonajeJugable.setAlto(altoDelEstado);
 	}
@@ -36,14 +36,13 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
         if (puedeTirar) {
         	BolaDeFuego bolaDeFuegoCreada;
         	if (miPersonajeJugable.getOrientacion() == 1) {
-        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(miPersonajeJugable.getX() + 50, miPersonajeJugable.getY() + 20);
+        	    bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() + 50, miPersonajeJugable.getY() + 20);
         	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(4, 0);
         	} else {
-        	    bolaDeFuegoCreada = fabricaBolasDeFuego.getBolaDeFuego(miPersonajeJugable.getX() - 50, miPersonajeJugable.getY() + 20);
+        	    bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() - 50, miPersonajeJugable.getY() + 20);
         	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-4, 0);
         	}
-            fabricaBolasDeFuego.getMapa().agregarBolaDeFuego(bolaDeFuegoCreada);
-            
+        	miPersonajeJugable.getJuego().getMapaDelJuego().agregarBolaDeFuego(bolaDeFuegoCreada);
             puedeTirar = false; 
             
             tiempoDeLanzamiento = new Timer(TIEMPO_ENTRE_BOLAS, new ActionListener() {
@@ -62,31 +61,31 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(30);	
-		estrella.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(estrella);
 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(50);
-		flordefuego.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(50);
-		hongo.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongo);
 
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
 		miPersonajeJugable.AgregarPuntos(100);
-		hongodevida.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(hongodevida);
 
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
 		miPersonajeJugable.AgregarPuntos(5);		
-		moneda.desaparecePowerUp();
+		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
@@ -99,12 +98,14 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case DERECHA:	
 			case ARRIBA:				
 				break;
-			case ABAJO:{ 
-				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					bloquedepregunta.pasarASolido();
+			case ABAJO :{
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
+					if(!bloquedepregunta.fueGolpeado()) {
+						bloquedepregunta.pasarASolido();
+					}
+				}
 				break;
-			}
-				
+			}		
 		}
 	}
 
@@ -122,7 +123,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 				break;
 			case ABAJO:{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
-					ladrillosolido.desaparecePlataforma();
+					miPersonajeJugable.eliminarPlataforma(ladrillosolido);
 				break;
 			}
 		}
@@ -159,8 +160,10 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{      
 				buzzybeetle.recibirUnGolpe();	
-				if(buzzybeetle.getEstado().DebeMorir())
+				if(buzzybeetle.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
+				}
 				break;
 			}
 				
@@ -181,6 +184,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ARRIBA: {
 				goomba.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
 		}
@@ -199,8 +203,10 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().debeMorir())
+				if(koopatroopa.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.eliminarEnemigo(koopatroopa);
+				}
 				break;
 			}
 			
@@ -219,6 +225,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ARRIBA:{ 
 				lakitu.morir();
 				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.eliminarEnemigo(lakitu);
 				break;
 			}
 		}
@@ -278,5 +285,15 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 
         miPersonajeJugable.setSprite(sprite);
    }
+	
+	protected BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
+		Sprite SpriteDeBolaDeFuego = miPersonajeJugable.getFabricaSprite().getBolaDeFuego();
+		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida, 40, 40,miPersonajeJugable);
+		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
+		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
+		ControladorDeColisionesBolaDeFuego controladorColisionesParaAsignar = new ControladorDeColisionesBolaDeFuego(miPersonajeJugable.getJuego().getMapaDelJuego(), nuevaBolaDeFuego);
+		nuevaBolaDeFuego.getMovimientoDeBolaDeFuego().setControladorDeColisiones(controladorColisionesParaAsignar);
+		return nuevaBolaDeFuego;
+	}
 
 }

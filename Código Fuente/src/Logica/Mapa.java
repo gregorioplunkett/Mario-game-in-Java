@@ -13,22 +13,22 @@ import Estados.PersonajePequeño;
 
 
 public class Mapa {
-	private CopyOnWriteArrayList<Enemigo> MisEnemigos;
-	private CopyOnWriteArrayList<Plataforma> MisPlataformas;
+	private CopyOnWriteArrayList<Enemigo> misEnemigos;
+	private CopyOnWriteArrayList<Plataforma> misPlataformas;
 	private PersonajeJugable personajeJugable;
-	private CopyOnWriteArrayList<PowerUp> PowerUps;
-	private ArrayList<BloquePiso> piso;
-	private CopyOnWriteArrayList<BolaDeFuego> BolasDeFuego;
+	private CopyOnWriteArrayList<PowerUp> misPowerUps;
+	private ArrayList<BloquePiso> misPiso;
+	private CopyOnWriteArrayList<BolaDeFuego> bolasDeFuego;
 	private ControladorDeVistas miControladorDeVistas;
 	
 	private Mover_Jugador moverjugador;
 
 	public Mapa(){
-		MisEnemigos = new CopyOnWriteArrayList<>();
-		MisPlataformas = new CopyOnWriteArrayList<>();
-		PowerUps = new CopyOnWriteArrayList<>();
-		piso = new ArrayList<>();
-		BolasDeFuego = new CopyOnWriteArrayList<>();
+		misEnemigos = new CopyOnWriteArrayList<>();
+		misPlataformas = new CopyOnWriteArrayList<>();
+		misPowerUps = new CopyOnWriteArrayList<>();
+		misPiso = new ArrayList<>();
+		bolasDeFuego = new CopyOnWriteArrayList<>();
 	}
 	
 	
@@ -45,17 +45,10 @@ public class Mapa {
 	}
 	 
 	public void resetear() {
-		    
-		System.out.println("La cantidad de enemigos a eliminar son: ++++++++++++++" + MisEnemigos.size());
-		System.out.println("La cantidad de PowerUps a eliminar son:++++++++++" + PowerUps.size());
-		System.out.println("La cantidad de Plataformas a eliminar son:+++++++++++" + MisPlataformas.size());
-		System.out.println("La cantidad de pisos a eliminar son:+++++++++++++" + piso.size());
-
-		
-		List<Enemigo> enemigosAEliminar = new ArrayList<>(MisEnemigos);
-	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(PowerUps);
-	    List<Plataforma> plataformasAEliminar = new ArrayList<>(MisPlataformas);
-	    List<BloquePiso> bloquesDePisoAEliminar = new ArrayList<>(piso);
+		List<Enemigo> enemigosAEliminar = new ArrayList<>(misEnemigos);
+	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(misPowerUps);
+	    List<Plataforma> plataformasAEliminar = new ArrayList<>(misPlataformas);
+	    List<BloquePiso> bloquesDePisoAEliminar = new ArrayList<>(misPiso);
 
 	    for (Enemigo enemigo : enemigosAEliminar) {
 	        QuitarEnemigo(enemigo);
@@ -74,62 +67,64 @@ public class Mapa {
 	    }
 	    
 	    moverjugador.reiniciarPosicion();
-		personajeJugable.setEstadoDelPersonaje(new PersonajePequeño(personajeJugable));
-		
-		
-		System.out.println("La cantidad de enemigos a eliminados son--------:" + MisEnemigos.size());
-		System.out.println("La cantidad de powerUps a eliminados son-----------:" + PowerUps.size());
-		System.out.println("La cantidad de plataforma a eliminados son----------:" + MisPlataformas.size());
-		System.out.println("La cantidad de pisos a eliminados son:---------" + piso.size());
 	}
 	
 	public void AgregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
+		miControladorDeVistas.registrarObserverGrafico(personajeJugable.getObserver());
 	}
 	
-	public void AgregarEnemigo(Enemigo EnemigoObtenido){
-		MisEnemigos.add(EnemigoObtenido);
+	public void AgregarEnemigo(Enemigo enemigoObtenido){
+		misEnemigos.add(enemigoObtenido);
+		miControladorDeVistas.registrarObserverGrafico(enemigoObtenido.getObserver());
 	}
 	
+	public void AgregarVacio(Vacio vacio) {
+		misPlataformas.add(vacio);
+	}
 	public void AgregarPiso(BloquePiso bloquepiso){
-		piso.add(bloquepiso);
+		misPiso.add(bloquepiso);
+		//miControladorDeVistas.registrarObserverGrafico(bloquepiso.getObserver());
 	}
 
-	public void AgregarPlataforma(Plataforma PlataformaObtenida){
-		MisPlataformas.add(PlataformaObtenida);
+	public void AgregarPlataforma(Plataforma plataformaObtenida){
+		misPlataformas.add(plataformaObtenida);
+		miControladorDeVistas.registrarObserverGrafico(plataformaObtenida.getObserver());
 	}
 	
-	public void agregarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida) {
-		BolasDeFuego.add(BolaDeFuegoRecibida);
+	public void agregarBolaDeFuego(BolaDeFuego bolaDeFuegoRecibida) {
+		bolasDeFuego.add(bolaDeFuegoRecibida);
+		miControladorDeVistas.registrarObserverGrafico(bolaDeFuegoRecibida.getObserver());
 	}
 	
-	public void AgregarPowerUp(PowerUp PowerUpObtenido){
-		PowerUps.add(PowerUpObtenido);
+	public void AgregarPowerUp(PowerUp powerUpObtenido){
+		misPowerUps.add(powerUpObtenido);
+		miControladorDeVistas.registrarObserverGrafico(powerUpObtenido.getObserver());
 	}	
 		
-	public void QuitarEnemigo(Enemigo EnemigoObtenido){
-		EnemigoObtenido.setEstadoVivo(false);
-		MisEnemigos.remove(EnemigoObtenido);
-		miControladorDeVistas.eliminarObserverGrafico(EnemigoObtenido.getObserver());
+	public void QuitarEnemigo(Enemigo enemigoObtenido){
+		enemigoObtenido.morir();
+		misEnemigos.remove(enemigoObtenido);
+		miControladorDeVistas.eliminarObserverGrafico(enemigoObtenido.getObserver());
 	}
 
-	public void EliminarPlataforma(Plataforma PlataformaObtenida){
-		MisPlataformas.remove(PlataformaObtenida);
-		miControladorDeVistas.eliminarObserverGrafico(PlataformaObtenida.getObserver());
+	public void EliminarPlataforma(Plataforma plataformaObtenida){
+		misPlataformas.remove(plataformaObtenida);
+		miControladorDeVistas.eliminarObserverGrafico(plataformaObtenida.getObserver());
 	}
 
-	public void EliminarPowerUp(PowerUp PowerUpObtenido){
-		PowerUps.remove(PowerUpObtenido);
-		miControladorDeVistas.eliminarObserverGrafico(PowerUpObtenido.getObserver());
+	public void EliminarPowerUp(PowerUp powerUpObtenido){
+		misPowerUps.remove(powerUpObtenido);
+		miControladorDeVistas.eliminarObserverGrafico(powerUpObtenido.getObserver());
 	}
 	
-	public void EliminarBolaDeFuego(BolaDeFuego BolaDeFuegoRecibida){
-		BolasDeFuego.remove(BolaDeFuegoRecibida);
-		miControladorDeVistas.eliminarObserverGrafico(BolaDeFuegoRecibida.getObserver());
+	public void EliminarBolaDeFuego(BolaDeFuego bolaDeFuegoRecibida){
+		bolasDeFuego.remove(bolaDeFuegoRecibida);
+		miControladorDeVistas.eliminarObserverGrafico(bolaDeFuegoRecibida.getObserver());
 	}
 	
-	public void EliminarBloquesDePiso(BloquePiso BloquePisoRecibido) {
-		piso.remove(BloquePisoRecibido);
+	public void EliminarBloquesDePiso(BloquePiso bloquePisoRecibido) {
+		misPiso.remove(bloquePisoRecibido);
 	}
 	
 	public PersonajeJugable getPersonajeJugable() {
@@ -137,22 +132,22 @@ public class Mapa {
 	}
 	
 	public CopyOnWriteArrayList<Enemigo> getEnemigos(){
-		return MisEnemigos;
+		return misEnemigos;
 	}	
 	
 	public CopyOnWriteArrayList<Plataforma> getPlataformas(){
-		return MisPlataformas;
+		return misPlataformas;
 	}
 	public CopyOnWriteArrayList<PowerUp> getPowerUps(){
-		return PowerUps;
+		return misPowerUps;
 	}
 	
 	public ArrayList<BloquePiso> getBloquePiso(){
-		return piso;
+		return misPiso;
 	}
 	
 	public CopyOnWriteArrayList<BolaDeFuego> getBolasDeFuego(){
-		return BolasDeFuego;
+		return bolasDeFuego;
 	}
 	
 }

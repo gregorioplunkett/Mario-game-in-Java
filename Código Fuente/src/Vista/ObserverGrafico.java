@@ -19,18 +19,33 @@ public class ObserverGrafico extends JLabel implements Observer{
 	}
 	
 	public void actualizar() {
-		actualizarImagen();
+		if(entidadGrafica.getSprite()!=null) {
+			actualizarImagen();
+		}
 		actualizarPosicionTamaño();
 	}
 		
 	private void actualizarImagen(){
-		String rutaImagen = entidadGrafica.getSprite().getRutaDeSprite();		
+		String rutaImagen = entidadGrafica.getSprite().getRutaDeSprite();
+		/*ImageIcon icono = null;
+		try {
+		 icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
+		} catch(NullPointerException ex) {
+			
+			System.out.println("es nulo el icono"+rutaImagen);
+		}*/
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
 		setIcon(icono); 
 	}
 		 	
 	private void actualizarPosicionTamaño(){		
-		setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getSprite().getAncho(),entidadGrafica.getSprite().getAlto());	
+		if(entidadGrafica.getSprite()!=null) {
+			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
+			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getSprite().getAncho(),entidadGrafica.getSprite().getAlto());
+		}
+		else {
+			//setBounds(entidadGrafica.getX(),entidadGrafica.getY(),entidadGrafica.getAncho(),entidadGrafica.getAlto());
+		}
 	}
 	
 	public void setEntidadObservada(EntidadGrafica entidadRecibida) {

@@ -9,8 +9,8 @@ public class Bandera extends Plataforma {
 	
 	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
 		super(sprite,x,y,ancho,alto);
-		puedenRomperme = false;
 	}
+	
 	
 	public void transicionMarioEntraAlCastillo() {
 		
@@ -19,7 +19,28 @@ public class Bandera extends Plataforma {
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBandera(this,direccion);
 	}
-
+	
+	public void caer() {
+		Thread hiloDeCaida = new Thread(() -> {
+	        try {
+	            while (this.getY() < 559) {
+	                this.setPosY(getY() + 7);
+	                this.notificarObserver();
+	                Thread.sleep(50);
+	            }
+	        } catch (InterruptedException e) {
+	            e.printStackTrace();
+	        }
+	    });
+	    hiloDeCaida.start();
+	    
+	    try {
+	        hiloDeCaida.join();
+	        //esto es para esperar a que termine el hilo
+	    } catch (InterruptedException e) {
+	        e.printStackTrace();
+	    }
+	}
 	public boolean estaRoto() {
 		return false;
 	}

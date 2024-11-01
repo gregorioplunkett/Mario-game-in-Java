@@ -15,6 +15,8 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+
+import Fuente.ManagerFuente;
 import Logica.Timer;
 import Logica.TimerListener;
 
@@ -32,15 +34,18 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private JLayeredPane capasSobrePantalla;
     private JLabel timerLabel;
     private int tiempoRestante;
+    private ManagerFuente managerFuente;
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
-        agregarImagenFondo();
+        //agregarImagenFondo();
         // agregarPausa();
         setFocusable(true);
         ReproducirMusicaDelJuego();
-        //iniciarEntidadesYenemigos();            
+        //iniciarEntidadesYenemigos();        
+        
+        managerFuente = new ManagerFuente();
     }
        
     public void paintComponent(Graphics g) {    	
@@ -66,13 +71,17 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	miPantallaDePausa = new PantallaDePausa();
     }*/
 
+    public void inicializarFondo() {
+    	agregarImagenFondo();
+    }
+    
 	public void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
 	    
-	    //String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
+	    String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
 	    
-	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ "/Imagenes/FondoDelJuego2.png"));		//iria rutaFondo
+	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
 	    //ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego2.png"));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
 	   
@@ -109,7 +118,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelPuntaje.setBounds(0, 10, 1200, 50);
 
         puntaje = new JLabel("Puntos: 0");
-        puntaje.setFont(new Font("Snap ITC", Font.BOLD, 24));
+        puntaje.setFont(managerFuente.getFont(22));
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje);
 
@@ -123,7 +132,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelNivel.setBounds(0, 45, 1200, 50); 
 
         nivelActual = new JLabel("Nivel actual: ");
-        nivelActual.setFont(new Font("Snap ITC", Font.BOLD, 24));
+        nivelActual.setFont(managerFuente.getFont(22));
         nivelActual.setForeground(Color.WHITE);
         panelNivel.add(nivelActual);
 
@@ -134,7 +143,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private void agregarPanelTimer() {
        	timerLabel = new JLabel();
         timerLabel.setText("Timer: "+ tiempoRestante);
-        timerLabel.setFont(new Font("Snap ITC", Font.BOLD, 28));
+        timerLabel.setFont(managerFuente.getFont(22));
         timerLabel.setForeground(Color.WHITE);
         timerLabel.setBounds(50, 30, 100, 40);
         timerLabel.setVisible(true);
@@ -155,7 +164,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelVidas.setBounds(-50, 10, 1200, 50);
         
         vidas = new JLabel("Vidas: ");
-        vidas.setFont(new Font("Snap ITC", Font.BOLD, 24));
+        vidas.setFont(managerFuente.getFont(22));
         vidas.setForeground(Color.WHITE);
         panelVidas.add(vidas);
 

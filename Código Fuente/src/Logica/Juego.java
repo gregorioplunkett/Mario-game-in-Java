@@ -54,14 +54,15 @@ public class Juego {
 	public void inicializarModo1() {
 		miMapa = new Mapa();
 		miFabricaSprite = new FabricaOriginal();
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
-		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
-		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
+		miFabricaSprite = new FabricaOriginal();
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
-		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
@@ -71,14 +72,14 @@ public class Juego {
 	public void inicializarModo2() {
 		miMapa = new Mapa();
 		miFabricaSprite = new FabricaSecundaria();
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite, ControladorDeVistas,miMapa);
-		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite, ControladorDeVistas,miMapa); 
-		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite, ControladorDeVistas,miMapa);
+		ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
+		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
+		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
-		miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje().setControladorDeColisiones(new ControladorDeColisionesParaPersonajeJugable(miMapa));
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
@@ -193,6 +194,9 @@ public class Juego {
 
 	public void setFabricaSprite(FabricaDeSprite fabricaSpriteObtenida) {
 		miFabricaSprite = fabricaSpriteObtenida;
+	}
+	public FabricaDeSprite getFabricaSprite() {
+		return miFabricaSprite;
 	}
 }
 

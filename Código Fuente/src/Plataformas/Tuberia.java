@@ -21,7 +21,6 @@ public class Tuberia extends Plataforma{
 	public Tuberia(Sprite sprite, int x, int y,int ancho,int alto, PiranhaPlant piranhaPlantAsociada) {
 		super(sprite,x,y,ancho,alto);
 		miPiranha = piranhaPlantAsociada;
-		puedenRomperme = false;
 		System.out.println(miPiranha);
 		crearPiranha();
 	}
@@ -80,7 +79,7 @@ public class Tuberia extends Plataforma{
 	                    //System.out.println("Mi piranha sigue existiendo");
 	                }	               
 	            	
-	            	if (miPiranha.getEstadoVivo() == false) {
+	            	if (miPiranha.estaVivo() == false) {
 	            		System.out.println("se detuvo el tiempo");
 	            		tiempoDeSubidaPiranha.stop();
 	                }

@@ -11,7 +11,6 @@ import Vista.ObserverGrafico;
 public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
     protected MovimientoEntidad controladorDeMovimientoEnemigo;
-    protected JLabel miFondo;
     protected boolean estaVivo;
 
     public Enemigo(Sprite sprite, int x, int y,int ancho, int alto) {
@@ -20,24 +19,6 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
         estaVivo = true;
     } 
 
-    //////////////////////////////////////////////////////////////////////////
-    //metodo provisiorio que habria que cambiar a futuro
-    public void setFondo(JLabel fondoRecibido) {
-        miFondo = fondoRecibido; 
-    }
-
-    public JLabel getFondo() { 
-        return miFondo;
-    }
-
-    public void morir() {
-      //  miFondo.remove((ObserverGrafico) observerEntidad);
-      //  miMapa.getEnemigos().remove(this);
-    	estaVivo = false;
-    	miMapa.QuitarEnemigo(this);
-
-    }
-    /////////////////////// ////////////////////////////////////////////////
     public void notificarObserver() {
         super.notificarObserver();
     }
@@ -48,14 +29,12 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
 
     public abstract void cambiarOrientacion();
     
-    public void setEstadoVivo(boolean estadovivo) {
-    	estaVivo = estadovivo;
-    }
-    
-    public boolean getEstadoVivo() {
+    public boolean estaVivo() {
     	return estaVivo;
     }
     
-
+    public void morir() {
+    	estaVivo = false;
+    }
 
 }

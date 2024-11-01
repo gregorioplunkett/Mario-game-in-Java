@@ -2,34 +2,39 @@ package Plataformas;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.FabricaDePlataforma;
+import Fabricas.FabricaDeSprite;
+import Fabricas.FabricaOriginal;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 import PowerUps.PowerUp;
 
 public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp powerUpAsociado;
-	private boolean esGolpeado;
-	private FabricaDePlataforma fabricaPlataforma;
+	private boolean fueGolpeado;
 	
-	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDePlataforma fabricaPlataformaRecibida){
+	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDeSprite fabricaSpriteRecibida){
 		super(sprite,x,y,ancho,alto);
 		powerUpAsociado = powerup;
-		puedenRomperme = false;
-		fabricaPlataforma = fabricaPlataformaRecibida;
+		fueGolpeado = false;
+		fabricaSprite = fabricaSpriteRecibida;
 	}
 	
 	public void pasarASolido(){
-		//System.out.println("se pasa a solido"); funciona
+		System.out.println("se pasa a solido");
 		this.soltarPowerUp(); 
-		BloqueSolido bloqueQueReemplazara =  fabricaPlataforma.getBloqueSolido(getX(), getY());
-		this.miMapa.AgregarPlataforma(bloqueQueReemplazara);
-		this.miMapa.EliminarPlataforma(this);
-		//this.notificarObserver();
+		fueGolpeado = true;
+		if(fabricaSprite == null) {
+			System.out.println("es nula la fabrica");
+		}
+		if(fabricaSprite.getBloqueSolido()==null) {
+			System.out.println("es nulo el bloque");
+		}
+		//this.fabricaSprite = new FabricaOriginal();
+		this.spriteEntidad= fabricaSprite.getBloqueSolido();
+	//	System.out.println(spriteEntidad.getRutaDeSprite());
+		this.notificarObserver();
 	}
 	
-	public boolean estaRoto() {
-		return false;
-	}
 
 	public PowerUp soltarPowerUp(){		
 		PowerUp aux = powerUpAsociado;
@@ -44,4 +49,8 @@ public class BloqueDePregunta extends BloqueSolido{
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarBloqueDePregunta(this,direccion);
 	}	
+	
+	public boolean fueGolpeado() {
+		return fueGolpeado;
+	}
 }

@@ -23,6 +23,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private Juego miJuego;
     
     public ControladorDeVistas(Juego juego) {
+        miJuego = juego;
         miRanking = new Ranking("src/Datos/archivoRanking.txt");
         pantallaRankingAsociada = new PantallaDeRanking(this, miRanking);
         pantallaInicioAsociada = new PantallaDeInicio(this);
@@ -31,7 +32,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         pantallaGameOverAsociada = new PantallaGameOver(this);
         pantallaJuegoAsociada.setLayout(null);
         sonidoAsociado = new Sonido();
-        miJuego = juego;
         configurarVentanaJuego();
         pantallaJuegoAsociada.requestFocus();
     }
@@ -115,7 +115,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     }
     
     private void configurarVentanaJuego() {
-        ventanaPrincipal = new JFrame();
+        ventanaPrincipal = new JFrame("Super Mario Bros - Comision 11");
         ventanaPrincipal.setSize(1200, 700);
         ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventanaPrincipal.setLocationRelativeTo(null);
@@ -143,6 +143,15 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     	//cambiar para ver la imagen, cambie para que sea vean las hitbox
 		//observer.setOpaque(true);
 		//observer.setBackground(Color.GREEN);
+    	/*if(pantallaJuegoAsociada.getFondo()==null) {
+    		System.out.println("es NULO");
+    	}
+    	else {
+    		System.out.println("NO ES NULO");
+    	}*/
+    	if(observer==null) {
+    		System.out.println("es nulo el observer");
+    	}
     	pantallaJuegoAsociada.getFondo().add(observer);
         pantallaJuegoAsociada.repaint();
         pantallaJuegoAsociada.revalidate();
