@@ -43,7 +43,8 @@ public class Mover_Jugador implements Runnable {
 	}
 	
 	
-	public void run() {
+	public void run() { 
+		
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
@@ -51,22 +52,33 @@ public class Mover_Jugador implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
-		int i =0;
+
 		while(pantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {	
+			
+				
 				if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
+					if(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable() <= 0) {
+						pantallaAsociada.getControladorDeVistas().getJuego().gameOver();
+					}	
 					reiniciarPosicion();
-			        pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());	        
+			        pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());	
+					
 				} else {
 					int posFuturaX = mov.getEntidad().getPosX();
 					int posFuturaY = mov.getPosFuturaY();
 					int ancho =  mov.getEntidad().getAncho();
 					int alto = mov.getEntidad().getAlto();
+					
+					
+					
 					if( miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || (miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto))){
 							controlInput.getOyenteTeclas().setSaltando(false); 
-				    }	
+				    }
+					
 					if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
 	                        
 	                }
+					
 					controlInput.getOyenteTeclas().setTirandoBolas(false);
 					controlInput.aplicarVelocidadDeTeclasPresionadas();
 					controlInput.chequeoBolaDeFuego();
@@ -74,9 +86,9 @@ public class Mover_Jugador implements Runnable {
 					for(BolaDeFuego bf: miMapa.getBolasDeFuego()) {
 						bf.getMovimientoDeBolaDeFuego().mover();
 						bf.notificarObserver();
-						i++;
 						controlInput.getOyenteTeclas().setTirandoBolas(false);
 					}
+					
 					personajeJugable.moverEntidad();
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 			        mov.getEntidad().setPosX(posX);
@@ -84,9 +96,10 @@ public class Mover_Jugador implements Runnable {
 			        pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
 					pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 					pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
-			
 			} try {
+				
 				Thread.sleep(10);
+				
 			} catch (InterruptedException e) {
                 System.out.println("El hilo del jugador fue interrumpido.");
 			}					

@@ -105,15 +105,18 @@ public class Juego {
 	public boolean getJuegoCorriendo() {
 		return JuegoCorriendo;
 	}
-	private void reiniciarJuego() {
-		miMapa.resetear();
-		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-		ControladorDeVistas.setPantallaDeJuego();
-		ControladorDeVistas.mostrarPantallaDeInicio();
-		JuegoCorriendo = false;
-		nivelActual = 0;
-	}
 	
+	private void reiniciarJuego() {
+		
+		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+        ControladorDeVistas.setPantallaDeJuego();
+        ControladorDeVistas.mostrarPantallaDeInicio();
+        miMapa.resetear();
+        JuegoCorriendo = false;
+        nivelActual = 0;
+	
+	}
+	 
 	public int getNivelActual() {
 		return nivelActual;
 	}
@@ -128,6 +131,17 @@ public class Juego {
 		}
 		
 		return nivelACargar;
+	}
+	
+	public void gameOver() {
+		
+
+		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
+		ControladorDeVistas.setPantallaDeJuego();
+        ControladorDeVistas.mostrarPantallaGameOver();
+        miMapa.resetear();
+        JuegoCorriendo = false;
+        nivelActual = 0;
 	}
 	
 	public void cargarNivel(String ruta) {

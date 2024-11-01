@@ -25,7 +25,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private int limiteMapDerecho;
     private Camara camaraAsociadaAlJugador;
     private Sonido reproductor;
-    private PantallaDePausa miPantallaDePausa;
     private JScrollPane  scrollPane;
     private JLabel puntaje;
     private JLabel vidas;

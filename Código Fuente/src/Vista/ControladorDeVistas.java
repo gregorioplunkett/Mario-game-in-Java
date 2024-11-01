@@ -20,7 +20,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private JFrame ventanaPrincipal;
     private Mapa mapaJuego;
     private Ranking miRanking;
-    private PantallaDePausa miPantallaDePausa;
     private Juego miJuego;
     
     public ControladorDeVistas(Juego juego) {
@@ -28,9 +27,8 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         pantallaRankingAsociada = new PantallaDeRanking(this, miRanking);
         pantallaInicioAsociada = new PantallaDeInicio(this);
         pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
-        pantallaGameOverAsociada = new PantallaGameOver(this);
         pantallaJuegoAsociada = new PantallaDeJuego(this);
-        miPantallaDePausa = new PantallaDePausa(pantallaJuegoAsociada);
+        pantallaGameOverAsociada = new PantallaGameOver(this);
         pantallaJuegoAsociada.setLayout(null);
         sonidoAsociado = new Sonido();
         miJuego = juego;
@@ -84,14 +82,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         refrescar();
         panel.requestFocusInWindow();
     }
-    
-	public void seAccionoElEscapeParaPausa() {
-		miPantallaDePausa.hacerVisible();
-	}
-	
-	public void seAccionoElEscapeContinuarJuego() {
-		miPantallaDePausa.hacerinvisible();
-	}
 
     public void iniciarJuegoModo(String modo) { //
         System.out.println("Modo seleccionado: " + modo);
@@ -115,9 +105,11 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         actualizarContenido(pantallaRankingAsociada);
     }
     
-    public void configurarPantallaGameOver() {
-		//boolean marioSeQuedoSinVidas = ChequearVidasDeMario();		
+    public void configurarPantallaGameOver(){
+		
+//    	actualizarContenido(pantallaGameOverAsociada);
   	}
+    
     public PantallaDeJuego getPantallaDeJuego() {
     	return pantallaJuegoAsociada;
     }
