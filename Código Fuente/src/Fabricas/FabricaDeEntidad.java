@@ -1,16 +1,8 @@
 package Fabricas;
 
-import ControladoraDeColisiones.ControladorDeColisionesBolaDeFuego;
-import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
-import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Entidades.*;
-import Logica.HitBox;
-import Logica.Mapa;
 import Vista.*;
 import Entidades.PiranhaPlant;
-
-
-
 
 public class FabricaDeEntidad {
 	private FabricaDeSprite miFabricaSprite;
@@ -30,7 +22,7 @@ public class FabricaDeEntidad {
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
-		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,40, 40,miFabricaSprite);
+		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,40,40,miFabricaSprite);
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   return koopatroopaIzquierda;

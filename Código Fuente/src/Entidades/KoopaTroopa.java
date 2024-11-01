@@ -17,7 +17,7 @@ public class KoopaTroopa extends Enemigo {
 		super(sprite, x, y,ancho,alto);
 		MiEstado = new KoopaTroopaEstadoNormal(this);
 		fabricaSprite = fabricasprite;
-		controladorDeMovimientoEnemigo.setVelocidad(1,1);
+		controladorDeMovimientoEnemigo.setVelocidad(-1,1);
 	}
 	
 	public void SetEstado(EstadoKoopaTroopa estado){
