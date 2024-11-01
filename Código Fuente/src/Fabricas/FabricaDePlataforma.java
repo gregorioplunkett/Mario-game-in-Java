@@ -66,7 +66,7 @@ public class FabricaDePlataforma {
 	}
 	
 	public Vacio getVacio(int x, int y) {
-		   Vacio vacio = new Vacio(null, x, y,160,40);
+		   Vacio vacio = new Vacio(null, x, y,240,40);
 		   System.out.println("EL VACIO ESTA EN X:"+" "+x+","+" "+"Y:"+" "+y);
 		//   ObserverGrafico observerVacio = new ObserverGrafico(vacio);
 		//   vacio.setObserver(observerVacio);
@@ -75,7 +75,7 @@ public class FabricaDePlataforma {
 	
 	public BloquePiso getBloquePiso(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloquePiso();
-		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 1200,200);
+		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 1200,2000);
 		//   ObserverGrafico observerPiso = new ObserverGrafico(bloquepiso);
 		//   bloquepiso.setObserver(observerPiso);
 		   //bloquepiso.setMapa(miMapa);
