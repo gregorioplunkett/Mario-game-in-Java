@@ -21,25 +21,25 @@ public class Bandera extends Plataforma {
 	}
 	
 	public void caer() {
-		Thread hiloDeCaida = new Thread(() -> {
-	        try {
-	            while (this.getY() < 559) {
-	                this.setPosY(getY() + 7);
-	                this.notificarObserver();
-	                Thread.sleep(50);
-	            }
-	        } catch (InterruptedException e) {
-	            e.printStackTrace();
-	        }
-	    });
-	    hiloDeCaida.start();
-	    
-	    try {
-	        hiloDeCaida.join();
-	        //esto es para esperar a que termine el hilo
-	    } catch (InterruptedException e) {
-	        e.printStackTrace();
-	    }
+//		Thread hiloDeCaida = new Thread(() -> {
+//	        try {
+//	            while (this.getY() < 559) {
+//	                this.setPosY(getY() + 7);
+//	                this.notificarObserver();
+//	                Thread.sleep(50);
+//	            }
+//	        } catch (InterruptedException e) {
+//	            e.printStackTrace();
+//	        }
+//	    });
+//	    hiloDeCaida.start();
+//	    
+//	    try {
+//	        hiloDeCaida.join();
+//	        //esto es para esperar a que termine el hilo
+//	    } catch (InterruptedException e) {
+//	        e.printStackTrace();
+//	    }
 	}
 	public boolean estaRoto() {
 		return false;

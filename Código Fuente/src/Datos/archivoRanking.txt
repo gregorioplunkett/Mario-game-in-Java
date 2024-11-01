@@ -1,10 +1,10 @@
 null,2920
+null,1565
+null,840
 null,830
 Joaquin,680
 null,570
+null,330
 null,110
 null,90
-null,80
-null,80
-null,80
-null,80
+null,90

@@ -39,7 +39,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
-       // agregarImagenFondo();
+        //agregarImagenFondo();
         // agregarPausa();
         setFocusable(true);
         ReproducirMusicaDelJuego();
@@ -72,10 +72,23 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }*/
 
     public void inicializarFondo() {
-    	if(fondoDelJuego==null)
+    	if(fondoDelJuego==null)    		
     		agregarImagenFondo();
     }
     
+    public void eliminarFondo() {
+        if (scrollPane != null) {
+        	scrollPane.remove(fondoDelJuego);
+        	fondoDelJuego = null;
+            this.remove(scrollPane );  
+            scrollPane  = null;        
+            revalidate();            
+            repaint();                       
+            System.out.println("scrollPane del fondo eliminado");
+        } else {
+            System.out.println("no hay ScrollPane del fondo para eliminar.");
+        }
+    }
 	public void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
