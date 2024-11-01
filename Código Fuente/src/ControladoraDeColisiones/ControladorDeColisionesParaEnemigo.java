@@ -17,7 +17,7 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 	private CopyOnWriteArrayList<PowerUp> misPowerUps;
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 	private Mapa miMapa;
-	private ArrayList<BloquePiso> miPiso;
+	private CopyOnWriteArrayList<BloquePiso> miPiso;
 	private Enemigo enemigoactual;
 
 

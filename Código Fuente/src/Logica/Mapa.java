@@ -17,7 +17,7 @@ public class Mapa {
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
 	private PersonajeJugable personajeJugable;
 	private CopyOnWriteArrayList<PowerUp> misPowerUps;
-	private ArrayList<BloquePiso> misPiso;
+	private CopyOnWriteArrayList<BloquePiso> misPiso;
 	private CopyOnWriteArrayList<BolaDeFuego> bolasDeFuego;
 	private ControladorDeVistas miControladorDeVistas;
 	
@@ -27,7 +27,7 @@ public class Mapa {
 		misEnemigos = new CopyOnWriteArrayList<>();
 		misPlataformas = new CopyOnWriteArrayList<>();
 		misPowerUps = new CopyOnWriteArrayList<>();
-		misPiso = new ArrayList<>();
+		misPiso = new CopyOnWriteArrayList<>();
 		bolasDeFuego = new CopyOnWriteArrayList<>();
 	}
 	
@@ -142,7 +142,7 @@ public class Mapa {
 		return misPowerUps;
 	}
 	
-	public ArrayList<BloquePiso> getBloquePiso(){
+	public CopyOnWriteArrayList<BloquePiso> getBloquePiso(){
 		return misPiso;
 	}
 	

@@ -22,7 +22,7 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 
 	private Mapa miMapa;
-	private ArrayList<BloquePiso> miPiso;
+	private CopyOnWriteArrayList<BloquePiso> miPiso;
 	private BolaDeFuego miBola;
 	
     public ControladorDeColisionesBolaDeFuego (Mapa mapa, BolaDeFuego bolaDeFuegoRecibida) {

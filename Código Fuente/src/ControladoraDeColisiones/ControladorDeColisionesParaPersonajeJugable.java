@@ -17,7 +17,7 @@ public class ControladorDeColisionesParaPersonajeJugable implements ControladorD
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
 	private CopyOnWriteArrayList<PowerUp> misPowerUps;
 	private PersonajeJugable miPersonajeJugable;
-	private ArrayList<BloquePiso> miPiso;
+	private CopyOnWriteArrayList<BloquePiso> miPiso;
 
 	private Mapa miMapa;
 	
