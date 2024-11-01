@@ -3,7 +3,6 @@ package ControladoraDeColisiones;
 
 
 import java.awt.Rectangle;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -18,25 +17,20 @@ import PowerUps.PowerUp;
 
 public class ControladorDeColisionesBolaDeFuego implements ControladorDeColisiones {
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
-	private CopyOnWriteArrayList<PowerUp> misPowerUps;
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 
 	private Mapa miMapa;
-	private CopyOnWriteArrayList<BloquePiso> miPiso;
 	private BolaDeFuego miBola;
 	
     public ControladorDeColisionesBolaDeFuego (Mapa mapa, BolaDeFuego bolaDeFuegoRecibida) {
         misPlataformas = mapa.getPlataformas();
-        misPowerUps = mapa.getPowerUps();
         misEnemigos = mapa.getEnemigos();
         miMapa = mapa;
-        miPiso = mapa.getBloquePiso();
         miBola = bolaDeFuegoRecibida;
     } 
    
     public boolean buscarYAplicarColision(int x, int y, int ancho, int alto) {
         boolean hayColision = false;
-        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);
         hayColision = buscarYAplicarColisionConEnemigos(x,y,ancho,alto) || buscarYAplicarColisionConPlataformas(x,y,ancho,alto);
         return hayColision; 
     }
@@ -59,7 +53,6 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
     
     public boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto) {
         boolean hayColision = false;
-        int puntosDeEnemigo = 0;
         Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
         Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
         while (itEnemigo.hasNext() && !hayColision) {

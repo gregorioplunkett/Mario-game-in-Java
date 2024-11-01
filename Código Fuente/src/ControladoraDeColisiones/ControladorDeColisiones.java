@@ -1,6 +1,5 @@
 package ControladoraDeColisiones;
 
-import java.awt.Rectangle;
 
 public interface ControladorDeColisiones {
 
