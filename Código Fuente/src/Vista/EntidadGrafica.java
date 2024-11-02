@@ -3,7 +3,6 @@ package Vista;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.HitBox;
-import Logica.Mapa;
 
 public abstract class  EntidadGrafica {
 	

@@ -6,8 +6,6 @@ import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import Datos.Ranking;
-import Fabricas.FabricaOriginal;
-import Fabricas.FabricaSecundaria;
 
 public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     

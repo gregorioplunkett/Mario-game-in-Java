@@ -3,7 +3,6 @@ package Vista;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.io.File;
@@ -17,11 +16,10 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
 import Fuente.ManagerFuente;
-import Logica.Timer;
 import Logica.TimerListener;
 
 public class PantallaDeJuego extends JPanel implements TimerListener {
-    private ControladorDeVistas controladorDeVistasAsociado;
+	private ControladorDeVistas controladorDeVistasAsociado;
     private JLabel fondoDelJuego;
     private int limiteMapIzquierdo;
     private int limiteMapDerecho;

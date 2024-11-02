@@ -22,7 +22,7 @@ public class FabricaDeEntidad {
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
-		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,40,40,miFabricaSprite);
+		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,miFabricaSprite);
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
 		   return koopatroopaIzquierda;
@@ -30,7 +30,7 @@ public class FabricaDeEntidad {
 
 	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite. getGoomba();
-		   Goomba goomba = new Goomba(spriteGoomba, x, y,40,40);
+		   Goomba goomba = new Goomba(spriteGoomba, x, y);
 		   ObserverGrafico observerGoomba = new ObserverGrafico(goomba);
 		   goomba.setObserver(observerGoomba);
 		   return goomba; 
@@ -38,7 +38,7 @@ public class FabricaDeEntidad {
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
-		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,40, 40,miFabricaSprite);
+		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,miFabricaSprite);
 		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
 		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
 		   return buzzybeetleIzquierda;
@@ -46,7 +46,7 @@ public class FabricaDeEntidad {
 	
 	public Lakitu getLakitu(int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
-		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y, 40, 40,miFabricaSprite);
+		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,miFabricaSprite);
 		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
 		   lakituIzquierda.setObserver(observerLakituIzquierda);
 		   return lakituIzquierda;
@@ -55,7 +55,7 @@ public class FabricaDeEntidad {
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
-		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y,45, 70);
+		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y);
 		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
 		   piranhaplant.setObserver(observerPiranhaPlant);
 		   return piranhaplant;
@@ -63,7 +63,7 @@ public class FabricaDeEntidad {
 	
 	public Spiny getSpiny(int x, int y) {
         Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
-        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,40, 40,miFabricaSprite);
+        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,miFabricaSprite);
         ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
         spinyIzquierda.setObserver(observerSpinyIzquierda);
         return spinyIzquierda;

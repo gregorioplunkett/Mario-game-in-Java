@@ -4,7 +4,6 @@ import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import Entidades.Enemigo;
 import Entidades.Lakitu;
 import Entidades.Spiny;
-import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Vista.ObserverGrafico;
 
@@ -29,7 +28,7 @@ public class AdaptadorMapaEnemigos {
 	public Spiny crearSpiny(int x,int y) {
 		
 		Sprite spriteSpinyIzquierda = lakituAsociado.getFabricaSprite().getSpinyOrientacionIzquierda();
-        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,40, 40,lakituAsociado.getFabricaSprite());
+        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,lakituAsociado.getFabricaSprite());
         ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
         spinyIzquierda.setObserver(observerSpinyIzquierda);
         ControladorDeColisionesParaEnemigo controladorDeColisiones = new ControladorDeColisionesParaEnemigo(miMapa,spinyIzquierda);

@@ -5,15 +5,9 @@ import Logica.ObjetoColisionable;
 import Vista.EntidadGrafica;
 import Vista.ObserverGrafico;
 
-import javax.swing.JLabel;
-
 import Fabricas.Sprite;
 
 public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionable{
-    //protected int X;
-    //protected int Y;
-  //  protected boolean Usado ;
-   // protected boolean visible;
     protected ObserverGrafico MiObserver;
 
     public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {

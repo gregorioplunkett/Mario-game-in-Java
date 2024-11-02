@@ -1,12 +1,8 @@
 package Logica;
 
-import java.awt.event.KeyEvent;
-import java.util.HashMap;
-import java.util.Map;
 import ControladoraDeColisiones.*;
 import Entidades.*;
 import Vista.MovimientoEntidad;
-import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Jugador implements Runnable {

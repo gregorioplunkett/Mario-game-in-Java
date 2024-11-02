@@ -15,6 +15,8 @@ public class Ranking {
 	private String rutaDeRankingDeJugadores;
 	private List<JugadorRanking> listaDeJugadores;
 	
+	
+	
 	public Ranking(String rutaArchivoDeJugadores) {
 		rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
 		listaDeJugadores = new ArrayList<JugadorRanking>();

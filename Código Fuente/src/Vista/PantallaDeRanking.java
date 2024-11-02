@@ -58,19 +58,18 @@ public class PantallaDeRanking extends JPanel {
 	  }
 
 	 private void setearTablaDeRanking() {
-		 String[] columnas = {"Posición", "Nombre", "Puntos"};
-	        modeloTabla = new DefaultTableModel(columnas, 0) {
-	            public boolean isCellEditable(int row, int column) {
-	                return false;
-	            }
-	        };
-	        
-	        tablaRanking = new JTable(modeloTabla);
-	        tablaRanking.getTableHeader().setReorderingAllowed(false);
-	        tablaRanking.setFont(managerFuente.getFont(16));
-	        tablaRanking.setRowHeight(30);
-	        tablaRanking.setShowGrid(false);
-	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
+		String[] columnas = {"Posición", "Nombre", "Puntos"};
+        modeloTabla = new DefaultTableModel(columnas, 0) {
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tablaRanking = new JTable(modeloTabla);
+        tablaRanking.getTableHeader().setReorderingAllowed(false);
+        tablaRanking.setFont(managerFuente.getFont(16));
+        tablaRanking.setRowHeight(30);
+        tablaRanking.setShowGrid(false);
+        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
 	 }
 	 
 	 private void setearColumnasDeLaTabla() {
@@ -84,17 +83,17 @@ public class PantallaDeRanking extends JPanel {
 	 }
 	 
 	 private void setearEncabezadoDeLaTabla() {
-	        JTableHeader encabezado = tablaRanking.getTableHeader();
-	        encabezado.setFont(managerFuente.getFont(18));
-	        encabezado.setForeground(Color.WHITE);
-	        encabezado.setBackground(new Color(0, 51, 102));
-	        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));
+        JTableHeader encabezado = tablaRanking.getTableHeader();
+        encabezado.setFont(managerFuente.getFont(18));
+        encabezado.setForeground(Color.WHITE);
+        encabezado.setBackground(new Color(0, 51, 102));
+        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));
 	 }
 	 
 	 private void setearScrollPane() {
-		   JScrollPane scrollPane = new JScrollPane(tablaRanking);
-	        scrollPane.setBorder(BorderFactory.createEmptyBorder());
-	        add(scrollPane, BorderLayout.CENTER);
+	   JScrollPane scrollPane = new JScrollPane(tablaRanking);
+       scrollPane.setBorder(BorderFactory.createEmptyBorder());
+       add(scrollPane, BorderLayout.CENTER);
 	 }
 	 
 	 private void cargarRanking(Ranking ranking) {
@@ -117,12 +116,10 @@ public class PantallaDeRanking extends JPanel {
         add(regresarAlMenuPrincipal, BorderLayout.SOUTH);    
 	}
 	
-	
-
 	 protected void paintComponent(Graphics g) {
-	      super.paintComponent(g);
-	        if (imagenFondo != null) {
-	            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
-	        	}
-	    	}
-		}
+      super.paintComponent(g);
+        if (imagenFondo != null) {
+            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+        	}
+    	}
+	}

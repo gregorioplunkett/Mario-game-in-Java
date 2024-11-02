@@ -3,15 +3,11 @@ package Estados;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.Timer;
-
 import ControladoraDeColisiones.ControladorDeColisionesBolaDeFuego;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.*;
-import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
-import Logica.ControladorInputTeclas;
 import Plataformas.*;
 import PowerUps.*;
 import Vista.ObserverGrafico;
@@ -290,7 +286,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 	
 	protected BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
 		Sprite SpriteDeBolaDeFuego = miPersonajeJugable.getFabricaSprite().getBolaDeFuego();
-		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida, 40, 40,miPersonajeJugable);
+		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida,miPersonajeJugable);
 		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
 		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
 		ControladorDeColisionesBolaDeFuego controladorColisionesParaAsignar = new ControladorDeColisionesBolaDeFuego(miPersonajeJugable.getJuego().getMapaDelJuego(), nuevaBolaDeFuego);
