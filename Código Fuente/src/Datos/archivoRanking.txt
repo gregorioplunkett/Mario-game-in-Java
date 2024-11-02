@@ -7,4 +7,4 @@ null,110
 null,110
 null,95
 null,30
-SIN DATOS,0
+null,30

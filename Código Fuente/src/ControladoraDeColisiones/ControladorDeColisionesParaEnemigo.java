@@ -31,10 +31,10 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
     }
     
     
-    public synchronized boolean  buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean  buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
         // Verifico colisiones con todos los objetos del mapa
-        hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+        hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.buscarYAplicarColisionConPlataformas(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
     
@@ -70,8 +70,12 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
         while (itPlataforma.hasNext() && !hayColision) {
             Plataforma plataforma = itPlataforma.next();
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
-
             if (futuraHitbox.intersects(hitboxPlataforma)) {
+            	if(this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma)){
+            		this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+            		this.enemigoactual.cambiarOrientacion();
+            		System.out.println("entra aca (plataforma)");
+            	}
                 hayColision = true;
             }
         }
@@ -95,6 +99,11 @@ public class ControladorDeColisionesParaEnemigo implements ControladorDeColision
 
             if (futuraHitbox.intersects(hitboxEnemigo)) {
                 hayColision = true;
+                if(this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)){
+            		this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+            		this.enemigoactual.cambiarOrientacion();
+            		System.out.println("entra aca(enemigos)");
+            	}
             }
         }
 
