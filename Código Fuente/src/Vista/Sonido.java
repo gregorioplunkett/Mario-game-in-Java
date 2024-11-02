@@ -25,6 +25,7 @@ public class Sonido {
 
     public void reproducirMusicaDelJuegoEnBucle(String rutaDelArchivoDelSonido) {
         try {
+            detenerMusicaDelJuego(); // Aseguramos detener cualquier música anterior
             AudioInputStream audioAReproducir = AudioSystem.getAudioInputStream(new File(rutaDelArchivoDelSonido));
             musicaDelJuego = AudioSystem.getClip();
             musicaDelJuego.open(audioAReproducir);
@@ -33,7 +34,6 @@ public class Sonido {
             e.printStackTrace();
         }
     }
-    
     public void SonidoDeAumentarUnaVida() {
     	ReproducirSonidoDeAccion("src/Sonido/SonidoAumentarVida.wav");
     }
@@ -82,7 +82,10 @@ public class Sonido {
     public void detenerMusicaDelJuego() {
         if (musicaDelJuego != null && musicaDelJuego.isRunning()) {
             musicaDelJuego.stop();
+            musicaDelJuego.flush();
             musicaDelJuego.close();
+            musicaDelJuego = null;
+            System.out.println("Música detenida correctamente.");
         }
     }
 

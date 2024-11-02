@@ -66,7 +66,7 @@ public class Juego {
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
-		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().IniciarReproducirCancionDelJuegoOriginal();
+		
 	}
 	
 	
@@ -84,7 +84,6 @@ public class Juego {
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
-		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().ReproducirCancionDelJuegoCastelvania();
 
 	}
 	
