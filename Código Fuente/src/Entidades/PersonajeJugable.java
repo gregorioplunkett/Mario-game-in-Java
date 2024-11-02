@@ -32,7 +32,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 		fabricaDeSprite = fabricasprite;
-		monedaAcumulada = 99;
+		monedaAcumulada = 0;
 	}
 
 	public void setJuego(Juego juego){
