@@ -93,7 +93,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
-		vidasDelPersonaje++;
+		if(vidasDelPersonaje<=2)
+			vidasDelPersonaje++;
 	}
 		
 	public boolean haPerdidoVida() {
