@@ -66,6 +66,7 @@ public class Juego {
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
+		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().IniciarReproducirCancionDelJuegoOriginal();
 	}
 	
 	
@@ -83,6 +84,8 @@ public class Juego {
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
+		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().ReproducirCancionDelJuegoCastelvania();
+
 	}
 	
 	private void inicializarNivelesDelJuego() {
@@ -154,12 +157,22 @@ public class Juego {
 	}
 	
 	public void gameOver() {		
+		setearPantallasDelJuego();
+        JuegoCorriendo = false;
+        nivelActual = 0;
+        setearSonidos();
+	}
+	
+	private void setearPantallasDelJuego() {
 		miMapa.resetear();
 		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
 		ControladorDeVistas.setPantallaDeJuego();
         ControladorDeVistas.mostrarPantallaGameOver();
-        JuegoCorriendo = false;
-        nivelActual = 0;
+	}
+	
+	private void setearSonidos() {
+		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().detenerMusicaDelJuego(); 
+        miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeGameOver();
 	}
 	
 	public void cargarNivel(String ruta) {

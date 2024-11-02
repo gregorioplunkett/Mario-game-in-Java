@@ -42,6 +42,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
         	    bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() - 50, miPersonajeJugable.getY() + 20);
         	    bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-4, 0);
         	}
+        	miPersonajeJugable.getJuego().getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeLanzarBolaDeFuego();
         	miPersonajeJugable.getJuego().getMapaDelJuego().agregarBolaDeFuego(bolaDeFuegoCreada);
             puedeTirar = false; 
             

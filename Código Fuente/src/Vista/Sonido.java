@@ -66,9 +66,17 @@ public class Sonido {
     	ReproducirSonidoDeAccion("src/Sonido/SonidoRecoleccionDePowerUp.wav");
     }
     
+    public void SonidoDeHongoDeVida() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoHongoDeVida.wav");
+    }
+    
     //comente la musica solo para no estar escuchandola simpre que abro el juego
-    public void IniciarReproducirCancionDelJuego() {
-    	//reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
+    public void IniciarReproducirCancionDelJuegoOriginal() {
+    	reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
+	}
+    
+    public void ReproducirCancionDelJuegoCastelvania() {
+    	reproducirMusicaDelJuegoEnBucle("src/Sonido/SonidoCastillo.wav");
 	}
     
     public void detenerMusicaDelJuego() {

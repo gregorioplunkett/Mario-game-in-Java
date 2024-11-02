@@ -41,7 +41,6 @@ public class ControladorInputTeclas {
 		if(cumpleCondicionesParaTirarFuego()) {
 			PersonajeJugable miPersonaje = pantallaAsociada.getControladorDeVistas().getMapa().getPersonajeJugable();
 			miPersonaje.tirarBolaDeFuego();
-			pantallaAsociada.getReproductorSonido().SonidoDeLanzarBolaDeFuego();
 		}
 		
 	}
