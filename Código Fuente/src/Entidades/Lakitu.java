@@ -32,7 +32,7 @@ public class Lakitu extends Enemigo {
 			tiempoDeLanzamiento = new Timer(15000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {	            	
 	            	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
-	            	 adaptadorMapaSpiny.AgregarEnemigo(SpinyCreado);
+	            	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
 	            	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
 	            	 SpinyCreado.cambiarOrientacion();
 	            	 SpinyCreado.controladorDeMovimientoEnemigo.mover();

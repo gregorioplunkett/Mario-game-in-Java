@@ -227,15 +227,15 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 
 	public void eliminarEnemigo(Enemigo enemigo) {
-		juego.getMapaDelJuego().QuitarEnemigo(enemigo);
+		juego.getMapaDelJuego().quitarEnemigo(enemigo);
 	}
 	
 	public void eliminarPlataforma(Plataforma plataforma) {
-		juego.getMapaDelJuego().EliminarPlataforma(plataforma);
+		juego.getMapaDelJuego().eliminarPlataforma(plataforma);
 	}
 	
 	public void eliminarPowerUp(PowerUp powerup) {
-		juego.getMapaDelJuego().EliminarPowerUp(powerup);
+		juego.getMapaDelJuego().eliminarPowerUp(powerup);
 	}
 	
 }

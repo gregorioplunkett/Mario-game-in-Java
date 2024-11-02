@@ -18,12 +18,12 @@ public class AdaptadorMapaEnemigos {
 		lakituAsociado = lakituRecibido;
 	}
 	
-	public void AgregarEnemigo(Enemigo enemigo) {
-		miMapa.AgregarEnemigo(enemigo);
+	public void agregarEnemigo(Enemigo enemigo) {
+		miMapa.agregarEnemigo(enemigo);
 	}
 	
-	public void QuitarEnemigo(Enemigo enemigo) {
-		miMapa.QuitarEnemigo(enemigo);
+	public void quitarEnemigo(Enemigo enemigo) {
+		miMapa.quitarEnemigo(enemigo);
 	}
 	
 	public Spiny crearSpiny(int x,int y) {

@@ -44,7 +44,7 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
                 hayColision = true;
-                miMapa.EliminarBolaDeFuego(miBola);
+                miMapa.eliminarBolaDeFuego(miBola);
             }
         }
         return hayColision; 
@@ -60,9 +60,9 @@ public class ControladorDeColisionesBolaDeFuego implements ControladorDeColision
             if (futuraHitbox.intersects(hitboxEnemigo)) {
             	enemigo.accept(miBola, DireccionColision.ABAJO);        	
             	if(!enemigo.estaVivo()) {
-            		miMapa.QuitarEnemigo(enemigo);
+            		miMapa.quitarEnemigo(enemigo);
             	}
-            	miMapa.EliminarBolaDeFuego(miBola);
+            	miMapa.eliminarBolaDeFuego(miBola);
                 hayColision = true;
             }
         }

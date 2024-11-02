@@ -62,37 +62,37 @@ public class GeneradorDeMapa {
 	    	switch(TipoPowerUp) {
 			    	case 0:
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, null);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 1:
 			    		Hongo hongo = MiFabricaPowerUp.getHongo(posX, posY - 1000);
-			    		mapa.AgregarPowerUp(hongo);
+			    		mapa.agregarPowerUp(hongo);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongo);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 2:
 			    		FlorDeFuego flordefuego = MiFabricaPowerUp.getFlorDeFuego(posX, posY - 1000);
-			    		mapa.AgregarPowerUp(flordefuego);
+			    		mapa.agregarPowerUp(flordefuego);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, flordefuego);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 3:
 			    		HongoDeVida hongodevida = MiFabricaPowerUp.getHongoDeVida(posX, posY - 1000);
-			    		mapa.AgregarPowerUp(hongodevida);
+			    		mapa.agregarPowerUp(hongodevida);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, hongodevida);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 4:
 			    		Moneda Moneda = MiFabricaPowerUp.getMoneda(posX, posY - 1000);
-			    		mapa.AgregarPowerUp(Moneda);
+			    		mapa.agregarPowerUp(Moneda);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, Moneda);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;
 			    	case 5: 
 			    		Estrella EstrellaCreada = MiFabricaPowerUp.getEstrella(posX, posY - 1000);
-			    		mapa.AgregarPowerUp(EstrellaCreada);
+			    		mapa.agregarPowerUp(EstrellaCreada);
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, EstrellaCreada);
-			    		mapa.AgregarPlataforma(plataformaDeMapa);
+			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;			    	
 	    	}            	
 	    	
@@ -100,7 +100,7 @@ public class GeneradorDeMapa {
 	    	switch (TipoEntidad) {		    	
 		    		case 1: {
 		    			personajeJugableDeMapa = MiFabricaEntidad.getPersonajeJugable(posX, posY,3); 
-		    			mapa.AgregarPersonajeJugable(personajeJugableDeMapa);
+		    			mapa.agregarPersonajeJugable(personajeJugableDeMapa);
 		    			ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(mapa);
 		    			personajeJugableDeMapa.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);
 		    			break;
@@ -109,21 +109,21 @@ public class GeneradorDeMapa {
 		    	    	enemigoDeMapa = MiFabricaEntidad.getKoopaTroopa(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,enemigoDeMapa);
 		    	    	enemigoDeMapa.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
+		    	    	mapa.agregarEnemigo(enemigoDeMapa);
 		    			break;
 		    	    }
 		    	    case 3:{
 		    	    	enemigoDeMapa = MiFabricaEntidad.getGoomba(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,enemigoDeMapa);
 		    	    	enemigoDeMapa.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
+		    	    	mapa.agregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 4:{
 		    	    	enemigoDeMapa = MiFabricaEntidad.getBuzzyBeetle(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,enemigoDeMapa);
 		    	    	enemigoDeMapa.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
+		    	    	mapa.agregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 5:{
@@ -132,19 +132,19 @@ public class GeneradorDeMapa {
 		    	    	lakituCreado.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		    	    	//CAMBIAR LUEGO
 		    	    	lakituCreado.setAdaptadorMapa(new AdaptadorMapaEnemigos(mapa,lakituCreado));
-		    	    	mapa.AgregarEnemigo(lakituCreado);
+		    	    	mapa.agregarEnemigo(lakituCreado);
 		    	    	break;
 		    	    }
 		    	    case 6:{
 		    	    	enemigoDeMapa = MiFabricaEntidad.getSpiny(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,enemigoDeMapa);
 		    	    	enemigoDeMapa.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarEnemigo(enemigoDeMapa);
+		    	    	mapa.agregarEnemigo(enemigoDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 7:{
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.agregarPlataforma(plataformaDeMapa);
 		    	    	break;
 
 		    	    }
@@ -154,7 +154,7 @@ public class GeneradorDeMapa {
 
 		    	    case 8:{
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.agregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 9:{
@@ -162,19 +162,19 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,piranhaDeTuberia);
 		    	    	piranhaDeTuberia.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	mapa.AgregarEnemigo(piranhaDeTuberia);
+		    	    	mapa.agregarPlataforma(plataformaDeMapa);
+		    	    	mapa.agregarEnemigo(piranhaDeTuberia);
 		    	    	
 		    	    	break;
 		    	    }
 		    	    case 10:{    	
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getLadrilloSolido(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.agregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 11:{
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBandera(posX, posY);
-		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
+		    	    	mapa.agregarPlataforma(plataformaDeMapa);
 		    	    	break;
 		    	    }
 		    	    case 12:{
@@ -182,37 +182,37 @@ public class GeneradorDeMapa {
 		    	    	Vacio vacio = MiFabricaPlataforma.getVacio(posX, posY);
 		    	    //	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	  //  	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	    	mapa.AgregarVacio(vacio);
+		    	    	mapa.agregarVacio(vacio);
 		    	    	break;
 		    	    }
 		    	    case 13:{
 		    	    	powerUpSueltoEnMapa= MiFabricaPowerUp.getMoneda(posX, posY);
-		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+		    	    	mapa.agregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    }
 		    	    case 14:{
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getHongo(posX, posY);
-		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+		    	    	mapa.agregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    }
 		    	    case 15:{
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getFlorDeFuego(posX, posY);
-		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+		    	    	mapa.agregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    }
 		    	    case 16:{
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getHongoDeVida(posX, posY);
-		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+		    	    	mapa.agregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    }
 		    	    case 17:{
 		    	    	powerUpSueltoEnMapa = MiFabricaPowerUp.getEstrella(posX, posY); 
-		    	    	mapa.AgregarPowerUp(powerUpSueltoEnMapa);
+		    	    	mapa.agregarPowerUp(powerUpSueltoEnMapa);
 		    	    	break;
 		    	    }
 		    	    case 18:{
 		    	    	//plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
-		    	    	mapa.AgregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
+		    	    	mapa.agregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
 		    	    	break;
 		    	    }
 //		    	    case 19:{
