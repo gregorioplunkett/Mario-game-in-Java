@@ -6,6 +6,7 @@ import Logica.*;
 
 public class Bandera extends Plataforma {
 	private boolean checkPointCambioDeMapa;
+	public boolean EnElSuelo;
 	
 	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
 		super(sprite,x,y,ancho,alto);
@@ -20,7 +21,7 @@ public class Bandera extends Plataforma {
 		visitor.visitarBandera(this,direccion);
 	}
 	
-	public void caer() {
+//	public void caer() {
 //		Thread hiloDeCaida = new Thread(() -> {
 //	        try {
 //	            while (this.getY() < 559) {
@@ -40,7 +41,27 @@ public class Bandera extends Plataforma {
 //	    } catch (InterruptedException e) {
 //	        e.printStackTrace();
 //	    }
+//	}
+	
+	public void caer() {
+		while(!EnElSuelo) {
+			int posY = this.getY();
+			if (posY < 559) {
+				posY += 1;
+            if (posY >= 559) {
+                posY = 559; 
+                EnElSuelo = true;
+            }
+            this.setPosY(posY);
+            this.notificarObserver();
+			}
+		}
+    }
+	
+	public boolean EstaEnElSuelo() {
+		return EnElSuelo;
 	}
+	
 	public boolean estaRoto() {
 		return false;
 	}
