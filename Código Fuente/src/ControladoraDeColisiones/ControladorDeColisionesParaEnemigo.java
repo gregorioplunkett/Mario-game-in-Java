@@ -9,21 +9,11 @@ import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
-public class ControladorDeColisionesParaEnemigo implements ControladorDeColisiones {
-	private CopyOnWriteArrayList<Plataforma> misPlataformas;
-	private CopyOnWriteArrayList<PowerUp> misPowerUps;
-	private CopyOnWriteArrayList<Enemigo> misEnemigos;
-	private Mapa miMapa;
-	private CopyOnWriteArrayList<BloquePiso> miPiso;
+public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones {
 	private Enemigo enemigoactual;
 
-
     public ControladorDeColisionesParaEnemigo (Mapa mapa, Enemigo enemigoActual) {
-        misPlataformas = mapa.getPlataformas();
-        misPowerUps = mapa.getPowerUps();
-        misEnemigos = mapa.getEnemigos();
-        miMapa = mapa;
-        miPiso = mapa.getBloquePiso();
+    	super(mapa);
         enemigoactual = enemigoActual;
     }
     

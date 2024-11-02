@@ -18,24 +18,17 @@ public class Mover_Enemigo implements Runnable {
 	}
 		
 	public void run() {
-
-        while (miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {
-        	
+        while (miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {       	
         	coleccionEnemigos = miMapa.getEnemigos();
             for (Enemigo e : coleccionEnemigos) {
                 MovimientoEntidad miMovimientoEntidad = e.getControladorDeMovimientoEnemigo();
-                 
- 
-
                 if (miMovimientoEntidad.getControladorDeColisiones().hayColision2(e.getX(), e.getY(), e.getAncho(), e.getAlto())) {
                     miMovimientoEntidad.setVelocidadHorizontal(-miMovimientoEntidad.getVelocidadHorizontal());
-                    
-                	} else {
-                		miMovimientoEntidad.setVelocidadHorizontal(miMovimientoEntidad.getVelocidadHorizontal());
-                	} 
+            	} else {
+            		miMovimientoEntidad.setVelocidadHorizontal(miMovimientoEntidad.getVelocidadHorizontal());
+            	} 
                 e.cambiarOrientacion();
                 e.moverEntidad();
-
                 e.notificarObserver();
                 e.getObserver().actualizar();
             }

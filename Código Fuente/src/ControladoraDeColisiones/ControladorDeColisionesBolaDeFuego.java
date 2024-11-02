@@ -13,16 +13,11 @@ import Entidades.Enemigo;
 import Logica.Mapa;
 import Plataformas.Plataforma;
 
-public class ControladorDeColisionesBolaDeFuego implements ControladorDeColisiones {
-	private CopyOnWriteArrayList<Plataforma> misPlataformas;
-	private CopyOnWriteArrayList<Enemigo> misEnemigos;
-	private Mapa miMapa;
+public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones {
 	private BolaDeFuego miBola;
 	
     public ControladorDeColisionesBolaDeFuego (Mapa mapa, BolaDeFuego bolaDeFuegoRecibida) {
-        misPlataformas = mapa.getPlataformas();
-        misEnemigos = mapa.getEnemigos();
-        miMapa = mapa;
+    	super(mapa);
         miBola = bolaDeFuegoRecibida;
     } 
    

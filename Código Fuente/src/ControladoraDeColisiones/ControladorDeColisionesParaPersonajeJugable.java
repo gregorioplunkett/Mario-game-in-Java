@@ -10,27 +10,9 @@ import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
-public class ControladorDeColisionesParaPersonajeJugable implements ControladorDeColisiones {
-
-	private CopyOnWriteArrayList<Enemigo> misEnemigos;
-	private CopyOnWriteArrayList<Plataforma> misPlataformas;
-	private CopyOnWriteArrayList<PowerUp> misPowerUps;
-	private PersonajeJugable miPersonajeJugable;
-	private CopyOnWriteArrayList<BloquePiso> miPiso;
-
-	private Mapa miMapa;
-	
+public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeColisiones {	
     public ControladorDeColisionesParaPersonajeJugable (Mapa mapa) {
-        misEnemigos = mapa.getEnemigos();
-        misPlataformas = mapa.getPlataformas();
-        misPowerUps = mapa.getPowerUps();
-        miPersonajeJugable = mapa.getPersonajeJugable();
-        if(miPersonajeJugable==null) {
-        	System.out.println("es nulo");
-        }
-        miPiso = mapa.getBloquePiso();
-        miMapa = mapa;
-         
+    	super(mapa);        
     }
     
     public void setMapa(Mapa mapa) {
