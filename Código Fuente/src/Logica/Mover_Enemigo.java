@@ -18,9 +18,7 @@ public class Mover_Enemigo implements Runnable {
 	}
 		
 	public void run() {
-
-        while (miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {
-        	
+        while (miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {       	
         	coleccionEnemigos = miMapa.getEnemigos();
             for (Enemigo e : coleccionEnemigos) {
                 e.moverEntidad();

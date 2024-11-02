@@ -4,9 +4,8 @@ import javax.swing.JLabel;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
-import Logica.HitBox;
 import Logica.VisitorPersonaje;
-import Vista.ObserverGrafico;
+
 
 public class LadrilloSolido extends BloqueSolido {
 	//protected JLabel miFondo;

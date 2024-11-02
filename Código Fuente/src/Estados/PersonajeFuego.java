@@ -3,15 +3,11 @@ package Estados;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.Timer;
-
 import ControladoraDeColisiones.ControladorDeColisionesBolaDeFuego;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.*;
-import Fabricas.FabricaDeEntidad;
 import Fabricas.Sprite;
-import Logica.ControladorInputTeclas;
 import Plataformas.*;
 import PowerUps.*;
 import Vista.ObserverGrafico;

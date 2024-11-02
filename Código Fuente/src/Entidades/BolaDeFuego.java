@@ -1,6 +1,6 @@
 package Entidades;
 
-import javax.swing.JLabel;
+
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;

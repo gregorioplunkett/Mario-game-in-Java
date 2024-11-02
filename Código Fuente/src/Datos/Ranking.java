@@ -15,39 +15,46 @@ public class Ranking {
 	private String rutaDeRankingDeJugadores;
 	private List<JugadorRanking> listaDeJugadores;
 	
+	
+	
 	public Ranking(String rutaArchivoDeJugadores) {
-		this.rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
-		this.listaDeJugadores = new ArrayList<JugadorRanking>();
+		rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
+		listaDeJugadores = new ArrayList<JugadorRanking>();
 		leerRanking();	
 	}
 	
 	public void agregarJugador(JugadorRanking personajeJugable) {
-		listaDeJugadores.add(personajeJugable);		
-		ordenarRanking();		
-		if(listaDeJugadores.size()>10) {
-			eliminarJugador();
-		}
-		guardarRanking();
+		 
+//		if(listaDeJugadores.size() <= 5) {
+			listaDeJugadores.add(personajeJugable);	
+			ordenarRanking();	
+//		}
 		
+		if(listaDeJugadores.size() > 5)
+			eliminarJugador();
+		
+		guardarRanking();
 	}
 	
-	public void guardarRanking() {
+	private void guardarRanking() {
+		
 	    try (BufferedWriter writer = new BufferedWriter(new FileWriter(rutaDeRankingDeJugadores))) {
 	        for (JugadorRanking jugador : listaDeJugadores) {
 	            writer.write(jugador.getNombre() + "," + jugador.getPuntos());
 	            writer.newLine();
 	        }
+	        
 	    } catch (IOException e) {
 	        e.printStackTrace();
 	    }
 	}
 	
     public void eliminarJugador() {
-    	listaDeJugadores.remove(listaDeJugadores.size()-1);  	
+    	listaDeJugadores.remove(listaDeJugadores.size() - 1);  	
     }
 	
     public void leerRanking() {
-    	 try (BufferedReader LectorDelRanking = new BufferedReader(new FileReader(rutaDeRankingDeJugadores))) {
+    	 try(BufferedReader LectorDelRanking = new BufferedReader(new FileReader(rutaDeRankingDeJugadores))) {
              String LineaLeida;
              while ((LineaLeida = LectorDelRanking.readLine()) != null) {
                  String[] PartesDeLaLinea = LineaLeida.split(",");
@@ -63,14 +70,13 @@ public class Ranking {
     
     }
     
-    public void ordenarRanking() {    	
+    private void ordenarRanking() {    	
     	listaDeJugadores.sort(Comparator.comparingInt(JugadorRanking::getPuntos).reversed());
     }
     
     public List<JugadorRanking> getListaJugadores() {
     	return listaDeJugadores;
     }
-       
     
     public static class JugadorRanking {
         private String nombre;

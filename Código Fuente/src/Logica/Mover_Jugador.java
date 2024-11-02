@@ -1,12 +1,8 @@
 package Logica;
 
-import java.awt.event.KeyEvent;
-import java.util.HashMap;
-import java.util.Map;
 import ControladoraDeColisiones.*;
 import Entidades.*;
 import Vista.MovimientoEntidad;
-import Vista.OyenteTeclas;
 import Vista.PantallaDeJuego;
 
 public class Mover_Jugador implements Runnable {
@@ -90,7 +86,7 @@ public class Mover_Jugador implements Runnable {
 					personajeJugable.moverEntidad();
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 			        mov.getEntidad().setPosX(posX);
-			        
+			        System.out.println("Posicion en x: " + posX);
 			        actualizarJuego();
 			} try {
 				

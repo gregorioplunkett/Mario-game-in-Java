@@ -1,21 +1,14 @@
 package Vista;
-import Logica.Juego;
-import java.awt.Color;
-import java.awt.Graphics;
+
+
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
-import java.awt.image.RasterFormatException;
-import java.io.IOException;
-import java.io.InputStream;
-import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import Datos.Ranking.JugadorRanking;
 
 public class PantallaGameOver extends JPanel{
@@ -65,7 +58,7 @@ public class PantallaGameOver extends JPanel{
 	private void registrarOyenteDelBotonVolverAlMenu() {
 		botonVolverAlMenu.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.seAccionoElBotonDeIniciarJuego();
+				controladorDeVistasAsociado.mostrarPantallaDeInicio();
 			}
 		});
 	}

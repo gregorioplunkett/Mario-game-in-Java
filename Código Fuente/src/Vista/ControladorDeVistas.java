@@ -6,8 +6,6 @@ import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import Datos.Ranking;
-import Fabricas.FabricaOriginal;
-import Fabricas.FabricaSecundaria;
 
 public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     
@@ -83,7 +81,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         panel.requestFocusInWindow();
     }
 
-    public void iniciarJuegoModo(String modo) { //
+    public void iniciarJuegoModo(String modo) {
         System.out.println("Modo seleccionado: " + modo);
 
         if(modo == "modo 1") {
@@ -97,11 +95,11 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         actualizarContenido(pantallaJuegoAsociada);
     }
     
-    public void seAccionoElBotonDeIniciarJuego() { //
+    public void seAccionoElBotonDeIniciarJuego() { 
         actualizarContenido(pantallaModoSeleccionAsociada);
     }
 
-    public void seAccionoElBotonDelRanking() { //
+    public void seAccionoElBotonDelRanking() { 
         actualizarContenido(pantallaRankingAsociada);
     }
     
