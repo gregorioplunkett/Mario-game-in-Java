@@ -28,7 +28,6 @@ public abstract class ControladorDeColisiones {
 	}
 	
     public abstract boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
-    public abstract boolean hayColision2(int x, int y, int ancho, int alto);
     public abstract boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto);
     public abstract boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto);
     public abstract boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto);

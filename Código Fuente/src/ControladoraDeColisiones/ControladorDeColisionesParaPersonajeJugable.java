@@ -36,9 +36,6 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
         
     }
     
-    public boolean hayColision2(int x, int y, int anchoJugador, int altoJugador) {  
-    	return false;
-    }
     	    
     	    
     public boolean buscarYAplicarColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {

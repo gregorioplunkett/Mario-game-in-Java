@@ -25,15 +25,8 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
         return hayColision; 
     }
     
-    
-    public boolean hayColision2(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
-        boolean hayColision = false;
-        // Verifico colisiones con todos los objetos del mapa
-        hayColision =  buscarYAplicarColisionConEnemigos(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo) ||  buscarYAplicarColisionConPlataformas(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
-        return hayColision; 
-    }
-       
-       
+  
+         
     
     public boolean buscarYAplicarColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
     	boolean hayColision = false;
