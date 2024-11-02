@@ -55,12 +55,17 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         return miRanking;
     }
     
+    public void setRanking(Ranking rankingRecibido){
+    	pantallaRankingAsociada = new PantallaDeRanking(this, rankingRecibido);
+    }
+    
     public void mostrarPantallaDeJuego() {
         actualizarContenido(pantallaJuegoAsociada);
     }
     
     public void mostrarPantallaDeInicio() {
         actualizarContenido(pantallaInicioAsociada);
+        setRanking(miRanking);
     }
 
     public void mostrarPantallaDeSeleccionDeModo() {
@@ -128,15 +133,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     }
     
     public void registrarObserverGrafico(ObserverGrafico observer) { 
-    	//cambiar para ver la imagen, cambie para que sea vean las hitbox
-		//observer.setOpaque(true);
-		//observer.setBackground(Color.GREEN);
-    	/*if(pantallaJuegoAsociada.getFondo()==null) {
-    		System.out.println("es NULO");
-    	}
-    	else {
-    		System.out.println("NO ES NULO");
-    	}*/
     	if(observer==null) {
     		System.out.println("es nulo el observer");
     	}

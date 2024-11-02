@@ -105,13 +105,17 @@ public class Juego {
 	
 	private void reiniciarJuego() {
 		miMapa.resetear();
-		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-        ControladorDeVistas.setPantallaDeJuego();
+		actualizarRanking();
+		ControladorDeVistas.setPantallaDeJuego();
         ControladorDeVistas.mostrarPantallaDeInicio();
         JuegoCorriendo = false;
         nivelActual = 0;
 	}
 	 
+	private void actualizarRanking() {
+		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));	
+	}
+	
 	public int getNivelActual() {
 		return nivelActual;
 	}

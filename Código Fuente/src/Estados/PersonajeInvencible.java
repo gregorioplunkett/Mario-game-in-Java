@@ -34,22 +34,13 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		miPersonajeJugable.setEstadoDelPersonaje(new PersonajeEstrella(miPersonajeJugable,new PersonajePequeño(miPersonajeJugable)));
-		miPersonajeJugable.AgregarPuntos(20);
-		miPersonajeJugable.eliminarPowerUp(estrella);
-
+		
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		miPersonajeJugable.setEstadoDelPersonaje(new PersonajeFuego(miPersonajeJugable));
-		miPersonajeJugable.AgregarPuntos(5);
-		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		miPersonajeJugable.setEstadoDelPersonaje(new PersonajeGrande(miPersonajeJugable));
-		miPersonajeJugable.AgregarPuntos(10);
-		miPersonajeJugable.eliminarPowerUp(hongo);
 
 	}
 
@@ -225,12 +216,12 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	    }
 		
 	    if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() < 0) {
-	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();//se mueve
+	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAIzquierda();
 	         miPersonajeJugable.setOrientacion(0);		     
 	    }
 		
 	    if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal() > 0) {
-	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();//se mueve
+	         sprite = miPersonajeJugable.getFabricaSprite().getPersonajeJugableCorriendoAderecha();
 	         miPersonajeJugable.setOrientacion(1);        
 	    }
 		

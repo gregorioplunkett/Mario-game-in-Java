@@ -25,10 +25,10 @@ public class Ranking {
 	
 	public void agregarJugador(JugadorRanking personajeJugable) {
 		 
-//		if(listaDeJugadores.size() <= 5) {
+		if(listaDeJugadores.size() <= 5) {
 			listaDeJugadores.add(personajeJugable);	
 			ordenarRanking();	
-//		}
+		}
 		
 		if(listaDeJugadores.size() > 5)
 			eliminarJugador();
