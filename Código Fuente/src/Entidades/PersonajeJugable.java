@@ -91,13 +91,16 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
         if(puntosAsociadosAlPersonaje < 0) {
             puntosAsociadosAlPersonaje = 0;
         }
+        juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarPuntaje(puntosAsociadosAlPersonaje);//ver mejor forma de actualizar puntos observer
     }
+	
 	public int getPuntosDelPersonajeJugable() {
 		return puntosAsociadosAlPersonaje;
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
 			vidasDelPersonaje++;
+			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}
 	
 	public int getMonedasAcumuladas() {
@@ -109,6 +112,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		if(monedaAcumulada % 100 == 0) {
 			vidasDelPersonaje++;
 		}
+		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
 	}
 		
 	public boolean haPerdidoVida() {
@@ -130,6 +134,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	        vidasDelPersonaje = vidasDelPersonaje - 1;
 	        vidaRestada = true;
 	    }
+	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}
 
 	public void resetearVidaRestada() {
