@@ -205,8 +205,8 @@ public class GeneradorDeMapa {
 		    	    case 18:{
 		    	    	mapa.agregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
 		    	    	break;
-		    	    }	
-		    	   	}		    	    
-	            }
-	        }
+		    	    }		
+		    	 }		    	    
+	         }
+	 }
 	}		

@@ -99,10 +99,6 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
 		return false;
 	}
 
-	public boolean hayColision2(int x, int y, int ancho, int alto) {
-		return false;
-	}
-
 	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto) {
 		return false;
 	}

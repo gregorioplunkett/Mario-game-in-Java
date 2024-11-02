@@ -222,7 +222,9 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarVacio(vacio, direccion);
 	}
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+		if(direccion == DireccionColision.ARRIBA)
+			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+		
 		estadoPersonajeJugable.visitarBuzzyBeetle(buzzybeetle, direccion);
 	}
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {

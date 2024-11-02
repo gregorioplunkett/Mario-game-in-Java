@@ -21,4 +21,7 @@ public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 		miBuzzyBeetle.setEstado(new BuzzyBeetleEstadoCaparazon(miBuzzyBeetle));
 	}
 	
+	public boolean DebeMorir() {
+		return false;
+	}
 }

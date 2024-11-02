@@ -29,6 +29,7 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	
 	public void recibioUnGolpe() {
 		miBuzzyBeetle.morir();
+		debeMorir = true;
 	}
   
 	public void volverAEstadoNormal() {
@@ -38,6 +39,10 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	            }
 	        });
 			tiempoDeVolverAestadoNormal.start();
+	}
+	
+	public boolean DebeMorir() {
+		return debeMorir;
 	}
 	
 }

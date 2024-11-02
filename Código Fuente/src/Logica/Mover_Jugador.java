@@ -25,18 +25,16 @@ public class Mover_Jugador implements Runnable {
 		controlInput.setearTeclasComoNoPresionadas();
 
 		while(pantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
-				if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
-						chequearVidaYPosicionPersonaje();
-				} else {
-						procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
-				        actualizarJuego();
-			} try {
-				
-				Thread.sleep(10);
-				
-			} catch (InterruptedException e) {
-                System.out.println("El hilo del jugador fue interrumpido.");
-			}					
+		   if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
+					chequearVidaYPosicionPersonaje();
+		   } else {
+					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
+			        actualizarJuego();
+		   } try {				
+		    	Thread.sleep(10);
+		   } catch (InterruptedException e) {
+		    	System.out.println("El hilo del jugador fue interrumpido.");
+		   }					
 	    }				
 	}
 	
@@ -66,7 +64,7 @@ public class Mover_Jugador implements Runnable {
 	    pantallaAsociada.getCamara().setPosicionMaximaMario();
 	    pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
-	
+
 	private void actualizarJuego() {
 		pantallaAsociada.actualizarNivel(pantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
         pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
