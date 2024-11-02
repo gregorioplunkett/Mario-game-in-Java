@@ -130,7 +130,6 @@ public class GeneradorDeMapa {
 		    	    	Lakitu lakituCreado = MiFabricaEntidad.getLakitu(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,lakituCreado);
 		    	    	lakituCreado.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	//CAMBIAR LUEGO
 		    	    	lakituCreado.setAdaptadorMapa(new AdaptadorMapaEnemigos(mapa,lakituCreado));
 		    	    	mapa.agregarEnemigo(lakituCreado);
 		    	    	break;
@@ -148,10 +147,6 @@ public class GeneradorDeMapa {
 		    	    	break;
 
 		    	    }
-		    	  /*  case 8:{
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
-		    	    	mapa.AgregarPlataforma(MiFabricaPlataforma.getTuberia(posX, posY, null));*/
-
 		    	    case 8:{
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
 		    	    	mapa.agregarPlataforma(plataformaDeMapa);
@@ -178,10 +173,7 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    }
 		    	    case 12:{
-
 		    	    	Vacio vacio = MiFabricaPlataforma.getVacio(posX, posY);
-		    	    //	mapa.AgregarPlataforma(plataformaDeMapa);
-		    	  //  	mapa.AgregarPlataforma(plataformaDeMapa);
 		    	    	mapa.agregarVacio(vacio);
 		    	    	break;
 		    	    }
@@ -211,14 +203,9 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    }
 		    	    case 18:{
-		    	    	//plataformaDeMapa = MiFabricaPlataforma.getBloquePiso(posX, posY);
 		    	    	mapa.agregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
 		    	    	break;
-		    	    }
-//		    	    case 19:{
-//		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueEscalera(posX, posY);
-//		    	    	mapa.AgregarPlataforma(plataformaDeMapa);
-//		    	    	break;		
+		    	    }	
 		    	   	}		    	    
 	            }
 	        }
