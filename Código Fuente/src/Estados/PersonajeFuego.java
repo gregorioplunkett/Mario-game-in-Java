@@ -158,7 +158,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{      
 				buzzybeetle.recibirUnGolpe();	
-				if(buzzybeetle.estaVivo()==false) {
+				if(buzzybeetle.getEstado().DebeMorir()) {
 					miPersonajeJugable.AgregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
@@ -201,7 +201,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.estaVivo()==false) {
+				if(koopatroopa.getEstado().debeMorir()) {
 					miPersonajeJugable.AgregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				}
