@@ -90,7 +90,7 @@ public class Mover_Jugador implements Runnable {
 					personajeJugable.moverEntidad();
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 			        mov.getEntidad().setPosX(posX);
-			        
+			        System.out.println("Posicion en x: " + posX);
 			        actualizarJuego();
 			} try {
 				

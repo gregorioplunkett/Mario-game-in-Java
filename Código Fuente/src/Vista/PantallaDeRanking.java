@@ -25,7 +25,7 @@ import Fuente.ManagerFuente;
 
 public class PantallaDeRanking extends JPanel {
 	private ControladorDeVistas controladorDeVistasAsociado;
-	private JButton regresar;
+	private JButton regresarAlMenuPrincipal;
 	private JTable tablaRanking;
 	private DefaultTableModel modeloTabla;
 	private Image imagenFondo; 
@@ -34,94 +34,95 @@ public class PantallaDeRanking extends JPanel {
 	public PantallaDeRanking (ControladorDeVistas controladorDeVistasRecibido,Ranking ranking) {
 		controladorDeVistasAsociado = controladorDeVistasRecibido;	
 		managerFuente = new ManagerFuente();
-		
-		cargarImagenFondo();
+		cargarImagenFondo();  
+        configurarTabla(ranking);
+        configurarBotonVolverAlMenuPrincipal();
+	}
+    
+	 private void cargarImagenFondo() {
+		ImageIcon iconoImagen = new ImageIcon(getClass().getClassLoader().getResource("Imagenes/fondomarioranking4.jpg"));
+		imagenFondo = iconoImagen.getImage().getScaledInstance(1500, 700, Image.SCALE_SMOOTH);
 		setLayout(new BorderLayout());
-	 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
         titulo.setFont(managerFuente.getFont(30));
         titulo.setForeground(Color.WHITE);
-        add(titulo, BorderLayout.NORTH);        
-        configurarTabla(ranking);
-	        
-		regresar = new JButton("Regresar");
-        regresar.addActionListener(e -> controladorDeVistasAsociado.mostrarPantallaDeInicio());
-        regresar.setBackground(new Color(50, 120, 220));  
-        regresar.setForeground(Color.BLUE);              
-        regresar.setOpaque(true);   
-        regresar.setFont(managerFuente.getFont(14));
-        
-        regresar.setBorder(BorderFactory.createRaisedBevelBorder());
-        add(regresar, BorderLayout.SOUTH);       
-	}
-    
+        add(titulo, BorderLayout.NORTH);      
+	 }
+	
 	 private void configurarTabla(Ranking ranking) {
-	        // Crear el modelo de la tabla y asignar columnas
-	        String[] columnas = {"Posición", "Nombre", "Puntos"};
+		 setearTablaDeRanking();   
+	     setearColumnasDeLaTabla();
+	     setearEncabezadoDeLaTabla();   
+	     setearScrollPane();
+	     cargarRanking(ranking);
+	  }
+
+	 private void setearTablaDeRanking() {
+		 String[] columnas = {"Posición", "Nombre", "Puntos"};
 	        modeloTabla = new DefaultTableModel(columnas, 0) {
 	            public boolean isCellEditable(int row, int column) {
-	                return false;  // Hacer todas las celdas no editables
+	                return false;
 	            }
 	        };
 	        
-	        // Crear la tabla con el modelo
 	        tablaRanking = new JTable(modeloTabla);
 	        tablaRanking.getTableHeader().setReorderingAllowed(false);
 	        tablaRanking.setFont(managerFuente.getFont(16));
 	        tablaRanking.setRowHeight(30);
 	        tablaRanking.setShowGrid(false);
 	        tablaRanking.setSelectionBackground(new Color(184, 207, 229));
-	        
-	        // Establecer anchos fijos para las columnas
-	        TableColumnModel columnModel = tablaRanking.getColumnModel();
-
-	        // Establecer ancho para cada columna
-	        columnModel.getColumn(0).setPreferredWidth(100);  // Posición
-	        columnModel.getColumn(1).setPreferredWidth(200);  // Nombre
-	        columnModel.getColumn(2).setPreferredWidth(100);  // Puntos
-
-	        // Opcional: Deshabilitar el redimensionamiento de columnas
-	        columnModel.getColumn(0).setResizable(false);
-	        columnModel.getColumn(1).setResizable(false);
-	        columnModel.getColumn(2).setResizable(false);
-	        
-	        // Personalizar el encabezado de la tabla
+	 }
+	 
+	 private void setearColumnasDeLaTabla() {
+		TableColumnModel columnModel = tablaRanking.getColumnModel();
+        columnModel.getColumn(0).setPreferredWidth(100);
+        columnModel.getColumn(1).setPreferredWidth(200);
+        columnModel.getColumn(2).setPreferredWidth(100); 
+        columnModel.getColumn(0).setResizable(false);
+        columnModel.getColumn(1).setResizable(false);
+        columnModel.getColumn(2).setResizable(false);
+	 }
+	 
+	 private void setearEncabezadoDeLaTabla() {
 	        JTableHeader encabezado = tablaRanking.getTableHeader();
 	        encabezado.setFont(managerFuente.getFont(18));
 	        encabezado.setForeground(Color.WHITE);
-	        encabezado.setBackground(new Color(0, 51, 102));  // Color oscuro para el encabezado
+	        encabezado.setBackground(new Color(0, 51, 102));
 	        encabezado.setPreferredSize(new Dimension(encabezado.getWidth(), 35));
-
-	        // Colocar la tabla en un JScrollPane y añadir al panel
-	        JScrollPane scrollPane = new JScrollPane(tablaRanking);
-	        scrollPane.setBorder(BorderFactory.createEmptyBorder());
-	        add(scrollPane, BorderLayout.CENTER);
-
-	        // Cargar datos en la tabla
-	        cargarRanking(ranking);
-	    }
-	
-	 private void cargarRanking(Ranking ranking) {
-		 modeloTabla.setRowCount(0);  // Limpiar la tabla antes de cargar los datos
-	        List<JugadorRanking> listaJugadores = ranking.getListaJugadores();
-
-	        for (int i = 0; i < listaJugadores.size(); i++) {
-	            JugadorRanking jugador = listaJugadores.get(i);
-	            modeloTabla.addRow(new Object[]{(i + 1) + "°", jugador.getNombre(), jugador.getPuntos()});
-	        }
 	 }
 	 
-	 private void cargarImagenFondo() {
-	        ImageIcon iconoImagen = new ImageIcon(getClass().getClassLoader().getResource("Imagenes/fondomarioranking4.jpg"));
-	        imagenFondo = iconoImagen.getImage().getScaledInstance(1500, 700, Image.SCALE_SMOOTH);
-	    }
+	 private void setearScrollPane() {
+		   JScrollPane scrollPane = new JScrollPane(tablaRanking);
+	        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+	        add(scrollPane, BorderLayout.CENTER);
+	 }
+	 
+	 private void cargarRanking(Ranking ranking) {
+		modeloTabla.setRowCount(0); 
+	    List<JugadorRanking> listaJugadores = ranking.getListaJugadores();
+        for (int i = 0; i < listaJugadores.size(); i++) {
+            JugadorRanking jugador = listaJugadores.get(i);
+            modeloTabla.addRow(new Object[]{(i + 1) + "°", jugador.getNombre(), jugador.getPuntos()});
+        }
+	 }
+	 
+	private void configurarBotonVolverAlMenuPrincipal() {
+		regresarAlMenuPrincipal = new JButton("Regresar al menu principal");
+		regresarAlMenuPrincipal.addActionListener(e -> controladorDeVistasAsociado.mostrarPantallaDeInicio());
+		regresarAlMenuPrincipal.setBackground(Color.RED);  
+		regresarAlMenuPrincipal.setForeground(Color.WHITE);              
+		regresarAlMenuPrincipal.setOpaque(true);   
+		regresarAlMenuPrincipal.setFont(managerFuente.getFont(14));
+		regresarAlMenuPrincipal.setBorder(BorderFactory.createRaisedBevelBorder());
+        add(regresarAlMenuPrincipal, BorderLayout.SOUTH);    
+	}
+	
+	
 
 	 protected void paintComponent(Graphics g) {
 	      super.paintComponent(g);
-
-	        // Dibujar la imagen de fondo que cubre todo el panel
 	        if (imagenFondo != null) {
 	            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
-	        }
-	    }
-	}
+	        	}
+	    	}
+		}

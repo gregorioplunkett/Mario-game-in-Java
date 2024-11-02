@@ -65,7 +65,7 @@ public class PantallaGameOver extends JPanel{
 	private void registrarOyenteDelBotonVolverAlMenu() {
 		botonVolverAlMenu.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.seAccionoElBotonDeIniciarJuego();
+				controladorDeVistasAsociado.mostrarPantallaDeInicio();
 			}
 		});
 	}

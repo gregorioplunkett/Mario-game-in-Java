@@ -40,12 +40,12 @@ public class Juego {
 	private Juego() { 
 		inicializarControladorDeVistas();
 		inicializarNivelesDelJuego();
-//		nombreJugador = solicitarNombreJugador();
+		nombreJugador = solicitarNombreJugador();
 	}
 	
-//	private String solicitarNombreJugador() {
-//        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
-//    }
+	private String solicitarNombreJugador() {
+        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
+    }
 	
 	private void inicializarControladorDeVistas() {
 		ControladorDeVistas = new ControladorDeVistas(this);
@@ -116,27 +116,6 @@ public class Juego {
         ControladorDeVistas.mostrarPantallaDeInicio();
         JuegoCorriendo = false;
         nivelActual = 0;
-                	
-//		if(this.ControladorDeVistas.getPantallaDeJuego().getFondo()==null)
-//			System.out.println("es nulo");
-//		else {
-//			System.out.println("no es nulo");
-//		}
-//		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
-//		//aca esta el error
-//        ControladorDeVistas.setPantallaDeJuego();
-//        //ControladorDeVistas.getPantallaDeJuego().inicializarFondo();
-//        //
-//        ControladorDeVistas.mostrarPantallaDeInicio();
-//        if(this.ControladorDeVistas.getPantallaDeJuego().getFondo()==null)
-//			System.out.println("es nulo 3");
-//		else {
-//			System.out.println("no es nulo 3");
-//		}
-//        miMapa.resetear();
-//        JuegoCorriendo = false;
-//        nivelActual = 0;
-	
 	}
 	 
 	public int getNivelActual() {
@@ -177,8 +156,6 @@ public class Juego {
 	public void cargarNivel(String ruta) {
 		miMapa.resetear();
 		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
-//		ControladorDeVistas.setMapa(miMapa);
-//		miMapa.setControladorDeVistas(ControladorDeVistas);
 	}
 	
 	public static Juego getInstancia() { 
@@ -207,11 +184,6 @@ public class Juego {
 		hiloJugador.start();
 		hiloEnemigo.start(); 
 	}
-
-//	public void TerminarJuego() {
-//		nivelActual = 0;
-//		JuegoCorriendo = false;
-//	}
 	
 	public void PausarJuego() {
 		JuegoEnPausa = !JuegoEnPausa; 
