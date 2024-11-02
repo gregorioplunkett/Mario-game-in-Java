@@ -58,6 +58,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		case ARRIBA:							 				 
 		case ABAJO:
 			miPersonajeJugable.AgregarPuntos(5);
+			miPersonajeJugable.acumularMonedas();
 			miPersonajeJugable.eliminarPowerUp(moneda);
 			break;
 			

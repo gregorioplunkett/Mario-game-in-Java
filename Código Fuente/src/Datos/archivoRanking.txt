@@ -1,9 +1,9 @@
+null,1720
 null,595
 null,425
 null,110
 null,110
 null,95
-SIN DATOS,0
 SIN DATOS,0
 SIN DATOS,0
 SIN DATOS,0

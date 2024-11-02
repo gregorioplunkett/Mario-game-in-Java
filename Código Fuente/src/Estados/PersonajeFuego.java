@@ -85,7 +85,8 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(5);		
+		miPersonajeJugable.AgregarPuntos(5);	
+		miPersonajeJugable.acumularMonedas();
 		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
 

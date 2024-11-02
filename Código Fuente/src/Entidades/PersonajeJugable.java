@@ -23,6 +23,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean estaSaltandoElPersonaje;
 	private boolean esInvencibleElPersonaje;
 	private boolean vidaPerdidaDelPersonaje;
+	private int monedaAcumulada;
 	
 	private Juego juego;
 
@@ -31,6 +32,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
 		fabricaDeSprite = fabricasprite;
+		monedaAcumulada = 99;
 	}
 
 	public void setJuego(Juego juego){
@@ -93,8 +95,18 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
-		if(vidasDelPersonaje<=2)
 			vidasDelPersonaje++;
+	}
+	
+	public int getMonedasAcumuladas() {
+		return monedaAcumulada;
+	}
+	
+	public void acumularMonedas() {
+		monedaAcumulada++;
+		if(monedaAcumulada % 100 == 0) {
+			vidasDelPersonaje++;
+		}
 	}
 		
 	public boolean haPerdidoVida() {
