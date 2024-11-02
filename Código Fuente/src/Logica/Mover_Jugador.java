@@ -106,6 +106,7 @@ public class Mover_Jugador implements Runnable {
 		pantallaAsociada.actualizarNivel(pantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
         pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
 		pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+		pantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 }

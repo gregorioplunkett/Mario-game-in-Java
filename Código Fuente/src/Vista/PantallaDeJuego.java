@@ -31,6 +31,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     private JLabel puntaje;
     private JLabel vidas;
     private JLabel nivelActual;
+    private JLabel monedasActuales;
     private JLayeredPane capasSobrePantalla;
     private JLabel timerLabel;
     private int tiempoRestante;
@@ -106,6 +107,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         agregarPanelTimer();
         agregarPanelVidas();
         agregarPanelNivel(); 
+        agregarPanelMonedas();
 	
 		this.add(capasSobrePantalla);
 		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
@@ -123,6 +125,21 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelPuntaje.add(puntaje);
 
         capasSobrePantalla.add(panelPuntaje, Integer.valueOf(1));
+    }
+    
+    private void agregarPanelMonedas() {
+        JPanel panelMoneda = new JPanel();
+        panelMoneda.setLayout(new FlowLayout(FlowLayout.LEFT));
+        panelMoneda.setOpaque(false);
+        panelMoneda.setBounds(0, 45, 1200, 50); 
+
+        monedasActuales = new JLabel("Monedas: ");
+        monedasActuales.setFont(managerFuente.getFont(22));
+        monedasActuales.setForeground(Color.WHITE);
+        panelMoneda.add(monedasActuales);
+
+
+        capasSobrePantalla.add(panelMoneda, Integer.valueOf(1)); 
     }
     
     private void agregarPanelNivel() {
@@ -214,6 +231,10 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     
     public void actualizarVida(int nuevaVida) {
     	vidas.setText("Vidas: " + nuevaVida);
+    }
+    
+    public void actualizarMonedas(int moneda) {
+    	monedasActuales.setText("Monedas: " + moneda);
     }
     
     public void actualizarNivel(int nivel) {
