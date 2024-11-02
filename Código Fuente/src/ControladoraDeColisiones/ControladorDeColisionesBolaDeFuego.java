@@ -11,9 +11,7 @@ import Entidades.BolaDeFuego;
 import Entidades.Enemigo;
 
 import Logica.Mapa;
-import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
-import PowerUps.PowerUp;
 
 public class ControladorDeColisionesBolaDeFuego implements ControladorDeColisiones {
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;

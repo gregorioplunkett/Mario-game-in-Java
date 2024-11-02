@@ -4,7 +4,6 @@ import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import Entidades.Enemigo;
 import Entidades.Lakitu;
 import Entidades.Spiny;
-import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Vista.ObserverGrafico;
 

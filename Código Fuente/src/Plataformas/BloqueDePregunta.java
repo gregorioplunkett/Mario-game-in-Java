@@ -1,9 +1,7 @@
 package Plataformas;
 
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
-import Fabricas.FabricaDePlataforma;
 import Fabricas.FabricaDeSprite;
-import Fabricas.FabricaOriginal;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 import PowerUps.PowerUp;

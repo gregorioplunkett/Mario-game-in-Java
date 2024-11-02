@@ -3,13 +3,10 @@ package Logica;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import Entidades.*;
 import Plataformas.*;
 import PowerUps.PowerUp;
 import Vista.ControladorDeVistas;
-import Vista.PantallaDeJuego;
-import Estados.PersonajePequeño;
 
 
 public class Mapa {

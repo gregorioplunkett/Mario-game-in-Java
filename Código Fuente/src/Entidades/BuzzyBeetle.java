@@ -10,12 +10,10 @@ import Estados.EstadoBuzzyBeetle;
 
 public class BuzzyBeetle extends Enemigo{
 	
-	private int vidasDeBuzzyBeetle;	
 	private EstadoBuzzyBeetle MiEstado;
 	
 	public BuzzyBeetle(Sprite sprite, int x, int y,FabricaDeSprite fabricaSpriteRecibida) {
 		super(sprite, x, y, 40,40);
-		vidasDeBuzzyBeetle = 2;
 		fabricaSprite = fabricaSpriteRecibida;
 		MiEstado = new BuzzyBeetleNormal(this);
 		controladorDeMovimientoEnemigo.setVelocidad(-1,1);

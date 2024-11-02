@@ -1,13 +1,5 @@
 package Logica;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-
-import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable;
 import Datos.Ranking;
 import Datos.Ranking.JugadorRanking;
 import Fabricas.FabricaDeEntidad;
