@@ -39,6 +39,8 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	        miPantallaAsociada.getControladorDeVistas().getJuego().gameOver();
 	    }
 	    reiniciarPosicion();
+	    miMapa.getPersonajeJugable().resetearVidaRestada();
+	    
 	    miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	}
 	

@@ -26,6 +26,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private int monedaAcumulada;
 	
 	private Juego juego;
+	
+	public boolean vidaRestada;
 
 	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
@@ -121,15 +123,17 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-		vidasDelPersonaje =  vidasDelPersonaje - 1;
-		vidaPerdidaDelPersonaje = true;
-		estadoPersonajeJugable = new PersonajePequeño(this);
-		spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	}	
+	    if (!vidaRestada) {
+	        vidaPerdidaDelPersonaje = true;
+	        estadoPersonajeJugable = new PersonajePequeño(this);
+	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+	        vidasDelPersonaje = vidasDelPersonaje - 1;
+	        vidaRestada = true;
+	    }
+	}
 
-
-	public void CaerAlVacio() {
-	
+	public void resetearVidaRestada() {
+	    vidaRestada = false;
 	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
