@@ -70,7 +70,8 @@ public class Mover_Jugador implements Runnable {
 					
 					if( miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || (miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto))){
 							controlInput.getOyenteTeclas().setSaltando(false); 
-				    }
+					} else if (!miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) && !miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto)) 
+					    		controlInput.getOyenteTeclas().setSaltando(true);
 					
 					if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)){
 	                        
