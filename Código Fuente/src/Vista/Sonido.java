@@ -79,7 +79,8 @@ public class Sonido {
     }
 
     public void detenerSonidoDeAccion() {
-        if (reproducirSonido != null && reproducirSonido.isRunning()) {
+      
+    	if (reproducirSonido != null && reproducirSonido.isRunning()) {
             reproducirSonido.stop();
             reproducirSonido.close();
         }

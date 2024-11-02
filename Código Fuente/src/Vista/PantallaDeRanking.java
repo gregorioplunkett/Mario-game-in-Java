@@ -39,7 +39,6 @@ public class PantallaDeRanking extends JPanel {
 		setLayout(new BorderLayout());
 	 
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);
-        //titulo.setFont(new Font("Snap ITC", Font.BOLD, 32));
         titulo.setFont(managerFuente.getFont(30));
         titulo.setForeground(Color.WHITE);
         add(titulo, BorderLayout.NORTH);        

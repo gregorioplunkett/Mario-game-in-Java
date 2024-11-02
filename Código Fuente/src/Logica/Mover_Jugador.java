@@ -87,13 +87,10 @@ public class Mover_Jugador implements Runnable {
 					}
 					
 					personajeJugable.moverEntidad();
-					System.out.println(personajeJugable.getX()+" "+personajeJugable.getY());
 			        int posX = chequeoPersonajeJugableNoSalgaDelMapa(mov.getEntidad().getPosX()); 
 			        mov.getEntidad().setPosX(posX);
-			        pantallaAsociada.actualizarNivel(pantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
-			        pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
-					pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
-					pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+			        
+			        actualizarJuego();
 			} try {
 				
 				Thread.sleep(10);
@@ -102,5 +99,12 @@ public class Mover_Jugador implements Runnable {
                 System.out.println("El hilo del jugador fue interrumpido.");
 			}					
 	    }				
+	}
+	
+	private void actualizarJuego() {
+		pantallaAsociada.actualizarNivel(pantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
+        pantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
+		pantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+		pantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 }

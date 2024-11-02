@@ -124,16 +124,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         ventanaPrincipal.setResizable(false);
     }
     
-	private void configurarVentanaGameOver() {
-	    ventanaPrincipal = new JFrame();
-	    ventanaPrincipal.setSize(1200, 700);
-	    ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    ventanaPrincipal.setLocationRelativeTo(null);
-	    ventanaPrincipal.add(pantallaGameOverAsociada);
-	    ventanaPrincipal.setVisible(true);
-	    ventanaPrincipal.setResizable(false);
-	}
-    
     private void refrescar() {
         ventanaPrincipal.revalidate();
         ventanaPrincipal.repaint();

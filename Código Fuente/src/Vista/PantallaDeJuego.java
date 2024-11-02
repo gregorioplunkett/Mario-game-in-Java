@@ -40,11 +40,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
         //agregarImagenFondo();
-        // agregarPausa();
         setFocusable(true);
-        ReproducirMusicaDelJuego();
-        //iniciarEntidadesYenemigos();        
-        
+        ReproducirMusicaDelJuego();    
         managerFuente = new ManagerFuente();
     }
        
@@ -66,10 +63,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         reproductor = new Sonido();
         reproductor.IniciarReproducirCancionDelJuego();
     }
-    
-   /* private void agregarPausa() {
-    	miPantallaDePausa = new PantallaDePausa();
-    }*/
 
     public void inicializarFondo() {
     	if(fondoDelJuego==null)    		
@@ -84,11 +77,9 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
             scrollPane  = null;        
             revalidate();            
             repaint();                       
-            System.out.println("scrollPane del fondo eliminado");
-        } else {
-            System.out.println("no hay ScrollPane del fondo para eliminar.");
-        }
+        } 
     }
+    
 	public void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
