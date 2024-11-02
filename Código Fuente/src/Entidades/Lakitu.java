@@ -15,8 +15,8 @@ public class Lakitu extends Enemigo {
 	private AdaptadorMapaEnemigos adaptadorMapaSpiny;
 
 	
-	public Lakitu(Sprite sprite, int x, int y,int ancho, int alto,FabricaDeSprite fabricaSpritesRecibida) {
-		super(sprite, x, y,ancho,alto);
+	public Lakitu(Sprite sprite, int x, int y,FabricaDeSprite fabricaSpritesRecibida) {
+		super(sprite, x, y,40,40);
 		fabricaSprite= fabricaSpritesRecibida;
 		controladorDeMovimientoEnemigo.setVelocidad(1,0);
 		LanzarSpiny();

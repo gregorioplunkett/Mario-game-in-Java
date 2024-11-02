@@ -24,8 +24,8 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 	private MovimientoEntidad movimientoBolaDeFuego;
 	private PersonajeJugable miPersonajeJugable;
 	
-	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY,int ancho, int alto, PersonajeJugable personajeJugableRecibido) {
-		super(spriteBolaDeFuego, PosicionX, PosicionY,ancho,alto);
+	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY, PersonajeJugable personajeJugableRecibido) {
+		super(spriteBolaDeFuego, PosicionX, PosicionY,40,40);
 		movimientoBolaDeFuego = new MovimientoEntidad(10,0,this.miHitbox);
 		miPersonajeJugable = personajeJugableRecibido;
 	}  

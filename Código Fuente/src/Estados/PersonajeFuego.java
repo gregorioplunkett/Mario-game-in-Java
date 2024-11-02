@@ -290,7 +290,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 	
 	protected BolaDeFuego getBolaDeFuego(int posicionXrecibida, int posicionYrecibida) {
 		Sprite SpriteDeBolaDeFuego = miPersonajeJugable.getFabricaSprite().getBolaDeFuego();
-		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida, 40, 40,miPersonajeJugable);
+		BolaDeFuego nuevaBolaDeFuego = new BolaDeFuego(SpriteDeBolaDeFuego, posicionXrecibida, posicionYrecibida,miPersonajeJugable);
 		ObserverGrafico observerBolaDeFuego = new ObserverGrafico(nuevaBolaDeFuego);
 		nuevaBolaDeFuego.setObserver(observerBolaDeFuego);
 		ControladorDeColisionesBolaDeFuego controladorColisionesParaAsignar = new ControladorDeColisionesBolaDeFuego(miPersonajeJugable.getJuego().getMapaDelJuego(), nuevaBolaDeFuego);
