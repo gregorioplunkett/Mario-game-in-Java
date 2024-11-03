@@ -33,7 +33,6 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
                     personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
                     personajeJugableRecibido.setEstoyEnModoEstrella(false);
                     tiempoLanzamientoBolaDeFuego.stop();
-                    System.out.println("Entre al modo estrella");
                 } 
             } 
         }); 

@@ -17,18 +17,17 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
         super(personajeJugableRecibido);
         altoDelEstado = 32;
-        anchoDelEstado = personajeJugableRecibido.getAncho();
-
-        tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
-        public void actionPerformed(ActionEvent e) {
-
-            PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);
-            reajustarPosXYParaNuevoEstado(estadoPrevio);
-            personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
-            personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
-            tiempoDeInvencibilidad.stop();
-            }
-        });
+        anchoDelEstado = personajeJugableRecibido.getAncho();        
+		tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
+    	public void actionPerformed(ActionEvent e) {
+    		
+    		PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);
+    		reajustarPosXYParaNuevoEstado(estadoPrevio);
+    		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
+    		personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
+    		tiempoDeInvencibilidad.stop();    	
+    		}
+		});   
     tiempoDeInvencibilidad.start();
     }
 	
