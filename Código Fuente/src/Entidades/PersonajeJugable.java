@@ -25,6 +25,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean vidaPerdidaDelPersonaje;
 	private int monedaAcumulada;	
 	private Juego juego;
+	
+	public boolean vidaRestada;
 
 	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
@@ -87,6 +89,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
         if(puntosAsociadosAlPersonaje < 0) {
             puntosAsociadosAlPersonaje = 0;
         }
+        juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarPuntaje(puntosAsociadosAlPersonaje);//ver mejor forma de actualizar puntos observer
     }
 	
 	public int getPuntosDelPersonajeJugable() {
@@ -95,6 +98,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	public void AumentarUnaVidaDelPersonajeJugable() {
 			vidasDelPersonaje++;
+			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}
 	
 	public int getMonedasAcumuladas() {
@@ -106,6 +110,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		if(monedaAcumulada % 100 == 0) {
 			vidasDelPersonaje++;
 		}
+		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
 	}
 		
 	public boolean haPerdidoVida() {
@@ -120,13 +125,26 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-		vidasDelPersonaje =  vidasDelPersonaje - 1;
-		vidaPerdidaDelPersonaje = true;
-		setEstadoDelPersonaje(new PersonajeInvencible(this));
-		//estadoPersonajeJugable = new PersonajePequeño(this);
-		spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-		setEstadoDelPersonaje(new PersonajeInvencible(this));
-	}	
+	    if (!vidaRestada) {
+	        vidaPerdidaDelPersonaje = true;
+	        setEstadoDelPersonaje(new PersonajeInvencible(this));;
+	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+	        vidasDelPersonaje = vidasDelPersonaje - 1;
+	        vidaRestada = true;
+	    }
+	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
+	}
+
+	public void resetearVidaRestada() {
+	    vidaRestada = false;
+	}
+
+	public boolean ColisionBolaFuego(ObjetoColisionable o) {
+		boolean colision = false;
+		
+		return colision;
+	}
+
 	
 	public void cambiarAnimacionMovimiento() {
 		estadoPersonajeJugable.cambiarAnimacionMovimiento();

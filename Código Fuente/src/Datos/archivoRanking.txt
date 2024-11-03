@@ -1,5 +1,5 @@
-Federico,3080
-Jugador,3045
-Jugador,2170
-null,2010
+jj,1840
 null,1720
+aa,910
+fekaemela,615
+null,595

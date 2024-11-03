@@ -21,42 +21,40 @@ public class Bandera extends Plataforma {
 		visitor.visitarBandera(this,direccion);
 	}
 	
-//	public void caer() {
-//		Thread hiloDeCaida = new Thread(() -> {
-//	        try {
-//	            while (this.getY() < 559) {
-//	                this.setPosY(getY() + 7);
-//	                this.notificarObserver();
-//	                Thread.sleep(50);
-//	            }
-//	        } catch (InterruptedException e) {
-//	            e.printStackTrace();
-//	        }
-//	    });
-//	    hiloDeCaida.start();
-//	    
-//	    try {
-//	        hiloDeCaida.join();
-//	        //esto es para esperar a que termine el hilo
-//	    } catch (InterruptedException e) {
-//	        e.printStackTrace();
-//	    }
-//	}
-	
 	public void caer() {
-		while(!EnElSuelo) {
-			int posY = this.getY();
-			if (posY < 559) {
-				posY += 1;
-            if (posY >= 559) {
-                posY = 559; 
-                EnElSuelo = true;
-            }
-            this.setPosY(posY);
-            this.notificarObserver();
-			}
-		}
-    }
+		Thread hiloDeCaida = new Thread(() -> {
+	        try {
+	            while (this.getY() < 520) {
+	                this.setPosY(getY() + 10);
+	                this.notificarObserver();
+	                Thread.sleep(50);
+	            }
+	        } catch (InterruptedException e) {
+	            e.printStackTrace();
+	        }
+	    });
+	    hiloDeCaida.start();
+	    
+	    try {
+	        hiloDeCaida.join();
+	    } catch (InterruptedException e) {
+	        e.printStackTrace();
+	    }
+	}
+	
+//	public void caer() {
+//		while(!EnElSuelo) {
+//			int posY = this.getY();
+//			if (posY < 520) {
+//				posY += 1;
+//            if (posY >= 520) {
+//                posY = 520; 
+//            }
+ //           this.setPosY(posY);
+//            this.notificarObserver();
+//			}
+//		}
+//    }
 	
 	public boolean EstaEnElSuelo() {
 		return EnElSuelo;
