@@ -1,5 +1,5 @@
+Jugador,2590
+Jugador,2130
 jj,1840
 null,1720
-aa,910
-fekaemela,615
-null,595
+Jugador,1060

@@ -63,8 +63,7 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
-		IniciarJuego();
-		
+		IniciarJuego();		
 	}
 	
 	

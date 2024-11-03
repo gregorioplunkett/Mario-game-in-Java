@@ -38,10 +38,10 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
-        //agregarImagenFondo();
         setFocusable(true);
         reproductor = new Sonido();  
         managerFuente = new ManagerFuente();
+        tiempoRestante = 350;
     }
        
     public void paintComponent(Graphics g) {    	
@@ -81,7 +81,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	    String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
 	    
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
-	    //ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/Imagenes/FondoDelJuego2.png"));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
 	   
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
@@ -98,7 +97,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		scrollPane.setBounds(0, 0, 1200, 700); 
-		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); // pongo en la capa 0 el scrollpane con el fondo
+		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); 
 	       
         // Agregar paneles al JLayeredPane
     	agregarPanelPuntaje();
@@ -238,5 +237,9 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     public void actualizarNivel(int nivel) {
     	nivel++;
     	nivelActual.setText("Nivel actual: " + nivel);
+    }
+    
+    public int getTiempoRestante() {
+        return tiempoRestante;
     }
 }
