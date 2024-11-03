@@ -76,7 +76,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
-				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+				} else {
 					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
 				}
 				hayColision = true;			

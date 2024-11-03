@@ -29,7 +29,6 @@ public class Timer implements Runnable{
             } else {
                 System.out.println("No hay listener registrado");
             }
-            System.out.println("Tiempo que pasa dentro del run de timer: " + segundos);
             try {
                 segundos--;
                 Thread.sleep(1000);
