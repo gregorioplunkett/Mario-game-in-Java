@@ -32,7 +32,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	// Verifico colisiones con todos los objetos del mapa
     	hayColision = buscarYAplicarColisionConPiso(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPlataformas(x, y, anchoJugador, altoJugador)|| buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPowerUps(x, y, anchoJugador, altoJugador);
     	        
-        return hayColision; 
+        return hayColision;  
         
     }
     
@@ -75,19 +75,18 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 			if (futuraHitbox.intersects(hitboxEnemigo)) {	
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {	
-                    miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
+                    //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
 					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
 					miPersonajeJugable.rebotar();					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
+					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
 					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
+					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
 					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
 				} else  {
-					System.out.println("Entre en es colision abajo............................");
+					//miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
 					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
-					miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
 				}
 				hayColision = true;			
 			}

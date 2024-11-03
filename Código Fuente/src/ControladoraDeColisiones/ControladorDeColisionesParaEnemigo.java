@@ -38,7 +38,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
 			}
-		}		
+		}		 
 		return hayColision;      
     }
      

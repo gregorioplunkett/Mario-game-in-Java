@@ -25,7 +25,7 @@ public abstract class ControladorDeColisiones {
         miPersonajeJugable = mapa.getPersonajeJugable();
         miPiso = mapa.getBloquePiso();
         miMapa = mapa;
-	}
+	} 
 	
     public abstract boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
     public abstract boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto);

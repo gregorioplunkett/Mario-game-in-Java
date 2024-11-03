@@ -14,6 +14,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		altoDelEstado = 32;
         anchoDelEstado = personajeJugable.getAncho();
 		miPersonajeJugable.setAlto(altoDelEstado); 
+		
 	}	
 	 
 	public void tirarBolaDeFuego() {
@@ -26,7 +27,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(20);
-		miPersonajeJugable.eliminarPowerUp(estrella);
+		miPersonajeJugable.eliminarPowerUp(estrella); 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
