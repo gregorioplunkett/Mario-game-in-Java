@@ -49,7 +49,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
 				}
 				hayColision = true; 
-			}
+			} 
 		
 		}		
     	return hayColision;     	
@@ -63,16 +63,17 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 		while (itEnemigo.hasNext() && !hayColision) {
 			Enemigo enemigo = itEnemigo.next();
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
-			if (futuraHitbox.intersects(hitboxEnemigo)) {				
+			if (futuraHitbox.intersects(hitboxEnemigo)) {	
+				System.out.println("entre al primer if............................");
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {					
 					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
-					System.out.println("se rebota");
 					miPersonajeJugable.rebotar();					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
 					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
-				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+				} else if (esColisionDesdeAbajo(futuraHitbox, hitboxEnemigo)) {
+					System.out.println("Entre en es colision abajo............................");
 					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
 				}
 				hayColision = true;			

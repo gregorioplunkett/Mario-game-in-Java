@@ -52,10 +52,6 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
             	if((this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma))&&!((this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)||(this.esColisionDesdeAbajo(futuraHitbox,hitboxPlataforma))))){
-            		/*	System.out.println("derecha?"+this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma));
-            			System.out.println("izquierda?"+this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma));
-            			System.out.println("abajo"+this.esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma));
-            			System.out.println("arriba?"+this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma));*/
             			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
             			this.enemigoactual.cambiarOrientacion();
             			System.out.println("entra aca (plataforma)");
@@ -82,7 +78,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
 
-            if (futuraHitbox.intersects(hitboxEnemigo)) {
+            if (futuraHitbox.intersects(hitboxEnemigo)) { 
                 hayColision = true;
                 if((esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo) || (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) && !(esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
         			enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
