@@ -41,12 +41,13 @@ public class PantallaDeSeleccionModo extends JPanel {
 	private void decorarBotonModo1() {
 		hacerBotonInvisible(BotonModo1);										
 		BotonModo1.setBounds(300, 470, 500, 50);
-		
+		BotonModo1.setToolTipText("Juega a nuestra version del clasico Super Mario ;)");
 	}
 	
 	private void decorarBotonModo2() {
 		hacerBotonInvisible(BotonModo2);
 		BotonModo2.setBounds(200, 565, 730, 50);
+		BotonModo2.setToolTipText("Ayuda a Luigi a escapar del mundo de Castlevania con vida!");
 	}
 	
 	private void registrarOyenteDelModo2() {
