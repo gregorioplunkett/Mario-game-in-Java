@@ -51,10 +51,15 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             Plataforma plataforma = itPlataforma.next();
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
-            	if(this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma)){
-            		this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-            		this.enemigoactual.cambiarOrientacion();
-            		System.out.println("entra aca (plataforma)");
+            	if((this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma))&&!((this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)||(this.esColisionDesdeAbajo(futuraHitbox,hitboxPlataforma))))){
+            		/*	System.out.println("derecha?"+this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma));
+            			System.out.println("izquierda?"+this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma));
+            			System.out.println("abajo"+this.esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma));
+            			System.out.println("arriba?"+this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma));*/
+            			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+            			this.enemigoactual.cambiarOrientacion();
+            			System.out.println("entra aca (plataforma)");
+            		
             	}
                 hayColision = true;
             }
@@ -79,11 +84,16 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 
             if (futuraHitbox.intersects(hitboxEnemigo)) {
                 hayColision = true;
-                if(this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)){
-            		this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-            		this.enemigoactual.cambiarOrientacion();
-            		System.out.println("entra aca(enemigos)");
-            	}
+                if((this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)||(this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo))||(this.esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
+        			/*System.out.println("derecha?"+this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo));
+        			System.out.println("izquierda?"+this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo));
+        			System.out.println("abajo"+this.esColisionDesdeAbajo(futuraHitbox, hitboxEnemigo));
+        			System.out.println("arriba?"+this.esColisionDesdeArriba(futuraHitbox, hitboxEnemigo));*/
+        			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+        			this.enemigoactual.cambiarOrientacion();
+        			System.out.println("entra aca (enemigo)");
+        		
+                }
             }
         }
 
