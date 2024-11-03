@@ -32,7 +32,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	// Verifico colisiones con todos los objetos del mapa
     	hayColision = buscarYAplicarColisionConPiso(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPlataformas(x, y, anchoJugador, altoJugador)|| buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPowerUps(x, y, anchoJugador, altoJugador);
     	        
-        return hayColision; 
+        return hayColision;  
         
     }
     
@@ -67,34 +67,32 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     }
     	    
     public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-    	boolean hayColision = false;
-    	Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
-    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);      
-		while (itEnemigo.hasNext() && !hayColision) {
-			Enemigo enemigo = itEnemigo.next();
-			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
-			if (futuraHitbox.intersects(hitboxEnemigo)) {	
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {	
-					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
+        boolean hayColision = false;
+        Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
+        Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
+        while (itEnemigo.hasNext() && !hayColision) {
+            Enemigo enemigo = itEnemigo.next();
+            Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
+            if (futuraHitbox.intersects(hitboxEnemigo)) {
+                if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
                     //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
-					miPersonajeJugable.rebotar();					
-				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
-					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());					
-				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
-					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
-				} else  {
-					System.out.println("Entre en es colision abajo............................");
-					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
-					//miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
-				}
-				hayColision = true;			
-			}
-		}	
-       return hayColision;        
-    }
-    	    
+                    enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
+                    miPersonajeJugable.rebotar();
+                } else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+                    //miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
+                    enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+                } else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
+                    //miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
+                    enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);
+                } else  {
+                    //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
+                    enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
+                }
+                hayColision = true;
+            }
+        }
+       return hayColision;
+    }    
     	    
     public boolean buscarYAplicarColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;

@@ -38,7 +38,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(50);
+		miPersonajeJugable.AgregarPuntos(50); 
 		miPersonajeJugable.eliminarPowerUp(hongo);
 	}
 
@@ -139,7 +139,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:	{
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break; 
 			}
 				
@@ -162,9 +162,9 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 		
 			case IZQUIERDA:	
 			case DERECHA:
-			case ABAJO:{		
+			case ABAJO:{	
+				pasarAlModoInvencible();
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
 				break;
 			}
 			
@@ -185,7 +185,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:{		
 				miPersonajeJugable.AgregarPuntos(-45);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;	
 			}
 				
@@ -206,7 +206,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 			case IZQUIERDA:		
 			case DERECHA:		
 			case ABAJO:	{			
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 				
@@ -228,7 +228,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 			case ARRIBA:	
 			case DERECHA:	
 			case ABAJO:{
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;	
 			}
 		}
@@ -240,10 +240,16 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 			case ARRIBA:
 			case DERECHA:
 			case ABAJO:{
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 		}	
+	}
+	
+	private void pasarAlModoInvencible() {
+		PersonajeInvencible estadoFuturo = new PersonajeInvencible(miPersonajeJugable);
+		reajustarPosXYParaNuevoEstado(estadoFuturo);
+		miPersonajeJugable.setEstadoDelPersonaje(estadoFuturo);
 	}
 		
 	public void cambiarAnimacionMovimiento() {
@@ -269,6 +275,5 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 	    
 	    miPersonajeJugable.setSprite(sprite);
 	}
-
 
 }

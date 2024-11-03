@@ -15,19 +15,22 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	private Timer tiempoDeInvencibilidad;
 	
 	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
-		super(personajeJugableRecibido);
-		
-		tiempoDeInvencibilidad = new Timer(0, new ActionListener() {
-    	public void actionPerformed(ActionEvent e) {
-    		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
-    		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajePequeño(personajeJugableRecibido));
-    		tiempoDeInvencibilidad.stop();    	
-    		}
-    });  
-		
+        super(personajeJugableRecibido);
+        altoDelEstado = 32;
+        anchoDelEstado = personajeJugableRecibido.getAncho();
+
+        tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+
+            PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);
+            reajustarPosXYParaNuevoEstado(estadoPrevio);
+            personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
+            personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
+            tiempoDeInvencibilidad.stop();
+            }
+        });
     tiempoDeInvencibilidad.start();
-    
-	}
+    }
 	
 	public void tirarBolaDeFuego() {
 		
@@ -98,8 +101,6 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO: 				
-				break;	
-				
 			case ARRIBA:{
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);

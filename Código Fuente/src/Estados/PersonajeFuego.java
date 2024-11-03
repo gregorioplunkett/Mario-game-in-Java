@@ -152,7 +152,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:{
 				miPersonajeJugable.AgregarPuntos(-15);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 			
@@ -175,7 +175,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:{
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 			
@@ -195,7 +195,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:	{
 				miPersonajeJugable.AgregarPuntos(-45);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 			
@@ -217,7 +217,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:{
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 			case ARRIBA:{ 
@@ -237,7 +237,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ABAJO:				
 			case ARRIBA:{
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;
 			}
 		}
@@ -251,13 +251,17 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ABAJO:
 			case ARRIBA:{
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
+				pasarAlModoInvencible();
 				break;	
 			}
 		}
 	}
 	
-	
+	private void pasarAlModoInvencible() {
+		PersonajeInvencible estadoFuturo = new PersonajeInvencible(miPersonajeJugable);
+		reajustarPosXYParaNuevoEstado(estadoFuturo);
+		miPersonajeJugable.setEstadoDelPersonaje(estadoFuturo);
+	}
 
 	public void cambiarAnimacionMovimiento() {
         Sprite sprite = miPersonajeJugable.getSprite();
