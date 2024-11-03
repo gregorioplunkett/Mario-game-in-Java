@@ -23,8 +23,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean estaSaltandoElPersonaje;
 	private boolean esInvencibleElPersonaje;
 	private boolean vidaPerdidaDelPersonaje;
-	private int monedaAcumulada;
-	
+	private int monedaAcumulada;	
 	private Juego juego;
 
 	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
@@ -73,8 +72,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaDeSprite; 
-	}
-	
+	}	
 	
 	public int getVidasDelPersonajeJugable() {
 		return vidasDelPersonaje;
@@ -90,6 +88,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
             puntosAsociadosAlPersonaje = 0;
         }
     }
+	
 	public int getPuntosDelPersonajeJugable() {
 		return puntosAsociadosAlPersonaje;
 	}
@@ -123,20 +122,11 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void PerderUnaVidaDelPersonajeJugable() {
 		vidasDelPersonaje =  vidasDelPersonaje - 1;
 		vidaPerdidaDelPersonaje = true;
-		estadoPersonajeJugable = new PersonajePequeño(this);
+		setEstadoDelPersonaje(new PersonajeInvencible(this));
+		//estadoPersonajeJugable = new PersonajePequeño(this);
 		spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+		setEstadoDelPersonaje(new PersonajeInvencible(this));
 	}	
-
-
-	public void CaerAlVacio() {
-	
-	}
-
-	public boolean ColisionBolaFuego(ObjetoColisionable o) {
-		boolean colision = false;
-		
-		return colision;
-	}
 	
 	public void cambiarAnimacionMovimiento() {
 		estadoPersonajeJugable.cambiarAnimacionMovimiento();
@@ -174,9 +164,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void setControladorDeMovimientoPersonaje(MovimientoEntidad controladorDeMovimiento) {
 		controladorDeMovimientoPersonaje = controladorDeMovimiento;
 	}
-	
-	
-	
+		
 	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
 		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDePowerUp();
 		estadoPersonajeJugable.visitarEstrella(estrella, direccion);
