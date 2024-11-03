@@ -29,26 +29,19 @@ public class ObserverGrafico extends JLabel implements Observer{
 		
 	private void actualizarImagen(){
 		String rutaImagen = entidadGrafica.getSprite().getRutaDeSprite();
-		/*ImageIcon icono = null;
-		try {
-		 icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
-		} catch(NullPointerException ex) {
-			
-			System.out.println("es nulo el icono"+rutaImagen);
-		}*/
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
 		setIcon(icono); 
 		// para ver hitboxes y jlabels
-		this.setOpaque(true);
-		this.setForeground(Color.RED);
-		//
+//		this.setOpaque(true);
+//		this.setForeground(Color.RED);
+		
 	}
 		 	
 	private void actualizarPosicionTamaño(){		
 		if(entidadGrafica.getSprite()!=null) {
-			
-			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
-			setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); //solo usar para mostrar hitbox real
+			 
+			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
+			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); //solo usar para mostrar hitbox real
 		}
 		else {
 			//setBounds(entidadGrafica.getX(),entidadGrafica.getY(),entidadGrafica.getAncho(),entidadGrafica.getAlto());

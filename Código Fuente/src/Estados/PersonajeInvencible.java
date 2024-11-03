@@ -19,7 +19,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 		altoDelEstado = 32;
         anchoDelEstado = personajeJugableRecibido.getAncho();
         
-		tiempoDeInvencibilidad = new Timer(7000, new ActionListener() {
+		tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
     	public void actionPerformed(ActionEvent e) {
     		
     		PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);

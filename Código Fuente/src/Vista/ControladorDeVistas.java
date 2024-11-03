@@ -107,7 +107,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     public void seAccionoElBotonDelRanking() { 
         actualizarContenido(pantallaRankingAsociada);
     }
-    
+     
     public void configurarPantallaGameOver(){
 		
 //    	actualizarContenido(pantallaGameOverAsociada);
@@ -133,11 +133,8 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     }
     
     public void registrarObserverGrafico(ObserverGrafico observer) { 
-    	if(observer==null) {
-    		System.out.println("es nulo el observer");
-    	}
-    	observer.setOpaque(true);
-		observer.setBackground(Color.GREEN);
+//    	observer.setOpaque(true);
+//		observer.setBackground(Color.GREEN);
     	pantallaJuegoAsociada.getFondo().add(observer);
         pantallaJuegoAsociada.repaint();
         pantallaJuegoAsociada.revalidate();

@@ -20,7 +20,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	public void pasarASolido(){
 		System.out.println("se pasa a solido");
 		this.soltarPowerUp(); 
-		fueGolpeado = true;
+		fueGolpeado = true; 
 		if(fabricaSprite == null) {
 			System.out.println("es nula la fabrica");
 		}
@@ -37,7 +37,7 @@ public class BloqueDePregunta extends BloqueSolido{
 	public PowerUp soltarPowerUp(){		
 		PowerUp aux = powerUpAsociado;
 		if(aux!=null) {
-			aux.getHitBox().setPosY(aux.getHitBox().getPosY()+950);
+			aux.setPosY(aux.getY() + 960);
 			aux.notificarObserver();
 		}
 		powerUpAsociado = null;
