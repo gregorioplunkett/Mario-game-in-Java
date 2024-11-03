@@ -38,8 +38,12 @@ public class Juego {
 	}
 	
 	private String solicitarNombreJugador() {
-        return JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
-    }
+	    String nombre = JOptionPane.showInputDialog(null, "Ingresa tu nombre:");
+	    if (nombre == null || nombre.trim().isEmpty()) {
+	        nombre = "Jugador"; 
+	    }
+	    return nombre;
+	}
 	 
 	private void inicializarControladorDeVistas() {
 		ControladorDeVistas = new ControladorDeVistas(this);

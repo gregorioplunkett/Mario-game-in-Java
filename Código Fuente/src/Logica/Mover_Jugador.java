@@ -19,7 +19,8 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
-
+		miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+		miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		while(miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
 		   if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
 					chequearVidaYPosicionPersonaje();
@@ -67,9 +68,9 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 
 	private void actualizarJuego() {
 		miPantallaAsociada.actualizarNivel(miPantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
-		miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
-		miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
-		miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
+	//	miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
+	//	miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+	//	miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		miPantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 	
