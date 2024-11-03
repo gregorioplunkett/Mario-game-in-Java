@@ -25,6 +25,7 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		   if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
 					chequearVidaYPosicionPersonaje();
 		   } else {
+			   		chequeoDeTiempoDePartida();
 					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
 			        actualizarJuego();
 		   } 
@@ -42,9 +43,14 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	        miPantallaAsociada.getControladorDeVistas().getJuego().gameOver();
 	    }
 	    reiniciarPosicion();
-	    miMapa.getPersonajeJugable().resetearVidaRestada();
-	    
+	    miMapa.getPersonajeJugable().resetearVidaRestada();	    
 	    miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+	}
+	
+	private void chequeoDeTiempoDePartida() {
+		if(miPantallaAsociada.getTiempoRestante() == 0) {
+			miPantallaAsociada.getControladorDeVistas().getJuego().gameOver();
+		}
 	}
 	
 	private int chequeoPersonajeJugableNoSalgaDelMapa (int posXdeEntidad) {
