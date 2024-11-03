@@ -60,7 +60,7 @@ public class Juego {
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
-		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel3.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();		
@@ -90,6 +90,10 @@ public class Juego {
 		nivelesDelJuego[0] = "src/NivelesDelJuego/nivel1.txt";
 		nivelesDelJuego[1] = "src/NivelesDelJuego/nivel2.txt";
 		nivelesDelJuego[2] = "src/NivelesDelJuego/nivel3.txt";
+	}
+	
+	public String obtenerRutaNivelActual() {
+		return nivelesDelJuego[nivelActual];
 	}
 
 	public void avanzarAlSiguienteNivel() {
