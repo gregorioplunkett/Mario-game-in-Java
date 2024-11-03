@@ -11,10 +11,12 @@ import Fabricas.Sprite;
 public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	
 	private Timer tiempoDeVolverAestadoNormal;
+	private int velocidadAnterior;
 	
 	public BuzzyBeetleEstadoCaparazon(BuzzyBeetle buzzybeetleRecibido) {
 		super(buzzybeetleRecibido);
 		miBuzzyBeetle.setSprite(miBuzzyBeetle.getFabricaSprite().getBuzzyBeetleModoCaparazon());
+		velocidadAnterior = miBuzzyBeetle.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
 		miBuzzyBeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(0);
 		volverAEstadoNormal(); 
 	}
@@ -34,7 +36,8 @@ public class BuzzyBeetleEstadoCaparazon extends EstadoBuzzyBeetle {
 	public void volverAEstadoNormal() {
 			tiempoDeVolverAestadoNormal = new Timer(4000, new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
-	            	miBuzzyBeetle.setEstado(new BuzzyBeetleNormal(miBuzzyBeetle));
+	            	miBuzzyBeetle.setEstado(new BuzzyBeetleNormal(miBuzzyBeetle, velocidadAnterior));
+	            	tiempoDeVolverAestadoNormal.stop(); 
 	            }
 	        });
 			tiempoDeVolverAestadoNormal.start();

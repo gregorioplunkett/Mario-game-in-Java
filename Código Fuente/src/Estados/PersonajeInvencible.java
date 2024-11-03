@@ -17,7 +17,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
 		super(personajeJugableRecibido);
 		
-		tiempoDeInvencibilidad = new Timer(5000, new ActionListener() {
+		tiempoDeInvencibilidad = new Timer(0, new ActionListener() {
     	public void actionPerformed(ActionEvent e) {
     		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
     		personajeJugableRecibido.setEstadoDelPersonaje(new PersonajePequeño(personajeJugableRecibido));

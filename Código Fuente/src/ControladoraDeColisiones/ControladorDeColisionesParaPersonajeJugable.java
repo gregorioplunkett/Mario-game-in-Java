@@ -75,19 +75,19 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 			if (futuraHitbox.intersects(hitboxEnemigo)) {	
 				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {	
-                    miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
 					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
+                    //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
 					miPersonajeJugable.rebotar();					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
-					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);					
+					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
 					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
+					//miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
 				} else  {
 					System.out.println("Entre en es colision abajo............................");
 					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
-					miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
+					//miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
 				}
 				hayColision = true;			
 			}

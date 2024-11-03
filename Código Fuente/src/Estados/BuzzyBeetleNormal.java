@@ -4,10 +4,10 @@ import Entidades.BuzzyBeetle;
 
 public class BuzzyBeetleNormal extends EstadoBuzzyBeetle {
 	
-	public BuzzyBeetleNormal(BuzzyBeetle buzzybeetleRecibido) {
+	public BuzzyBeetleNormal(BuzzyBeetle buzzybeetleRecibido, int velocidadAnterior) {
 		super(buzzybeetleRecibido);
-		miBuzzyBeetle.setSprite(buzzybeetleRecibido.getFabricaSprite().getBuzzyBeetleCaminandoAizquierda());
-		miBuzzyBeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(1);
+		miBuzzyBeetle.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(velocidadAnterior);
+		cambiarOrientacion();
 	} 
  
 	public void cambiarOrientacion() {
