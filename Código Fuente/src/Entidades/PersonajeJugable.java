@@ -131,6 +131,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	        vidasDelPersonaje = vidasDelPersonaje - 1;
 	        vidaRestada = true;
+	        juego.cargarNivel(juego.obtenerRutaNivelActual());
 	    }
 	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}

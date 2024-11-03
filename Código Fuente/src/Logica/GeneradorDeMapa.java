@@ -97,10 +97,12 @@ public class GeneradorDeMapa {
 	    } else {
 	    	switch (TipoEntidad) {		    	
 		    		case 1: {
-		    			personajeJugableDeMapa = MiFabricaEntidad.getPersonajeJugable(posX, posY,3); 
-		    			mapa.agregarPersonajeJugable(personajeJugableDeMapa);
-		    			ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(mapa);
-		    			personajeJugableDeMapa.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);
+		    			if(mapa.getPersonajeJugable()==null) {
+		    				personajeJugableDeMapa = MiFabricaEntidad.getPersonajeJugable(posX, posY,3); 
+		    				mapa.agregarPersonajeJugable(personajeJugableDeMapa);
+		    				ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(mapa);
+		    				personajeJugableDeMapa.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);
+		    			}
 		    			break;
 		    		}
 		    	    case 2: {
