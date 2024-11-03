@@ -6,7 +6,7 @@ import Logica.VisitorPersonaje;
 public class Goomba extends Enemigo {
 	
 	public Goomba(Sprite sprite, int x, int y) {
-		super(sprite, x, y,40,40 );
+		super(sprite, x, y,32,32);
 		controladorDeMovimientoEnemigo.setVelocidad(-1,1);
 	}
 

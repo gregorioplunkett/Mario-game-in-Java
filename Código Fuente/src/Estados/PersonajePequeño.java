@@ -52,22 +52,14 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
-		switch(direccion){
-		case IZQUIERDA:
-		case DERECHA:	
-		case ARRIBA:							 				 
-		case ABAJO:
-			miPersonajeJugable.AgregarPuntos(5);
-			miPersonajeJugable.acumularMonedas();
-			miPersonajeJugable.eliminarPowerUp(moneda);
-			break;
-			
-		}
-
+		miPersonajeJugable.AgregarPuntos(5);
+		miPersonajeJugable.acumularMonedas();
+		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
 	
 	public void visitarBandera(Bandera bandera,DireccionColision direccion) {
 		//avanzarAlSiguienteNivel()
+		
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {	
@@ -134,7 +126,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:  {
 				buzzybeetle.recibirUnGolpe();
-				if(buzzybeetle.getEstado().DebeMorir()) {
+				if(buzzybeetle.estaVivo() == false) {
 					miPersonajeJugable.AgregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}

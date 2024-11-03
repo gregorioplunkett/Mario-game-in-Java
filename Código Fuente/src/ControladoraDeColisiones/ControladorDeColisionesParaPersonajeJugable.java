@@ -36,8 +36,6 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
         
     }
     
-    	    
-    	    
     public boolean buscarYAplicarColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
@@ -96,17 +94,8 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 		while (itPowerUp.hasNext() && !hayColision) {
 			PowerUp power = itPowerUp.next();
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
-			
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
-				if (esColisionDesdeArriba(futuraHitbox, hitboxPowerUp)) {
-					power.accept(miPersonajeJugable, DireccionColision.ARRIBA);
-				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxPowerUp)) {
-					power.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
-				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxPowerUp)) {
-					power.accept(miPersonajeJugable, DireccionColision.DERECHA);
-				} else if (esColisionDesdeAbajo(futuraHitbox,hitboxPowerUp)) {
-					power.accept(miPersonajeJugable, DireccionColision.ABAJO);
-				}
+				power.accept(miPersonajeJugable, null);
 				hayColision = true;
 			}
 		}		
@@ -123,7 +112,6 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
-				System.out.println("hay colision con piso"+" "+power.getX()+" "+power.getY());
 			}
 		}
 		
@@ -137,7 +125,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     }	    
     	    
     public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {    	
-		return personaje.y >= objeto.y + objeto.height - 20;        		
+		return personaje.y >= objeto.y + objeto.height - 20;       
     }
 
     public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {    	

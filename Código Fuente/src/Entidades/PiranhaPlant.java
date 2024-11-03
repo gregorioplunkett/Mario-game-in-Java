@@ -6,35 +6,18 @@ import Logica.VisitorPersonaje;
 
 public class PiranhaPlant extends Enemigo {
 	
-	private static int TiempoSalida = 5;
-	private  boolean esInvulnerable;
-	
 	public PiranhaPlant(Sprite sprite, int x, int y) {
-		super(sprite, x, y,45, 70);
+		super(sprite, x, y,32, 48);
 	}
-
-	public boolean Aparicion(){
-		return true;		//falta
-	} 
 
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarPiranhaPlant(this,direccion);
 	}
 	
-	public boolean EsInvulnerable() {
-		if (this.Aparicion()) {
-			esInvulnerable = true;
-		}
-		else esInvulnerable = false;
-		return esInvulnerable;
-	}
 	
 	public void cambiarOrientacion() {
-	
-		
 	}
 
 	public void moverEntidad() {
-		//controladorDeMovimientoEnemigo.mover();
 	}
 }

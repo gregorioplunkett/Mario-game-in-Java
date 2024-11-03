@@ -16,7 +16,7 @@ public class Lakitu extends Enemigo {
 
 	
 	public Lakitu(Sprite sprite, int x, int y,FabricaDeSprite fabricaSpritesRecibida) {
-		super(sprite, x, y,40,40);
+		super(sprite, x, y,32,48);
 		fabricaSprite= fabricaSpritesRecibida;
 		controladorDeMovimientoEnemigo.setVelocidad(1,0);
 		LanzarSpiny();
@@ -33,9 +33,10 @@ public class Lakitu extends Enemigo {
 	            public void actionPerformed(ActionEvent e) {	            	
 	            	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
 	            	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
-	            	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(1, 3);
+	            	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
 	            	 SpinyCreado.cambiarOrientacion();
 	            	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	            	 SpinyCreado.controladorDeMovimientoEnemigo.aplicarGravedad();
 	            }
 	        });
 	        tiempoDeLanzamiento.start();

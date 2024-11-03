@@ -158,7 +158,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			
 			case ARRIBA:{      
 				buzzybeetle.recibirUnGolpe();	
-				if(buzzybeetle.getEstado().DebeMorir()) {
+				if(buzzybeetle.estaVivo() == false) {
 					miPersonajeJugable.AgregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
@@ -237,7 +237,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ABAJO:				
 			case ARRIBA:{
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(miPersonajeJugable));
+				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
 				break;
 			}
 		}
@@ -251,7 +251,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 			case ABAJO:
 			case ARRIBA:{
 				miPersonajeJugable.AgregarPuntos(-30);
-				miPersonajeJugable.setEstadoDelPersonaje(new PersonajePequeño(miPersonajeJugable));
+				miPersonajeJugable.setEstadoDelPersonaje(new PersonajeInvencible(miPersonajeJugable));
 				break;	
 			}
 		}
