@@ -47,14 +47,18 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 			if (futuraHitbox.intersects(hitboxPlataforma)) {
 				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
 					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
-				}
+				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
+						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
+				} 
+					else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
+						plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+					}
 				hayColision = true; 
 			} 
 		
 		}		
     	return hayColision;     	
-    }
-    	    
+    }  
     	    
     public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;

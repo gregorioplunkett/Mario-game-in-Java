@@ -155,9 +155,10 @@ public class Juego {
 	}
 	
 	public void cargarNivel(String ruta) {
-		miMapa.resetear();
-		GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
-	}
+        miMapa.resetear();
+        GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
+        timer.setSegundos(350);
+    }
 	
 	public static Juego getInstancia() { 
 		if (InstanciaJuego == null) {
