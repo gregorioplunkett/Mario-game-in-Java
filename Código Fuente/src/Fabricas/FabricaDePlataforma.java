@@ -41,7 +41,7 @@ public class FabricaDePlataforma {
 	
 	public Tuberia getTuberia(int x, int y,PiranhaPlant piranhaplant) {
 		   Sprite spriteTuberia = miFabricaSprite.getTuberia();
-		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,65,100,piranhaplant);
+		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,65,90,piranhaplant);
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
 		   tuberia.setObserver(observerTuberia); 
 		   return tuberia;

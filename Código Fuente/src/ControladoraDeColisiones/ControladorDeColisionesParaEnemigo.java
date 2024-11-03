@@ -84,20 +84,14 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 
             if (futuraHitbox.intersects(hitboxEnemigo)) {
                 hayColision = true;
-                if((this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)||(this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo))||(this.esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
-        			/*System.out.println("derecha?"+this.esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo));
-        			System.out.println("izquierda?"+this.esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo));
-        			System.out.println("abajo"+this.esColisionDesdeAbajo(futuraHitbox, hitboxEnemigo));
-        			System.out.println("arriba?"+this.esColisionDesdeArriba(futuraHitbox, hitboxEnemigo));*/
-        			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-        			this.enemigoactual.cambiarOrientacion();
-        			System.out.println("entra aca (enemigo)");
+                if((esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo) || (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) && !(esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
+        			enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+        			enemigoactual.cambiarOrientacion();
         		
                 }
             }
         }
-
-        return hayColision;
+       return hayColision;
     }
     
 	public boolean buscarYAplicarColisionConPowerUps(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {

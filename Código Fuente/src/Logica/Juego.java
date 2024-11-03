@@ -78,7 +78,7 @@ public class Juego {
 		GeneradorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
 		ControladorDeVistas.setMapa(miMapa);
 		miMapa.setControladorDeVistas(ControladorDeVistas);
-		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
+		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel3.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
 		IniciarJuego();
