@@ -23,8 +23,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean estaSaltandoElPersonaje;
 	private boolean esInvencibleElPersonaje;
 	private boolean vidaPerdidaDelPersonaje;
-	private int monedaAcumulada;
-	
+	private int monedaAcumulada;	
 	private Juego juego;
 	
 	public boolean vidaRestada;
@@ -75,8 +74,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaDeSprite; 
-	}
-	
+	}	
 	
 	public int getVidasDelPersonajeJugable() {
 		return vidasDelPersonaje;
@@ -129,7 +127,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void PerderUnaVidaDelPersonajeJugable() {
 	    if (!vidaRestada) {
 	        vidaPerdidaDelPersonaje = true;
-	        estadoPersonajeJugable = new PersonajePequeño(this);
+	        setEstadoDelPersonaje(new PersonajeInvencible(this));;
 	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	        vidasDelPersonaje = vidasDelPersonaje - 1;
 	        vidaRestada = true;
@@ -146,6 +144,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		
 		return colision;
 	}
+
 	
 	public void cambiarAnimacionMovimiento() {
 		estadoPersonajeJugable.cambiarAnimacionMovimiento();
@@ -183,9 +182,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void setControladorDeMovimientoPersonaje(MovimientoEntidad controladorDeMovimiento) {
 		controladorDeMovimientoPersonaje = controladorDeMovimiento;
 	}
-	
-	
-	
+		
 	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
 		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDePowerUp();
 		estadoPersonajeJugable.visitarEstrella(estrella, direccion);

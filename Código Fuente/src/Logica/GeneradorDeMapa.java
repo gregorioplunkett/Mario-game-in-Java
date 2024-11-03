@@ -56,7 +56,6 @@ public class GeneradorDeMapa {
 	    Enemigo enemigoDeMapa;
 	    PowerUp powerUpSueltoEnMapa;
 	    PersonajeJugable personajeJugableDeMapa;
-	    PiranhaPlant piranhaDeTuberia;
 	    
 	    if (TipoEntidad == 20) { 
 	    	switch(TipoPowerUp) {
@@ -94,8 +93,7 @@ public class GeneradorDeMapa {
 			    		plataformaDeMapa = MiFabricaPlataforma.getBloqueDePregunta(posX, posY, EstrellaCreada);
 			    		mapa.agregarPlataforma(plataformaDeMapa);
 			    		break;			    	
-	    	}            	
-	    	
+	    	}            		    	
 	    } else {
 	    	switch (TipoEntidad) {		    	
 		    		case 1: {
@@ -145,7 +143,6 @@ public class GeneradorDeMapa {
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getBloqueSolido(posX, posY);
 		    	    	mapa.agregarPlataforma(plataformaDeMapa);
 		    	    	break;
-
 		    	    }
 		    	    case 8:{
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY, null);
@@ -153,13 +150,12 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    }
 		    	    case 9:{
-		    	    	piranhaDeTuberia = MiFabricaEntidad.getPiranhaPlant(posX, posY);
+		    	    	PiranhaPlant piranhaDeTuberia = MiFabricaEntidad.getPiranhaPlant(posX, posY);
 		    	    	plataformaDeMapa = MiFabricaPlataforma.getTuberia(posX, posY,piranhaDeTuberia);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapa,piranhaDeTuberia);
 		    	    	piranhaDeTuberia.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
 		    	    	mapa.agregarPlataforma(plataformaDeMapa);
-		    	    	mapa.agregarEnemigo(piranhaDeTuberia);
-		    	    	
+		    	    	mapa.agregarEnemigo(piranhaDeTuberia);		    	    	
 		    	    	break;
 		    	    }
 		    	    case 10:{    	
@@ -203,10 +199,11 @@ public class GeneradorDeMapa {
 		    	    	break;
 		    	    }
 		    	    case 18:{
-		    	    	mapa.agregarPiso(MiFabricaPlataforma.getBloquePiso(posX, posY));
-		    	    	break;
+		    	    	BloquePiso bloquePiso = MiFabricaPlataforma.getBloquePiso(posX, posY);
+		    	        mapa.agregarPiso(bloquePiso);
+		    	        break;
 		    	    }		
-		    	 }		    	    
-	         }
+		    }		    	    
+	    }
 	 }
 	}		
