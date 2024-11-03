@@ -8,8 +8,8 @@ import Logica.VisitorPersonaje;
 public class Spiny extends Enemigo {
 
     public Spiny(Sprite sprite, int x, int y, FabricaDeSprite fabricaSpriteRecibida ) {
-        super(sprite, x, y,40, 40 );
-        controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
+        super(sprite, x, y,32, 32);
+        controladorDeMovimientoEnemigo.setVelocidad(-1, 0);
         fabricaSprite = fabricaSpriteRecibida;
     }
 

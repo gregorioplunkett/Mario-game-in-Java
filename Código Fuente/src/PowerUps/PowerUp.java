@@ -13,7 +13,6 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
     public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {
         spriteEntidad = sprite;
         miHitbox = new HitBox(x,y,ancho,alto);
-
     }
   
 

@@ -28,7 +28,9 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 			   		chequeoDeTiempoDePartida();
 					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
 			        actualizarJuego();
-		   } try {				
+		   } 
+		   System.out.println("Posicion en x: " + miMapa.getPersonajeJugable().getX());
+		   try {				
 		    	Thread.sleep(10);
 		   } catch (InterruptedException e) {
 		    	System.out.println("El hilo del jugador fue interrumpido.");

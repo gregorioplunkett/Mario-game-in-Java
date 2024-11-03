@@ -41,7 +41,7 @@ public class FabricaDePlataforma {
 	
 	public Tuberia getTuberia(int x, int y,PiranhaPlant piranhaplant) {
 		   Sprite spriteTuberia = miFabricaSprite.getTuberia();
-		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,57,200 ,piranhaplant);
+		   Tuberia tuberia = new Tuberia(spriteTuberia, x, y,65,100,piranhaplant);
 		   ObserverGrafico observerTuberia = new ObserverGrafico(tuberia);
 		   tuberia.setObserver(observerTuberia); 
 		   return tuberia;
@@ -65,18 +65,12 @@ public class FabricaDePlataforma {
 	
 	public Vacio getVacio(int x, int y) {
 		   Vacio vacio = new Vacio(null, x, y,240,40);
-		   System.out.println("EL VACIO ESTA EN X:"+" "+x+","+" "+"Y:"+" "+y);
-		//   ObserverGrafico observerVacio = new ObserverGrafico(vacio);
-		//   vacio.setObserver(observerVacio);
 		   return vacio;
 	}
 	
 	public BloquePiso getBloquePiso(int x, int y) {
 		   Sprite spriteDeBloqueSolido = miFabricaSprite.getBloquePiso();
 		   BloquePiso bloquepiso = new BloquePiso(spriteDeBloqueSolido, x, y, 1200,2000);
-		//   ObserverGrafico observerPiso = new ObserverGrafico(bloquepiso);
-		//   bloquepiso.setObserver(observerPiso);
-		   //bloquepiso.setMapa(miMapa);
 		   return bloquepiso;
 	}
 

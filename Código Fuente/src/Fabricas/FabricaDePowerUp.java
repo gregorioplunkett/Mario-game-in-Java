@@ -22,7 +22,7 @@ public class FabricaDePowerUp {
 	
 	public Estrella getEstrella(int x, int y) {
 		Sprite spriteDeEstrella = MiFabricaSprite.getEstrella();
-		Estrella estrella = new Estrella(spriteDeEstrella,x,y,50,50);
+		Estrella estrella = new Estrella(spriteDeEstrella,x,y,35,40);
 		ObserverGrafico observerEstrella =  new ObserverGrafico(estrella);
 		estrella.setObserver(observerEstrella);
 		return estrella;
@@ -30,7 +30,7 @@ public class FabricaDePowerUp {
 	
 	public Hongo getHongo(int x, int y) {
 		Sprite spriteDeHongo = MiFabricaSprite.getHongo();
-		Hongo hongo = new Hongo(spriteDeHongo,x,y,50,50);
+		Hongo hongo = new Hongo(spriteDeHongo,x,y,35,40);
 		ObserverGrafico observerHongo =  new ObserverGrafico(hongo);
 		hongo.setObserver(observerHongo);
 		return hongo;
@@ -38,7 +38,7 @@ public class FabricaDePowerUp {
 	
 	public FlorDeFuego getFlorDeFuego(int x, int y) {
 		Sprite spriteDeFlorDeFuego = MiFabricaSprite.getFlorDeFuego();
-		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y,50,50);
+		FlorDeFuego flordefuego = new FlorDeFuego(spriteDeFlorDeFuego,x,y,35,40);
 		ObserverGrafico observerFlorDeFuego =  new ObserverGrafico(flordefuego);
 		flordefuego.setObserver(observerFlorDeFuego);
 		return flordefuego;
@@ -46,7 +46,7 @@ public class FabricaDePowerUp {
 	
 	public HongoDeVida getHongoDeVida(int x, int y) {
 		Sprite spriteDeHongoDeVida = MiFabricaSprite.getHongoDeVida();
-		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y,50,50);
+		HongoDeVida hongodevida = new HongoDeVida(spriteDeHongoDeVida,x,y,35,40);
 		ObserverGrafico observerHongoDeVida =  new ObserverGrafico(hongodevida);
 		hongodevida.setObserver(observerHongoDeVida);
 		return hongodevida;
@@ -54,7 +54,7 @@ public class FabricaDePowerUp {
 	
 	public Moneda getMoneda(int x, int y) {
 		Sprite spriteDeMoneda = MiFabricaSprite.getMoneda();
-		Moneda moneda = new Moneda(spriteDeMoneda,x,y,50,50);
+		Moneda moneda = new Moneda(spriteDeMoneda,x,y,20,40);
 		ObserverGrafico observerMoneda =  new ObserverGrafico(moneda);
 		moneda.setObserver(observerMoneda);
 		return moneda;

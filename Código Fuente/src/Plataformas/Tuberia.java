@@ -19,7 +19,6 @@ public class Tuberia extends Plataforma{
 	public Tuberia(Sprite sprite, int x, int y,int ancho,int alto, PiranhaPlant piranhaPlantAsociada) {
 		super(sprite,x,y,ancho,alto);
 		miPiranha = piranhaPlantAsociada;
-		System.out.println(miPiranha);
 		crearPiranha();
 	}
 
@@ -34,51 +33,19 @@ public class Tuberia extends Plataforma{
 	public boolean estaRoto() {
 		return false;
 	}
-	
-//	private void crearPiranha() {
-//
-//	    int desplazamiento = 10;  
-//        int limiteSuperior = this.getY() - 50;  
-//        int limiteInferior = this.getY(); 
-//	    if (tengoPiranha()) {
-//	        tiempoDeSubidaPiranha = new Timer(1000, new ActionListener() {
-//	            public void actionPerformed(ActionEvent e) {
-//	                if (subiendo) {
-//	                    miPiranha.setPosY(miPiranha.getY() - desplazamiento);
-//	                    if (miPiranha.getY() <= limiteSuperior) {
-//	                        subiendo = false; 
-//	                    }
-//	                } else {
-//	                    miPiranha.setPosY(miPiranha.getY() + desplazamiento);
-//	                    if (miPiranha.getY() >= limiteInferior) {
-//	                        subiendo = true; 
-//	                    }
-//	                }
-//	                System.out.println("Posición de la piranha: " + miPiranha.getY());
-//	               // tiempoDeSubidaPiranha.stop();
-//	            }
-//	        });
-//
-//	        // Inicia el temporizador
-//	        tiempoDeSubidaPiranha.start();
-//	    }
-//	}
 
 	
 	private void crearPiranha() {
 	    int desplazamiento = 10;  
 	    int limiteSuperior = this.getY() - 50;  
 	    int limiteInferior = this.getY(); 
+	    
 	    if (tengoPiranha()) {
 	    	miPiranha.setPosX(getX() + 15);
 	        tiempoDeSubidaPiranha = new Timer(1000, new ActionListener() {
-	            public void actionPerformed(ActionEvent e) {
-	            	if (miPiranha != null) {
-	                    //System.out.println("Mi piranha sigue existiendo");
-	                }	               
+	            public void actionPerformed(ActionEvent e) {               
 	            	
-	            	if (miPiranha.estaVivo() == false) {
-	            		System.out.println("se detuvo el tiempo");
+	            	if (miPiranha.estaVivo() == false) {	
 	            		tiempoDeSubidaPiranha.stop();
 	                }
 	            	
@@ -93,7 +60,6 @@ public class Tuberia extends Plataforma{
 	                        subiendo = true; 
 	                    }
 	                }
-	                //System.out.println("Posición de la piranha: " + miPiranha.getY());
 	            }
 	        });
 	        tiempoDeSubidaPiranha.start();

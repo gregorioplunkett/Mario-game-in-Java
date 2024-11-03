@@ -47,8 +47,8 @@ public class ObserverGrafico extends JLabel implements Observer{
 	private void actualizarPosicionTamaño(){		
 		if(entidadGrafica.getSprite()!=null) {
 			
-			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());// usaremos este
-			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); solo usar para mostrar hitbox real
+			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
+			setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); //solo usar para mostrar hitbox real
 		}
 		else {
 			//setBounds(entidadGrafica.getX(),entidadGrafica.getY(),entidadGrafica.getAncho(),entidadGrafica.getAlto());
