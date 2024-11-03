@@ -106,21 +106,20 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 	}
     
     
-    public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) {     	
-        return enemigo.y + enemigo.height <= objeto.y + 10;         
-    }
-    
-    public boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {   	
-        return enemigo.y >= objeto.y + objeto.height - 10;        
+	public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
+        return personaje.y + personaje.height <= objeto.y + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
     }
 
-    public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {   	
-        return enemigo.x + enemigo.width <= objeto.x + 10;        
+    public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
+        return personaje.y >= objeto.y + objeto.height + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
     }
 
-    public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {    	
-        return enemigo.x >= objeto.x + objeto.width - 10;       
+    public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
+        return personaje.x + personaje.width <= objeto.x + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
+    }
 
+    public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
+        return personaje.x >= objeto.x + objeto.width + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
     }
     
     public void setMapa(Mapa mapa) {

@@ -37,28 +37,34 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     }
     
     public boolean buscarYAplicarColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
-    	boolean hayColision = false;
-    	Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
-    	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
-		while (itPlataforma.hasNext() && !hayColision) {
-			Plataforma plataforma = itPlataforma.next();
-			Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(),
-					plataforma.getAlto());
-			if (futuraHitbox.intersects(hitboxPlataforma)) {
-				if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
-					plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);					
-				} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
-						plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);					
-				} 
-					else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
-						plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
-					}
-				hayColision = true; 
-			} 
-		
-		}		
-    	return hayColision;     	
-    }  
+        boolean hayColision = false;
+        Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
+        Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
+        while (itPlataforma.hasNext() && !hayColision) {
+        	Plataforma plataforma = itPlataforma.next();
+        	Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(), plataforma.getAlto());
+        	if (futuraHitbox.intersects(hitboxPlataforma)) {
+        		if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
+                        System.out.println("ABAJO");
+                        plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);
+                        miPersonajeJugable.getHitBox().setPosY(plataforma.getY() + plataforma.getAlto());
+        		} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
+                        System.out.println("ARRIBA");
+                        miPersonajeJugable.getHitBox().setPosY(plataforma.getY() - miPersonajeJugable.getAlto());
+                        plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);
+        		} else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
+                        System.out.println("IZQUIERDA: " + plataforma.getX());
+                        miPersonajeJugable.getHitBox().setPosX(plataforma.getX() - miPersonajeJugable.getAncho());
+                        plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
+                } else if (esColisionDesdeDerecha(futuraHitbox,hitboxPlataforma)){
+                        System.out.println("DERECHA");
+                        miPersonajeJugable.getHitBox().setPosX(plataforma.getX() + plataforma.getAncho());
+                }
+        		hayColision = true; 
+        	}
+        }
+        return hayColision;     
+    }
     	    
     public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
@@ -68,17 +74,20 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
 			Enemigo enemigo = itEnemigo.next();
 			Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
 			if (futuraHitbox.intersects(hitboxEnemigo)) {	
-				System.out.println("entre al primer if............................");
-				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {					
+				if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {	
+                    miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
 					enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
 					miPersonajeJugable.rebotar();					
 				} else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
+					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
 					enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);					
 				} else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
+					miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
 					enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);	
 				} else  {
 					System.out.println("Entre en es colision abajo............................");
 					enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
+					miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
 				}
 				hayColision = true;			
 			}
@@ -120,20 +129,20 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     }
         	
  
-    public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) {     	    	
-    	return personaje.y + personaje.height <= objeto.y + 10;     	        
-    }	    
-    	    
-    public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {    	
-		return personaje.y >= objeto.y + objeto.height - 20;       
+    public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
+        return personaje.y + personaje.height <= objeto.y + miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical();
     }
 
-    public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {    	
-		return personaje.x + personaje.width <= objeto.x + 10;        
+    public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
+        return personaje.y >= objeto.y + objeto.height + miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical();
     }
 
-    public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {    	    	
-		return personaje.x >= objeto.x + objeto.width - 10;        
+    public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
+        return personaje.x + personaje.width <= objeto.x + miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal();
+    }
+
+    public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
+        return personaje.x >= objeto.x + objeto.width + miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadHorizontal();
     }
 
 	public boolean hayColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
