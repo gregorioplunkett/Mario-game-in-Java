@@ -15,7 +15,7 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
         anchoDelEstado = personajeJugable.getAncho();
 		miPersonajeJugable.setAlto(altoDelEstado); 
 	}	
-	
+	 
 	public void tirarBolaDeFuego() {
 		
 	} 

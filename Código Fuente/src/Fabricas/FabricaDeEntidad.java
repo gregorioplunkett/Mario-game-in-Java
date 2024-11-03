@@ -16,7 +16,7 @@ public class FabricaDeEntidad {
 		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,32,64, miFabricaSprite);
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
 		   personajejugable.setObserver(observerPersonajeJugable);
-		   return personajejugable;
+		   return personajejugable; 
 	}
 	
 	
