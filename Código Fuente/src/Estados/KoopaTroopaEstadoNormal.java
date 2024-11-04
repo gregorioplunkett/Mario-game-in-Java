@@ -10,8 +10,6 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 		anchoDelEstado = 40;
 		miKoopatroopa.setAlto(altoDelEstado);
 		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
-		System.out.println("alto del koopa troopa (estado normal)"+" "+miKoopatroopa.getAlto());
-		System.out.println("pos Y del koopa troopa estado normal"+" "+miKoopatroopa.getY());
 	}
 
 	public void cambiarOrientacion() {
