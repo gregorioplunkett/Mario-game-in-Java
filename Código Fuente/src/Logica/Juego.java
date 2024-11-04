@@ -63,6 +63,7 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
+		//ControladorDeVistas.getPantallaDeJuego().getReproductorSonido().IniciarReproducirCancionDelJuegoOriginal();		es para hacer andar el sonido, no lo saque
 		IniciarJuego();		
 	}
 	
@@ -80,6 +81,7 @@ public class Juego {
 		GeneradorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		JuegoCorriendo = true;
+		//ControladorDeVistas.getPantallaDeJuego().getReproductorSonido().ReproducirCancionDelJuegoCastelvania();		es para hacer andar el sonido, no lo saque
 		IniciarJuego();
 
 	}

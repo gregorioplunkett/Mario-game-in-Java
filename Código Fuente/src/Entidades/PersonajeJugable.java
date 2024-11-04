@@ -126,16 +126,20 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 	    if (!vidaRestada) {
-	        vidaPerdidaDelPersonaje = true;
-	        setEstadoDelPersonaje(new PersonajeInvencible(this));;
-	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	        vidasDelPersonaje = vidasDelPersonaje - 1;
-	        vidaRestada = true;
-	        juego.cargarNivel(juego.obtenerRutaNivelActual());
+	        restarVidaYResetearNivel();
 	    }
 	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}
 
+	private void restarVidaYResetearNivel() {
+		vidaPerdidaDelPersonaje = true;
+        setEstadoDelPersonaje(new PersonajeInvencible(this));;
+        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+        vidasDelPersonaje = vidasDelPersonaje - 1;
+        vidaRestada = true;
+        juego.cargarNivel(juego.obtenerRutaNivelActual());
+	}
+	
 	public void resetearVidaRestada() {
 	    vidaRestada = false;
 	}
