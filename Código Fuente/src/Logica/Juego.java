@@ -153,6 +153,7 @@ public class Juego {
         miMapa.resetear();
         generadorMapaAsociado.generadorMapa(ruta,miMapa);
         controladorDeVistas.resetearCamaraYScrollbar();
+        controladorDeVistas.getPantallaDeJuego().actualizarNivel(nivelActual);
         timer.setSegundos(350);
     }
 	

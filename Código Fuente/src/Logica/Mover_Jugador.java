@@ -19,6 +19,7 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
+		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 		miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 		miPantallaDeJuego.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		while(miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
@@ -52,7 +53,7 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	
 
 	private void actualizarJuego() {
-		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
+	//	miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 	//	miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());

@@ -133,8 +133,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 			setPosX(60);
 			setPosY(540);
 			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
-			notificarObserver();
 			spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+			notificarObserver();
 			juego.reiniciarNivel();
 		}
 	}

@@ -63,6 +63,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     		agregarImagenFondo();
     }
     
+    
     public void eliminarFondo() {
         if (scrollPane != null) {
         	scrollPane.remove(fondoDelJuego);
@@ -143,7 +144,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         monedasActuales.setForeground(Color.WHITE);
         panelMoneda.add(monedasActuales);
 
-
+        
         capasSobrePantalla.add(panelMoneda, Integer.valueOf(1)); 
     }
     
