@@ -74,8 +74,8 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
-					if(!bloquedepregunta.fueGolpeado()) {
-						bloquedepregunta.pasarASolido();
+					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						bloquedepregunta.pasarABloqueSolido();
 					}
 				}
 				break;

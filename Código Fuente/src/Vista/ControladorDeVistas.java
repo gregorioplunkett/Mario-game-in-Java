@@ -16,47 +16,73 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private PantallaDeJuego pantallaJuegoAsociada;
     private Sonido sonidoAsociado;
     private JFrame ventanaPrincipal;
-    private Mapa mapaJuego;
+    private Mapa miMapa;
     private Ranking miRanking;
     private Juego miJuego;
     
-    public ControladorDeVistas(Juego juego) {
-        miJuego = juego;
+    public ControladorDeVistas(Juego juegoRecibido) {
+    	setearJuego(juegoRecibido);
+        seteoDeRanking();
+        seteoDePantallas();
+        configurarVentanaJuego();
+        
+    }
+        
+    private void setearJuego(Juego juegoRecibido) {
+        miJuego = juegoRecibido;
+        sonidoAsociado = new Sonido();
+    }
+    private void seteoDeRanking() {
         miRanking = new Ranking("src/Datos/archivoRanking.txt");
         pantallaRankingAsociada = new PantallaDeRanking(this, miRanking);
+    }
+    
+    private void seteoDePantallas() {
         pantallaInicioAsociada = new PantallaDeInicio(this);
         pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
         pantallaJuegoAsociada = new PantallaDeJuego(this);
         pantallaGameOverAsociada = new PantallaGameOver(this);
         pantallaJuegoAsociada.setLayout(null); //TODO ver si esto se puede poner en el constructor
-        sonidoAsociado = new Sonido();
-        configurarVentanaJuego();
-        pantallaJuegoAsociada.requestFocus();
-    }
-        
-    public void setMapa(Mapa mapa) {
-        mapaJuego = mapa;
     }
     
-    public Juego getJuego() {
-    	return miJuego;
+    
+    private void configurarVentanaJuego() {
+        ventanaPrincipal = new JFrame("Super Mario Bros - Comision 11");
+        ventanaPrincipal.setSize(1200, 700);
+        ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ventanaPrincipal.setLocationRelativeTo(null);
+        ventanaPrincipal.add(pantallaInicioAsociada);
+        ventanaPrincipal.setVisible(true);
+        ventanaPrincipal.setResizable(false);
+    }
+    
+    public void setMapa(Mapa mapa) {
+    	miMapa = mapa;
     }
     
     public void setPantallaDeJuego() {
     	pantallaJuegoAsociada = new PantallaDeJuego(this);
     }
     
+    public void setRanking(Ranking rankingRecibido){
+    	pantallaRankingAsociada = new PantallaDeRanking(this, rankingRecibido);
+    }
+    
+    public PantallaDeJuego getPantallaDeJuego() {
+    	return pantallaJuegoAsociada;
+    }
+    
+    public Juego getJuego() {
+    	return miJuego;
+    }
+    
     
     public Mapa getMapa() {
-        return mapaJuego;
+        return miMapa;
     }
     
     public Ranking getRanking() {
         return miRanking;
-    }
-    
-    public void setRanking(Ranking rankingRecibido){
-    	pantallaRankingAsociada = new PantallaDeRanking(this, rankingRecibido);
     }
     
     public void mostrarPantallaDeJuego() {
@@ -85,18 +111,19 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         refrescar();
         panel.requestFocusInWindow();
     }
+    
+    private void refrescar() {
+        ventanaPrincipal.revalidate();
+        ventanaPrincipal.repaint();
+    }
 
-    public void iniciarJuegoModo(String modo) {
-        System.out.println("Modo seleccionado: " + modo);
-
+    public void iniciarModoDeJuegoSeleccionado(String modo) {
         if(modo == "modo 1") {
         	miJuego.inicializarModo1();
-        	System.out.println("Modo seleccionado: " + modo); 
         } else if(modo == "modo 2") {
         	miJuego.inicializarModo2();
-        	System.out.println("Modo seleccionado: " + modo); 
         }
-        
+       
         actualizarContenido(pantallaJuegoAsociada);
     }
     
@@ -110,27 +137,10 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
      
     public void configurarPantallaGameOver(){
 		
-//    	actualizarContenido(pantallaGameOverAsociada);
-  	}
-    
-    public PantallaDeJuego getPantallaDeJuego() {
-    	return pantallaJuegoAsociada;
+    	actualizarContenido(pantallaGameOverAsociada);
+  	
     }
     
-    private void configurarVentanaJuego() {
-        ventanaPrincipal = new JFrame("Super Mario Bros - Comision 11");
-        ventanaPrincipal.setSize(1200, 700);
-        ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventanaPrincipal.setLocationRelativeTo(null);
-        ventanaPrincipal.add(pantallaInicioAsociada);
-        ventanaPrincipal.setVisible(true);
-        ventanaPrincipal.setResizable(false);
-    }
-    
-    private void refrescar() {
-        ventanaPrincipal.revalidate();
-        ventanaPrincipal.repaint();
-    }
     
     public void registrarObserverGrafico(ObserverGrafico observer) { 
 //    	observer.setOpaque(true);

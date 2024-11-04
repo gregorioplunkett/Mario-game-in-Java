@@ -74,6 +74,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 	public void visitarVacio(Vacio vacio, DireccionColision direccion) {
 		
 	}
+	
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		switch(direccion) {
 			case IZQUIERDA:

@@ -3,51 +3,44 @@ package Vista;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+
+import Entidades.EntidadGrafica;
 import Logica.HitBox;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
-	private EntidadGrafica entidadGrafica;
+	private EntidadGrafica miEntidadGrafica;
 	private HitBox miHitbox;
-	private PantallaDeJuego miPantalla;
 	
 	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();
-		entidadGrafica = entidadObservadaRecibida;
+		miEntidadGrafica = entidadObservadaRecibida;
 		miHitbox = entidadObservadaRecibida.getHitBox();
 		actualizar();
 	}
 	
 	public void actualizar() {
-		if(entidadGrafica.getSprite()!=null) {
+		if(miEntidadGrafica.getSprite() != null) {
 			actualizarImagen();
 		}
 		actualizarPosicionTamaño();
 	}
 		
 	private void actualizarImagen(){
-		String rutaImagen = entidadGrafica.getSprite().getRutaDeSprite();
+		String rutaImagen = miEntidadGrafica.getSprite().getRutaDeSprite();
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("./"+rutaImagen));
 		setIcon(icono); 
-		// para ver hitboxes y jlabels
-//		this.setOpaque(true);
-//		this.setForeground(Color.RED);
 		
 	}
 		 	
 	private void actualizarPosicionTamaño(){		
-		if(entidadGrafica.getSprite()!=null) {
-			 
-			setBounds(entidadGrafica.getX(), entidadGrafica.getY(),this.getIcon().getIconWidth(),this.getIcon().getIconHeight());
-			//setBounds(entidadGrafica.getX(), entidadGrafica.getY(), entidadGrafica.getAncho(),entidadGrafica.getAlto()); //solo usar para mostrar hitbox real
-		}
-		else {
-			//setBounds(entidadGrafica.getX(),entidadGrafica.getY(),entidadGrafica.getAncho(),entidadGrafica.getAlto());
-		}
+		if(miEntidadGrafica.getSprite() != null) 
+			setBounds(miEntidadGrafica.getX(), miEntidadGrafica.getY(), getIcon().getIconWidth(), getIcon().getIconHeight());
+		
 	}
 	
 	public void setEntidadObservada(EntidadGrafica entidadRecibida) {
-		entidadGrafica = entidadRecibida;
+		miEntidadGrafica = entidadRecibida;
 	}
 }

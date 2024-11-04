@@ -72,8 +72,8 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 				break;				 				 
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
-					if(!bloquedepregunta.fueGolpeado()) {
-						bloquedepregunta.pasarASolido();
+					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						bloquedepregunta.pasarABloqueSolido();
 					}
 				}
 				break;

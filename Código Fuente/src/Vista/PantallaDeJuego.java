@@ -38,6 +38,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
+        requestFocus();
         setFocusable(true);
         reproductor = new Sonido();  
         managerFuente = new ManagerFuente();

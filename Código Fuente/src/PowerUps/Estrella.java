@@ -6,12 +6,12 @@ import Logica.VisitorPersonaje;
 
 public class Estrella extends PowerUp {
 
-	public Estrella(Sprite sprite, int x, int y,int ancho,int alto) {
-		super(sprite,x,y,ancho,alto);
+	public Estrella(Sprite spriteDeEstrella, int x, int y,int ancho,int alto) {
+		super(spriteDeEstrella, x, y, ancho, alto);
 	}
 
-	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
-		visitor.visitarEstrella(this,direccion);
+	public void accept(VisitorPersonaje visitor, DireccionColision direccionDeColision) {
+		visitor.visitarEstrella(this, direccionDeColision);
 	}
 	
 }
