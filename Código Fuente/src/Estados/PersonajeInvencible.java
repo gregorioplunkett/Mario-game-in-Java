@@ -5,9 +5,12 @@ import java.awt.event.ActionListener;
 
 import javax.swing.Timer;
 
+import ControladoraDeColisiones.ControladorDeColisiones;
+import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeInvencible;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.*;
 import Fabricas.Sprite;
+import Logica.Mapa;
 import Plataformas.*;
 import PowerUps.*;
 
@@ -17,7 +20,10 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
         super(personajeJugableRecibido);
         altoDelEstado = 32;
-        anchoDelEstado = personajeJugableRecibido.getAncho();        
+        anchoDelEstado = personajeJugableRecibido.getAncho(); 
+        Mapa mapaActual = miPersonajeJugable.getJuego().getMapaDelJuego();
+        ControladorDeColisiones controlador_anterior = this.miPersonajeJugable.getControladorDeMovimientoPersonaje().getControladorDeColisiones();
+        this.miPersonajeJugable.getControladorDeMovimientoPersonaje().setControladorDeColisiones( new ControladorDeColisionesParaPersonajeInvencible(mapaActual));
 		tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
     	public void actionPerformed(ActionEvent e) {
     		
@@ -25,6 +31,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
     		reajustarPosXYParaNuevoEstado(estadoPrevio);
     		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
     		personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
+    		personajeJugableRecibido.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controlador_anterior);
     		tiempoDeInvencibilidad.stop();    	
     		}
 		});   
@@ -152,7 +159,7 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
 			case ABAJO:			
 				break;
 				
-			case ARRIBA:{			
+			case ARRIBA:{	
 				koopatroopa.recibirUnGolpe();	
 				if(koopatroopa.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);

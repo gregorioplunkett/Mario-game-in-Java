@@ -54,7 +54,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             	if((this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma))&&!((this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)||(this.esColisionDesdeAbajo(futuraHitbox,hitboxPlataforma))))){
             			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
             			this.enemigoactual.cambiarOrientacion();
-            			System.out.println("entra aca (plataforma)");
+            		//	System.out.println("entra aca (plataforma)");
             		
             	}
                 hayColision = true;

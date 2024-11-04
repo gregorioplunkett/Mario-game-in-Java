@@ -29,7 +29,7 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
 			        actualizarJuego();
 		   } 
-		   System.out.println("Posicion en x: " + miMapa.getPersonajeJugable().getX());
+		 //  System.out.println("Posicion en x: " + miMapa.getPersonajeJugable().getX());
 		   try {				
 		    	Thread.sleep(10);
 		   } catch (InterruptedException e) {
