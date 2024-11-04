@@ -68,7 +68,7 @@ public class Mapa {
 	
 	public void agregarPersonajeJugable(PersonajeJugable p){
 		personajeJugable = p;
-		miControladorDeVistas.registrarObserverGrafico(personajeJugable.getObserver());
+		miControladorDeVistas.registrarObserverGrafico(personajeJugable.getObserver()); //TODO revisar si hacer esto para cada mapa repite los observers de forma innecesaria
 	}
 	
 	public void agregarEnemigo(Enemigo enemigoObtenido){

@@ -48,7 +48,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         super.paintComponent(g);     
    }
     
-    public Image cargarImagen(String ruta) { 
+  /*  public Image cargarImagen(String ruta) { 
         try {
         	String rutaImagen = "./Recursos";
             return ImageIO.read(new File(rutaImagen + ruta));
@@ -56,7 +56,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
             e.printStackTrace();
             return null;
         }
-    }
+    }*/
 
     public void inicializarFondo() {
     	if(fondoDelJuego==null)    		
@@ -77,39 +77,47 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	public void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
-	    
-	    String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
-	    
+	    crearYEstablecerFondoDelJuego();
+	    crearYEstablecerCapasSobrePantalla();
+		/*fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada)); TODO ver si hace falta tenerlo aca otra vez
+		fondoDelJuego.setLayout(null);*/
+	    crearYEstablecerScrollPane();
+		agregarPanelesACapasSobrePantalla();
+		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
+    }
+	
+	private void crearYEstablecerFondoDelJuego() {
+		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();  //TODO hacer que se pase la ruta del constructor
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
-	   
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    fondoDelJuego.setLayout(null);
-	    fondoDelJuego.setBounds(0, 0, 1500 * 8, 700); 
-		
-	    capasSobrePantalla = new JLayeredPane();
-	    capasSobrePantalla.setLayout(null); 
-	    capasSobrePantalla.setBounds(0, 0, 1200, 700); 
-
-		fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
-		fondoDelJuego.setLayout(null);
+	    fondoDelJuego.setBounds(0, 0, 1500 * 8, 700);   //TODO por que esto es asi?
+	}
+	
+	private void crearYEstablecerScrollPane() {
 		scrollPane = new JScrollPane(fondoDelJuego);
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		scrollPane.setBounds(0, 0, 1200, 700); 
-		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); 
-	       
-        // Agregar paneles al JLayeredPane
-    	agregarPanelPuntaje();
+		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); //TODO por que hace falta el value of
+	}
+	
+	private void crearYEstablecerCapasSobrePantalla() {
+		 capasSobrePantalla = new JLayeredPane();
+		 capasSobrePantalla.setLayout(null); 
+		 capasSobrePantalla.setBounds(0, 0, 1200, 700); 
+		 this.add(capasSobrePantalla);
+	}
+	
+	private void agregarPanelesACapasSobrePantalla() {
+		agregarPanelPuntaje();
         agregarPanelTimer();
         agregarPanelVidas();
         agregarPanelNivel(); 
         agregarPanelMonedas();
+	}
 	
-		this.add(capasSobrePantalla);
-		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
-    }
-	    				
     private void agregarPanelPuntaje() {
         JPanel panelPuntaje = new JPanel();
         panelPuntaje.setLayout(new FlowLayout(FlowLayout.LEFT));

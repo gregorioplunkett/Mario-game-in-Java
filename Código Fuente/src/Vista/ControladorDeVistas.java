@@ -28,7 +28,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
         pantallaJuegoAsociada = new PantallaDeJuego(this);
         pantallaGameOverAsociada = new PantallaGameOver(this);
-        pantallaJuegoAsociada.setLayout(null);
+        pantallaJuegoAsociada.setLayout(null); //TODO ver si esto se puede poner en el constructor
         sonidoAsociado = new Sonido();
         configurarVentanaJuego();
         pantallaJuegoAsociada.requestFocus();
