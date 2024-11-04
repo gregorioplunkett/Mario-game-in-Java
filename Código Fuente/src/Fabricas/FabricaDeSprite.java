@@ -1,7 +1,5 @@
 package Fabricas;
 
-
-
 public class FabricaDeSprite {
 	private String RutaDeCarpeta;
 	
@@ -104,21 +102,6 @@ public class FabricaDeSprite {
 		String ruta = RutaDeCarpeta + "MarioInvencibleCorriendoAizquierda.png";
 		return new Sprite(ruta);
 	}
-	
-//	public Sprite getPersonajeJugableInvencibleCorriendoAderecha() {
-//	String ruta = "/Imagenes/MarioInvencibleCorriendoAderecha.png";
-//	return new Sprite(ruta,33,70);
-//	}
-//	public Sprite getPersonajeJugableInvencibleSaltandoAizquierda() {
-//	String ruta = "/Imagenes/MarioInvencibleSaltandoAizquierda.png";
-//    return new Sprite(ruta,0,0,0,0);
-//	}
-//
-//	public Sprite getPersonajeJugableInvencibleCorriendoAderecha() {
-//	String ruta = "/Imagenes/MarioInvencibleSaltandoAderecha.png";
-//	return new Sprite(ruta,0,0,0,0);
-//	}
-	
 	
 	public Sprite getKoopaTroopaCaminandoAderecha() { 
 		String ruta = RutaDeCarpeta + "KoopaTroopaCaminandoAderecha.gif"; 

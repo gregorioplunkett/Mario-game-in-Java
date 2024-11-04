@@ -16,9 +16,7 @@ import Vista.ObserverGrafico;
 public class FabricaDePlataforma {
 	
 	private FabricaDeSprite miFabricaSprite;
-	private ControladorDeVistas MiControladorDeVistas;
-	private Mapa miMapa;
-	
+
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite) {
 		   miFabricaSprite = fabricaSprite;
 	}
