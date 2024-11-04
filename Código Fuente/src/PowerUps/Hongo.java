@@ -6,13 +6,12 @@ import Logica.VisitorPersonaje;
 
 public class Hongo extends PowerUp{
 	
-	public Hongo(Sprite sprite, int x, int y,int ancho,int alto) {
-		super(sprite,x,y,ancho,alto);
+	public Hongo(Sprite spriteSuperHongo, int x, int y,int ancho,int alto) {
+		super(spriteSuperHongo, x, y, ancho, alto);
 	}
 	
-	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
-		visitor.visitarHongo(this,direccion);		
+	public void accept(VisitorPersonaje visitor, DireccionColision direccionDeColision) {
+		visitor.visitarHongo(this, direccionDeColision);		
 	}
-
-
+	
 }

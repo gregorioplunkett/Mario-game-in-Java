@@ -6,16 +6,11 @@ import Logica.VisitorPersonaje;
 
 public class BloquePiso extends Plataforma {
 	
-	public BloquePiso(Sprite sprite, int x, int y,int ancho, int alto){
-		super(sprite,x,y,ancho,alto);
+	public BloquePiso(Sprite spriteBloquePiso, int x, int y,int ancho, int alto){
+		super(spriteBloquePiso, x, y, ancho, alto);
 	}
 	
-	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
-		visitor.visitarBloquePiso(this,direccion);
-	}
-
-
-	public boolean estaRoto() {
-		return false;
+	public void accept(VisitorPersonaje visitor,DireccionColision direccionDeColision) {
+		visitor.visitarBloquePiso(this, direccionDeColision);
 	}
 }

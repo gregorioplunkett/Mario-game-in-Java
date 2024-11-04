@@ -93,11 +93,6 @@ public class Juego {
 		}
 	}
 	
-	public void cargarNivel(String ruta) {
-        miMapa.resetear();
-        generadorMapaAsociado.generadorMapa(ruta,miMapa);
-        timer.setSegundos(350);
-    }
 	
 	private String obtenerRutaSiguienteNivel() {
 		nivelActual++;
@@ -136,6 +131,11 @@ public class Juego {
         setearSonidos();
 	}
 	
+	public void reiniciarNivel() {
+		controladorDeVistas.resetearCamaraYScrollbar();
+		cargarNivel(obtenerRutaNivelActual());
+	}
+	
 	private void setearPantallasDelJuego() {
 		miMapa.resetear();
 		controladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
@@ -147,7 +147,16 @@ public class Juego {
 		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().detenerMusicaDelJuego(); 
         miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeGameOver();
 	}
-		
+
+	
+	public void cargarNivel(String ruta) {
+        miMapa.resetear();
+        generadorMapaAsociado.generadorMapa(ruta,miMapa);
+        controladorDeVistas.resetearCamaraYScrollbar();
+        controladorDeVistas.getPantallaDeJuego().actualizarNivel(nivelActual);
+        timer.setSegundos(350);
+    }
+	
 	public static Juego getInstancia() { 
 		if (instanciaJuego == null) {
 			instanciaJuego = new Juego();

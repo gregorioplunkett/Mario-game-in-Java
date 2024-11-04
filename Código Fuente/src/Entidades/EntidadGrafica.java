@@ -1,7 +1,8 @@
-package Vista;
+package Entidades;
 
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
+import Vista.ObserverGrafico;
 import Logica.Hitbox;
 
 public abstract class  EntidadGrafica {

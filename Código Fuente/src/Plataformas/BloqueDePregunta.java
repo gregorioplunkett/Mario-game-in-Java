@@ -10,45 +10,38 @@ public class BloqueDePregunta extends BloqueSolido{
 	private PowerUp powerUpAsociado;
 	private boolean fueGolpeado;
 	
-	public BloqueDePregunta(Sprite sprite, int x, int y,int ancho,int alto, PowerUp powerup,FabricaDeSprite fabricaSpriteRecibida){
-		super(sprite,x,y,ancho,alto);
-		powerUpAsociado = powerup;
+	public BloqueDePregunta(Sprite spriteBloqueDePregunta, int x, int y, int ancho, int alto, PowerUp powerUpContenido, FabricaDeSprite fabricaSpriteRecibida){
+		super(spriteBloqueDePregunta, x, y, ancho, alto);
+		powerUpAsociado = powerUpContenido;
 		fueGolpeado = false;
 		fabricaSprite = fabricaSpriteRecibida;
 	}
 	
-	public void pasarASolido(){
-		System.out.println("se pasa a solido");
-		this.soltarPowerUp(); 
+	public void pasarABloqueSolido(){
 		fueGolpeado = true; 
-		if(fabricaSprite == null) {
-			System.out.println("es nula la fabrica");
-		}
-		if(fabricaSprite.getBloqueSolido()==null) {
-			System.out.println("es nulo el bloque");
-		}
-		//this.fabricaSprite = new FabricaOriginal();
-		this.spriteEntidad= fabricaSprite.getBloqueSolido();
-	//	System.out.println(spriteEntidad.getRutaDeSprite());
-		this.notificarObserver();
+		soltarPowerUpContenido(); 
+		spriteEntidad= fabricaSprite.getBloqueSolido();
+		notificarObserver();
 	}
 	
 
-	public PowerUp soltarPowerUp(){		
-		PowerUp aux = powerUpAsociado;
-		if(aux!=null) {
-			aux.setPosY(aux.getY() + 960);
-			aux.notificarObserver();
+	private PowerUp soltarPowerUpContenido(){		
+		PowerUp powerUpContenido = powerUpAsociado;
+		
+		if(powerUpContenido != null) {
+			powerUpContenido.setPosY(powerUpContenido.getY() + 960);
+			powerUpContenido.notificarObserver();
 		}
+		
 		powerUpAsociado = null;
-		return aux;
+		return powerUpContenido;
 	}
 	
-	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
+	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
 		visitor.visitarBloqueDePregunta(this,direccion);
 	}	
 	
-	public boolean fueGolpeado() {
+	public boolean fueGolpeadoBloqueDePregunta() {
 		return fueGolpeado;
 	}
 }

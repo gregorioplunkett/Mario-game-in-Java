@@ -20,95 +20,89 @@ import Logica.TimerListener;
 
 public class PantallaDeJuego extends JPanel implements TimerListener {
 	private ControladorDeVistas controladorDeVistasAsociado;
-    private JLabel fondoDelJuego;
-    private int limiteMapIzquierdo;
-    private int limiteMapDerecho;
+    private int limiteMapIzquierdo, limiteMapDerecho, tiempoDeJuegoRestante;
     private Camara camaraAsociadaAlJugador;
     private Sonido reproductor;
     private JScrollPane  scrollPane;
-    private JLabel puntaje;
-    private JLabel vidas;
-    private JLabel nivelActual;
-    private JLabel monedasActuales;
+    private JLabel fondoDelJuego, puntaje, vidas, nivelActual, monedasActuales, timerLabel;
     private JLayeredPane capasSobrePantalla;
-    private JLabel timerLabel;
-    private int tiempoRestante;
     private ManagerFuente managerFuente;
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
-    	setLayout(new BorderLayout());
-        controladorDeVistasAsociado = controladorDeVistasRecibido;
-        setFocusable(true);
-        reproductor = new Sonido();  
-        managerFuente = new ManagerFuente();
-        tiempoRestante = 350;
+    	controladorDeVistasAsociado = controladorDeVistasRecibido;
+    	setearConfiguracionDePantalla();
+    	setearMultiMediaDelJuego();
     }
        
+    private void setearConfiguracionDePantalla() {
+    	setLayout(new BorderLayout());
+        requestFocus();
+        setFocusable(true);
+    }
+    
+    private void setearMultiMediaDelJuego() {
+    	reproductor = new Sonido();  
+        managerFuente = new ManagerFuente();
+        tiempoDeJuegoRestante = 350;
+    }
+    
     public void paintComponent(Graphics g) {    	
         super.paintComponent(g);     
    }
-    
-  /*  public Image cargarImagen(String ruta) { 
-        try {
-        	String rutaImagen = "./Recursos";
-            return ImageIO.read(new File(rutaImagen + ruta));
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }*/
 
     public void inicializarFondo() {
-    	if(fondoDelJuego==null)    		
+    	if(fondoDelJuego == null)    		
     		agregarImagenFondo();
     }
+    
     
     public void eliminarFondo() {
         if (scrollPane != null) {
         	scrollPane.remove(fondoDelJuego);
         	fondoDelJuego = null;
-            this.remove(scrollPane );  
+            this.remove(scrollPane);  
             scrollPane  = null;        
             revalidate();            
             repaint();                       
         } 
     }
     
-	public void agregarImagenFondo() {		
+
+    private void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
 	    crearYEstablecerFondoDelJuego();
 	    crearYEstablecerCapasSobrePantalla();
-		/*fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada)); TODO ver si hace falta tenerlo aca otra vez
-		fondoDelJuego.setLayout(null);*/
 	    crearYEstablecerScrollPane();
 		agregarPanelesACapasSobrePantalla();
 		camaraAsociadaAlJugador = new Camara(scrollPane, fondoDelJuego);			    
     }
-	
+  
 	private void crearYEstablecerFondoDelJuego() {
 		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();  //TODO hacer que se pase la ruta del constructor
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
-	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
+	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto, Image.SCALE_SMOOTH);
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    fondoDelJuego.setLayout(null);
-	    fondoDelJuego.setBounds(0, 0, 1500 * 8, 700);   //TODO por que esto es asi?
+	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);   //TODO por que esto es asi?
 	}
+	
 	
 	private void crearYEstablecerScrollPane() {
 		scrollPane = new JScrollPane(fondoDelJuego);
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
-		scrollPane.setBounds(0, 0, 1200, 700); 
-		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); //TODO por que hace falta el value of
+		scrollPane.setBounds(0, 0, ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo); 
+		capasSobrePantalla.add(scrollPane,0); 
 	}
 	
 	private void crearYEstablecerCapasSobrePantalla() {
 		 capasSobrePantalla = new JLayeredPane();
 		 capasSobrePantalla.setLayout(null); 
-		 capasSobrePantalla.setBounds(0, 0, 1200, 700); 
+		 capasSobrePantalla.setBounds(0, 0, ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo); 
 		 this.add(capasSobrePantalla);
 	}
+	
 	
 	private void agregarPanelesACapasSobrePantalla() {
 		agregarPanelPuntaje();
@@ -128,8 +122,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         puntaje.setFont(managerFuente.getFont(22));
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje);
-
-        capasSobrePantalla.add(panelPuntaje, Integer.valueOf(1));
+        capasSobrePantalla.add(panelPuntaje,Integer.valueOf(1));
     }
     
     private void agregarPanelMonedas() {
@@ -138,12 +131,10 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         panelMoneda.setOpaque(false);
         panelMoneda.setBounds(0, 45, 1200, 50); 
 
-        monedasActuales = new JLabel("Monedas: ");
+        monedasActuales = new JLabel("/src/Imagenes/Moneda.gif");
         monedasActuales.setFont(managerFuente.getFont(22));
         monedasActuales.setForeground(Color.WHITE);
         panelMoneda.add(monedasActuales);
-
-
         capasSobrePantalla.add(panelMoneda, Integer.valueOf(1)); 
     }
     
@@ -158,13 +149,12 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         nivelActual.setForeground(Color.WHITE);
         panelNivel.add(nivelActual);
 
-
         capasSobrePantalla.add(panelNivel, Integer.valueOf(4)); 
     }
 
     private void agregarPanelTimer() {
        	timerLabel = new JLabel();
-        timerLabel.setText("Timer: "+ tiempoRestante);
+        timerLabel.setText("Timer: " + tiempoDeJuegoRestante);
         timerLabel.setFont(managerFuente.getFont(22));
         timerLabel.setForeground(Color.WHITE);
         timerLabel.setBounds(50, 30, 100, 40);
@@ -218,7 +208,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     public void onTimeChange(int segundosRestantes) {
         SwingUtilities.invokeLater(() -> {
-            tiempoRestante = segundosRestantes;
+        	tiempoDeJuegoRestante = segundosRestantes;
             if (timerLabel != null) {
                 timerLabel.setText(String.format("%d s", segundosRestantes));
             }
@@ -248,6 +238,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     
     public int getTiempoRestante() {
-        return tiempoRestante;
+        return tiempoDeJuegoRestante;
     }
 }

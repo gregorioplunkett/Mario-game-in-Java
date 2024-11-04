@@ -25,12 +25,7 @@ public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 
 	public void recibioUnGolpe() {
 		miKoopatroopa.morir(); 
-		debeMorir = true; 
-		
 	} 
 	
-	public boolean debeMorir() {
-		return debeMorir;
-	}
 
 }

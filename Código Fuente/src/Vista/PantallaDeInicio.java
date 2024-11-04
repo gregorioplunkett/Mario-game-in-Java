@@ -17,14 +17,17 @@ public class PantallaDeInicio extends JPanel {
 	private JButton botonIniciarRanking;
 		
 	public PantallaDeInicio(ControladorDeVistas controladorDeVistasRecibido) {		
-		controladorDeVistasAsociado = controladorDeVistasRecibido;
-		setSize(1200, 700);
-		setLayout(null);
+		inicializarPantallaDeInicio(controladorDeVistasRecibido);
 		agregarImagenDeMenuComoFondo();
 		agregarBotonDeIniciar();
 		agregarBotonDeRanking();
 	}
 	
+	private void inicializarPantallaDeInicio(ControladorDeVistas controladorDeVistasRecibido) {
+		controladorDeVistasAsociado = controladorDeVistasRecibido;
+		setSize(ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo);
+		setLayout(null);
+	}
 	private void agregarBotonDeRanking() {
 		botonIniciarRanking = new JButton(); 
 		decorarBotonRanking();
@@ -69,7 +72,7 @@ public class PantallaDeInicio extends JPanel {
 	private void agregarImagenDeMenuComoFondo() {
 		imagenDeFondo = new JLabel();
 		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/Imagenes/MenuDelJuego.png"));
-		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
+		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo, Image.SCALE_SMOOTH);
 		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
 		imagenDeFondo.setIcon(IconoDeimagenEscalado);
 		imagenDeFondo.setBounds(0,0,1200, 700);

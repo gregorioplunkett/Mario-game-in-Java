@@ -1,9 +1,9 @@
 package Fuente;
+
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.File;
 import java.io.IOException;
-
 
 public class ManagerFuente {
     private Font customFont;
@@ -11,11 +11,12 @@ public class ManagerFuente {
     public ManagerFuente() {
         loadFont();
     }
-    
+
     private void loadFont() {
         try {
-        	File fontFile = new File("src/Fuente/prstartk.ttf");
-        	customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+            File fontFile = new File("src/Fuente/prstartk.ttf");
+            customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
             customFont = new Font("Arial", Font.PLAIN, 12);

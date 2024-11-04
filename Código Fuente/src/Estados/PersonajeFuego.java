@@ -98,8 +98,8 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 				break;
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
-					if(!bloquedepregunta.fueGolpeado()) {
-						bloquedepregunta.pasarASolido();
+					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						bloquedepregunta.pasarABloqueSolido();
 					}
 				}
 				break;
@@ -201,7 +201,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
-				if(koopatroopa.getEstado().debeMorir()) {
+				if(koopatroopa.estaVivo()==false) {
 					miPersonajeJugable.AgregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				}

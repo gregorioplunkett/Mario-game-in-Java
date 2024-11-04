@@ -19,31 +19,20 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
+		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 		miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 		miPantallaDeJuego.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		while(miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
-		   if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
-					chequearVidaYPosicionPersonaje();
-		   } else {
-			   		chequeoDeTiempoDePartida();
-					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
-			        actualizarJuego();
-		   } 
+			   	chequeoDeTiempoDePartida();
+				procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
+			    actualizarJuego();
+		  // } 
 		   try {				
 		    	Thread.sleep(10);
 		   } catch (InterruptedException e) {
 		    	System.out.println("El hilo del jugador fue interrumpido.");
 		   }					
 	    }				
-	}
-	
-	private void chequearVidaYPosicionPersonaje() {
-	    if (miMapa.getPersonajeJugable().getVidasDelPersonajeJugable() <= 0) {
-	        miPantallaDeJuego.getControladorDeVistas().getJuego().gameOver();
-	    }
-	    reiniciarPosicion();
-	    miMapa.getPersonajeJugable().resetearVidaRestada();	    
-	    miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	}
 	
 	private void chequeoDeTiempoDePartida() {
@@ -62,17 +51,9 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		return posX;
 	}
 	
-	public void reiniciarPosicion() {
-	    miMapa.getPersonajeJugable().setPosX(60);
-	    miMapa.getPersonajeJugable().setPosY(540);
-	    miPantallaDeJuego.getCamara().resetearCamara();
-	    miMapa.getPersonajeJugable().notificarObserver();
-	    miPantallaDeJuego.getCamara().setPosicionMaximaMario();
-	    miPantallaDeJuego.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
-	}
 
 	private void actualizarJuego() {
-		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
+	//	miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 	//	miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());

@@ -61,8 +61,6 @@ public class Mapa {
 	    for(BloquePiso piso : bloquesDePisoAEliminar) {
 	    	eliminarBloquesDePiso(piso);
 	    }
-	    
-	    miMoverJugador.reiniciarPosicion();
 	}
 	
 	public void agregarPersonajeJugable(PersonajeJugable p){

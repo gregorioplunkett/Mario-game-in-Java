@@ -9,8 +9,8 @@ public class OyenteTeclas extends KeyAdapter {
 	private Map<Integer,Boolean> estadoTeclas;
 	private boolean estaSaltando,tiroBolaDeFuego;
 	
-	public OyenteTeclas(Map<Integer, Boolean> mapeo) {
-		estadoTeclas = mapeo;
+	public OyenteTeclas(Map<Integer, Boolean> mapeoRecibido) {
+		estadoTeclas = mapeoRecibido;
 		
 	}
 	

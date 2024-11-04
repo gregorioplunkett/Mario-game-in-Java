@@ -124,24 +124,20 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-	    if (!vidaRestada) {
-	        restarVidaYResetearNivel();
-	    }
-	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
-	}
-
-	private void restarVidaYResetearNivel() {
-		vidaPerdidaDelPersonaje = true;
-        setEstadoDelPersonaje(new PersonajeInvencible(this));;
-        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-        vidasDelPersonaje = vidasDelPersonaje - 1;
-        vidaRestada = true;
-        juego.cargarNivel(juego.obtenerRutaNivelActual());
+		vidasDelPersonaje--;
+		if(vidasDelPersonaje==0) {
+			juego.gameOver();
+		}
+		else {
+			setPosX(60);
+			setPosY(540);
+			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
+			spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+			notificarObserver();
+			juego.reiniciarNivel();
+		}
 	}
 	
-	public void resetearVidaRestada() {
-	    vidaRestada = false;
-	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
 		boolean colision = false;
@@ -209,7 +205,9 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarMoneda(moneda,direccion);
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		bandera.caer();
+		bandera.realziarCaidaDeBandera();
+		setPosX(60);
+		setPosY(540);
 		juego.avanzarAlSiguienteNivel();
 	}
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
