@@ -3,7 +3,6 @@ package Logica;
 import java.awt.event.KeyEvent;
 import java.util.HashMap;
 import java.util.Map;
-
 import Entidades.PersonajeJugable;
 import Vista.MovimientoEntidad;
 import Vista.OyenteTeclas;
@@ -45,7 +44,7 @@ public class ControladorInputTeclas {
 		
 	}
 	
-	protected void chequeoTeclaDeMovimientoVertical() {
+	private void chequeoTeclaDeMovimientoVertical() {
 		if(cumpleCondicionesParaSalto()) {
 			aplicarVelocidadInicialSalto();
 			pantallaAsociada.getReproductorSonido().SonidoDeSalto();
@@ -54,7 +53,7 @@ public class ControladorInputTeclas {
         }
 	}
 	
-	protected void chequeoTeclasDeMovimientoHorizontal() {
+	private void chequeoTeclasDeMovimientoHorizontal() {
 		if(ambasTeclasDeMovimientoHorizontalPresionadas()) {
         	aplicarVelocidadHorizontalNula();
         } 
@@ -73,39 +72,39 @@ public class ControladorInputTeclas {
         }
 	}
 	
-	protected void aplicarVelocidadIzquierda() {
+	private void aplicarVelocidadIzquierda() {
 		controladorMovimientoEntidad.setVelocidadHorizontal(-5);
 	}
 	
-	protected void aplicarVelocidadInicialSalto() {
+	private void aplicarVelocidadInicialSalto() {
 		controladorMovimientoEntidad.setVelocidadVertical(-22);
 	}
 	
-	protected void aplicarVelocidadDerecha() {
+	private void aplicarVelocidadDerecha() {
 		controladorMovimientoEntidad.setVelocidadHorizontal(5);
 	}
 	
-	protected void aplicarVelocidadHorizontalNula() {
+	private void aplicarVelocidadHorizontalNula() {
 		controladorMovimientoEntidad.setVelocidadHorizontal(0);
 	}
 	
-	protected boolean cumpleCondicionesParaSalto() {
+	private boolean cumpleCondicionesParaSalto() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_W)==true && !miOyenteTeclas.estaSaltando()); 
 	}
 	
-	protected boolean cumpleCondicionesParaTirarFuego() {
+	private boolean cumpleCondicionesParaTirarFuego() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_SPACE) == true && !miOyenteTeclas.estaTirandoBolas());
 	}
 	
-	protected boolean ambasTeclasDeMovimientoHorizontalPresionadas() {
+	private boolean ambasTeclasDeMovimientoHorizontalPresionadas() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_A)==true && mapeoTeclasPresionadas.get(KeyEvent.VK_D)==true);
 	}
 	
-	protected boolean teclaMovimientoIzquierdaPresionada() {
+	private boolean teclaMovimientoIzquierdaPresionada() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_A) == true);
 	}
 	
-	protected boolean teclaMovimientoDerechaPresionada() {
+	private boolean teclaMovimientoDerechaPresionada() {
 		return (mapeoTeclasPresionadas.get(KeyEvent.VK_D) == true);
 	}
 	

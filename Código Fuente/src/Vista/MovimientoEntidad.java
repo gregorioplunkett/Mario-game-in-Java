@@ -2,16 +2,16 @@ package Vista;
 
 import ControladoraDeColisiones.ControladorDeColisiones;
 import Datos.Par;
-import Logica.HitBox;
+import Logica.Hitbox;
 
 public class MovimientoEntidad {
 	
 	private Par<Integer,Integer> velocidad;
 	private static final  int gravedad = 1;
 	private ControladorDeColisiones miControlador;
-	private HitBox entidadAMover;
+	private Hitbox entidadAMover;
 		
-	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical,HitBox entidadRecibida) {
+	public MovimientoEntidad(int velocidadHorizontal,int velocidadVertical,Hitbox entidadRecibida) {
 	    velocidad = new Par<Integer, Integer>(velocidadHorizontal,velocidadVertical);
 	    entidadAMover = entidadRecibida;
 		
@@ -78,7 +78,7 @@ public class MovimientoEntidad {
 			velocidad.setY(velocidad.getY() + gravedad);			
 	}
 	
-    public HitBox getEntidad() {
+    public Hitbox getEntidad() {
     	return entidadAMover;
     }
     

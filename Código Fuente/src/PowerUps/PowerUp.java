@@ -1,6 +1,6 @@
 package PowerUps;
 
-import Logica.HitBox;
+import Logica.Hitbox;
 import Logica.ObjetoColisionable;
 import Vista.EntidadGrafica;
 import Vista.ObserverGrafico;
@@ -12,7 +12,7 @@ public abstract class PowerUp extends EntidadGrafica implements ObjetoColisionab
 
     public PowerUp(Sprite sprite, int x, int y,int ancho,int alto) {
         spriteEntidad = sprite;
-        miHitbox = new HitBox(x,y,ancho,alto);
+        miHitbox = new Hitbox(x,y,ancho,alto);
     }
   
 
