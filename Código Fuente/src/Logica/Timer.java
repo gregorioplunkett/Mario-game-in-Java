@@ -3,29 +3,29 @@ package Logica;
 public class Timer implements Runnable{
 
     private int segundos;
-    private TimerListener listener;
+    private TimerListener temporizadorListener;
 
 
-    public Timer(int segundos) {
-        this.segundos = segundos;
+    public Timer(int segundosRecibidos) {
+        segundos = segundosRecibidos;
     }
 
-    public void setSegundos(int segundos) {
-        this.segundos = segundos;
+    public void setSegundos(int segundosRecibidos) {
+        segundos = segundosRecibidos;
     }
 
     public int getSegundos() {
         return segundos;
     }
 
-    public void setListener(TimerListener listener) {
-        this.listener = listener;
+    public void setListener(TimerListener listenerRecibidos) {
+    	temporizadorListener = listenerRecibidos;
     }
 
     public void run() {
         while (segundos >= 0) { 
-            if (listener != null) {
-                listener.onTimeChange(segundos);
+            if (temporizadorListener != null) {
+            	temporizadorListener.onTimeChange(segundos);
             } else {
                 System.out.println("No hay listener registrado");
             }

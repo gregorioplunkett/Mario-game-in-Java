@@ -14,19 +14,22 @@ public class Mover_Enemigo extends Mover_Entidad implements Runnable {
 		
 	public void run() {
         while (miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {       	
-        	coleccionEnemigos = miMapa.getEnemigos();
-            for (Enemigo e : coleccionEnemigos) {
-                e.moverEntidad();
-                e.notificarObserver();
-                e.getControladorDeMovimientoEnemigo().getControladorDeColisiones().buscarYAplicarColisionConEnemigos(e.getX(),e.getY(), e.getAncho(),e.getAlto());
-            }
-            miPantallaDeJuego.repaint();
-            try {
+        	moverYMostrarEnemigos();
+        	try {
                 Thread.sleep(10);
             } catch (InterruptedException ex) {
                 System.out.println("El hilo del jugador fue interrumpido.");
             }
         }
     }
+	
+	private void moverYMostrarEnemigos() {
+	    coleccionEnemigos = miMapa.getEnemigos();
+	    for (Enemigo e : coleccionEnemigos) {
+	        e.moverEntidad();
+	        e.notificarObserver();
+	        e.getControladorDeMovimientoEnemigo().getControladorDeColisiones().buscarYAplicarColisionConEnemigos(e.getX(), e.getY(), e.getAncho(), e.getAlto());
+	    }
+	}
 
 }

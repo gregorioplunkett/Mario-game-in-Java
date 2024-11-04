@@ -11,7 +11,7 @@ public class FabricaDeEntidad {
 		   miFabricaSprite = fabricaSprite;
 	}
 	
-	public PersonajeJugable getPersonajeJugable(int x, int y, int vida) {
+	public PersonajeJugable getPersonajeJugable(int x, int y) {
 		   Sprite spriteDePersonajeJugable = miFabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 		   PersonajeJugable personajejugable = new PersonajeJugable(spriteDePersonajeJugable, x, y,32,64, miFabricaSprite);
 		   ObserverGrafico observerPersonajeJugable = new ObserverGrafico(personajejugable);
@@ -22,51 +22,51 @@ public class FabricaDeEntidad {
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
 		   Sprite spriteKoopaTroopa = miFabricaSprite.getKoopaTroopaCaminandoAizquierda();
-		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,miFabricaSprite);
-		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
-		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
-		   return koopatroopaIzquierda;
+		   KoopaTroopa koopaTroopaEnemigo = new KoopaTroopa(spriteKoopaTroopa, x, y,miFabricaSprite);
+		   ObserverGrafico observerKoopaTroopa = new ObserverGrafico(koopaTroopaEnemigo);
+		   koopaTroopaEnemigo.setObserver(observerKoopaTroopa);
+		   return koopaTroopaEnemigo;
 	}
 
 	public Goomba getGoomba (int x, int y) {
 		   Sprite spriteGoomba = miFabricaSprite.getGoomba();
-		   Goomba goomba = new Goomba(spriteGoomba, x, y);
-		   ObserverGrafico observerGoomba = new ObserverGrafico(goomba);
-		   goomba.setObserver(observerGoomba);
-		   return goomba; 
+		   Goomba goombaEnemigo = new Goomba(spriteGoomba, x, y);
+		   ObserverGrafico observerGoomba = new ObserverGrafico(goombaEnemigo);
+		   goombaEnemigo.setObserver(observerGoomba);
+		   return goombaEnemigo; 
 	}
 	
 	public BuzzyBeetle getBuzzyBeetle(int x, int y) {
 		   Sprite spriteBuzzyBeetle = miFabricaSprite.getBuzzyBeetleCaminandoAizquierda();
-		   BuzzyBeetle buzzybeetleIzquierda = new BuzzyBeetle(spriteBuzzyBeetle, x, y,miFabricaSprite);
-		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzybeetleIzquierda);
-		   buzzybeetleIzquierda.setObserver(observerBuzzybeetleIzquierda); 
-		   return buzzybeetleIzquierda;
+		   BuzzyBeetle buzzyBeetleEnemigo = new BuzzyBeetle(spriteBuzzyBeetle, x, y,miFabricaSprite);
+		   ObserverGrafico observerBuzzybeetleIzquierda = new ObserverGrafico(buzzyBeetleEnemigo);
+		   buzzyBeetleEnemigo.setObserver(observerBuzzybeetleIzquierda); 
+		   return buzzyBeetleEnemigo;
 	}
 	
 	public Lakitu getLakitu(int x, int y) {
 		   Sprite spriteLakitu = miFabricaSprite.getLakituOrientacionIzquierda();
-		   Lakitu lakituIzquierda = new Lakitu(spriteLakitu, x, y,miFabricaSprite);
-		   ObserverGrafico observerLakituIzquierda = new ObserverGrafico(lakituIzquierda);
-		   lakituIzquierda.setObserver(observerLakituIzquierda);
-		   return lakituIzquierda;
+		   Lakitu lakituEnemigo = new Lakitu(spriteLakitu, x, y,miFabricaSprite);
+		   ObserverGrafico observerLakitu = new ObserverGrafico(lakituEnemigo);
+		   lakituEnemigo.setObserver(observerLakitu);
+		   return lakituEnemigo;
 	}
 	
 	
 	public PiranhaPlant getPiranhaPlant(int x, int y) {
 		   Sprite spritePiranhaPlant = miFabricaSprite.getPiranhaPlant();
-		   PiranhaPlant piranhaplant = new PiranhaPlant (spritePiranhaPlant, x, y);
-		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaplant);
-		   piranhaplant.setObserver(observerPiranhaPlant);
-		   return piranhaplant;
+		   PiranhaPlant piranhaPlantEnemigo = new PiranhaPlant (spritePiranhaPlant, x, y);
+		   ObserverGrafico observerPiranhaPlant  = new ObserverGrafico(piranhaPlantEnemigo);
+		   piranhaPlantEnemigo.setObserver(observerPiranhaPlant);
+		   return piranhaPlantEnemigo;
 	}
 	
 	public Spiny getSpiny(int x, int y) {
-	       Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
-	       Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,miFabricaSprite);
-	       ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
-	       spinyIzquierda.setObserver(observerSpinyIzquierda);
-	       return spinyIzquierda;
+	       Sprite spriteSpiny = miFabricaSprite.getSpinyOrientacionIzquierda();
+	       Spiny spinyEnemigo = new Spiny (spriteSpiny, x, y,miFabricaSprite);
+	       ObserverGrafico observerSpiny = new ObserverGrafico(spinyEnemigo);
+	       spinyEnemigo.setObserver(observerSpiny);
+	       return spinyEnemigo;
 	}
 	
 	
