@@ -82,8 +82,8 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 				break;				
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
-					if(!bloquedepregunta.fueGolpeado()) {
-						bloquedepregunta.pasarASolido();
+					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						bloquedepregunta.pasarABloqueSolido();
 					}
 				}
 				break;

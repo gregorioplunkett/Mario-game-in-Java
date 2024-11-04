@@ -206,7 +206,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarMoneda(moneda,direccion);
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		bandera.caer();
+		bandera.realziarCaidaDeBandera();
 		setPosX(60);
 		setPosY(540);
 		juego.avanzarAlSiguienteNivel();

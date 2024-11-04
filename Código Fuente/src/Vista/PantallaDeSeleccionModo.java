@@ -53,7 +53,7 @@ public class PantallaDeSeleccionModo extends JPanel {
 	private void registrarOyenteDelModo2() {
 		BotonModo2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.iniciarJuegoModo("modo 2");
+				controladorDeVistasAsociado.iniciarModoDeJuegoSeleccionado(("modo 2"));
 			}
 		});
 	}
@@ -61,7 +61,7 @@ public class PantallaDeSeleccionModo extends JPanel {
 	private void registrarOyenteDelModo1() {
 		BotonModo1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorDeVistasAsociado.iniciarJuegoModo("modo 1");
+				controladorDeVistasAsociado.iniciarModoDeJuegoSeleccionado(("modo 1"));
 			}
 		});
 	}

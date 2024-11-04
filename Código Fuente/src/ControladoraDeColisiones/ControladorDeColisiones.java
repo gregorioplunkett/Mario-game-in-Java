@@ -18,13 +18,13 @@ public abstract class ControladorDeColisiones {
 	protected CopyOnWriteArrayList<BloquePiso> miPiso;
 	protected Mapa miMapa;
 	
-	public ControladorDeColisiones(Mapa mapa) {
-        misEnemigos = mapa.getEnemigos();
-        misPlataformas = mapa.getPlataformas();
-        misPowerUps = mapa.getPowerUps();
-        miPersonajeJugable = mapa.getPersonajeJugable();
-        miPiso = mapa.getBloquePiso();
-        miMapa = mapa;
+	public ControladorDeColisiones(Mapa mapaRecibido) {
+        misEnemigos = mapaRecibido.getEnemigos(); 
+        misPlataformas = mapaRecibido.getPlataformas();
+        misPowerUps = mapaRecibido.getPowerUps();
+        miPersonajeJugable = mapaRecibido.getPersonajeJugable();
+        miPiso = mapaRecibido.getBloquePiso();
+        miMapa = mapaRecibido;
 	} 
 	
     public abstract boolean buscarYAplicarColision(int x, int y, int ancho, int alto);

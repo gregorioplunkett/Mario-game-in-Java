@@ -13,7 +13,7 @@ public class Sonido {
 	}
 	
     public void ReproducirSonidoDeAccion(String rutaDelArchivoDelSonido) {   	
-        try {
+        try { 
             AudioInputStream audioAReproducir = AudioSystem.getAudioInputStream(new File(rutaDelArchivoDelSonido));
             reproducirSonido = AudioSystem.getClip();
             reproducirSonido.open(audioAReproducir);

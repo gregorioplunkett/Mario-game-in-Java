@@ -1,7 +1,7 @@
 package Entidades;
 
+
 import Logica.Hitbox;
-import Vista.EntidadGrafica;
 import Fabricas.Sprite;
 
 

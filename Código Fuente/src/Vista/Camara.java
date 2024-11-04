@@ -5,42 +5,62 @@ import javax.swing.JScrollPane;
 
 public class Camara {
 
-    private JScrollPane scrollPane;
-    private JLabel fondoDelJuego;
-    private int posicionMaximaMario;
-
-    public Camara (JScrollPane scrollPane, JLabel fondoDelJuego) {
-        this.scrollPane = scrollPane;
-        this.fondoDelJuego = fondoDelJuego;
-        posicionMaximaMario = 0; 
+    private JScrollPane miScrollPane;
+    private JLabel miFondoDelJuego;
+    private int posicionMaximaPersonajeJugable, anchoVista, posicionDeMario, nuevaPosicionScrollBar, maxScroll;
+    
+    public Camara (JScrollPane scrollPaneRecibido, JLabel fondoDelJuegoRecibido) {
+    	miScrollPane = scrollPaneRecibido;
+    	miFondoDelJuego = fondoDelJuegoRecibido;
+        posicionMaximaPersonajeJugable = 0; 
     }
     
     public void setPosicionMaximaMario() {
-    	posicionMaximaMario = 0;
+    	posicionMaximaPersonajeJugable = 0;
     }
 
-    public void actualizarScrollBar(int posicionActualDeMarioEnX) {
-        int anchoVista = scrollPane.getViewport().getWidth();
-        int posicionDeMario = posicionActualDeMarioEnX;
-        if (posicionDeMario > posicionMaximaMario) {
-            posicionMaximaMario = posicionDeMario;
+    public void actualizarScrollBar(int posicionActualDePersonajeJugableEnX) {
+        anchoVista = obtenerAnchoVista();
+        posicionDeMario = posicionActualDePersonajeJugableEnX;
+        actualizarElScrollBar();
+        
+    }
+
+    private void actualizarElScrollBar() {
+    	actualizarPosicionMaximaMario();
+        nuevaPosicionScrollBar = calcularPosicionScrollBar();
+        miScrollPane.getHorizontalScrollBar().setValue(nuevaPosicionScrollBar);
+    }
+    
+    private int obtenerAnchoVista() {
+        return miScrollPane.getViewport().getWidth();
+    }
+
+    private void actualizarPosicionMaximaMario() {
+        if (posicionDeMario > posicionMaximaPersonajeJugable) {
+        	posicionMaximaPersonajeJugable = posicionDeMario;
         }
-        int nuevaPosicionScrollBar = 0;
-        if (posicionMaximaMario >= anchoVista / 2) {
-            nuevaPosicionScrollBar = posicionMaximaMario - (anchoVista / 2);
+    }
+
+    private int calcularPosicionScrollBar() {
+        int nuevaPosicion = 0;
+        
+        if (posicionMaximaPersonajeJugable >= anchoVista / 2) {
+            nuevaPosicion = posicionMaximaPersonajeJugable - (anchoVista / 2);
         }
-        int maxScroll = fondoDelJuego.getWidth() - anchoVista;
-        nuevaPosicionScrollBar = Math.min(nuevaPosicionScrollBar, maxScroll);
-        scrollPane.getHorizontalScrollBar().setValue(nuevaPosicionScrollBar);
+        
+        maxScroll = miFondoDelJuego.getWidth() - anchoVista;
+        return Math.min(nuevaPosicion, maxScroll);
     }
 
     public int getPosicionCamara() {
-        return scrollPane.getHorizontalScrollBar().getValue();
+        return miScrollPane.getHorizontalScrollBar().getValue();
     }
 
     public void resetearCamara() {
-        scrollPane.getHorizontalScrollBar().setValue(0);
+    	miScrollPane.getHorizontalScrollBar().setValue(0);
         setPosicionMaximaMario(); //TODO revisar si esta correcto
+
     }
 
 }

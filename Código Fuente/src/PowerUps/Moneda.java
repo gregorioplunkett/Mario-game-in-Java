@@ -6,13 +6,12 @@ import Logica.VisitorPersonaje;
 
 public class Moneda extends PowerUp {
 	
-	public Moneda(Sprite sprite, int x, int y,int ancho,int alto) {
-		super(sprite,x,y,ancho,alto);
+	public Moneda(Sprite spriteDeMoneda, int x, int y, int ancho, int alto) {
+		super(spriteDeMoneda, x, y, ancho, alto);
 	}
 
-	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
-		visitor.visitarMoneda(this, direccion);
+	public void accept(VisitorPersonaje visitor,DireccionColision direccionDeColision) {
+		visitor.visitarMoneda(this, direccionDeColision);
 	}
-
 	
 }

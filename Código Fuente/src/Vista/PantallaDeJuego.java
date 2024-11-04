@@ -20,46 +20,30 @@ import Logica.TimerListener;
 
 public class PantallaDeJuego extends JPanel implements TimerListener {
 	private ControladorDeVistas controladorDeVistasAsociado;
-    private JLabel fondoDelJuego;
-    private int limiteMapIzquierdo;
-    private int limiteMapDerecho;
+    private int limiteMapIzquierdo, limiteMapDerecho, tiempoDeJuegoRestante;
     private Camara camaraAsociadaAlJugador;
     private Sonido reproductor;
     private JScrollPane  scrollPane;
-    private JLabel puntaje;
-    private JLabel vidas;
-    private JLabel nivelActual;
-    private JLabel monedasActuales;
+    private JLabel fondoDelJuego, puntaje, vidas, nivelActual, monedasActuales, timerLabel;
     private JLayeredPane capasSobrePantalla;
-    private JLabel timerLabel;
-    private int tiempoRestante;
     private ManagerFuente managerFuente;
     
     public PantallaDeJuego(ControladorDeVistas controladorDeVistasRecibido) {
     	setLayout(new BorderLayout());
         controladorDeVistasAsociado = controladorDeVistasRecibido;
+        requestFocus();
         setFocusable(true);
         reproductor = new Sonido();  
         managerFuente = new ManagerFuente();
-        tiempoRestante = 350;
+        tiempoDeJuegoRestante = 350;
     }
        
     public void paintComponent(Graphics g) {    	
         super.paintComponent(g);     
    }
-    
-  /*  public Image cargarImagen(String ruta) { 
-        try {
-        	String rutaImagen = "./Recursos";
-            return ImageIO.read(new File(rutaImagen + ruta));
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }*/
 
     public void inicializarFondo() {
-    	if(fondoDelJuego==null)    		
+    	if(fondoDelJuego == null)    		
     		agregarImagenFondo();
     }
     
@@ -68,7 +52,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         if (scrollPane != null) {
         	scrollPane.remove(fondoDelJuego);
         	fondoDelJuego = null;
-            this.remove(scrollPane );  
+            this.remove(scrollPane);  
             scrollPane  = null;        
             revalidate();            
             repaint();                       
@@ -93,14 +77,14 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(1500 * 8, 700, Image.SCALE_SMOOTH);
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    fondoDelJuego.setLayout(null);
-	    fondoDelJuego.setBounds(0, 0, 1500 * 8, 700);   //TODO por que esto es asi?
+	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);   //TODO por que esto es asi?
 	}
 	
 	private void crearYEstablecerScrollPane() {
 		scrollPane = new JScrollPane(fondoDelJuego);
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
-		scrollPane.setBounds(0, 0, 1200, 700); 
+		scrollPane.setBounds(0, 0, ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo); 
 		capasSobrePantalla.add(scrollPane, Integer.valueOf(0)); //TODO por que hace falta el value of
 	}
 	
@@ -165,7 +149,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 
     private void agregarPanelTimer() {
        	timerLabel = new JLabel();
-        timerLabel.setText("Timer: "+ tiempoRestante);
+        timerLabel.setText("Timer: " + tiempoDeJuegoRestante);
         timerLabel.setFont(managerFuente.getFont(22));
         timerLabel.setForeground(Color.WHITE);
         timerLabel.setBounds(50, 30, 100, 40);
@@ -219,7 +203,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     public void onTimeChange(int segundosRestantes) {
         SwingUtilities.invokeLater(() -> {
-            tiempoRestante = segundosRestantes;
+        	tiempoDeJuegoRestante = segundosRestantes;
             if (timerLabel != null) {
                 timerLabel.setText(String.format("%d s", segundosRestantes));
             }
@@ -249,6 +233,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     
     public int getTiempoRestante() {
-        return tiempoRestante;
+        return tiempoDeJuegoRestante;
     }
 }
