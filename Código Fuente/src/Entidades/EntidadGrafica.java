@@ -2,14 +2,14 @@ package Entidades;
 
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
-import Logica.HitBox;
 import Vista.ObserverGrafico;
+import Logica.Hitbox;
 
 public abstract class  EntidadGrafica {
 	
 	protected Sprite spriteEntidad;
 	protected ObserverGrafico observerEntidad;
-	protected HitBox miHitbox;
+	protected Hitbox miHitbox;
 	protected FabricaDeSprite fabricaSprite;
 	
 	public Sprite getSprite() {
@@ -64,7 +64,7 @@ public abstract class  EntidadGrafica {
 		miHitbox.setAlto(alto);
 	}
 	
-	public HitBox getHitBox() {
+	public Hitbox getHitBox() {
 		return miHitbox;
 	}
 	

@@ -14,9 +14,7 @@ import Datos.Ranking.JugadorRanking;
 public class Ranking {
 	private String rutaDeRankingDeJugadores;
 	private List<JugadorRanking> listaDeJugadores;
-	
-	
-	
+		
 	public Ranking(String rutaArchivoDeJugadores) {
 		rutaDeRankingDeJugadores = rutaArchivoDeJugadores;
 		listaDeJugadores = new ArrayList<JugadorRanking>();
@@ -55,19 +53,23 @@ public class Ranking {
 	
     public void leerRanking() {
     	 try(BufferedReader LectorDelRanking = new BufferedReader(new FileReader(rutaDeRankingDeJugadores))) {
-             String LineaLeida;
-             while ((LineaLeida = LectorDelRanking.readLine()) != null) {
-                 String[] PartesDeLaLinea = LineaLeida.split(",");
-                 String nombreJugador = PartesDeLaLinea[0];
-                 int puntosJugador = Integer.parseInt(PartesDeLaLinea[1]);
-                 JugadorRanking Jugador = new JugadorRanking(nombreJugador, puntosJugador);
-                 listaDeJugadores.add(Jugador);
+             String lineaLeida;
+             while ((lineaLeida = LectorDelRanking.readLine()) != null) {
+               establecerLineaDeRanking(lineaLeida);
              }
              ordenarRanking();
          } catch (IOException e) {
              e.printStackTrace();
          }
     
+    }
+    
+    private void establecerLineaDeRanking(String lineaLeida) {
+    	  String[] PartesDeLaLinea = lineaLeida.split(",");
+          String nombreJugador = PartesDeLaLinea[0];
+          int puntosJugador = Integer.parseInt(PartesDeLaLinea[1]);
+          JugadorRanking Jugador = new JugadorRanking(nombreJugador, puntosJugador);
+          listaDeJugadores.add(Jugador);
     }
     
     private void ordenarRanking() {    	

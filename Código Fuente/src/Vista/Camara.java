@@ -59,6 +59,8 @@ public class Camara {
 
     public void resetearCamara() {
     	miScrollPane.getHorizontalScrollBar().setValue(0);
+        setPosicionMaximaMario(); //TODO revisar si esta correcto
+
     }
 
 }

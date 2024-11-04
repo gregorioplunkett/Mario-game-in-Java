@@ -6,7 +6,7 @@ import Fabricas.Sprite;
 import Plataformas.*;
 import PowerUps.*;
 
-public class PersonajeGrande extends estadoDelPersonajeJugable{
+public class PersonajeGrande extends EstadoDelPersonajeJugable{
 
 	
 	public PersonajeGrande(PersonajeJugable personajejugable) {
@@ -22,7 +22,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 	} 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
+		EstadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(30);
@@ -30,7 +30,7 @@ public class PersonajeGrande extends estadoDelPersonajeJugable{
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeFuego(miPersonajeJugable);
+		EstadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeFuego(miPersonajeJugable);
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(30);

@@ -3,15 +3,17 @@ package Vista;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-
 import Entidades.EntidadGrafica;
-import Logica.HitBox;
+import Logica.Hitbox;
+
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
 	private EntidadGrafica miEntidadGrafica;
-	private HitBox miHitbox;
+	private Hitbox miHitbox;
+	private PantallaDeJuego miPantalla;
+
 	
 	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();

@@ -63,7 +63,7 @@ public class Mapa {
 	    	eliminarBloquesDePiso(piso);
 	    }
 	    
-	    moverjugador.reiniciarPosicion();
+	  //  moverjugador.reiniciarPosicion();
 	}
 	
 	public void agregarPersonajeJugable(PersonajeJugable p){

@@ -8,20 +8,20 @@ import Fabricas.Sprite;
 import Logica.VisitorPersonaje;
 
 public class KoopaTroopa extends Enemigo {
-	private EstadoKoopaTroopa MiEstado;
+	private EstadoKoopaTroopa miEstado;
 	private FabricaDeSprite fabricaSprite;
 
 	
 	
 	public KoopaTroopa(Sprite sprite, int x, int y,FabricaDeSprite fabricasprite) {
 		super(sprite, x, y,32,48);
-		MiEstado = new KoopaTroopaEstadoNormal(this);
+		miEstado = new KoopaTroopaEstadoNormal(this);
 		fabricaSprite = fabricasprite;
 		controladorDeMovimientoEnemigo.setVelocidad(-1,1); 
 	}
 	
 	public void SetEstado(EstadoKoopaTroopa estado){
-		MiEstado = estado;
+		miEstado = estado;
 	}
 
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
@@ -30,16 +30,16 @@ public class KoopaTroopa extends Enemigo {
 
 	
 	public void recibirUnGolpe() {
-		MiEstado.recibioUnGolpe();
-	} 
 
-	
+		miEstado.recibioUnGolpe();
+	}
+
 	public FabricaDeSprite getFabricaSprite() {
 		return fabricaSprite; 
 	}
 	
 	public EstadoKoopaTroopa getEstado() {
-		return MiEstado;
+		return miEstado;
 	}
 	
 	public void notificarObserver() {
@@ -48,7 +48,7 @@ public class KoopaTroopa extends Enemigo {
 
 
 	public void cambiarOrientacion() {
-		MiEstado.cambiarOrientacion();
+		miEstado.cambiarOrientacion();
 	}
 
 	

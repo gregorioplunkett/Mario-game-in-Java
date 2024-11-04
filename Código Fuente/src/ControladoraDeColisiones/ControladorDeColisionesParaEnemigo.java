@@ -20,7 +20,6 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     
     public boolean  buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
-        // Verifico colisiones con todos los objetos del mapa
         hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.buscarYAplicarColisionConPlataformas(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
@@ -53,9 +52,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
             	if((this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma))&&!((this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)||(this.esColisionDesdeAbajo(futuraHitbox,hitboxPlataforma))))){
             			this.enemigoActual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-            			this.enemigoActual.cambiarOrientacion();
-            		//	System.out.println("entra aca (plataforma)");
-            		
+            			this.enemigoActual.cambiarOrientacion();           		
             	}
                 hayColision = true;
             }
@@ -71,7 +68,6 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
         while (itEnemigo.hasNext() && !hayColision) {
             Enemigo enemigo = itEnemigo.next();
 
-            //Ignorar el enemigo actual
             if (enemigo == enemigoActual) {
                 continue;
             }
@@ -154,6 +150,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             if (enemigo == enemigoActual) {
                 continue;
             }
+            
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
             if (futuraHitbox.intersects(hitboxEnemigo)) {
                 hayColision = true;
@@ -192,7 +189,5 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
 		}
 		return hayColision;
 	}
-
-
-
+	
 }

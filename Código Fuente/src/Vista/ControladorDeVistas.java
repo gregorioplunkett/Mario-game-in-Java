@@ -157,4 +157,12 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
             pantallaJuegoAsociada.revalidate();
          }
     }
+    
+    public void resetearCamaraYScrollbar() {
+    	this.pantallaJuegoAsociada.getCamara().resetearCamara();
+    	this.pantallaJuegoAsociada.getCamara().setPosicionMaximaMario();
+    	this.pantallaJuegoAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+    	this.pantallaJuegoAsociada.actualizarVida(this.miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+    }
+
 }

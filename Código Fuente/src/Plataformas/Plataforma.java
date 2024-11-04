@@ -1,7 +1,7 @@
 package Plataformas;
 
 
-import Logica.HitBox;
+import Logica.Hitbox;
 import Logica.ObjetoColisionable;
 import Vista.ObserverGrafico;
 
@@ -14,9 +14,9 @@ import Fabricas.Sprite;
 public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
     protected ObserverGrafico observer;
 
-    public Plataforma(Sprite spriteDePlataforma, int x, int y, int ancho, int alto){
-        spriteEntidad = spriteDePlataforma;
-        miHitbox = new HitBox(x, y, ancho, alto);
+    public Plataforma(Sprite sprite, int x, int y,int ancho, int alto){
+        spriteEntidad = sprite;
+        miHitbox = new Hitbox(x,y,ancho,alto);
     } 
 
     public Sprite getSprite() {

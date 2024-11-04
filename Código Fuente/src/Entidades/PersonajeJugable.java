@@ -15,7 +15,7 @@ import Fabricas.*;
 public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	private int vidasDelPersonaje, puntosAsociadosAlPersonaje;
-	private estadoDelPersonajeJugable estadoPersonajeJugable;
+	private EstadoDelPersonajeJugable estadoPersonajeJugable;
 	private String nombreDelJugador;
 	private int orientacionDelPersonaje;
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
@@ -60,7 +60,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
     	nombreDelJugador = NombreObtenido;  	
     }
     
-    public void setEstadoDelPersonaje(estadoDelPersonajeJugable estadoDePersonajeRecibido) {
+    public void setEstadoDelPersonaje(EstadoDelPersonajeJugable estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
     }
    	
@@ -80,7 +80,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return vidasDelPersonaje;
 	}
 	
-	public estadoDelPersonajeJugable getEstadoDelPersonaje() {
+	public EstadoDelPersonajeJugable getEstadoDelPersonaje() {
 		return estadoPersonajeJugable;
 	}
 	
@@ -125,20 +125,20 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-	    if (!vidaRestada) {
-	        vidaPerdidaDelPersonaje = true;
-	        setEstadoDelPersonaje(new PersonajeInvencible(this));;
-	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
-	        vidasDelPersonaje = vidasDelPersonaje - 1;
-	        vidaRestada = true;
-	        juego.cargarNivel(juego.obtenerRutaNivelActual());
-	    }
-	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
+		vidasDelPersonaje--;
+		if(vidasDelPersonaje==0) {
+			juego.gameOver();
+		}
+		else {
+			setPosX(60);
+			setPosY(540);
+			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
+			notificarObserver();
+			spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+			juego.reiniciarNivel();
+		}
 	}
-
-	public void resetearVidaRestada() {
-	    vidaRestada = false;
-	}
+	
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
 		boolean colision = false;
@@ -207,6 +207,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		bandera.realziarCaidaDeBandera();
+		setPosX(60);
+		setPosY(540);
 		juego.avanzarAlSiguienteNivel();
 	}
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
