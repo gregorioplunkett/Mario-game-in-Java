@@ -18,7 +18,6 @@ public class ManagerFuente {
         	customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
-            // En caso de error, usar una fuente del sistema
             customFont = new Font("Arial", Font.PLAIN, 12);
         }
     }

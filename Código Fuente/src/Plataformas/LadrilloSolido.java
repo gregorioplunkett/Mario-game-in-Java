@@ -8,27 +8,10 @@ import Logica.VisitorPersonaje;
 
 
 public class LadrilloSolido extends BloqueSolido {
-	//protected JLabel miFondo;
 	
 	public LadrilloSolido(Sprite sprite, int x, int y,int ancho, int alto){
 		super(sprite,x,y,ancho,alto);
 	}
-
-//    public void Destruirse(){                               NO ES NECESARIO, BORRAR
-//    	estaroto = true;
-//    	miFondo.remove((ObserverGrafico) observerEntidad);
-//    	
-//    	
-//    	 new java.util.Timer().schedule(new java.util.TimerTask() {
-//             public void run() {
-//                 setAncho(0);
-//                 setAlto(0);
-//             }
-//         }, 100);
-//
-//    //    this.setAncho(0);
-//    //   this.setAlto(0);
- //   }
     
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarLadrilloSolido(this,direccion);

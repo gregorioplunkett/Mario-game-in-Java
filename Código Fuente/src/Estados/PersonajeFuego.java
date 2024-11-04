@@ -16,7 +16,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 
     private static final int TIEMPO_ENTRE_BOLAS = 600;
     private Timer tiempoDeLanzamiento;
-    private boolean puedeTirar;
+    private boolean puedeTirarBola;
 
 	 
 	public PersonajeFuego(PersonajeJugable personajejugable) {
@@ -24,12 +24,12 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 		altoDelEstado = 64;
         anchoDelEstado = personajejugable.getAncho();
 		personajejugable.setSprite(personajejugable.getFabricaSprite().getPersonajeJugableFuegoOrientacionDerecha());
-		this.puedeTirar = true;
+		this.puedeTirarBola = true;
 		miPersonajeJugable.setAlto(altoDelEstado);
 	}
 	
 	public void tirarBolaDeFuego() {		
-        if (puedeTirar) {
+        if (puedeTirarBola) {
         	BolaDeFuego bolaDeFuegoCreada;
         	if (miPersonajeJugable.getOrientacion() == 1) {
         	    bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() + 20, miPersonajeJugable.getY() + 20);
@@ -40,11 +40,11 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
         	}
         	miPersonajeJugable.getJuego().getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeLanzarBolaDeFuego();
         	miPersonajeJugable.getJuego().getMapaDelJuego().agregarBolaDeFuego(bolaDeFuegoCreada);
-            puedeTirar = false; 
+            puedeTirarBola = false; 
             
             tiempoDeLanzamiento = new Timer(TIEMPO_ENTRE_BOLAS, new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                    puedeTirar = true;
+                    puedeTirarBola = true;
                     tiempoDeLanzamiento.stop(); 
                 }
             });

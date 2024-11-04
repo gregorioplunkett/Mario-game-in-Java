@@ -5,7 +5,6 @@ import Fabricas.Sprite;
 import Logica.*;
 
 public class Bandera extends Plataforma {
-	private boolean checkPointCambioDeMapa;
 	public boolean EnElSuelo;
 	
 	public Bandera(Sprite sprite, int x, int y,int ancho,int alto){
@@ -41,20 +40,6 @@ public class Bandera extends Plataforma {
 	        e.printStackTrace();
 	    }
 	}
-	
-//	public void caer() {
-//		while(!EnElSuelo) {
-//			int posY = this.getY();
-//			if (posY < 520) {
-//				posY += 1;
-//            if (posY >= 520) {
-//                posY = 520; 
-//            }
- //           this.setPosY(posY);
-//            this.notificarObserver();
-//			}
-//		}
-//    }
 	
 	public boolean EstaEnElSuelo() {
 		return EnElSuelo;

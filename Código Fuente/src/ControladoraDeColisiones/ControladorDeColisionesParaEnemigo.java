@@ -10,11 +10,11 @@ import Plataformas.Plataforma;
 import PowerUps.PowerUp;
 
 public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones {
-	private Enemigo enemigoactual;
+	private Enemigo enemigoActual;
 
     public ControladorDeColisionesParaEnemigo (Mapa mapa, Enemigo enemigoActual) {
     	super(mapa);
-        enemigoactual = enemigoActual;
+        this.enemigoActual = enemigoActual;
     }
     
     
@@ -52,8 +52,8 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
             	if((this.esColisionDesdeDerecha(futuraHitbox, hitboxPlataforma)||this.esColisionDesdeIzquierda(futuraHitbox, hitboxPlataforma))&&!((this.esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)||(this.esColisionDesdeAbajo(futuraHitbox,hitboxPlataforma))))){
-            			this.enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-            			this.enemigoactual.cambiarOrientacion();
+            			this.enemigoActual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+            			this.enemigoActual.cambiarOrientacion();
             		//	System.out.println("entra aca (plataforma)");
             		
             	}
@@ -72,7 +72,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             Enemigo enemigo = itEnemigo.next();
 
             //Ignorar el enemigo actual
-            if (enemigo == enemigoactual) {
+            if (enemigo == enemigoActual) {
                 continue;
             }
 
@@ -81,8 +81,8 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
             if (futuraHitbox.intersects(hitboxEnemigo)) { 
                 hayColision = true;
                 if((esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo) || (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) && !(esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
-        			enemigoactual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-        			enemigoactual.cambiarOrientacion();
+        			enemigoActual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+        			enemigoActual.cambiarOrientacion();
         		
                 }
             }
@@ -107,19 +107,19 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     
     
 	public boolean esColisionDesdeArriba(Rectangle personaje, Rectangle objeto) { 
-        return personaje.y + personaje.height <= objeto.y + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
+        return personaje.y + personaje.height <= objeto.y + enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
     }
 
     public boolean esColisionDesdeAbajo(Rectangle personaje, Rectangle objeto) {
-        return personaje.y >= objeto.y + objeto.height + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
+        return personaje.y >= objeto.y + objeto.height + enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadVertical();
     }
 
     public boolean esColisionDesdeIzquierda(Rectangle personaje, Rectangle objeto) {
-        return personaje.x + personaje.width <= objeto.x + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
+        return personaje.x + personaje.width <= objeto.x + enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
     }
 
     public boolean esColisionDesdeDerecha(Rectangle personaje, Rectangle objeto) {
-        return personaje.x >= objeto.x + objeto.width + enemigoactual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
+        return personaje.x >= objeto.x + objeto.width + enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal();
     }
     
     public void setMapa(Mapa mapa) {
@@ -151,8 +151,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
         Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
         while (itEnemigo.hasNext() && !hayColision) {
             Enemigo enemigo = itEnemigo.next();
-            //Ignorar el enemigo actual
-            if (enemigo == enemigoactual) {
+            if (enemigo == enemigoActual) {
                 continue;
             }
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
@@ -185,9 +184,9 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();
     	        
 		while (itBloquePiso.hasNext() && !hayColision) {
-			BloquePiso power = itBloquePiso.next();
-			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
-			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+			BloquePiso bloquePiso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(bloquePiso.getX(), bloquePiso.getY(), bloquePiso.getAncho(),bloquePiso.getAlto());
+			if (futuraHitbox.intersects(hitboxPiso)) { 
 				hayColision = true;
 			}
 		}

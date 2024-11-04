@@ -29,7 +29,6 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
  
     public boolean buscarYAplicarColision(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
-    	// Verifico colisiones con todos los objetos del mapa
     	hayColision = buscarYAplicarColisionConPiso(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPlataformas(x, y, anchoJugador, altoJugador)|| buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPowerUps(x, y, anchoJugador, altoJugador);
     	        
         return hayColision;  
@@ -75,17 +74,13 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
             Rectangle hitboxEnemigo = new Rectangle(enemigo.getX() , enemigo.getY(), enemigo.getAncho(),enemigo.getAlto());
             if (futuraHitbox.intersects(hitboxEnemigo)) {
                 if (esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)) {
-                    //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() - miPersonajeJugable.getAlto());
                     enemigo.accept(miPersonajeJugable, DireccionColision.ARRIBA);
                     miPersonajeJugable.rebotar();
                 } else if (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) {
-                    //miPersonajeJugable.getHitBox().setPosX(enemigo.getX() - enemigo.getAncho());
                     enemigo.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
                 } else if (esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo)) {
-                    //miPersonajeJugable.getHitBox().setPosX(enemigo.getX() + enemigo.getAncho());
                     enemigo.accept(miPersonajeJugable, DireccionColision.DERECHA);
                 } else  {
-                    //miPersonajeJugable.getHitBox().setPosY(enemigo.getY() + enemigo.getAlto());
                     enemigo.accept(miPersonajeJugable, DireccionColision.ABAJO);
                 }
                 hayColision = true;
@@ -99,10 +94,10 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	Iterator<PowerUp> itPowerUp = misPowerUps.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
 		while (itPowerUp.hasNext() && !hayColision) {
-			PowerUp power = itPowerUp.next();
-			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			PowerUp powerUp = itPowerUp.next();
+			Rectangle hitboxPowerUp = new Rectangle(powerUp.getX(), powerUp.getY(), powerUp.getAncho(), powerUp.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) {
-				power.accept(miPersonajeJugable, null);
+				powerUp.accept(miPersonajeJugable, null);
 				hayColision = true;
 			}
 		}		
@@ -115,9 +110,9 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
 		while (itBloquePiso.hasNext() && !hayColision) {
-			BloquePiso power = itBloquePiso.next();
-			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
-			if (futuraHitbox.intersects(hitboxPowerUp)) { 
+			BloquePiso bloquePiso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(bloquePiso.getX(), bloquePiso.getY(), bloquePiso.getAncho(), bloquePiso.getAlto());
+			if (futuraHitbox.intersects(hitboxPiso)) { 
 				hayColision = true;
 			}
 		}

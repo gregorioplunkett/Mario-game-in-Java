@@ -3,11 +3,11 @@ package Logica;
 import Vista.PantallaDeJuego;
 
 public class Mover_Entidad {
-	protected PantallaDeJuego miPantallaAsociada;
+	protected PantallaDeJuego miPantallaDeJuego;
 	protected Mapa miMapa;
 	
 	public Mover_Entidad(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
-		miPantallaAsociada = pantallaDeJuegoRecibida;
+		miPantallaDeJuego = pantallaDeJuegoRecibida;
 		miMapa = mapaRecibido;
 	}
 

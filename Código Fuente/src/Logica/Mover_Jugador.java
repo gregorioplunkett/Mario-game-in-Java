@@ -15,13 +15,13 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
 		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
 		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
-		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,miPantallaAsociada);
+		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,miPantallaDeJuego);
 		controlInput.getOyenteTeclas().setSaltando(true);
 		controlInput.getOyenteTeclas().setTirandoBolas(true);
 		controlInput.setearTeclasComoNoPresionadas();
-		miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
-		miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
-		while(miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
+		miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+		miPantallaDeJuego.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
+		while(miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
 		   if (miMapa.getPersonajeJugable().haPerdidoVida()) { 				   
 					chequearVidaYPosicionPersonaje();
 		   } else {
@@ -29,7 +29,6 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 					procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
 			        actualizarJuego();
 		   } 
-		 //  System.out.println("Posicion en x: " + miMapa.getPersonajeJugable().getX());
 		   try {				
 		    	Thread.sleep(10);
 		   } catch (InterruptedException e) {
@@ -40,25 +39,25 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	
 	private void chequearVidaYPosicionPersonaje() {
 	    if (miMapa.getPersonajeJugable().getVidasDelPersonajeJugable() <= 0) {
-	        miPantallaAsociada.getControladorDeVistas().getJuego().gameOver();
+	        miPantallaDeJuego.getControladorDeVistas().getJuego().gameOver();
 	    }
 	    reiniciarPosicion();
 	    miMapa.getPersonajeJugable().resetearVidaRestada();	    
-	    miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
+	    miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	}
 	
 	private void chequeoDeTiempoDePartida() {
-		if(miPantallaAsociada.getTiempoRestante() == 0) {
-			miPantallaAsociada.getControladorDeVistas().getJuego().gameOver();
+		if(miPantallaDeJuego.getTiempoRestante() == 0) {
+			miPantallaDeJuego.getControladorDeVistas().getJuego().gameOver();
 		}
 	}
 	
 	private int chequeoPersonajeJugableNoSalgaDelMapa (int posXdeEntidad) {
 		int posX = posXdeEntidad;		
-        if (posX < miPantallaAsociada.getCamara().getPosicionCamara()) {          	
-            posX = miPantallaAsociada.getCamara().getPosicionCamara();               
-        } else if (posX > miPantallaAsociada.getLimiteMapaDerecho()) {           	
-            posX = miPantallaAsociada.getLimiteMapaDerecho();                      
+        if (posX < miPantallaDeJuego.getCamara().getPosicionCamara()) {          	
+            posX = miPantallaDeJuego.getCamara().getPosicionCamara();               
+        } else if (posX > miPantallaDeJuego.getLimiteMapaDerecho()) {           	
+            posX = miPantallaDeJuego.getLimiteMapaDerecho();                      
         }		         
 		return posX;
 	}
@@ -66,18 +65,18 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	public void reiniciarPosicion() {
 	    miMapa.getPersonajeJugable().setPosX(60);
 	    miMapa.getPersonajeJugable().setPosY(540);
-	    miPantallaAsociada.getCamara().resetearCamara();
+	    miPantallaDeJuego.getCamara().resetearCamara();
 	    miMapa.getPersonajeJugable().notificarObserver();
-	    miPantallaAsociada.getCamara().setPosicionMaximaMario();
-	    miPantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+	    miPantallaDeJuego.getCamara().setPosicionMaximaMario();
+	    miPantallaDeJuego.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 
 	private void actualizarJuego() {
-		miPantallaAsociada.actualizarNivel(miPantallaAsociada.getControladorDeVistas().getJuego().getNivelActual());
+		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 	//	miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 	//	miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
-		miPantallaAsociada.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
+		miPantallaDeJuego.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 	
 	private void procesarColisionesYMovimientos(MovimientoEntidad mov, ControladorInputTeclas controlInput, ControladorDeColisiones miControlador, PersonajeJugable personajeJugable) {

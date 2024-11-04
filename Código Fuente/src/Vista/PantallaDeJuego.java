@@ -171,8 +171,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         timerLabel.setVisible(true);
         
         JPanel panelCentral = new JPanel();
-        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER)); // lo pongo en el medio
-        panelCentral.setOpaque(false); // hago transparente el panel
+        panelCentral.setLayout(new FlowLayout(FlowLayout.CENTER));
+        panelCentral.setOpaque(false); 
         panelCentral.setBounds(0, 10, 1200, 50); 
         panelCentral.add(timerLabel);
         

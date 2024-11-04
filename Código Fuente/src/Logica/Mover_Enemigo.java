@@ -13,14 +13,14 @@ public class Mover_Enemigo extends Mover_Entidad implements Runnable {
 	}
 		
 	public void run() {
-        while (miPantallaAsociada.getControladorDeVistas().getJuego().getJuegoCorriendo()) {       	
+        while (miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {       	
         	coleccionEnemigos = miMapa.getEnemigos();
             for (Enemigo e : coleccionEnemigos) {
                 e.moverEntidad();
                 e.notificarObserver();
                 e.getControladorDeMovimientoEnemigo().getControladorDeColisiones().buscarYAplicarColisionConEnemigos(e.getX(),e.getY(), e.getAncho(),e.getAlto());
             }
-            miPantallaAsociada.repaint();
+            miPantallaDeJuego.repaint();
             try {
                 Thread.sleep(10);
             } catch (InterruptedException ex) {

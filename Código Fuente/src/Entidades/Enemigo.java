@@ -22,12 +22,12 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     public MovimientoEntidad getControladorDeMovimientoEnemigo() {
         return controladorDeMovimientoEnemigo;
     }
-
-    public abstract void cambiarOrientacion();
     
     public boolean estaVivo() {
     	return estaVivo;
     }
+    
+    public abstract void cambiarOrientacion();
     
     public void morir() {
     	estaVivo = false;

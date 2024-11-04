@@ -13,7 +13,6 @@ import Logica.VisitorPersonaje;
 public class Tuberia extends Plataforma{
 	private PiranhaPlant miPiranha;
 	private Timer tiempoDeSubidaPiranha;
-	private Timer tiempoDeBajadaPiranha;
 	private boolean subiendo = true;
 	
 	public Tuberia(Sprite sprite, int x, int y,int ancho,int alto, PiranhaPlant piranhaPlantAsociada) {
