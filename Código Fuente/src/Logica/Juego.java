@@ -146,6 +146,11 @@ public class Juego {
         setearSonidos();
 	}
 	
+	public void reiniciarNivel() {
+		ControladorDeVistas.resetearCamaraYScrollbar();
+		cargarNivel(obtenerRutaNivelActual());
+	}
+	
 	private void setearPantallasDelJuego() {
 		miMapa.resetear();
 		ControladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
@@ -161,6 +166,7 @@ public class Juego {
 	public void cargarNivel(String ruta) {
         miMapa.resetear();
         GeneradorMapaAsociado.generadorMapa(ruta,miMapa);
+        this.ControladorDeVistas.resetearCamaraYScrollbar();
         timer.setSegundos(350);
     }
 	

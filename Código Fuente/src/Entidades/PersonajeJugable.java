@@ -125,20 +125,28 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
-	    if (!vidaRestada) {
+	   /* if (!vidaRestada) {
 	        vidaPerdidaDelPersonaje = true;
 	        setEstadoDelPersonaje(new PersonajeInvencible(this));;
 	        spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 	        vidasDelPersonaje = vidasDelPersonaje - 1;
 	        vidaRestada = true;
 	        juego.cargarNivel(juego.obtenerRutaNivelActual());
+	    }*/
+		vidasDelPersonaje--;
+		if(vidasDelPersonaje==0) {
+			juego.gameOver();
+		}
+		else {
+			setPosX(60);
+			setPosY(540);
+			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
+			notificarObserver();
+			spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+			juego.reiniciarNivel();
 	    }
-	    juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
 	}
 
-	public void resetearVidaRestada() {
-	    vidaRestada = false;
-	}
 
 	public boolean ColisionBolaFuego(ObjetoColisionable o) {
 		boolean colision = false;
@@ -207,6 +215,8 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		bandera.caer();
+		setPosX(60);
+		setPosY(540);
 		juego.avanzarAlSiguienteNivel();
 	}
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {

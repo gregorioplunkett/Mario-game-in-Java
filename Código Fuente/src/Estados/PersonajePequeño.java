@@ -105,8 +105,8 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:
 			case ARRIBA:{
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 			}
 		}
@@ -120,8 +120,9 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case DERECHA:	
 				
 			case ABAJO:{
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				
 				break;	
 			}
 			
@@ -142,8 +143,8 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case IZQUIERDA:			
 			case DERECHA:
 			case ABAJO:	{
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;	
 			}
 			
@@ -163,8 +164,9 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:{
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-45);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				
 				break;	
 			}
 			
@@ -206,8 +208,8 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:	{			
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				break;
 			}
 		}
@@ -221,8 +223,9 @@ public class PersonajePequeño extends estadoDelPersonajeJugable{
 			case DERECHA:
 			case ARRIBA:
 			case ABAJO:{				
-				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
+				
 				break;
 			}
 	    }	
