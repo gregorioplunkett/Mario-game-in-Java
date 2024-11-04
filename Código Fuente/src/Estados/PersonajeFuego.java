@@ -12,7 +12,7 @@ import Plataformas.*;
 import PowerUps.*;
 import Vista.ObserverGrafico;
 
-public class PersonajeFuego extends estadoDelPersonajeJugable{
+public class PersonajeFuego extends EstadoDelPersonajeJugable{
 
     private static final int TIEMPO_ENTRE_BOLAS = 600;
     private Timer tiempoDeLanzamiento;
@@ -54,7 +54,7 @@ public class PersonajeFuego extends estadoDelPersonajeJugable{
 
 
 	public void visitarEstrella(Estrella estrella,DireccionColision direccion) {
-		estadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
+		EstadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.AgregarPuntos(30);	

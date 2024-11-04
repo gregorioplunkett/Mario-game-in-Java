@@ -5,12 +5,12 @@ import Plataformas.*;
 import PowerUps.*;
 
 
-public abstract class estadoDelPersonajeJugable{
+public abstract class EstadoDelPersonajeJugable{
 	
 	protected PersonajeJugable miPersonajeJugable;
 	protected int anchoDelEstado,altoDelEstado;
 	
-	public estadoDelPersonajeJugable(PersonajeJugable personajeJugableRecibido) {
+	public EstadoDelPersonajeJugable(PersonajeJugable personajeJugableRecibido) {
 		miPersonajeJugable = personajeJugableRecibido;
 	}
 	
@@ -44,7 +44,7 @@ public abstract class estadoDelPersonajeJugable{
 		return altoDelEstado;
 	}
 	
-	protected void reajustarPosXYParaNuevoEstado(estadoDelPersonajeJugable nuevoEstado) {
+	protected void reajustarPosXYParaNuevoEstado(EstadoDelPersonajeJugable nuevoEstado) {
 		int diferenciaEntreAlturas = altoDelEstado-nuevoEstado.getAltoDelEstado();
 		//int diferenciaentreancho no se necesita ahora, pero probar añadirlo despues
 		if(diferenciaEntreAlturas>=0) { //el nuevo estado es mas bajo

@@ -15,7 +15,7 @@ import Fabricas.*;
 public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	private int vidasDelPersonaje, puntosAsociadosAlPersonaje;
-	private estadoDelPersonajeJugable estadoPersonajeJugable;
+	private EstadoDelPersonajeJugable estadoPersonajeJugable;
 	private String nombreDelJugador;
 	private int orientacionDelPersonaje;
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
@@ -60,7 +60,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
     	nombreDelJugador = NombreObtenido;  	
     }
     
-    public void setEstadoDelPersonaje(estadoDelPersonajeJugable estadoDePersonajeRecibido) {
+    public void setEstadoDelPersonaje(EstadoDelPersonajeJugable estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
     }
    	
@@ -80,7 +80,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return vidasDelPersonaje;
 	}
 	
-	public estadoDelPersonajeJugable getEstadoDelPersonaje() {
+	public EstadoDelPersonajeJugable getEstadoDelPersonaje() {
 		return estadoPersonajeJugable;
 	}
 	

@@ -14,7 +14,7 @@ import Logica.Mapa;
 import Plataformas.*;
 import PowerUps.*;
 
-public class PersonajeInvencible extends estadoDelPersonajeJugable{
+public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 	private Timer tiempoDeInvencibilidad;
 	
 	public PersonajeInvencible(PersonajeJugable personajeJugableRecibido) {
@@ -22,21 +22,24 @@ public class PersonajeInvencible extends estadoDelPersonajeJugable{
         altoDelEstado = 32;
         anchoDelEstado = personajeJugableRecibido.getAncho(); 
         Mapa mapaActual = miPersonajeJugable.getJuego().getMapaDelJuego();
-        ControladorDeColisiones controlador_anterior = this.miPersonajeJugable.getControladorDeMovimientoPersonaje().getControladorDeColisiones();
+        ControladorDeColisiones controladorAnterior = this.miPersonajeJugable.getControladorDeMovimientoPersonaje().getControladorDeColisiones();
         this.miPersonajeJugable.getControladorDeMovimientoPersonaje().setControladorDeColisiones( new ControladorDeColisionesParaPersonajeInvencible(mapaActual));
 		tiempoDeInvencibilidad = new Timer(3000, new ActionListener() {
     	public void actionPerformed(ActionEvent e) {
-    		
-    		PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);
-    		reajustarPosXYParaNuevoEstado(estadoPrevio);
-    		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
-    		personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
-    		personajeJugableRecibido.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controlador_anterior);
-    		tiempoDeInvencibilidad.stop();    	
+    		volverAEstadoAnterior(personajeJugableRecibido,controladorAnterior);
     		}
 		});   
     tiempoDeInvencibilidad.start();
     }
+	
+	private void volverAEstadoAnterior(PersonajeJugable personajeJugableRecibido, ControladorDeColisiones controladorAnterior) {
+		PersonajePequeño estadoPrevio = new PersonajePequeño(personajeJugableRecibido);
+		reajustarPosXYParaNuevoEstado(estadoPrevio);
+		personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugablePequeñoOrientacionDerecha());
+		personajeJugableRecibido.setEstadoDelPersonaje(estadoPrevio);
+		personajeJugableRecibido.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorAnterior);
+		tiempoDeInvencibilidad.stop();    	
+	}
 	
 	public void tirarBolaDeFuego() {
 		
