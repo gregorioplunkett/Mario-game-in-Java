@@ -55,7 +55,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     		agregarImagenFondo();
     }
     
-<<<<<<< Updated upstream
     
     public void eliminarFondo() {
         if (scrollPane != null) {
@@ -68,10 +67,8 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         } 
     }
     
-	public void agregarImagenFondo() {		
-=======
+
     private void agregarImagenFondo() {		
->>>>>>> Stashed changes
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
 	    crearYEstablecerFondoDelJuego();
@@ -125,7 +122,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         puntaje.setFont(managerFuente.getFont(22));
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje);
-        capasSobrePantalla.add(panelPuntaje, 1);
+        capasSobrePantalla.add(panelPuntaje,Integer.valueOf(1));
     }
     
     private void agregarPanelMonedas() {
@@ -138,11 +135,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         monedasActuales.setFont(managerFuente.getFont(22));
         monedasActuales.setForeground(Color.WHITE);
         panelMoneda.add(monedasActuales);
-
-<<<<<<< Updated upstream
-        
-=======
->>>>>>> Stashed changes
         capasSobrePantalla.add(panelMoneda, Integer.valueOf(1)); 
     }
     

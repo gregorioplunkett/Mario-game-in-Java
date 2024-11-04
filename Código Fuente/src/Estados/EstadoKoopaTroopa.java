@@ -4,7 +4,6 @@ import Entidades.KoopaTroopa;
 
 public abstract class EstadoKoopaTroopa {
 	protected KoopaTroopa miKoopatroopa;
-	protected boolean debeMorir = false;
 	protected int anchoDelEstado,altoDelEstado;
 	
 	public EstadoKoopaTroopa(KoopaTroopa koopatroopa) {
@@ -14,8 +13,6 @@ public abstract class EstadoKoopaTroopa {
 	public abstract void recibioUnGolpe();
 	
 	public abstract void cambiarOrientacion();
-	
-	public abstract boolean debeMorir();
 	
 	public int getAnchoDelEstado() {
 		return anchoDelEstado;

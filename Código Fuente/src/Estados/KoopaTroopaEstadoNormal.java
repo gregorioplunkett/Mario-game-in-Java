@@ -10,8 +10,8 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 		anchoDelEstado = 40;
 		miKoopatroopa.setAlto(altoDelEstado);
 		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
-		System.out.println("alto del koopa troopa (estado normal)"+" "+miKoopatroopa.getAlto());
-		System.out.println("pos Y del koopa troopa estado normal"+" "+miKoopatroopa.getY());
+		//System.out.println("alto del koopa troopa (estado normal)"+" "+miKoopatroopa.getAlto());
+		//System.out.println("pos Y del koopa troopa estado normal"+" "+miKoopatroopa.getY());
 	}
 
 	public void cambiarOrientacion() {
@@ -26,14 +26,10 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 	public void recibioUnGolpe() {
 		EstadoKoopaTroopa nuevoEstado  =  new KoopaTroopaEstadoCaparazon(miKoopatroopa);
 		this.reajustarPosXYParaNuevoEstado(nuevoEstado);
-		System.out.println("alto del koopa troopa (estado caparazon)"+" "+miKoopatroopa.getAlto());
-		System.out.println("pos Y del koopa troopa estado caparazon"+" "+miKoopatroopa.getY());
+	//	System.out.println("alto del koopa troopa (estado caparazon)"+" "+miKoopatroopa.getAlto());
+		//System.out.println("pos Y del koopa troopa estado caparazon"+" "+miKoopatroopa.getY());
 		miKoopatroopa.SetEstado(nuevoEstado);
 	}
 
-	
-	public boolean debeMorir() {
-		return false;
-	}
 
 }
