@@ -19,7 +19,7 @@ public class Lakitu extends Enemigo {
 		super(sprite, x, y,32,48);
 		fabricaSprite= fabricaSpritesRecibida;
 		controladorDeMovimientoEnemigo.setVelocidad(1,0);
-		LanzarSpiny();
+		lanzarSpiny();
 	}
 
 	public void setAdaptadorMapa(AdaptadorMapaEnemigos adaptadorMapa) {
@@ -27,20 +27,24 @@ public class Lakitu extends Enemigo {
 	}
 	 
 	
-	public void LanzarSpiny() {
+	public void lanzarSpiny() {
 	if(estaVivo()) {
 			tiempoDeLanzamiento = new Timer(10000, new ActionListener() {
-	            public void actionPerformed(ActionEvent e) {	            	
-	            	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
-	            	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
-	            	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
-	            	 SpinyCreado.cambiarOrientacion();
-	            	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
-	            	 SpinyCreado.controladorDeMovimientoEnemigo.aplicarGravedad();
+	            public void actionPerformed(ActionEvent e) {	      
+	            	crearSpiny();
 	            }
 	        });
 	        tiempoDeLanzamiento.start();
 	    }
+	}
+	
+	private void crearSpiny() {
+	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
+   	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
+   	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
+   	 SpinyCreado.cambiarOrientacion();
+   	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
+   	 SpinyCreado.controladorDeMovimientoEnemigo.aplicarGravedad();
 	}
 	
 	public void morir() {

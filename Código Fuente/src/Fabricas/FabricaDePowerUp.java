@@ -12,9 +12,7 @@ import Vista.ObserverGrafico;
 public class FabricaDePowerUp {
 	
 	private FabricaDeSprite MiFabricaSprite;
-	private ControladorDeVistas miControladorDeVistas;
-	private Mapa miMapa;
-	// TO DO :SETEAR MAPAS
+
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {
 		MiFabricaSprite = FabricaDeSprite;
 	}

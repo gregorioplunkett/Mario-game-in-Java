@@ -21,7 +21,7 @@ public class FabricaDeEntidad {
 	
 	
 	public KoopaTroopa getKoopaTroopa(int x, int y) {
-		   Sprite spriteKoopaTroopa = miFabricaSprite. getKoopaTroopaCaminandoAizquierda();
+		   Sprite spriteKoopaTroopa = miFabricaSprite.getKoopaTroopaCaminandoAizquierda();
 		   KoopaTroopa koopatroopaIzquierda = new KoopaTroopa(spriteKoopaTroopa, x, y,miFabricaSprite);
 		   ObserverGrafico observerKoopaTroopaIzquierda = new ObserverGrafico(koopatroopaIzquierda);
 		   koopatroopaIzquierda.setObserver(observerKoopaTroopaIzquierda);
@@ -62,11 +62,11 @@ public class FabricaDeEntidad {
 	}
 	
 	public Spiny getSpiny(int x, int y) {
-        Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
-        Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,miFabricaSprite);
-        ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
-        spinyIzquierda.setObserver(observerSpinyIzquierda);
-        return spinyIzquierda;
+	       Sprite spriteSpinyIzquierda = miFabricaSprite.getSpinyOrientacionIzquierda();
+	       Spiny spinyIzquierda = new Spiny (spriteSpinyIzquierda, x, y,miFabricaSprite);
+	       ObserverGrafico observerSpinyIzquierda = new ObserverGrafico(spinyIzquierda);
+	       spinyIzquierda.setObserver(observerSpinyIzquierda);
+	       return spinyIzquierda;
 	}
 	
 	

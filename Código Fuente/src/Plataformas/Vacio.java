@@ -1,6 +1,6 @@
 package Plataformas;
 
-import Logica.HitBox;
+import Logica.Hitbox;
 import Logica.VisitorPersonaje;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
@@ -11,7 +11,7 @@ public class Vacio extends Plataforma {
         super(null, x,y, ancho, alto);
     }
   
-    public boolean hayColision(HitBox hb) {
+    public boolean hayColision(Hitbox hb) {
         // En este caso, si hay colisión con Mario, no detendría su caída
         return false;  
     }

@@ -9,12 +9,12 @@ import Fabricas.Sprite;
 import Plataformas.*;
 import PowerUps.*;
 
-public class PersonajeEstrella extends estadoDelPersonajeJugable{
+public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 	    
-    private estadoDelPersonajeJugable miEstadoAnterior;
+    private EstadoDelPersonajeJugable miEstadoAnterior;
     private Timer tiempoLanzamientoBolaDeFuego;
     
-    public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, estadoDelPersonajeJugable estadoAnteriorRecibido) {
+    public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoDelPersonajeJugable estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
         altoDelEstado = 64;
         anchoDelEstado = personajeJugableRecibido.getAncho();
@@ -27,12 +27,7 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
         tiempoLanzamientoBolaDeFuego = new Timer(15000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
                 if (personajeJugableRecibido.EstoyEnModoEstrella()) {
-                	reajustarPosXYParaNuevoEstado(miEstadoAnterior);
-                    personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
-                    personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
-                    personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
-                    personajeJugableRecibido.setEstoyEnModoEstrella(false);
-                    tiempoLanzamientoBolaDeFuego.stop();
+                	volverAEstadoAnterior(personajeJugableRecibido);
                 } 
             } 
         }); 
@@ -41,6 +36,15 @@ public class PersonajeEstrella extends estadoDelPersonajeJugable{
         
     }
 
+    private void volverAEstadoAnterior(PersonajeJugable personajeJugableRecibido) {
+    	reajustarPosXYParaNuevoEstado(miEstadoAnterior);
+        personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
+        personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
+        personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
+        personajeJugableRecibido.setEstoyEnModoEstrella(false);
+        tiempoLanzamientoBolaDeFuego.stop();
+    }
+    
 	public void tirarBolaDeFuego() {
 		
 	}

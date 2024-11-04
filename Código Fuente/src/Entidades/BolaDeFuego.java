@@ -83,9 +83,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 				buzzybeetle.morir();
 				miPersonajeJugable.AgregarPuntos(30);
 			}
-		
 		}
-		
 	}
 	
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
@@ -99,7 +97,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 				miPersonajeJugable.AgregarPuntos(60);
 			}
 		}
-		
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
@@ -113,7 +110,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 				miPersonajeJugable.AgregarPuntos(90);
 			}
 		}
-		
 	}
 	
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
@@ -126,7 +122,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 				lakitu.morir();
 				miPersonajeJugable.AgregarPuntos(60);
 			}
-		
 	}
 	
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
