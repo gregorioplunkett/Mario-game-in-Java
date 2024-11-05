@@ -16,9 +16,7 @@ public class KoopaTroopaEstadoCaparazon extends EstadoKoopaTroopa{
 	
 	public void cambiarOrientacion() {
 		Sprite sprite = miKoopatroopa.getSprite();
-	//	if(koopatroopa.getControladorDeMovimientoEnemigo().getVelocidadHorizontal() ) {
-			sprite = miKoopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon();
-	//    }
+		sprite = miKoopatroopa.getFabricaSprite().getKoopaTroopaModoCaparazon();
 		miKoopatroopa.setSprite(sprite);
 		miKoopatroopa.notificarObserver();
 	} 

@@ -129,7 +129,7 @@ public class GeneradorDeMapa {
 		    	    	Lakitu lakituCreado = miFabricaEntidad.getLakitu(posX, posY);
 		    	    	ControladorDeColisionesParaEnemigo controladorColisionesParaAsignar = new ControladorDeColisionesParaEnemigo(mapaRecibido,lakituCreado);
 		    	    	lakituCreado.getControladorDeMovimientoEnemigo().setControladorDeColisiones(controladorColisionesParaAsignar);
-		    	    	lakituCreado.setAdaptadorMapa(new AdaptadorMapaEnemigos(mapaRecibido,lakituCreado));
+		    	    	lakituCreado.setAdaptadorMapa(new AdaptadorMapaLakitu(mapaRecibido,lakituCreado));
 		    	    	mapaRecibido.agregarEnemigo(lakituCreado);
 		    	    	break;
 		    	    }

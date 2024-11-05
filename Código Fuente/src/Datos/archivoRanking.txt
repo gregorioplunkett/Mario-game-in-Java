@@ -1,5 +1,5 @@
-Jugador,4470
-Jugador,3880
-Jugador,3255
-Jugador,3140
-Jugador,2950
+Jugador,3520
+Jugador,405
+Federico,295
+Federico,220
+Jugador,0

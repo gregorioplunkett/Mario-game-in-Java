@@ -15,7 +15,7 @@ public class Juego {
 	private Thread hiloJugador;
 	private boolean juegoCorriendo;
 	private GeneradorDeMapa generadorMapaAsociado;
-    private Timer timer;
+    private TimerDePantallaDeJuego timer;
     private Thread hiloTimer;
     private String nombreJugador;
     private String[] nivelesDelJuego;
@@ -190,7 +190,7 @@ public class Juego {
 	}
 	
 	private void inicializarTemporizador() {
-        timer = new Timer(350);	
+        timer = new TimerDePantallaDeJuego(350);	
         timer.setListener(controladorDeVistas.getPantallaDeJuego());  
         hiloTimer = new Thread(timer);
         hiloTimer.start();

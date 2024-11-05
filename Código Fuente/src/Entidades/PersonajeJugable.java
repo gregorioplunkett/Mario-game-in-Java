@@ -16,22 +16,17 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	private int vidasDelPersonaje, puntosAsociadosAlPersonaje;
 	private EstadoDelPersonajeJugable estadoPersonajeJugable;
-	private String nombreDelJugador;
 	private int orientacionDelPersonaje;
 	private MovimientoEntidad controladorDeMovimientoPersonaje;
-	private FabricaDeSprite fabricaDeSprite;
-	private boolean estaSaltandoElPersonaje;
 	private boolean esInvencibleElPersonaje;
-	private boolean vidaPerdidaDelPersonaje;
 	private int monedaAcumulada;	
 	private Juego juego;
-	private boolean vidaRestada;
 
 	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
 		establecerAtributosPersonajeJugable();
 		controladorDeMovimientoPersonaje = new MovimientoEntidad(0,0,this.miHitbox);
-		fabricaDeSprite = fabricasprite;
+		fabricaSprite = fabricasprite;
 		monedaAcumulada = 0;
 	}
 
@@ -55,25 +50,14 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.tirarBolaDeFuego();
 	}
 	
-    public void setNombreJugador(String NombreObtenido) {
-    	nombreDelJugador = NombreObtenido;  	
-    }
     
     public void setEstadoDelPersonaje(EstadoDelPersonajeJugable estadoDePersonajeRecibido) {
     	estadoPersonajeJugable = estadoDePersonajeRecibido;
     }
-   	
-	public String getNombreJugador() {
-		return nombreDelJugador;
-	}
 	
 	public void rebotar() {
 		this.getControladorDeMovimientoPersonaje().setVelocidadVertical(-15);
-	}
-		
-	public FabricaDeSprite getFabricaSprite() {
-		return fabricaDeSprite; 
-	}	
+	}		
 	
 	public int getVidasDelPersonajeJugable() {
 		return vidasDelPersonaje;
@@ -113,18 +97,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
         }
         juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
     }
-		
-	public boolean haPerdidoVida() {//TODO eliminar probablemente
-	    boolean resultado = false; 
-	    
-	    if (vidaPerdidaDelPersonaje) {
-	    	vidaPerdidaDelPersonaje = false; 
-	        resultado = true; 
-	    }
-
-	    return resultado; 
-	}
-	
+			
 	public void PerderUnaVidaDelPersonajeJugable() {
 		vidasDelPersonaje--;
 		if(vidasDelPersonaje==0) {
@@ -135,7 +108,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 			setPosX(60);
 			setPosY(540);
 			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
-			spriteEntidad = fabricaDeSprite.getPersonajeJugablePequeñoOrientacionDerecha();
+			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 			notificarObserver();
 			juego.reiniciarNivel();
 		}
@@ -160,22 +133,12 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
     public void setOrientacion(int nuevaorientacion) {
     	orientacionDelPersonaje = nuevaorientacion;
     }
-	public void elPersonajeSalto() {
-		estaSaltandoElPersonaje = true;
-	}
-	
-	public void estaEnElsuelo() {
-		estaSaltandoElPersonaje = false;
-	}
-		
+			
 	private void establecerAtributosPersonajeJugable() {
 		vidasDelPersonaje = 3; 
-		vidaPerdidaDelPersonaje = false;
 		puntosAsociadosAlPersonaje = 0;
 		estadoPersonajeJugable = new PersonajePequeño(this);
-		nombreDelJugador = "Jugador1"; 
 		orientacionDelPersonaje = 1; 
-		estaSaltandoElPersonaje = false; 
 	}
 
 	public MovimientoEntidad getControladorDeMovimientoPersonaje() {
