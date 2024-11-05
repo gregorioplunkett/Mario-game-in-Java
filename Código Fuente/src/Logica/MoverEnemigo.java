@@ -5,10 +5,10 @@ import Entidades.Enemigo;
 import Vista.MovimientoEntidad;
 import Vista.PantallaDeJuego;
 
-public class Mover_Enemigo extends Mover_Entidad implements Runnable {
+public class MoverEnemigo extends MoverEntidad implements Runnable {
 	private CopyOnWriteArrayList<Enemigo> coleccionEnemigos; 
 	
-	public Mover_Enemigo(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
+	public MoverEnemigo(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
 		super(pantallaDeJuegoRecibida, mapaRecibido);			
 	}
 		

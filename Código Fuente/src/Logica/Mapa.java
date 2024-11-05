@@ -17,7 +17,7 @@ public class Mapa {
 	private CopyOnWriteArrayList<BloquePiso> misPiso;
 	private CopyOnWriteArrayList<BolaDeFuego> bolasDeFuego;
 	private ControladorDeVistas miControladorDeVistas;	
-	private Mover_Jugador  miMoverJugador;
+	private MoverJugador  miMoverJugador;
 
 	public Mapa(){
 		misEnemigos = new CopyOnWriteArrayList<>();
@@ -36,7 +36,7 @@ public class Mapa {
 		return miControladorDeVistas; 
 	}
 	
-	public void setMoverJugador(Mover_Jugador moverJugadorRecibido) {
+	public void setMoverJugador(MoverJugador moverJugadorRecibido) {
 		miMoverJugador = moverJugadorRecibido;
 	}
 	 
