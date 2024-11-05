@@ -2,7 +2,6 @@ package ControladoraDeColisiones;
 
 import java.awt.Rectangle;
 import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
 import Entidades.PersonajeJugable;
 import Logica.Mapa;

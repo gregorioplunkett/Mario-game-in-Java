@@ -3,10 +3,6 @@ package Plataformas;
 
 import Logica.Hitbox;
 import Logica.ObjetoColisionable;
-import Vista.ObserverGrafico;
-
-import javax.swing.JLabel;
-
 import Entidades.EntidadGrafica;
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;

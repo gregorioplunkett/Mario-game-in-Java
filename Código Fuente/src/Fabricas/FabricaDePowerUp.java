@@ -5,8 +5,6 @@ import PowerUps.Hongo;
 import PowerUps.FlorDeFuego;
 import PowerUps.HongoDeVida;
 import PowerUps.Moneda;
-import Logica.Mapa;
-import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
 public class FabricaDePowerUp {	

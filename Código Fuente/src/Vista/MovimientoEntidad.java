@@ -64,13 +64,6 @@ public class MovimientoEntidad {
         		setVelocidadVertical(0);       			
         }	        
 	}
-	
-	private void checkColision() {
-		int posFuturaY = entidadAMover.getPosY() + velocidad.getY();
-		if(posFuturaY > 535 && velocidad.getY() > 0) {	
-			setVelocidadVertical(0);
-		}
-	}
 
 	public void aplicarGravedad() {
 			velocidad.setY(velocidad.getY() + gravedad);			

@@ -1,15 +1,10 @@
 package ControladoraDeColisiones;
 
-
-
 import java.awt.Rectangle;
 import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Entidades.BolaDeFuego;
 import Entidades.Enemigo;
-
 import Logica.Mapa;
 import Plataformas.Plataforma;
 

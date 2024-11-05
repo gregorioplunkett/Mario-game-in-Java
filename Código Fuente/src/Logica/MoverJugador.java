@@ -68,7 +68,6 @@ public class MoverJugador extends MoverEntidad implements Runnable {
         } else if (posX > miPantallaDeJuego.getLimiteMapaDerecho()) {           	
             posX = miPantallaDeJuego.getLimiteMapaDerecho();                      
         }		         
-        System.out.println(posX);///////////////////
 		return posX;
 	}
 	
