@@ -78,7 +78,7 @@ public class Sonido {
 	}
     
     public void ReproducirCancionDelJuegoCastelvania() {
-    	reproducirMusicaDelJuegoEnBucle("src/Sonido/SonidoCastillo.wav");
+    	reproducirMusicaDelJuegoEnBucle("src/Sonido/CastlevaniaAbandonedCastle.wav");
 	}
     
     public void detenerMusicaDelJuego() {
