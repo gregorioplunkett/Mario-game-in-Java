@@ -106,31 +106,20 @@ public class Sonido {
 	}
     
     public void detenerMusicaDelJuego() {
-        
-    	if(musicaDelJuego == null) {
-    		System.out.println("la musica es nula");
-    	}
 
     	if (musicaDelJuego != null && musicaDelJuego.isRunning()) {
             musicaDelJuego.stop();
             musicaDelJuego.flush();
             musicaDelJuego.close();
             musicaDelJuego = null;
-            System.out.println("Música detenida correctamente.");
        }
     }
     
     public void detenerTemporalmenteMusicaDelJuego() {
-    	if(musicaDelJuego == null) {
-    		System.out.println("la musica es nula");
-    	}
     	musicaDelJuego.stop();
     }
     
     public void resumirMusicaDelJuego() {
-    	if(musicaDelJuego == null) {
-    		System.out.println("la musica es nula");
-    	}
     	musicaDelJuego.loop(Clip.LOOP_CONTINUOUSLY);
     }
     
