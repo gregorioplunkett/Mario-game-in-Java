@@ -72,7 +72,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
         if(puntosAsociadosAlPersonaje < 0) {
             puntosAsociadosAlPersonaje = 0;
         }
-        juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarPuntaje(puntosAsociadosAlPersonaje);//ver mejor forma de actualizar puntos observer
+        juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarPuntaje(puntosAsociadosAlPersonaje);
     }
 	
 	public int getPuntosDelPersonajeJugable() {
@@ -107,7 +107,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 			juego.getReproductorSonido().SonidoDeMuerte();
 			setPosX(60);
 			setPosY(540);
-			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
+			setEstadoDelPersonaje(new PersonajeInvencible(this));
 			spriteEntidad = fabricaSprite.getPersonajeJugablePequeñoOrientacionDerecha();
 			notificarObserver();
 			juego.reiniciarNivel();

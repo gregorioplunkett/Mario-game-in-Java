@@ -2,7 +2,6 @@ package ControladoraDeColisiones;
 
 import java.awt.Rectangle;
 import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
 import Logica.Mapa;
 import Plataformas.BloquePiso;
@@ -32,8 +31,8 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();   	        
 		while (itBloquePiso.hasNext() && !hayColision) {
-			BloquePiso power = itBloquePiso.next();
-			Rectangle hitboxPowerUp = new Rectangle(power.getX(), power.getY(), power.getAncho(), power.getAlto());
+			BloquePiso bloquePiso = itBloquePiso.next();
+			Rectangle hitboxPowerUp = new Rectangle(bloquePiso.getX(), bloquePiso.getY(), bloquePiso.getAncho(), bloquePiso.getAlto());
 			if (futuraHitbox.intersects(hitboxPowerUp)) { 
 				hayColision = true;
 			}

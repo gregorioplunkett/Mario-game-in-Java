@@ -1,7 +1,5 @@
 package Plataformas;
 
-import javax.swing.JLabel;
-
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;
 import Logica.VisitorPersonaje;

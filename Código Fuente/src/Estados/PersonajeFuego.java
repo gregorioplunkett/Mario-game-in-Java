@@ -33,6 +33,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable {
 	public void tirarBolaDeFuego() {
 		if (puedeTirarBola) {
 			BolaDeFuego bolaDeFuegoCreada;
+			
 			if (miPersonajeJugable.getOrientacion() == 1) {
 				bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() + 20, miPersonajeJugable.getY() + 20);
 				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(6, 0);
@@ -40,6 +41,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable {
 				bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() - 20, miPersonajeJugable.getY() + 20);
 				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-6, 0);
 			}
+			
 			miPersonajeJugable.getJuego().getReproductorSonido().SonidoDeLanzarBolaDeFuego();
 			miPersonajeJugable.getJuego().getMapaDelJuego().agregarBolaDeFuego(bolaDeFuegoCreada);
 			puedeTirarBola = false;

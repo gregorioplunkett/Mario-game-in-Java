@@ -57,8 +57,7 @@ public class PersonajePequeño extends EstadoDelPersonajeJugable {
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		// avanzarAlSiguienteNivel()
-
+		
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
@@ -141,7 +140,7 @@ public class PersonajePequeño extends EstadoDelPersonajeJugable {
 			case ARRIBA: {
 				buzzybeetle.recibirUnGolpe();
 				if (buzzybeetle.estaVivo() == false) {
-					miPersonajeJugable.agregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(30);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
 				break;

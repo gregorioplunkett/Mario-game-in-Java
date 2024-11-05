@@ -2,7 +2,6 @@ package ControladoraDeColisiones;
 
 import java.awt.Rectangle;
 import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
 import Entidades.PersonajeJugable;
 import Logica.Mapa;
@@ -44,19 +43,15 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
         	Rectangle hitboxPlataforma = new Rectangle(plataforma.getX() , plataforma.getY(), plataforma.getAncho(), plataforma.getAlto());
         	if (futuraHitbox.intersects(hitboxPlataforma)) {
         		if (esColisionDesdeAbajo(futuraHitbox, hitboxPlataforma)) {
-                      //  System.out.println("ABAJO");
                         plataforma.accept(miPersonajeJugable, DireccionColision.ABAJO);
                         miPersonajeJugable.getHitBox().setPosY(plataforma.getY() + plataforma.getAlto());
         		} else if (esColisionDesdeArriba(futuraHitbox, hitboxPlataforma)){
-                      //  System.out.println("ARRIBA");
                         miPersonajeJugable.getHitBox().setPosY(plataforma.getY() - miPersonajeJugable.getAlto());
                         plataforma.accept(miPersonajeJugable, DireccionColision.ARRIBA);
         		} else if (esColisionDesdeIzquierda(futuraHitbox,hitboxPlataforma)) {
-                      //  System.out.println("IZQUIERDA: " + plataforma.getX());
                         miPersonajeJugable.getHitBox().setPosX(plataforma.getX() - miPersonajeJugable.getAncho());
                         plataforma.accept(miPersonajeJugable, DireccionColision.IZQUIERDA);
                 } else if (esColisionDesdeDerecha(futuraHitbox,hitboxPlataforma)){
-                      //  System.out.println("DERECHA");
                         miPersonajeJugable.getHitBox().setPosX(plataforma.getX() + plataforma.getAncho());
                 }
         		hayColision = true; 
@@ -186,8 +181,8 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
 		while (itBloquePiso.hasNext() && !hayColision) {
-			BloquePiso piso = itBloquePiso.next();
-			Rectangle hitboxPiso = new Rectangle(piso.getX(), piso.getY(), piso.getAncho(), piso.getAlto());
+			BloquePiso bloquePiso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(bloquePiso.getX(), bloquePiso.getY(), bloquePiso.getAncho(), bloquePiso.getAlto());
 			if (futuraHitbox.intersects(hitboxPiso)) { 
 				hayColision = true;
 			}

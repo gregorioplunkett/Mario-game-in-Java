@@ -5,9 +5,6 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
@@ -22,7 +19,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	private ControladorDeVistas controladorDeVistasAsociado;
     private int limiteMapIzquierdo, limiteMapDerecho, tiempoDeJuegoRestante;
     private Camara camaraAsociadaAlJugador;
-    //private Sonido reproductor;
     private JScrollPane  scrollPane;
     private JLabel fondoDelJuego, puntaje, vidas, nivelActual, monedasActuales, timerLabel;
     private JLayeredPane capasSobrePantalla;
@@ -66,12 +62,12 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
   
 	private void crearYEstablecerFondoDelJuego() {
-		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();  //TODO hacer que se pase la ruta del constructor
+		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto, Image.SCALE_SMOOTH);
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    fondoDelJuego.setLayout(null);
-	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);   //TODO por que esto es asi?
+	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);
 	}
 	
 	

@@ -1,6 +1,5 @@
 package Plataformas;
 
-import Logica.Hitbox;
 import Logica.VisitorPersonaje;
 import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.DireccionColision;
 import Fabricas.Sprite;

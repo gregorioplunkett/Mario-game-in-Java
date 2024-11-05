@@ -2,7 +2,6 @@ package Vista;
 
 import Logica.Juego;
 import Logica.Mapa;
-import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import Datos.Ranking;
@@ -140,8 +139,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     
     
     public void registrarObserverGrafico(ObserverGrafico observer) { 
-//    	observer.setOpaque(true);
-//		observer.setBackground(Color.GREEN);
     	pantallaJuegoAsociada.getFondo().add(observer);
         pantallaJuegoAsociada.repaint();
         pantallaJuegoAsociada.revalidate();

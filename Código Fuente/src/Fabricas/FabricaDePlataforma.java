@@ -8,9 +8,7 @@ import Plataformas.LadrilloSolido;
 import Plataformas.Bandera;
 import Plataformas.Vacio;
 import Entidades.PiranhaPlant;
-import Logica.Mapa;
 import PowerUps.PowerUp;
-import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
 public class FabricaDePlataforma {	
