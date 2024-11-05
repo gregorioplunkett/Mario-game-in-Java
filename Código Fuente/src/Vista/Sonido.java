@@ -18,6 +18,7 @@ public class Sonido {
             reproducirSonido = AudioSystem.getClip();
             reproducirSonido.open(audioAReproducir);
             reproducirSonido.start(); 
+            
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
         }
@@ -102,7 +103,21 @@ public class Sonido {
             System.out.println("Música detenida correctamente.");
        }
     }
-
+    
+    public void detenerTemporalmenteMusicaDelJuego() {
+    	if(musicaDelJuego == null) {
+    		System.out.println("la musica es nula");
+    	}
+    	musicaDelJuego.stop();
+    }
+    
+    public void resumirMusicaDelJuego() {
+    	if(musicaDelJuego == null) {
+    		System.out.println("la musica es nula");
+    	}
+    	musicaDelJuego.loop(Clip.LOOP_CONTINUOUSLY);
+    }
+    
     public void detenerSonidoDeAccion() {
       
     	if (reproducirSonido != null && reproducirSonido.isRunning()) {

@@ -39,6 +39,7 @@ public class Bandera extends Plataforma {
                 this.notificarObserver();
                 Thread.sleep(30);
             }
+            Thread.sleep(3900); //se deja tiempo para que la cancion termine
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
