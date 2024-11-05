@@ -43,39 +43,52 @@ public class Juego {
 	} 
 	
 	public void inicializarModo1() {
-		miMapa = new Mapa();
-		miFabricaSprite = new FabricaOriginal();
-		controladorDeVistas.getPantallaDeJuego().inicializarFondo();
-		miFabricaSprite = new FabricaOriginal();
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
-		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
-		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
-		generadorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		controladorDeVistas.setMapa(miMapa);
-		miMapa.setControladorDeVistas(controladorDeVistas);
-		generadorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
-		miMapa.getPersonajeJugable().setJuego(this); 
-		reproductor.IniciarReproducirCancionDelJuegoOriginal();
-		juegoCorriendo = true;
-		
-		iniciarJuego();		
+	    inicializarModo(new FabricaOriginal(), "src/NivelesDelJuego/nivel1.txt", "cancionOriginal");
 	}
-		
+
 	public void inicializarModo2() {
-		miMapa = new Mapa();
-		miFabricaSprite = new FabricaSecundaria();
-		controladorDeVistas.getPantallaDeJuego().inicializarFondo();
-		FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
-		FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite); 
-		FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
-		generadorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad , miFabricaPlataforma , miFabricaPowerUp);
-		controladorDeVistas.setMapa(miMapa);
-		miMapa.setControladorDeVistas(controladorDeVistas);
-		generadorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
-		miMapa.getPersonajeJugable().setJuego(this); 
-		juegoCorriendo = true;
-		reproductor.ReproducirCancionDelJuegoCastelvania();
-		iniciarJuego();
+	    inicializarModo(new FabricaSecundaria(), "src/NivelesDelJuego/nivel1.txt", "cancionCastelvania");
+	}
+
+	private void inicializarModo(FabricaDeSprite fabricaDeSpriteRecibida, String rutaDeNivel, String tipoCancion) {
+		inicializarFabricaSprite(fabricaDeSpriteRecibida);
+		inicializarMapa();
+	    configurarGeneradorMapa(rutaDeNivel);
+	    configurarPersonaje();
+	    iniciarMusica(tipoCancion);
+	    juegoCorriendo = true;
+	    iniciarJuego();
+	}
+
+	private void inicializarMapa() {
+	    miMapa = new Mapa();
+	    controladorDeVistas.setMapa(miMapa);
+	    miMapa.setControladorDeVistas(controladorDeVistas);
+	    controladorDeVistas.getPantallaDeJuego().inicializarFondo();
+	}
+
+	private void inicializarFabricaSprite(FabricaDeSprite fabrica) {
+	    miFabricaSprite = fabrica;
+	}
+
+	private void configurarGeneradorMapa(String rutaDeNivel) {
+	    FabricaDeEntidad miFabricaEntidad = new FabricaDeEntidad(miFabricaSprite);
+	    FabricaDePlataforma miFabricaPlataforma = new FabricaDePlataforma(miFabricaSprite);
+	    FabricaDePowerUp miFabricaPowerUp = new FabricaDePowerUp(miFabricaSprite);
+	    generadorMapaAsociado = new GeneradorDeMapa(miFabricaEntidad, miFabricaPlataforma, miFabricaPowerUp);
+	    generadorMapaAsociado.generadorMapa(rutaDeNivel, miMapa);
+	}
+
+	private void configurarPersonaje() {
+	    miMapa.getPersonajeJugable().setJuego(this);
+	}
+
+	private void iniciarMusica(String tipoCancion) {
+	    if ("cancionOriginal".equals(tipoCancion)) {
+	        reproductor.IniciarReproducirCancionDelJuegoOriginal();
+	    } else if ("cancionCastelvania".equals(tipoCancion)) {
+	        reproductor.ReproducirCancionDelJuegoCastelvania();
+	    }
 	}
 	
 	private void inicializarNivelesDelJuego() {

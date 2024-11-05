@@ -105,12 +105,13 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	
 	public void acumularMonedas() {
-		monedaAcumulada++;
-		if(monedaAcumulada % 100 == 0) {
-			vidasDelPersonaje++;
-		}
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
-	}
+        monedaAcumulada++;
+        if(monedaAcumulada % 100 == 0) {
+            vidasDelPersonaje++;
+            juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
+        }
+        juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
+    }
 		
 	public boolean haPerdidoVida() {
 	    boolean resultado = false; 
