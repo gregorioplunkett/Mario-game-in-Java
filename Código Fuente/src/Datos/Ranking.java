@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import Datos.Ranking.JugadorRanking;
-
 public class Ranking {
 	private String rutaDeRankingDeJugadores;
 	private List<JugadorRanking> listaDeJugadores;

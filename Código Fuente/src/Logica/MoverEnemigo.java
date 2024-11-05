@@ -2,7 +2,6 @@ package Logica;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 import Entidades.Enemigo;
-import Vista.MovimientoEntidad;
 import Vista.PantallaDeJuego;
 
 public class MoverEnemigo extends MoverEntidad implements Runnable {

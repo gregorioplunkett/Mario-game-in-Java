@@ -1,11 +1,6 @@
 package Logica;
 
-import ControladoraDeColisiones.ControladorDeColisionesParaEnemigo;
 import Entidades.Enemigo;
-import Entidades.Lakitu;
-import Entidades.Spiny;
-import Fabricas.Sprite;
-import Vista.ObserverGrafico;
 
 public abstract class AdaptadorMapaEnemigos {
     protected Mapa miMapa;

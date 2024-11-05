@@ -5,9 +5,6 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
@@ -22,7 +19,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	private ControladorDeVistas controladorDeVistasAsociado;
     private int limiteMapIzquierdo, limiteMapDerecho, tiempoDeJuegoRestante;
     private Camara camaraAsociadaAlJugador;
-    //private Sonido reproductor;
     private JScrollPane  scrollPane;
     private JLabel fondoDelJuego, puntaje, vidas, nivelActual, monedasActuales, timerLabel;
     private JLayeredPane capasSobrePantalla;
