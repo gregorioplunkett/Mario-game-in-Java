@@ -12,7 +12,7 @@ import PowerUps.*;
 public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 	    
     private EstadoDelPersonajeJugable miEstadoAnterior;
-    private Timer tiempoLanzamientoBolaDeFuego;
+    private Timer tiempoEnEstadoEstrella;
     
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoDelPersonajeJugable estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
@@ -24,15 +24,15 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
-        tiempoLanzamientoBolaDeFuego = new Timer(15000, new ActionListener() {
+        tiempoEnEstadoEstrella = new Timer(15000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-                if (personajeJugableRecibido.EstoyEnModoEstrella()) {
+                if (personajeJugableRecibido.estoyEnModoEstrella()) {
                 	volverAEstadoAnterior(personajeJugableRecibido);
                 } 
             } 
         }); 
         
-        tiempoLanzamientoBolaDeFuego.start();
+        tiempoEnEstadoEstrella.start();
         
     }
 
@@ -42,7 +42,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
         personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
         personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
         personajeJugableRecibido.setEstoyEnModoEstrella(false);
-        tiempoLanzamientoBolaDeFuego.stop();
+        tiempoEnEstadoEstrella.stop();
     }
     
 	public void tirarBolaDeFuego() {
@@ -50,28 +50,28 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 	}
 	
 	public void visitarEstrella(Estrella estrella ,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(35);
+		miPersonajeJugable.agregarPuntos(35);
 		miPersonajeJugable.eliminarPowerUp(estrella);
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(30);
+		miPersonajeJugable.agregarPuntos(30);
 		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(50);
+		miPersonajeJugable.agregarPuntos(50);
 		miPersonajeJugable.eliminarPowerUp(hongo);
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
-		miPersonajeJugable.AgregarPuntos(100);
+		miPersonajeJugable.agregarPuntos(100);
 		miPersonajeJugable.eliminarPowerUp(hongodevida);
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(5);
+		miPersonajeJugable.agregarPuntos(5);
 		miPersonajeJugable.acumularMonedas();
 		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
@@ -120,9 +120,9 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:{
-				tiempoLanzamientoBolaDeFuego.stop();
+				tiempoEnEstadoEstrella.stop();
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
-				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.agregarPuntos(-15);
 				break;
 			}		
 		}		
@@ -136,7 +136,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ARRIBA:
 			case ABAJO:{
 				buzzyBeetle.morir();	
-				miPersonajeJugable.AgregarPuntos(30);
+				miPersonajeJugable.agregarPuntos(30);
 				miPersonajeJugable.eliminarEnemigo(buzzyBeetle);
 				break;
 			}
@@ -152,7 +152,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ARRIBA:
 			case ABAJO:{
 				goomba.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
@@ -168,7 +168,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ARRIBA:
 			case ABAJO:{
 				koopatroopa.morir();
-				miPersonajeJugable.AgregarPuntos(90);
+				miPersonajeJugable.agregarPuntos(90);
 				miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				break;
 			}
@@ -185,7 +185,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ABAJO: 
 			case DERECHA:{
 				lakitu.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(lakitu);
 				break;
 			}
@@ -201,7 +201,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 		case ABAJO:
 		case DERECHA:{
 			piranhaPlant.morir();
-			miPersonajeJugable.AgregarPuntos(60);
+			miPersonajeJugable.agregarPuntos(60);
 			miPersonajeJugable.eliminarEnemigo(piranhaPlant);
 			break;
 		}
@@ -218,7 +218,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ABAJO:
 			case DERECHA:{
 				spiny.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(spiny);
 				break;
 			}

@@ -69,7 +69,7 @@ public class PantallaDeSeleccionModo extends JPanel {
     
     public void agregarImagenDeModo() {
     	imagenDeModo = new JLabel();
-		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/Imagenes/SeleccionDeModo.png"));
+		ImageIcon IconoDeImagenDeFondo = new ImageIcon(this.getClass().getResource("/ImagenesModoOriginal/SeleccionDeModo.png"));
 		Image imagenEscalada = IconoDeImagenDeFondo.getImage().getScaledInstance(1200, 700, Image.SCALE_SMOOTH);
 		Icon IconoDeimagenEscalado = new ImageIcon(imagenEscalada);
 		imagenDeModo.setIcon(IconoDeimagenEscalado);
