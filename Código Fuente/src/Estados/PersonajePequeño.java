@@ -57,8 +57,7 @@ public class PersonajePequeño extends EstadoDelPersonajeJugable {
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		// avanzarAlSiguienteNivel()
-
+		
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {

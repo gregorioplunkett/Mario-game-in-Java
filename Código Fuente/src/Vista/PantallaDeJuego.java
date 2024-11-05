@@ -62,12 +62,12 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
   
 	private void crearYEstablecerFondoDelJuego() {
-		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();  //TODO hacer que se pase la ruta del constructor
+		String rutaFondo = controladorDeVistasAsociado.getJuego().getFabricaSprite().getFondoDeJuego().getRutaDeSprite();
 	    ImageIcon icono_imagen = new ImageIcon(getClass().getClassLoader().getResource("./"+ rutaFondo));
 	    Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto, Image.SCALE_SMOOTH);
 	    fondoDelJuego = new JLabel(new ImageIcon(imagen_escalada));
 	    fondoDelJuego.setLayout(null);
-	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);   //TODO por que esto es asi?
+	    fondoDelJuego.setBounds(0, 0, ConstantesDeVistas.FondoDelJuegoAncho, ConstantesDeVistas.FondoDelJuegoAlto);
 	}
 	
 	

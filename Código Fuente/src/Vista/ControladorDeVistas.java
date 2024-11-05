@@ -139,8 +139,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     
     
     public void registrarObserverGrafico(ObserverGrafico observer) { 
-//    	observer.setOpaque(true);
-//		observer.setBackground(Color.GREEN);
     	pantallaJuegoAsociada.getFondo().add(observer);
         pantallaJuegoAsociada.repaint();
         pantallaJuegoAsociada.revalidate();

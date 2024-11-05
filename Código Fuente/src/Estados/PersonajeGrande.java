@@ -54,7 +54,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable {
 	}
 
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
-		// cargar nuevo nivel del juego
+		
 	}
 
 	public void visitarBloqueDePregunta(BloqueDePregunta bloquedepregunta, DireccionColision direccion) {
