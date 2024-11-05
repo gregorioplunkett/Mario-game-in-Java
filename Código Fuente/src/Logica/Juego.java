@@ -95,6 +95,7 @@ public class Juego {
 		if (rutaSiguienteNivel != "JuegoFinalizado") {
 			cargarNivel(rutaSiguienteNivel);
 		} else {
+			reproductor.detenerMusicaDelJuego();
 			reiniciarJuego();
 		}
 	}
