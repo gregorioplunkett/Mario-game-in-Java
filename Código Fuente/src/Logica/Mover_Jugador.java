@@ -6,33 +6,54 @@ import Vista.MovimientoEntidad;
 import Vista.PantallaDeJuego;
 
 public class Mover_Jugador extends Mover_Entidad implements Runnable {	
+	
+	private PersonajeJugable personajeJugable;
+	private MovimientoEntidad movimientoPersonajeJugable;
+	private ControladorDeColisiones controladorColisionesPersonaje;
+	private ControladorInputTeclas controladorDeTeclasPresionadas;
+	
 	public Mover_Jugador(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
 		super(pantallaDeJuegoRecibida, mapaRecibido);
 		miMapa.setMoverJugador(this);
 	}
 				
 	public void run() { 		
-		MovimientoEntidad mov = miMapa.getPersonajeJugable().getControladorDeMovimientoPersonaje();
-		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
-		ControladorDeColisiones miControlador = mov.getControladorDeColisiones();
-		ControladorInputTeclas controlInput = new ControladorInputTeclas(mov,miPantallaDeJuego);
-		controlInput.getOyenteTeclas().setSaltando(true);
-		controlInput.getOyenteTeclas().setTirandoBolas(true);
-		controlInput.setearTeclasComoNoPresionadas();
+		
+		establecerMovimientoYControlDeColision();
+		establecerControlDeTeclas(); 
+		actualizarPantallaDeJuego();
+				
+	}
+	
+	private void establecerMovimientoYControlDeColision() {
+		personajeJugable = miMapa.getPersonajeJugable();
+		movimientoPersonajeJugable = personajeJugable.getControladorDeMovimientoPersonaje();
+		controladorColisionesPersonaje = movimientoPersonajeJugable.getControladorDeColisiones();
+	}
+	
+	private void establecerControlDeTeclas() {
+		controladorDeTeclasPresionadas = new ControladorInputTeclas(movimientoPersonajeJugable,miPantallaDeJuego);
+		controladorDeTeclasPresionadas.getOyenteTeclas().setSaltando(true);
+		controladorDeTeclasPresionadas.getOyenteTeclas().setTirandoBolas(true);
+		controladorDeTeclasPresionadas.setearTeclasComoNoPresionadas();
+	}
+	
+	private void actualizarPantallaDeJuego() {
 		miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
 		miPantallaDeJuego.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
 		miPantallaDeJuego.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
+		
 		while(miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
 			   	chequeoDeTiempoDePartida();
-				procesarColisionesYMovimientos(mov, controlInput, miControlador, personajeJugable);
+				procesarColisionesYMovimientos(movimientoPersonajeJugable, controladorDeTeclasPresionadas, controladorColisionesPersonaje, personajeJugable);
 			    actualizarJuego();
-		  // } 
+		 
 		   try {				
 		    	Thread.sleep(10);
 		   } catch (InterruptedException e) {
 		    	System.out.println("El hilo del jugador fue interrumpido.");
 		   }					
-	    }				
+	    }
 	}
 	
 	private void chequeoDeTiempoDePartida() {
@@ -53,10 +74,6 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 	
 
 	private void actualizarJuego() {
-	//	miPantallaDeJuego.actualizarNivel(miPantallaDeJuego.getControladorDeVistas().getJuego().getNivelActual());
-	//	miPantallaAsociada.actualizarPuntaje(miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable());
-	//	miPantallaAsociada.actualizarVida(miMapa.getPersonajeJugable().getVidasDelPersonajeJugable());
-	//	miPantallaAsociada.actualizarMonedas(miMapa.getPersonajeJugable().getMonedasAcumuladas());
 		miPantallaDeJuego.actualizarScrollBar(miMapa.getPersonajeJugable().getX());	
 	}
 	
@@ -67,12 +84,15 @@ public class Mover_Jugador extends Mover_Entidad implements Runnable {
 		int alto = mov.getEntidad().getAlto();
 		
 		if (miControlador.hayColisionConPiso(posFuturaX, posFuturaY, ancho, alto) || miControlador.hayColisionConPlataformas(posFuturaX, posFuturaY, ancho, alto)) {
-			controlInput.getOyenteTeclas().setSaltando(false);
+				controlInput.getOyenteTeclas().setSaltando(false);
 		} else {
 			controlInput.getOyenteTeclas().setSaltando(true);
-		}		
+		}	
+		
 		if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
+			//tiene un sentido hacerlo de esta manera ya que el metodo a pesar que retorne un booleano pero su proceso es util
 		}		
+		
 		controlInput.getOyenteTeclas().setTirandoBolas(false);
 		controlInput.aplicarVelocidadDeTeclasPresionadas();
 		controlInput.chequeoBolaDeFuego();		

@@ -86,15 +86,12 @@ public class Sonido {
     	if(musicaDelJuego == null) {
     		System.out.println("la musica es nula");
     	}
-//    	if(musicaDelJuego.isRunning() == false) {
-//    		System.out.println("la musica no running");
-//    	}
-//    	
+
     	if (musicaDelJuego != null && musicaDelJuego.isRunning()) {
             musicaDelJuego.stop();
             musicaDelJuego.flush();
             musicaDelJuego.close();
-           // musicaDelJuego = null;
+            musicaDelJuego = null;
             System.out.println("Música detenida correctamente.");
        }
     }

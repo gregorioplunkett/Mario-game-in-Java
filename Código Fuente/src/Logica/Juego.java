@@ -91,7 +91,7 @@ public class Juego {
 	}
 
 	public void avanzarAlSiguienteNivel() {
-		String rutaSiguienteNivel = obtenerRutaSiguienteNivel();		 
+		String rutaSiguienteNivel = obtenerRutaSiguienteNivel();	
 		if (rutaSiguienteNivel != "JuegoFinalizado") {
 			cargarNivel(rutaSiguienteNivel);
 		} else {
