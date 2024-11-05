@@ -36,6 +36,7 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
             Plataforma plataforma = itPlataforma.next();
             Rectangle hitboxPlataforma = new Rectangle(plataforma.getX(), plataforma.getY(), plataforma.getAncho(), plataforma.getAlto()); 
             if (futuraHitbox.intersects(hitboxPlataforma)) {
+            	plataforma.accept(miBola, null);
                 hayColision = true;
                 miMapa.eliminarBolaDeFuego(miBola);
             }

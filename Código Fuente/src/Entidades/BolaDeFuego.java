@@ -66,7 +66,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 		
 	}
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
-		
+		miPersonajeJugable.eliminarPlataforma(ladrillosolido);
 	}
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
 		
