@@ -23,7 +23,6 @@ public class BuzzyBeetle extends Enemigo{
 		MiEstado = estado;
 	}
 
-
 	public void accept(VisitorPersonaje visitor, DireccionColision direccion) {
 		visitor.visitarBuzzyBeetle(this,direccion);
 	}
@@ -45,11 +44,9 @@ public class BuzzyBeetle extends Enemigo{
 		MiEstado.recibioUnGolpe();
 	}
 
-	
 	public void moverEntidad() {
 		controladorDeMovimientoEnemigo.mover();
 		controladorDeMovimientoEnemigo.aplicarGravedad();
 	}
-
-
+	
 }

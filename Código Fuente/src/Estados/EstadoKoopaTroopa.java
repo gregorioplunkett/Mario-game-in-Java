@@ -10,10 +10,6 @@ public abstract class EstadoKoopaTroopa {
 		miKoopatroopa = koopatroopa;
 	}
 	
-	public abstract void recibioUnGolpe();
-	
-	public abstract void cambiarOrientacion();
-	
 	public int getAnchoDelEstado() {
 		return anchoDelEstado;
 	}
@@ -21,14 +17,20 @@ public abstract class EstadoKoopaTroopa {
 	public int getAltoDelEstado() {
 		return altoDelEstado;
 	}
+	
 	protected void reajustarPosXYParaNuevoEstado(EstadoKoopaTroopa nuevoEstado) {
 		int diferenciaEntreAlturas = altoDelEstado-nuevoEstado.getAltoDelEstado();
-		//int diferenciaentreancho no se necesita ahora, pero probar añadirlo despues
-		if(diferenciaEntreAlturas>=0) { //el nuevo estado es mas bajo
+		
+		if(diferenciaEntreAlturas >= 0) { //el nuevo estado es mas bajo
 			miKoopatroopa.setPosY(miKoopatroopa.getY()+diferenciaEntreAlturas);
 		}
 		else { //el nuevo estado es mas alto
 			miKoopatroopa.setPosY(miKoopatroopa.getY()+diferenciaEntreAlturas);
 		}
 	}
+	
+	public abstract void recibioUnGolpe();
+	
+	public abstract void cambiarOrientacion();
+	
 }

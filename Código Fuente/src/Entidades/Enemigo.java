@@ -27,10 +27,11 @@ public abstract class Enemigo extends Entidad implements ObjetoColisionable{
     	return estaVivo;
     }
     
-    public abstract void cambiarOrientacion();
-    
     public void morir() {
     	estaVivo = false;
     }
+    
+    public abstract void cambiarOrientacion();
+    
 
 }

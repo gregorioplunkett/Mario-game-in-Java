@@ -23,8 +23,9 @@ public class GeneradorDeMapa {
 	private FabricaDeEntidad miFabricaEntidad;
 	private FabricaDePlataforma miFabricaPlataforma;
 	private FabricaDePowerUp miFabricaPowerUp;
-	
-		
+	private String [] partesDeLaLinea;
+	private int tipoEntidad, posX, posY,tieneOnoElementoEspecial;
+	 
 	public GeneradorDeMapa(FabricaDeEntidad fabricaEntidades, FabricaDePlataforma fabricaPlataformas, FabricaDePowerUp fabricaPowerUp) {	
 		miFabricaEntidad = fabricaEntidades;
 		miFabricaPlataforma = fabricaPlataformas;
@@ -43,11 +44,11 @@ public class GeneradorDeMapa {
 	}
 	
 	private void parsearYAgregarObjetosAlMapa(String linea, Mapa mapaRecibido) {
-	    String[] partesDeLaLinea = linea.split(","); 
-	    int tipoEntidad = Integer.parseInt(partesDeLaLinea[0].trim());
-	    int posX = Integer.parseInt(partesDeLaLinea[1].trim());
-	    int posY = Integer.parseInt(partesDeLaLinea[2].trim());
-	    int tieneOnoElementoEspecial = Integer.parseInt(partesDeLaLinea[3].trim());
+		partesDeLaLinea = linea.split(","); 
+	    tipoEntidad = Integer.parseInt(partesDeLaLinea[0].trim());
+	    posX = Integer.parseInt(partesDeLaLinea[1].trim());
+	    posY = Integer.parseInt(partesDeLaLinea[2].trim());
+	    tieneOnoElementoEspecial = Integer.parseInt(partesDeLaLinea[3].trim());
 	    agregarElementosLeidosAlMapa(mapaRecibido, tipoEntidad, posX, posY, tieneOnoElementoEspecial);
 	}
 	

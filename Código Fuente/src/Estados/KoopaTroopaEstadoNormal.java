@@ -9,7 +9,6 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 		altoDelEstado = 40;
 		anchoDelEstado = 40;
 		miKoopatroopa.setAlto(altoDelEstado);
-		//koopatroopa.setSprite(koopatroopa.getFabricaSprite().getKoopaTroopaCaminandoAderecha());
 	}
 
 	public void cambiarOrientacion() {
@@ -23,9 +22,7 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 	
 	public void recibioUnGolpe() {
 		EstadoKoopaTroopa nuevoEstado  =  new KoopaTroopaEstadoCaparazon(miKoopatroopa);
-		this.reajustarPosXYParaNuevoEstado(nuevoEstado);
-	//	System.out.println("alto del koopa troopa (estado caparazon)"+" "+miKoopatroopa.getAlto());
-		//System.out.println("pos Y del koopa troopa estado caparazon"+" "+miKoopatroopa.getY());
+		reajustarPosXYParaNuevoEstado(nuevoEstado);
 		miKoopatroopa.SetEstado(nuevoEstado);
 	}
 

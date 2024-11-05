@@ -124,7 +124,7 @@ public class Juego {
 	}
 		
 	private void reiniciarJuego() {
-		miMapa.resetear();
+		miMapa.resetearContenidoDelMapa();
 		actualizarRanking();
 		controladorDeVistas.setPantallaDeJuego();
         controladorDeVistas.mostrarPantallaDeInicio();
@@ -157,7 +157,7 @@ public class Juego {
 	}
 	
 	private void setearPantallasDelJuego() {
-		miMapa.resetear();
+		miMapa.resetearContenidoDelMapa();
 		controladorDeVistas.getRanking().agregarJugador(new JugadorRanking(nombreJugador,miMapa.getPersonajeJugable().getPuntosDelPersonajeJugable()));
 		controladorDeVistas.setPantallaDeJuego();
         controladorDeVistas.mostrarPantallaGameOver();
@@ -170,7 +170,7 @@ public class Juego {
 
 	
 	public void cargarNivel(String ruta) {
-        miMapa.resetear();
+        miMapa.resetearContenidoDelMapa();
         generadorMapaAsociado.generadorMapa(ruta,miMapa);
         controladorDeVistas.resetearCamaraYScrollbar();
         controladorDeVistas.getPantallaDeJuego().actualizarNivel(nivelActual);
