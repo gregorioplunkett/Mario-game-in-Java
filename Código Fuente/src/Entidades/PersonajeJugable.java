@@ -43,7 +43,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return juego;
 	}
 
-    public boolean EstoyEnModoEstrella() {
+    public boolean estoyEnModoEstrella() {
         return esInvencibleElPersonaje;
     }
 
@@ -83,7 +83,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		return estadoPersonajeJugable;
 	}
 	
-	public void AgregarPuntos(int puntos) {
+	public void agregarPuntos(int puntos) {
         puntosAsociadosAlPersonaje += puntos;
         if(puntosAsociadosAlPersonaje < 0) {
             puntosAsociadosAlPersonaje = 0;
