@@ -20,11 +20,10 @@ public abstract class EstadoKoopaTroopa {
 	
 	protected void reajustarPosXYParaNuevoEstado(EstadoKoopaTroopa nuevoEstado) {
 		int diferenciaEntreAlturas = altoDelEstado-nuevoEstado.getAltoDelEstado();
-		
-		if(diferenciaEntreAlturas >= 0) { //el nuevo estado es mas bajo
+		if(diferenciaEntreAlturas>=0) { 
 			miKoopatroopa.setPosY(miKoopatroopa.getY()+diferenciaEntreAlturas);
 		}
-		else { //el nuevo estado es mas alto
+		else {
 			miKoopatroopa.setPosY(miKoopatroopa.getY()+diferenciaEntreAlturas);
 		}
 	}

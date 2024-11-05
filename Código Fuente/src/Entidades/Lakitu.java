@@ -39,12 +39,12 @@ public class Lakitu extends Enemigo {
 	}
 	
 	private void crearSpiny() {
-	 Spiny SpinyCreado = adaptadorMapaSpiny.crearSpiny(getX() - 10, getY() + 60);
-   	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
-   	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
-   	 SpinyCreado.cambiarOrientacion();
-   	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
-   	 SpinyCreado.controladorDeMovimientoEnemigo.aplicarGravedad();
+		 Enemigo SpinyCreado = adaptadorMapaSpiny.crearEnemigo(getX() - 10, getY() + 60);
+	   	 adaptadorMapaSpiny.agregarEnemigo(SpinyCreado);
+	   	 SpinyCreado.controladorDeMovimientoEnemigo.setVelocidad(-1, 3);
+	   	 SpinyCreado.cambiarOrientacion();
+	   	 SpinyCreado.controladorDeMovimientoEnemigo.mover();
+	   	 SpinyCreado.controladorDeMovimientoEnemigo.aplicarGravedad();
 	}
 	
 	public void morir() {

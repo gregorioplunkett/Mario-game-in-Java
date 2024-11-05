@@ -1,12 +1,12 @@
 package Logica;
 
-public class Timer implements Runnable{
+public class TimerDePantallaDeJuego implements Runnable{
 
     private int segundos;
     private TimerListener temporizadorListener;
 
 
-    public Timer(int segundosRecibidos) {
+    public TimerDePantallaDeJuego(int segundosRecibidos) {
         segundos = segundosRecibidos;
     }
 

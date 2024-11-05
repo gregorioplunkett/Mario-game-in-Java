@@ -9,8 +9,7 @@ import Logica.Mapa;
 import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
-public class FabricaDePowerUp {
-	
+public class FabricaDePowerUp {	
 	private FabricaDeSprite MiFabricaSprite;
 
 	public FabricaDePowerUp(FabricaDeSprite FabricaDeSprite) {

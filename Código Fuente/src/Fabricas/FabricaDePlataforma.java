@@ -13,8 +13,7 @@ import PowerUps.PowerUp;
 import Vista.ControladorDeVistas;
 import Vista.ObserverGrafico;
 
-public class FabricaDePlataforma {
-	
+public class FabricaDePlataforma {	
 	private FabricaDeSprite miFabricaSprite;
 
 	public FabricaDePlataforma(FabricaDeSprite fabricaSprite) {
