@@ -6,8 +6,6 @@ import Vista.MovimientoEntidad;
 import Vista.PantallaDeJuego;
 
 public class MoverJugador extends MoverEntidad implements Runnable {	
-	
-	private PersonajeJugable personajeJugable;
 	private MovimientoEntidad movimientoPersonajeJugable;
 	private ControladorDeColisiones controladorColisionesPersonaje;
 	private ControladorInputTeclas controladorDeTeclasPresionadas;
@@ -25,7 +23,7 @@ public class MoverJugador extends MoverEntidad implements Runnable {
 	}
 	
 	private void establecerMovimientoYControlDeColision() {
-		personajeJugable = miMapa.getPersonajeJugable();
+		PersonajeJugable personajeJugable = miMapa.getPersonajeJugable();
 		movimientoPersonajeJugable = personajeJugable.getControladorDeMovimientoPersonaje();
 		controladorColisionesPersonaje = movimientoPersonajeJugable.getControladorDeColisiones();
 	}
@@ -44,7 +42,7 @@ public class MoverJugador extends MoverEntidad implements Runnable {
 		
 		while(miPantallaDeJuego.getControladorDeVistas().getJuego().getJuegoCorriendo()) {								
 			   	chequeoDeTiempoDePartida();
-				procesarColisionesYMovimientos(movimientoPersonajeJugable, controladorDeTeclasPresionadas, controladorColisionesPersonaje, personajeJugable);
+				procesarColisionesYMovimientos(movimientoPersonajeJugable, controladorDeTeclasPresionadas, controladorColisionesPersonaje, miMapa.getPersonajeJugable());
 			    actualizarJuego();
 		 
 		   try {				

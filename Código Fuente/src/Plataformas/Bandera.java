@@ -16,10 +16,10 @@ public class Bandera extends Plataforma {
         visitor.visitarBandera(this, direccionDeColision);
     }
 
-    public void realziarCaidaDeBandera() {
+    public void realizarCaidaDeBandera() {
         Thread hiloDeCaida = new Thread(new Runnable() {
             public void run() {
-            	realizarCaidaDeBandera();
+            	efectuarCaidaDeBandera();
             }
         });
 
@@ -32,7 +32,7 @@ public class Bandera extends Plataforma {
         }
     }
 
-    private void realizarCaidaDeBandera() {
+    private void efectuarCaidaDeBandera() {
         try {
             while (this.getY() < 520) {
                 this.setPosY(getY() + 10);

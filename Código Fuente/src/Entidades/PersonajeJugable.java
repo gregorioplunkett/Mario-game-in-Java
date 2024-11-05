@@ -173,7 +173,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
 		juego.getReproductorSonido().detenerTemporalmenteMusicaDelJuego();
 		juego.getReproductorSonido().SonidoDeBandera();
-		bandera.realziarCaidaDeBandera();
+		bandera.realizarCaidaDeBandera();
 		juego.getReproductorSonido().resumirMusicaDelJuego();
 		setPosX(60);
 		setPosY(540);

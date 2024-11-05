@@ -7,12 +7,13 @@ import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.Dire
 import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 import Logica.AdaptadorMapaEnemigos;
+import Logica.AdaptadorMapaLakitu;
 import Logica.VisitorPersonaje;
 
 public class Lakitu extends Enemigo {
 	
 	private Timer tiempoDeLanzamiento;
-	private AdaptadorMapaEnemigos adaptadorMapaSpiny;
+	private AdaptadorMapaLakitu adaptadorMapaSpiny;
 
 	
 	public Lakitu(Sprite sprite, int x, int y,FabricaDeSprite fabricaSpritesRecibida) {
@@ -22,7 +23,7 @@ public class Lakitu extends Enemigo {
 		lanzarSpiny();
 	}
 
-	public void setAdaptadorMapa(AdaptadorMapaEnemigos adaptadorMapa) {
+	public void setAdaptadorMapa(AdaptadorMapaLakitu adaptadorMapa) {
 		adaptadorMapaSpiny = adaptadorMapa;
 	}
 	 
