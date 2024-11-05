@@ -25,6 +25,7 @@ El juego es una experiencia de plataformas en 2D:
 	- **src/Plataformas**: Contiene todas las plataformas del juego.
 	- **src/PowerUps**: Modela los PowerUps y las monedas.
 	- **src/Sonido**: Almacena los archivos de sonido.
+ 	- **src/Launcher**: Contiene la clase Main para ejecutar el juego. 
 
 - Patrones de diseño utilizados
 Para mejorar la estructura y modularidad del proyecto, utilizamos los siguientes patrones de diseño:
