@@ -1,260 +1,260 @@
 package Fabricas;
 
 public class FabricaDeSprite {
-	private String RutaDeCarpeta;
+	private String rutaDeCarpeta;
 	
-	public FabricaDeSprite(String RutaDeCarpeta) {
-		this.RutaDeCarpeta = RutaDeCarpeta;
+	public FabricaDeSprite(String rutaDeCarpetaRecibida) {
+		rutaDeCarpeta = rutaDeCarpetaRecibida;
 	}
 	
 	public Sprite getPersonajeJugablePequeñoOrientacionDerecha() { 
-		String ruta = RutaDeCarpeta + "MarioPequeñoOrientacionDerecha.png";
+		String ruta = rutaDeCarpeta + "MarioPequeñoOrientacionDerecha.png";
         return new Sprite(ruta);
 	} 
 	
 	public Sprite getPersonajeJugablePequeñoOrientacionIzquierda() { 
-		String ruta = RutaDeCarpeta + "MarioPequeñoOrientacionIzquierda.png";
+		String ruta = rutaDeCarpeta + "MarioPequeñoOrientacionIzquierda.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableCorriendoAderecha() { 
-		String ruta = RutaDeCarpeta + "MarioPequeñoCorriendoALaDerecha.gif";
+		String ruta = rutaDeCarpeta + "MarioPequeñoCorriendoALaDerecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableCorriendoAIzquierda() { 
-		String ruta = RutaDeCarpeta + "MarioPequeñoCorriendoAizquierda.gif";
+		String ruta = rutaDeCarpeta + "MarioPequeñoCorriendoAizquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSaltoDerecha() { 
-		String ruta = RutaDeCarpeta + "MarioPequeñoSaltandoADerecha.png";
+		String ruta = rutaDeCarpeta + "MarioPequeñoSaltandoADerecha.png";
 		return new Sprite(ruta); 
 	}
 	
 	public Sprite getPersonajeJugableSaltoIzquierda() {  
-		String ruta = RutaDeCarpeta + "MarioPequeñoSaltandoAizquierda.png";
+		String ruta = rutaDeCarpeta + "MarioPequeñoSaltandoAizquierda.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableFuegoOrientacionIzquierda() { 
-		String ruta = RutaDeCarpeta + "MarioFuegoOrientacionAizquierda.png";
+		String ruta = rutaDeCarpeta + "MarioFuegoOrientacionAizquierda.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableFuegoOrientacionDerecha() { 
-		String ruta = RutaDeCarpeta + "MarioFuegoOrientacionAderecha.png";
+		String ruta = rutaDeCarpeta + "MarioFuegoOrientacionAderecha.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAizquierda() { 
-		String ruta = RutaDeCarpeta + "SuperMarioFuegoCorriendoAIzquierda.gif";
+		String ruta = rutaDeCarpeta + "SuperMarioFuegoCorriendoAIzquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableFuegoCorriendoAderecha() { 
-		String ruta = RutaDeCarpeta + "MarioFuegoCorriendoAderecha.gif";
+		String ruta = rutaDeCarpeta + "MarioFuegoCorriendoAderecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperCorriendoAderecha() { 
-		String ruta = RutaDeCarpeta + "SuperMarioCorriendoAderecha.gif";
+		String ruta = rutaDeCarpeta + "SuperMarioCorriendoAderecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperCorriendoAizquierda() { 
-		String ruta = RutaDeCarpeta + "SuperMarioCorriendoAizquierda.gif";
+		String ruta = rutaDeCarpeta + "SuperMarioCorriendoAizquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperOrientacionAizquierda() { 
-		String ruta = RutaDeCarpeta + "SuperMarioOrientacionIzquierda.png";
+		String ruta = rutaDeCarpeta + "SuperMarioOrientacionIzquierda.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperOrientacionAderecha() { 
-		String ruta = RutaDeCarpeta + "SuperMarioOrientacionDerecha.png";
+		String ruta = rutaDeCarpeta + "SuperMarioOrientacionDerecha.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperSaltandoAizquierda() { 
-		String ruta = RutaDeCarpeta + "SuperMarioSaltandoAizquierda.png";
+		String ruta = rutaDeCarpeta + "SuperMarioSaltandoAizquierda.png";
         return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableSuperSaltandoAderecha() { 
-		String ruta = RutaDeCarpeta + "SuperMarioSaltandoAderecha.png";
+		String ruta = rutaDeCarpeta + "SuperMarioSaltandoAderecha.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAizquierda() { 
-		String ruta = RutaDeCarpeta + "MarioInvencibleOrientacionizquierda.gif";
+		String ruta = rutaDeCarpeta + "MarioInvencibleOrientacionizquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPersonajeJugableInvencibleOrientacionAderecha() { 
-		String ruta = RutaDeCarpeta + "MarioInvencibleOrientacionDerecha.gif";
+		String ruta = rutaDeCarpeta + "MarioInvencibleOrientacionDerecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	 
 	public Sprite getPersonajeJugableInvencibleCorriendoAizquierda() { 
-		String ruta = RutaDeCarpeta + "MarioInvencibleCorriendoAizquierda.png";
+		String ruta = rutaDeCarpeta + "MarioInvencibleCorriendoAizquierda.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getKoopaTroopaCaminandoAderecha() { 
-		String ruta = RutaDeCarpeta + "KoopaTroopaCaminandoAderecha.gif"; 
+		String ruta = rutaDeCarpeta + "KoopaTroopaCaminandoAderecha.gif"; 
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getKoopaTroopaCaminandoAizquierda() { 
-		String ruta = RutaDeCarpeta + "KoopaTroopaCaminandoAizquierda.gif"; 
+		String ruta = rutaDeCarpeta + "KoopaTroopaCaminandoAizquierda.gif"; 
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getKoopaTroopaModoCaparazon() {  
-		String ruta = RutaDeCarpeta + "KoopaTroopaCaparazon.png"; 
+		String ruta = rutaDeCarpeta + "KoopaTroopaCaparazon.png"; 
 		return new Sprite(ruta);
 	} 
 	
 	public Sprite getKoopaTroopaMuerto() { 
-		String ruta = RutaDeCarpeta + "KoopaTroopaMuerto.gif"; 
+		String ruta = rutaDeCarpeta + "KoopaTroopaMuerto.gif"; 
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getGoomba(){ 
-		String ruta = RutaDeCarpeta + "Goomba.gif";
+		String ruta = rutaDeCarpeta + "Goomba.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getGoombaMuerto(){ 
-		String ruta = RutaDeCarpeta + "GoombaMuerto.gif";
+		String ruta = rutaDeCarpeta + "GoombaMuerto.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBuzzyBeetleCaminandoAizquierda() { 
-		String ruta = RutaDeCarpeta + "BuzzyBeetleCaminandoAIzquierda.gif";
+		String ruta = rutaDeCarpeta + "BuzzyBeetleCaminandoAIzquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBuzzyBeetleCaminandoADerecha() { 
-		String ruta = RutaDeCarpeta + "BuzzyBeetleCaminandoADerecha.gif";
+		String ruta = rutaDeCarpeta + "BuzzyBeetleCaminandoADerecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBuzzyBeetleModoCaparazon() { 
-		String ruta = RutaDeCarpeta + "BuzzyBeetleCaparazon.png";
+		String ruta = rutaDeCarpeta + "BuzzyBeetleCaparazon.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getLakituOrientacionDerecha() {			
-		String ruta = RutaDeCarpeta + "LakituOrientacionDerecha.gif";
+		String ruta = rutaDeCarpeta + "LakituOrientacionDerecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getLakituOrientacionIzquierda() {			
-		String ruta = RutaDeCarpeta + "LakituOrientacionIzquierda.gif";
+		String ruta = rutaDeCarpeta + "LakituOrientacionIzquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getLakituMuerto() {			
-		String ruta = RutaDeCarpeta + "LakituOMuerto.gif";
+		String ruta = rutaDeCarpeta + "LakituOMuerto.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getSpinyOrientacionDerecha() {			
-		String ruta = RutaDeCarpeta + "SpinyOrientacionDerecha.gif";
+		String ruta = rutaDeCarpeta + "SpinyOrientacionDerecha.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getSpinyOrientacionIzquierda() {			
-		String ruta = RutaDeCarpeta + "SpinyOrientacionIzquierda.gif";
+		String ruta = rutaDeCarpeta + "SpinyOrientacionIzquierda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getSpinyHuevo(){			
-		String ruta = RutaDeCarpeta + "SpinyHuevo.gif";
+		String ruta = rutaDeCarpeta + "SpinyHuevo.gif";
 		return new Sprite(ruta);
 	}
 
 	public Sprite getSpinyMuerto(){			
-		String ruta = RutaDeCarpeta + "SpinyMuerto.gif";
+		String ruta = rutaDeCarpeta + "SpinyMuerto.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getPiranhaPlant() {	   
-		String ruta = RutaDeCarpeta + "PiranaPlant.gif";
+		String ruta = rutaDeCarpeta + "PiranaPlant.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBloqueDePregunta() { 
-		String ruta = RutaDeCarpeta + "BloqueDePregunta.gif";
+		String ruta = rutaDeCarpeta + "BloqueDePregunta.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBloqueSolido() { 
-		String ruta = RutaDeCarpeta + "BloqueSolido.png";
+		String ruta = rutaDeCarpeta + "BloqueSolido.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBloquePiso() { 
-		String ruta = RutaDeCarpeta+"BloqueSolido.png";
+		String ruta = rutaDeCarpeta + " ";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getVacio() {  
-		String ruta = "no va a tener una ruta a una imagen ya que no tiene sentido";
+		String ruta = rutaDeCarpeta + " ";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getTuberia() {   
-		String ruta = RutaDeCarpeta + "Tuberia.png";
+		String ruta = rutaDeCarpeta + "Tuberia.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getLadrilloSolido() {  
-		String ruta = RutaDeCarpeta + "BloqueDeLadrillo.png"; 
+		String ruta = rutaDeCarpeta + "BloqueDeLadrillo.png"; 
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBandera() {	
-		String ruta = RutaDeCarpeta + "BanderaFinDelMapa.png";
+		String ruta = rutaDeCarpeta + "BanderaFinDelMapa.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getEstrella() {
-		String ruta = RutaDeCarpeta + "Estrella.gif";
+		String ruta = rutaDeCarpeta + "Estrella.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getHongo() { 
-		String ruta = RutaDeCarpeta + "SuperHongo.png";  
+		String ruta = rutaDeCarpeta + "SuperHongo.png";  
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getFlorDeFuego() { 
-		String ruta = RutaDeCarpeta + "FlorDeFuego.gif";
+		String ruta = rutaDeCarpeta + "FlorDeFuego.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getHongoDeVida() { 
-		String ruta = RutaDeCarpeta + "HongoDeVida.png";
+		String ruta = rutaDeCarpeta + "HongoDeVida.png";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getMoneda() { 
-		String ruta = RutaDeCarpeta + "Moneda.gif";
+		String ruta = rutaDeCarpeta + "Moneda.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getBolaDeFuego(){			
-		String ruta = RutaDeCarpeta + "BolaDeFuego.gif";
+		String ruta = rutaDeCarpeta + "BolaDeFuego.gif";
 		return new Sprite(ruta);
 	}
 	
 	public Sprite getFondoDeJuego() {
-		String ruta = RutaDeCarpeta + "FondoDelJuego2.png";
+		String ruta = rutaDeCarpeta + "FondoDelJuego2.png";
 		return new Sprite(ruta);
 	}
 }

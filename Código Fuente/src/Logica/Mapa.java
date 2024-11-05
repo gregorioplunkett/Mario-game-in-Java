@@ -12,13 +12,12 @@ import Vista.ControladorDeVistas;
 public class Mapa {
 	private CopyOnWriteArrayList<Enemigo> misEnemigos;
 	private CopyOnWriteArrayList<Plataforma> misPlataformas;
-	private PersonajeJugable personajeJugable;
+	private PersonajeJugable miPersonajeJugable;
 	private CopyOnWriteArrayList<PowerUp> misPowerUps;
 	private CopyOnWriteArrayList<BloquePiso> misPiso;
 	private CopyOnWriteArrayList<BolaDeFuego> bolasDeFuego;
-	private ControladorDeVistas miControladorDeVistas;
-	
-	private Mover_Jugador moverjugador;
+	private ControladorDeVistas miControladorDeVistas;	
+	private Mover_Jugador  miMoverJugador;
 
 	public Mapa(){
 		misEnemigos = new CopyOnWriteArrayList<>();
@@ -37,8 +36,8 @@ public class Mapa {
 		return miControladorDeVistas; 
 	}
 	
-	public void setMoverJugador(Mover_Jugador mj) {
-		moverjugador = mj;
+	public void setMoverJugador(Mover_Jugador moverJugadorRecibido) {
+		miMoverJugador = moverJugadorRecibido;
 	}
 	 
 	public void resetear() {
@@ -62,13 +61,11 @@ public class Mapa {
 	    for(BloquePiso piso : bloquesDePisoAEliminar) {
 	    	eliminarBloquesDePiso(piso);
 	    }
-	    
-	  //  moverjugador.reiniciarPosicion();
 	}
 	
 	public void agregarPersonajeJugable(PersonajeJugable p){
-		personajeJugable = p;
-		miControladorDeVistas.registrarObserverGrafico(personajeJugable.getObserver()); //TODO revisar si hacer esto para cada mapa repite los observers de forma innecesaria
+		miPersonajeJugable = p;
+		miControladorDeVistas.registrarObserverGrafico(miPersonajeJugable.getObserver());
 	}
 	
 	public void agregarEnemigo(Enemigo enemigoObtenido){
@@ -81,7 +78,6 @@ public class Mapa {
 	}
 	public void agregarPiso(BloquePiso bloquepiso){
 		misPiso.add(bloquepiso);
-		//miControladorDeVistas.registrarObserverGrafico(bloquepiso.getObserver());
 	}
 
 	public void agregarPlataforma(Plataforma plataformaObtenida){
@@ -94,25 +90,25 @@ public class Mapa {
 		miControladorDeVistas.registrarObserverGrafico(bolaDeFuegoRecibida.getObserver());
 	}
 	
-	public void agregarPowerUp(PowerUp powerUpObtenido){
-		misPowerUps.add(powerUpObtenido);
-		miControladorDeVistas.registrarObserverGrafico(powerUpObtenido.getObserver());
+	public void agregarPowerUp(PowerUp powerUpRecibido){
+		misPowerUps.add(powerUpRecibido);
+		miControladorDeVistas.registrarObserverGrafico(powerUpRecibido.getObserver());
 	}	
 		
-	public void quitarEnemigo(Enemigo enemigoObtenido){
-		enemigoObtenido.morir();
-		misEnemigos.remove(enemigoObtenido);
-		miControladorDeVistas.eliminarObserverGrafico(enemigoObtenido.getObserver());
+	public void quitarEnemigo(Enemigo enemigoRecibido){
+		enemigoRecibido.morir();
+		misEnemigos.remove(enemigoRecibido);
+		miControladorDeVistas.eliminarObserverGrafico(enemigoRecibido.getObserver());
 	}
 
-	public void eliminarPlataforma(Plataforma plataformaObtenida){
-		misPlataformas.remove(plataformaObtenida);
-		miControladorDeVistas.eliminarObserverGrafico(plataformaObtenida.getObserver());
+	public void eliminarPlataforma(Plataforma plataformaRecibido){
+		misPlataformas.remove(plataformaRecibido);
+		miControladorDeVistas.eliminarObserverGrafico(plataformaRecibido.getObserver());
 	}
 
-	public void eliminarPowerUp(PowerUp powerUpObtenido){
-		misPowerUps.remove(powerUpObtenido);
-		miControladorDeVistas.eliminarObserverGrafico(powerUpObtenido.getObserver());
+	public void eliminarPowerUp(PowerUp powerUpRecibido){
+		misPowerUps.remove(powerUpRecibido);
+		miControladorDeVistas.eliminarObserverGrafico(powerUpRecibido.getObserver());
 	}
 	
 	public void eliminarBolaDeFuego(BolaDeFuego bolaDeFuegoRecibida){
@@ -125,7 +121,7 @@ public class Mapa {
 	}
 	
 	public PersonajeJugable getPersonajeJugable() {
-		return personajeJugable;
+		return miPersonajeJugable;
 	}
 	
 	public CopyOnWriteArrayList<Enemigo> getEnemigos(){

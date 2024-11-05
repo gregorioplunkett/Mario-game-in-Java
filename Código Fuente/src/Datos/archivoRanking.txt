@@ -1,4 +1,4 @@
-Jugador,3450
+Jugador,3140
 Jugador,2590
 Jugador,2585
 jj,2565

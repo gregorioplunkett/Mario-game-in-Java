@@ -97,7 +97,7 @@ public class GeneradorDeMapa {
 	    	switch (tipoEntidad) {		    	
 		    		case 1: {
 		    			if(mapaRecibido.getPersonajeJugable()==null) {
-		    				personajeJugableDeMapa = miFabricaEntidad.getPersonajeJugable(posX, posY,3); 
+		    				personajeJugableDeMapa = miFabricaEntidad.getPersonajeJugable(posX, posY); 
 		    				mapaRecibido.agregarPersonajeJugable(personajeJugableDeMapa);
 		    				ControladorDeColisionesParaPersonajeJugable controladorColisionesParaAsignar = new ControladorDeColisionesParaPersonajeJugable(mapaRecibido);
 		    				personajeJugableDeMapa.getControladorDeMovimientoPersonaje().setControladorDeColisiones(controladorColisionesParaAsignar);

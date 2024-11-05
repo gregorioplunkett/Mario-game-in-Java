@@ -25,8 +25,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	private boolean vidaPerdidaDelPersonaje;
 	private int monedaAcumulada;	
 	private Juego juego;
-	
-	public boolean vidaRestada;
+	private boolean vidaRestada;
 
 	public PersonajeJugable(Sprite spriteDelPersonajeJugable, int posicionX, int posicionY, int ancho, int alto, FabricaDeSprite fabricasprite) {
 		super(spriteDelPersonajeJugable, posicionX, posicionY, ancho, alto);
