@@ -26,24 +26,24 @@ El juego es una experiencia de plataformas en 2D:
 	- **src/PowerUps**: Modela los PowerUps y las monedas.
 	- **src/Sonido**: Almacena los archivos de sonido.
 
--Patrones de diseño utilizados
+- Patrones de diseño utilizados
 Para mejorar la estructura y modularidad del proyecto, utilizamos los siguientes patrones de diseño:
-	-Singleton: Asegura una única instancia de la clase "Juego".
-	-Observer: Permite la actualización de elementos gráficos en pantalla en respuesta a eventos del juego.
-	-Visitor: Facilita la interacción con distintos Power-Ups y enemigos, aplicando comportamientos específicos a cada tipo.
-	-Factory: Utilizado para crear entidades del juego.
-	-State: Gestiona los diferentes estados del personaje jugable y otras entidades, como el cambio de comportamiento al recoger un power-up.
-	-Adapter: Permite que el Lakitu no tenga acceso a la fabrica de entidades.
+	- Singleton: Asegura una única instancia de la clase "Juego".
+	- Observer: Permite la actualización de elementos gráficos en pantalla en respuesta a eventos del juego.
+	- Visitor: Facilita la interacción con distintos Power-Ups y enemigos, aplicando comportamientos específicos a cada tipo.
+	- Factory: Utilizado para crear entidades del juego.
+	- State: Gestiona los diferentes estados del personaje jugable y otras entidades, como el cambio de comportamiento al recoger un power-up.
+	- Adapter: Permite que el Lakitu no tenga acceso a la fabrica de entidades.
 
--Aclaraciones
-	-Para evitar errores al ejecutar el juego, recomendamos abrir el proyecto desde la carpeta "Codigo Fuente"
-	-Agregamos un estado "Invencible" de transición al Personaje Jugable para que cada vez que este pierda una vida se vuelva inmortal por un corto periodo de tiempo, protegiendolo de enemigos. Luego de pasado dicho tiempo, el personaje vuelve a su estado original.
+- Aclaraciones
+	- Para evitar errores al ejecutar el juego, recomendamos abrir el proyecto desde la carpeta "Codigo Fuente"
+	- Agregamos un estado "Invencible" de transición al Personaje Jugable para que cada vez que este pierda una vida se vuelva inmortal por un corto periodo de tiempo, protegiendolo de enemigos. Luego de pasado dicho tiempo, el personaje vuelve a su estado original.
   
--Errores conocidos y cosas que no agregamos
-	-Faltan sprites de animacion de salto y de muerte de enemigos.
-	-Nos hubiera gustado mejorar visualmente tanto el campo de texto para insertar el nombre del jugador como la pantalla de ranking.
-	-Que cada modo tenga sonidos unicos para los enemigos y PowerUps. Ambos modos comparten sonidos.
-	-Nos hubiera gustado refactorear el hilo "MoverJugador" para que el controlador de inputs y el movimiento del personaje se manejen en una clase aparte accedida por PersonajeJugable.
-	-Hubieramos querido refactoriar la implementación del temporizador para que se maneje solamente en una única clase.
+- Errores conocidos y cosas que no agregamos
+	- Faltan sprites de animacion de salto y de muerte de enemigos.
+	- Nos hubiera gustado mejorar visualmente tanto el campo de texto para insertar el nombre del jugador como la pantalla de ranking.
+	- Que cada modo tenga sonidos unicos para los enemigos y PowerUps. Ambos modos comparten sonidos.
+	- Nos hubiera gustado refactorear el hilo "MoverJugador" para que el controlador de inputs y el movimiento del personaje se manejen en una clase aparte accedida por PersonajeJugable.
+	- Hubieramos querido refactoriar la implementación del temporizador para que se maneje solamente en una única clase.
 	
 
