@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 import Datos.Ranking.JugadorRanking;
 import Fabricas .*;
 import Vista.ControladorDeVistas;
+import Vista.Sonido;
 
 
 public class Juego {
@@ -20,11 +21,13 @@ public class Juego {
     private String[] nivelesDelJuego;
 	private int nivelActual; 
 	private FabricaDeSprite miFabricaSprite;
+	private Sonido reproductor;
 
 	private Juego() { 
 		inicializarControladorDeVistas();
 		inicializarNivelesDelJuego();
 		nombreJugador = solicitarNombreJugador();
+		reproductor = new Sonido(); 
 	}
 	
 	private String solicitarNombreJugador() {
@@ -52,7 +55,9 @@ public class Juego {
 		miMapa.setControladorDeVistas(controladorDeVistas);
 		generadorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
+		reproductor.IniciarReproducirCancionDelJuegoOriginal();
 		juegoCorriendo = true;
+		
 		iniciarJuego();		
 	}
 		
@@ -69,6 +74,7 @@ public class Juego {
 		generadorMapaAsociado.generadorMapa("src/NivelesDelJuego/nivel1.txt",miMapa); 
 		miMapa.getPersonajeJugable().setJuego(this); 
 		juegoCorriendo = true;
+		reproductor.ReproducirCancionDelJuegoCastelvania();
 		iniciarJuego();
 	}
 	
@@ -144,8 +150,8 @@ public class Juego {
 	}
 	
 	private void setearSonidos() {
-		miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().detenerMusicaDelJuego(); 
-        miMapa.getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeGameOver();
+		getReproductorSonido().detenerMusicaDelJuego(); 
+        getReproductorSonido().SonidoDeGameOver();
 	}
 
 	
@@ -193,6 +199,10 @@ public class Juego {
 	
 	public FabricaDeSprite getFabricaSprite() {
 		return miFabricaSprite;
+	}
+	
+	public Sonido getReproductorSonido(){
+		return reproductor;
 	}
 }
 

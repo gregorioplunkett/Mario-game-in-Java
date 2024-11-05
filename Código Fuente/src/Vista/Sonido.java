@@ -94,7 +94,7 @@ public class Sonido {
             musicaDelJuego.stop();
             musicaDelJuego.flush();
             musicaDelJuego.close();
-            musicaDelJuego = null;
+           // musicaDelJuego = null;
             System.out.println("Música detenida correctamente.");
        }
     }

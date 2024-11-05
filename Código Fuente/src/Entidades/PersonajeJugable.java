@@ -185,24 +185,24 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 		
 	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDePowerUp();
+		juego.getReproductorSonido().SonidoDeRecoleccionDePowerUp();
 		estadoPersonajeJugable.visitarEstrella(estrella, direccion);
 	}
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego, DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDePowerUp();
+		juego.getReproductorSonido().SonidoDeRecoleccionDePowerUp();
 		estadoPersonajeJugable.visitarFlorDeFuego(flordefuego, direccion);
 	}
 	public void visitarHongo(Hongo hongo, DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDePowerUp();
+		juego.getReproductorSonido().SonidoDeRecoleccionDePowerUp();
 		estadoPersonajeJugable.visitarHongo(hongo,direccion);
 	}
 	public void visitarHongoDeVida(HongoDeVida hongodevida,DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeAumentarUnaVida();
+		juego.getReproductorSonido().SonidoDeAumentarUnaVida();
 		estadoPersonajeJugable.visitarHongoDeVida(hongodevida,direccion);
 	}
 	
 	public void visitarMoneda(Moneda moneda,DireccionColision direccion) {
-		juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDeRecoleccionDeMoneda();
+		juego.getReproductorSonido().SonidoDeRecoleccionDeMoneda();
 		estadoPersonajeJugable.visitarMoneda(moneda,direccion);
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
@@ -232,28 +232,28 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	}
 	public void visitarBuzzyBeetle(BuzzyBeetle buzzybeetle, DireccionColision direccion) {
 		if(direccion == DireccionColision.ARRIBA)
-			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+			juego.getReproductorSonido().SonidoDePisarEntidad();
 		
 		estadoPersonajeJugable.visitarBuzzyBeetle(buzzybeetle, direccion);
 	}
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
 		
 		if(direccion == DireccionColision.ARRIBA)
-			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+			juego.getReproductorSonido().SonidoDePisarEntidad();
 		
 		estadoPersonajeJugable.visitarGoomba(goomba, direccion);
 	}
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
 		
 		if(direccion == DireccionColision.ARRIBA)
-			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+			juego.getReproductorSonido().SonidoDePisarEntidad();
 		
 		estadoPersonajeJugable.visitarKoopaTroopa(koopatroopa, direccion);
 	}
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
 		
 		if(direccion == DireccionColision.ARRIBA)
-			juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().getReproductorSonido().SonidoDePisarEntidad();
+			juego.getReproductorSonido().SonidoDePisarEntidad();
 		
 		estadoPersonajeJugable.visitarLakitu(lakitu, direccion); 
 	}

@@ -7,18 +7,14 @@ import Entidades.EntidadGrafica;
 import Logica.Hitbox;
 
 
-public class ObserverGrafico extends JLabel implements Observer{
+public class ObserverGrafico extends JLabel {
 	
 	private static final long serialVersionUID = 1L;
 	private EntidadGrafica miEntidadGrafica;
-	private Hitbox miHitbox;
-	private PantallaDeJuego miPantalla;
-
 	
 	public ObserverGrafico(EntidadGrafica entidadObservadaRecibida) {
 		super();
 		miEntidadGrafica = entidadObservadaRecibida;
-		miHitbox = entidadObservadaRecibida.getHitBox();
 		actualizar();
 	}
 	

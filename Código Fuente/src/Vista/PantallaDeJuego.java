@@ -22,7 +22,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 	private ControladorDeVistas controladorDeVistasAsociado;
     private int limiteMapIzquierdo, limiteMapDerecho, tiempoDeJuegoRestante;
     private Camara camaraAsociadaAlJugador;
-    private Sonido reproductor;
+    //private Sonido reproductor;
     private JScrollPane  scrollPane;
     private JLabel fondoDelJuego, puntaje, vidas, nivelActual, monedasActuales, timerLabel;
     private JLayeredPane capasSobrePantalla;
@@ -41,7 +41,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     }
     
     private void setearMultiMediaDelJuego() {
-    	reproductor = new Sonido();  
+ 
         managerFuente = new ManagerFuente();
         tiempoDeJuegoRestante = 350;
     }
@@ -55,19 +55,6 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     		agregarImagenFondo();
     }
     
-    
-    public void eliminarFondo() {
-        if (scrollPane != null) {
-        	scrollPane.remove(fondoDelJuego);
-        	fondoDelJuego = null;
-            this.remove(scrollPane);  
-            scrollPane  = null;        
-            revalidate();            
-            repaint();                       
-        } 
-    }
-    
-
     private void agregarImagenFondo() {		
 		limiteMapIzquierdo = 0;
 	    limiteMapDerecho = 11312;
@@ -93,7 +80,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		scrollPane.setBounds(0, 0, ConstantesDeVistas.PantallaDeJuegoAncho, ConstantesDeVistas.PantallaDeJuegoLargo); 
-		capasSobrePantalla.add(scrollPane,0); 
+		capasSobrePantalla.add(scrollPane, Integer.valueOf(0));
 	}
 	
 	private void crearYEstablecerCapasSobrePantalla() {
@@ -123,6 +110,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
         puntaje.setForeground(Color.WHITE);
         panelPuntaje.add(puntaje);
         capasSobrePantalla.add(panelPuntaje,Integer.valueOf(1));
+
     }
     
     private void agregarPanelMonedas() {
@@ -203,9 +191,7 @@ public class PantallaDeJuego extends JPanel implements TimerListener {
     	return camaraAsociadaAlJugador;
     }
     
-    public Sonido getReproductorSonido() {
-    	return reproductor;
-    }
+   
     public void onTimeChange(int segundosRestantes) {
         SwingUtilities.invokeLater(() -> {
         	tiempoDeJuegoRestante = segundosRestantes;

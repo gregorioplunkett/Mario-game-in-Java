@@ -47,7 +47,7 @@ public class ControladorInputTeclas {
 	private void chequeoTeclaDeMovimientoVertical() {
 		if(cumpleCondicionesParaSalto()) {
 			aplicarVelocidadInicialSalto();
-			pantallaAsociada.getReproductorSonido().SonidoDeSalto();
+			pantallaAsociada.getControladorDeVistas().getJuego().getReproductorSonido().SonidoDeSalto();
             mapeoTeclasPresionadas.put(KeyEvent.VK_W, false);
             miOyenteTeclas.setSaltando(true);
         }
