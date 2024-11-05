@@ -14,7 +14,6 @@ public class MoverJugador extends MoverEntidad implements Runnable {
 	
 	public MoverJugador(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
 		super(pantallaDeJuegoRecibida, mapaRecibido);
-		miMapa.setMoverJugador(this);
 	}
 				
 	public void run() { 		
