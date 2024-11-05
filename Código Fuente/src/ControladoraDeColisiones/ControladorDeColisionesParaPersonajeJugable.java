@@ -186,8 +186,8 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        
 		while (itBloquePiso.hasNext() && !hayColision) {
-			BloquePiso piso = itBloquePiso.next();
-			Rectangle hitboxPiso = new Rectangle(piso.getX(), piso.getY(), piso.getAncho(), piso.getAlto());
+			BloquePiso bloquePiso = itBloquePiso.next();
+			Rectangle hitboxPiso = new Rectangle(bloquePiso.getX(), bloquePiso.getY(), bloquePiso.getAncho(), bloquePiso.getAlto());
 			if (futuraHitbox.intersects(hitboxPiso)) { 
 				hayColision = true;
 			}
