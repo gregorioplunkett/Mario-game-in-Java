@@ -147,7 +147,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable {
 			case ARRIBA: {
 				buzzybeetle.recibirUnGolpe();
 				if (buzzybeetle.estaVivo() == false) {
-					miPersonajeJugable.agregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(30);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
 				break;
