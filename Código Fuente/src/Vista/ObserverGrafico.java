@@ -4,7 +4,6 @@ package Vista;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import Entidades.EntidadGrafica;
-import Logica.Hitbox;
 
 
 public class ObserverGrafico extends JLabel {

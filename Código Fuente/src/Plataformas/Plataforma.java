@@ -12,7 +12,6 @@ import Fabricas.FabricaDeSprite;
 import Fabricas.Sprite;
 
 public abstract class Plataforma extends EntidadGrafica implements ObjetoColisionable{
-    protected ObserverGrafico observer;
 
     public Plataforma(Sprite sprite, int x, int y,int ancho, int alto){
         spriteEntidad = sprite;

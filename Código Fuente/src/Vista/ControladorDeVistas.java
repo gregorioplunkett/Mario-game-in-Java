@@ -14,7 +14,6 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
     private PantallaDeSeleccionModo pantallaModoSeleccionAsociada;
     private PantallaGameOver pantallaGameOverAsociada;
     private PantallaDeJuego pantallaJuegoAsociada;
-    private Sonido sonidoAsociado;
     private JFrame ventanaPrincipal;
     private Mapa miMapa;
     private Ranking miRanking;
@@ -25,12 +24,10 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         seteoDeRanking();
         seteoDePantallas();
         configurarVentanaJuego();
-        
     }
         
     private void setearJuego(Juego juegoRecibido) {
         miJuego = juegoRecibido;
-        sonidoAsociado = new Sonido();
     }
     private void seteoDeRanking() {
         miRanking = new Ranking("src/Datos/archivoRanking.txt");
@@ -42,7 +39,7 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
         pantallaModoSeleccionAsociada = new PantallaDeSeleccionModo(this);
         pantallaJuegoAsociada = new PantallaDeJuego(this);
         pantallaGameOverAsociada = new PantallaGameOver(this);
-        pantallaJuegoAsociada.setLayout(null); //TODO ver si esto se puede poner en el constructor
+        pantallaJuegoAsociada.setLayout(null);
     }
     
     

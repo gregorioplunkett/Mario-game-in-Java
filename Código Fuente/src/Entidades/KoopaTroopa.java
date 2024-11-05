@@ -9,7 +9,6 @@ import Logica.VisitorPersonaje;
 
 public class KoopaTroopa extends Enemigo {
 	private EstadoKoopaTroopa miEstado;
-	private FabricaDeSprite fabricaSprite;
 
 	
 	
