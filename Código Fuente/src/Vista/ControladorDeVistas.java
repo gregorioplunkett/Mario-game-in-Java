@@ -116,9 +116,9 @@ public class ControladorDeVistas  implements ControladorEntreJuegoVista {
 
     public void iniciarModoDeJuegoSeleccionado(String modo) {
         if(modo == "modo 1") {
-        	miJuego.inicializarModo1();
+        	miJuego.inicializarModoOriginal();
         } else if(modo == "modo 2") {
-        	miJuego.inicializarModo2();
+        	miJuego.inicializarModoCastelvania();
         }
        
         actualizarContenido(pantallaJuegoAsociada);

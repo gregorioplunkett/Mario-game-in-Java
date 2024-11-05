@@ -42,11 +42,11 @@ public class Juego {
 		controladorDeVistas = new ControladorDeVistas(this);
 	} 
 	
-	public void inicializarModo1() {
+	public void inicializarModoOriginal() {
 	    inicializarModo(new FabricaOriginal(), "src/NivelesDelJuego/nivel1.txt", "cancionOriginal");
 	}
 
-	public void inicializarModo2() {
+	public void inicializarModoCastelvania() {
 	    inicializarModo(new FabricaSecundaria(), "src/NivelesDelJuego/nivel1.txt", "cancionCastelvania");
 	}
 
