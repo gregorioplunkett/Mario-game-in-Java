@@ -8,8 +8,8 @@ public class ControladorDeColisionesParaPersonajeInvencible extends ControladorD
 		super(mapa);
 	}
 
-	public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-		super.buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador); 
+	public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
+		super.procesarEfectosColisionEnemigosYDevolverDeteccion(x, y, anchoJugador, altoJugador); 
 		return false;
 	}
 

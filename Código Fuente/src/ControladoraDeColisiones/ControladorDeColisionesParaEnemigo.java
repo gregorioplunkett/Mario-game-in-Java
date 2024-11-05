@@ -18,16 +18,16 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     }
     
     
-    public boolean  buscarYAplicarColision(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean  procesarEfectosColisionYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
-        hayColision = buscarYAplicarColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.buscarYAplicarColisionConPlataformas(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+        hayColision = procesarEfectosColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.procesarEfectosColisionPlataformasYDevolverDeteccion(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
     
   
          
     
-    public boolean buscarYAplicarColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean procesarEfectosColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
     	boolean hayColision = false;
     	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();   	        
@@ -42,7 +42,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     }
      
     
-    public boolean buscarYAplicarColisionConPlataformas(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean procesarEfectosColisionPlataformasYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false; 
         Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
@@ -61,7 +61,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     }
     
     
-    public boolean buscarYAplicarColisionConEnemigos(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
         Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
@@ -86,7 +86,7 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
        return hayColision;
     }
     
-	public boolean buscarYAplicarColisionConPowerUps(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+	public boolean procesarEfectosColisionConPowerUpsYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
     	boolean hayColision = false;
     	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
     	Iterator<PowerUp> itPowerUp = misPowerUps.iterator();

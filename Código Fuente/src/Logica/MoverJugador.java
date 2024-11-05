@@ -88,9 +88,8 @@ public class MoverJugador extends MoverEntidad implements Runnable {
 			    controlInput.getOyenteTeclas().setSaltando(true);
 		}	
 		
-		if (miControlador.buscarYAplicarColisionConEnemigos(posFuturaX, posFuturaY, ancho, alto)) {
-			//tiene un sentido hacerlo de esta manera ya que el metodo a pesar que retorne un booleano pero su proceso es util
-		}		
+		miControlador.procesarEfectosColisionEnemigosYDevolverDeteccion(posFuturaX, posFuturaY, ancho, alto); //en este caso no se necesita la deteccion, solo aplicar los efectos
+		
 		
 		controlInput.getOyenteTeclas().setTirandoBolas(false);
 		controlInput.aplicarVelocidadDeTeclasPresionadas();
