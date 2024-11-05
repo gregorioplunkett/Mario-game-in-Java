@@ -5,14 +5,14 @@ import Entidades.*;
 import Vista.MovimientoEntidad;
 import Vista.PantallaDeJuego;
 
-public class Mover_Jugador extends Mover_Entidad implements Runnable {	
+public class MoverJugador extends MoverEntidad implements Runnable {	
 	
 	private PersonajeJugable personajeJugable;
 	private MovimientoEntidad movimientoPersonajeJugable;
 	private ControladorDeColisiones controladorColisionesPersonaje;
 	private ControladorInputTeclas controladorDeTeclasPresionadas;
 	
-	public Mover_Jugador(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
+	public MoverJugador(PantallaDeJuego pantallaDeJuegoRecibida, Mapa mapaRecibido) {
 		super(pantallaDeJuegoRecibida, mapaRecibido);
 		miMapa.setMoverJugador(this);
 	}

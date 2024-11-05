@@ -183,8 +183,8 @@ public class Juego {
 	}
 	
 	private void inicializarHilosDelJuego() {
-		hiloJugador = new Thread(new Mover_Jugador(controladorDeVistas.getPantallaDeJuego(), miMapa));
-		hiloEnemigo = new Thread(new Mover_Enemigo(controladorDeVistas.getPantallaDeJuego(), miMapa));
+		hiloJugador = new Thread(new MoverJugador(controladorDeVistas.getPantallaDeJuego(), miMapa));
+		hiloEnemigo = new Thread(new MoverEnemigo(controladorDeVistas.getPantallaDeJuego(), miMapa));
 		hiloJugador.start();
 		hiloEnemigo.start(); 
 	}
