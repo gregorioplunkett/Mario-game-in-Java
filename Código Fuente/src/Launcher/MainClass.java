@@ -1,4 +1,4 @@
-package Vista;
+package Launcher;
 
 
 import Logica.Juego;
@@ -6,9 +6,7 @@ import Logica.Juego;
 
 public class MainClass {
 	public static void main(String [] args) {
-		Juego j1 = Juego.getInstancia();
-		//j1.IniciarJuego();
-
+		Juego.getInstancia();
 	}
 } 
 		  

@@ -107,6 +107,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	public void acumularMonedas() {
         monedaAcumulada++;
         if(monedaAcumulada % 100 == 0) {
+        	juego.getReproductorSonido().SonidoDeAumentarUnaVida();
             vidasDelPersonaje++;
             juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarVida(vidasDelPersonaje);
         }
