@@ -4,6 +4,7 @@ import Entidades.BuzzyBeetle;
 
 
 public abstract class EstadoBuzzyBeetle{
+	
 	protected BuzzyBeetle miBuzzyBeetle;
 	
 
@@ -12,6 +13,7 @@ public abstract class EstadoBuzzyBeetle{
 	}
 
 	public abstract void cambiarOrientacion();
+	
 	public abstract void recibioUnGolpe();
 	
 }

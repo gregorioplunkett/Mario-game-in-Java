@@ -10,10 +10,6 @@ public abstract class EstadoKoopaTroopa {
 		miKoopatroopa = koopatroopa;
 	}
 	
-	public abstract void recibioUnGolpe();
-	
-	public abstract void cambiarOrientacion();
-	
 	public int getAnchoDelEstado() {
 		return anchoDelEstado;
 	}
@@ -31,4 +27,9 @@ public abstract class EstadoKoopaTroopa {
 			miKoopatroopa.setPosY(miKoopatroopa.getY()+diferenciaEntreAlturas);
 		}
 	}
+	
+	public abstract void recibioUnGolpe();
+	
+	public abstract void cambiarOrientacion();
+	
 }

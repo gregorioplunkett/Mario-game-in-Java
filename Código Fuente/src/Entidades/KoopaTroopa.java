@@ -25,7 +25,6 @@ public class KoopaTroopa extends Enemigo {
 		visitor.visitarKoopaTroopa(this,direccion);
 	}
 
-	
 	public void recibirUnGolpe() {
 
 		miEstado.recibioUnGolpe();
@@ -47,7 +46,6 @@ public class KoopaTroopa extends Enemigo {
 	public void cambiarOrientacion() {
 		miEstado.cambiarOrientacion();
 	}
-
 	
 	public void moverEntidad() {
 		controladorDeMovimientoEnemigo.mover();

@@ -27,15 +27,15 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
         ARRIBA, ABAJO, IZQUIERDA, DERECHA;
     }  
  
-    public boolean buscarYAplicarColision(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean procesarEfectosColisionYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
-    	hayColision = buscarYAplicarColisionConPiso(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPlataformas(x, y, anchoJugador, altoJugador)|| buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador) || buscarYAplicarColisionConPowerUps(x, y, anchoJugador, altoJugador);
+    	hayColision = procesarEfectosColisionConPiso(x, y, anchoJugador, altoJugador) || procesarEfectosColisionPlataformasYDevolverDeteccion(x, y, anchoJugador, altoJugador)|| procesarEfectosColisionEnemigosYDevolverDeteccion(x, y, anchoJugador, altoJugador) || procesarEfectosColisionConPowerUpsYDevolverDeteccion(x, y, anchoJugador, altoJugador);
     	        
         return hayColision;  
         
     }
     
-    public boolean buscarYAplicarColisionConPlataformas(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean procesarEfectosColisionPlataformasYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
         boolean hayColision = false;
         Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
         Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
@@ -65,7 +65,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
         return hayColision;     
     }
     	    
-    public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
         boolean hayColision = false;
         Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
         Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);
@@ -89,7 +89,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
        return hayColision;
     }    
     	    
-    public boolean buscarYAplicarColisionConPowerUps(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean procesarEfectosColisionConPowerUpsYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<PowerUp> itPowerUp = misPowerUps.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);   
@@ -105,7 +105,7 @@ public class ControladorDeColisionesParaPersonajeJugable extends ControladorDeCo
     }
     
     
-    public boolean buscarYAplicarColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
+    public boolean procesarEfectosColisionConPiso(int x, int y, int anchoJugador, int altoJugador) {
     	boolean hayColision = false;
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();
     	Rectangle futuraHitbox = new Rectangle(x, y, anchoJugador, altoJugador);        

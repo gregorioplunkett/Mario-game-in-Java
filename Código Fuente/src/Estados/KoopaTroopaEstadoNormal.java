@@ -22,7 +22,7 @@ public class KoopaTroopaEstadoNormal extends EstadoKoopaTroopa{
 	
 	public void recibioUnGolpe() {
 		EstadoKoopaTroopa nuevoEstado  =  new KoopaTroopaEstadoCaparazon(miKoopatroopa);
-		this.reajustarPosXYParaNuevoEstado(nuevoEstado);
+		reajustarPosXYParaNuevoEstado(nuevoEstado);
 		miKoopatroopa.SetEstado(nuevoEstado);
 	}
 

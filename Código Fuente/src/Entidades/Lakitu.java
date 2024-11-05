@@ -60,13 +60,12 @@ public class Lakitu extends Enemigo {
 	public void notificarObserver() {
 		super.notificarObserver();
 	}
-	
-	
-	public void cambiarOrientacion() {
-		
-	}
 
 	public void moverEntidad() {
 		controladorDeMovimientoEnemigo.mover();
+	}
+
+	public void cambiarOrientacion() {
+		
 	}
 }

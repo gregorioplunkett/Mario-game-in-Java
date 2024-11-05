@@ -28,7 +28,7 @@ public class MoverEnemigo extends MoverEntidad implements Runnable {
 	    for (Enemigo e : coleccionEnemigos) {
 	        e.moverEntidad();
 	        e.notificarObserver();
-	        e.getControladorDeMovimientoEnemigo().getControladorDeColisiones().buscarYAplicarColisionConEnemigos(e.getX(), e.getY(), e.getAncho(), e.getAlto());
+	        e.getControladorDeMovimientoEnemigo().getControladorDeColisiones().procesarEfectosColisionEnemigosYDevolverDeteccion(e.getX(), e.getY(), e.getAncho(), e.getAlto());
 	    }
 	}
 

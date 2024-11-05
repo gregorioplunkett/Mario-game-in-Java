@@ -36,7 +36,7 @@ public class Mapa {
 	}
 	
 	 
-	public void resetear() {
+	public void resetearContenidoDelMapa() {
 		List<Enemigo> enemigosAEliminar = new ArrayList<>(misEnemigos);
 	    List<PowerUp> powerUpsAEliminar = new ArrayList<>(misPowerUps);
 	    List<Plataforma> plataformasAEliminar = new ArrayList<>(misPlataformas);

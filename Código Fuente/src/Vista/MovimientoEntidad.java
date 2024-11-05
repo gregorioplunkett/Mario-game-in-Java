@@ -50,15 +50,15 @@ public class MovimientoEntidad {
 		int nuevaX = entidadAMover.getPosX() + velocidad.getX();
         int nuevaY = entidadAMover.getPosY() + velocidad.getY();
         
-    	boolean hayColisionX = miControlador.buscarYAplicarColisionConPiso(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto()) || miControlador.buscarYAplicarColisionConPlataformas(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto())||miControlador.buscarYAplicarColisionConEnemigos(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto());
+    	boolean hayColisionX = miControlador.procesarEfectosColisionConPiso(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto()) || miControlador.procesarEfectosColisionPlataformasYDevolverDeteccion(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto())||miControlador.procesarEfectosColisionEnemigosYDevolverDeteccion(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto());
         if (!hayColisionX) {  
-        			miControlador.buscarYAplicarColisionConPowerUps(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto());
+        			miControlador.procesarEfectosColisionConPowerUpsYDevolverDeteccion(nuevaX, entidadAMover.getPosY() , entidadAMover.getAncho(), entidadAMover.getAlto());
         		    entidadAMover.setPosX(nuevaX);       			
        	} 
         
-    	boolean hayColisionY = miControlador.buscarYAplicarColisionConPiso(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto()) || miControlador.buscarYAplicarColisionConPlataformas(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto())||miControlador.buscarYAplicarColisionConEnemigos(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto());
+    	boolean hayColisionY = miControlador.procesarEfectosColisionConPiso(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto()) || miControlador.procesarEfectosColisionPlataformasYDevolverDeteccion(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto())||miControlador.procesarEfectosColisionEnemigosYDevolverDeteccion(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto());
         if (!hayColisionY) {            	
-        		miControlador.buscarYAplicarColisionConPowerUps(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto());
+        		miControlador.procesarEfectosColisionConPowerUpsYDevolverDeteccion(entidadAMover.getPosX(), nuevaY , entidadAMover.getAncho(), entidadAMover.getAlto());
         		entidadAMover.setPosY(nuevaY);             		            		
         } else {	 		
         		setVelocidadVertical(0);       			

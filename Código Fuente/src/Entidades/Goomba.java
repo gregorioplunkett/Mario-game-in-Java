@@ -14,11 +14,6 @@ public class Goomba extends Enemigo {
 		visitor.visitarGoomba(this,direccion);
 	}
 
-	
-	public boolean estaVivo() {
-		return false;
-	}
-
 	public void cambiarOrientacion() {
 
 	}

@@ -21,14 +21,14 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
         miBola = bolaDeFuegoRecibida;
     } 
    
-    public boolean buscarYAplicarColision(int x, int y, int ancho, int alto) {
+    public boolean procesarEfectosColisionYDevolverDeteccion(int x, int y, int ancho, int alto) {
         boolean hayColision = false;
-        hayColision = buscarYAplicarColisionConEnemigos(x,y,ancho,alto) || buscarYAplicarColisionConPlataformas(x,y,ancho,alto);
+        hayColision = procesarEfectosColisionEnemigosYDevolverDeteccion(x,y,ancho,alto) || procesarEfectosColisionPlataformasYDevolverDeteccion(x,y,ancho,alto);
         return hayColision; 
     }
     
        
-    public boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto) {
+    public boolean procesarEfectosColisionPlataformasYDevolverDeteccion(int x, int y, int ancho, int alto) {
         boolean hayColision = false; 
         Iterator<Plataforma> itPlataforma = misPlataformas.iterator();
         Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
@@ -44,7 +44,7 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
         return hayColision; 
     }
     
-    public boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto) {
+    public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int ancho, int alto) {
         boolean hayColision = false;
         Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
         Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
@@ -100,11 +100,11 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
 		return false;
 	}
 
-	public boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto) {
+	public boolean procesarEfectosColisionConPowerUpsYDevolverDeteccion(int x, int y, int ancho, int alto) {
 		return false;
 	}
 
-	public boolean buscarYAplicarColisionConPiso(int x, int y, int ancho, int alto) {
+	public boolean procesarEfectosColisionConPiso(int x, int y, int ancho, int alto) {
 		return false;
 	}
 	    

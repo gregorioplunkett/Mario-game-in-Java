@@ -13,10 +13,10 @@ public class PiranhaPlant extends Enemigo {
 	public void accept(VisitorPersonaje visitor,DireccionColision direccion) {
 		visitor.visitarPiranhaPlant(this,direccion);
 	}
-		
-	public void cambiarOrientacion() {
+	
+	public void cambiarOrientacion() {		
 	}
 
-	public void moverEntidad() {
+	public void moverEntidad() {		
 	}
 }

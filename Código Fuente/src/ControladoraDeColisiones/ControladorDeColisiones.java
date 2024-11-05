@@ -27,11 +27,11 @@ public abstract class ControladorDeColisiones {
         miMapa = mapaRecibido;
 	} 
 	
-    public abstract boolean buscarYAplicarColision(int x, int y, int ancho, int alto);
-    public abstract boolean buscarYAplicarColisionConPlataformas(int x, int y, int ancho, int alto);
-    public abstract boolean buscarYAplicarColisionConEnemigos(int x, int y, int ancho, int alto);
-    public abstract boolean buscarYAplicarColisionConPowerUps(int x, int y, int ancho, int alto);
-    public abstract boolean buscarYAplicarColisionConPiso(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionYDevolverDeteccion(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionPlataformasYDevolverDeteccion(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionConPowerUpsYDevolverDeteccion(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionConPiso(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConPlataformas(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConEnemigos(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConPowerUps(int x, int y, int ancho, int alto);
