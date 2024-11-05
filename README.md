@@ -37,7 +37,7 @@ Para mejorar la estructura y modularidad del proyecto, utilizamos los siguientes
 	- Adapter: Permite que el Lakitu no tenga acceso a la fabrica de entidades.
 
 - Aclaraciones
-	- Para evitar errores al ejecutar el juego, recomendamos abrir el proyecto desde la carpeta "Codigo Fuente"
+	- Para evitar problemas con las rutas al ejecutar el juego, recomendamos abrir el proyecto desde la carpeta "Codigo Fuente".
 	- Agregamos un estado "Invencible" de transición al Personaje Jugable para que cada vez que este pierda una vida se vuelva inmortal por un corto periodo de tiempo, protegiendolo de enemigos. Luego de pasado dicho tiempo, el personaje vuelve a su estado original.
   
 - Errores conocidos y cosas que no agregamos
