@@ -75,7 +75,11 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
 					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSueltaPowerUp();
 						bloquedepregunta.pasarABloqueSolido();
+					}
+					else {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSolido();
 					}
 				}
 				break;
@@ -105,8 +109,10 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 				break;
 		
 			case ABAJO: {
-				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0)
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
 					miPersonajeJugable.eliminarPlataforma(ladrillosolido);
+					miPersonajeJugable.getJuego().getReproductorSonido().SonidoRomperLadrillo();
+				}
 				break;
 			}
 			
@@ -139,6 +145,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:	{
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
 				break; 
 			}
@@ -162,9 +169,9 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 		
 			case IZQUIERDA:	
 			case DERECHA:
-			case ABAJO:{	
+			case ABAJO:{
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
-				miPersonajeJugable.agregarPuntos(-30);
 				break;
 			}
 			
@@ -184,7 +191,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:	
 			case DERECHA:
 			case ABAJO:{		
-				miPersonajeJugable.agregarPuntos(-45);
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
 				break;	
 			}
@@ -205,7 +212,8 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 		switch(direccion) {
 			case IZQUIERDA:		
 			case DERECHA:		
-			case ABAJO:	{			
+			case ABAJO:	{
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
 				break;
 			}
@@ -228,6 +236,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 			case ARRIBA:	
 			case DERECHA:	
 			case ABAJO:{
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
 				break;	
 			}
@@ -240,6 +249,7 @@ public class PersonajeGrande extends EstadoDelPersonajeJugable{
 			case ARRIBA:
 			case DERECHA:
 			case ABAJO:{
+				miPersonajeJugable.getJuego().getReproductorSonido().SonidoPierdePowerUp();
 				pasarAlModoInvencible();
 				break;
 			}

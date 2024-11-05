@@ -72,7 +72,11 @@ public class PersonajePequeño extends EstadoDelPersonajeJugable{
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
 					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSueltaPowerUp();
 						bloquedepregunta.pasarABloqueSolido();
+					}
+					else {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSolido();
 					}
 				}
 				break;
@@ -90,7 +94,18 @@ public class PersonajePequeño extends EstadoDelPersonajeJugable{
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
-		
+		switch(direccion) {
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
+				break;
+			case ABAJO :{
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
+					miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSolido();
+				}
+				break;
+			}
+		}	
 	}
 
 	public void visitarTuberia(Tuberia tuberia,DireccionColision direccion) {

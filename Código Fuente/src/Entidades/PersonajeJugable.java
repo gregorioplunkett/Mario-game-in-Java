@@ -113,7 +113,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
         juego.getMapaDelJuego().getControladorDeVistas().getPantallaDeJuego().actualizarMonedas(monedaAcumulada);
     }
 		
-	public boolean haPerdidoVida() {
+	public boolean haPerdidoVida() {//TODO eliminar probablemente
 	    boolean resultado = false; 
 	    
 	    if (vidaPerdidaDelPersonaje) {
@@ -126,11 +126,11 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 		vidasDelPersonaje--;
-		juego.getReproductorSonido().SonidoDeMuerte();
 		if(vidasDelPersonaje==0) {
 			juego.gameOver();
 		}
 		else {
+			juego.getReproductorSonido().SonidoDeMuerte();
 			setPosX(60);
 			setPosY(540);
 			setEstadoDelPersonaje(new PersonajeInvencible(this)); //TODO revisar si dejar esto incluso para mario pequeño
@@ -223,6 +223,9 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarBloquePiso(bloquepiso, direccion);
 	}
 	public void visitarBloqueSolido(BloqueSolido bloquesolido, DireccionColision direccion) {
+		if(direccion==DireccionColision.ABAJO) {
+			juego.getReproductorSonido().SonidoBloqueSolido();
+		}
 		estadoPersonajeJugable.visitarBloqueSolido(bloquesolido, direccion);
 	}
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {

@@ -80,7 +80,23 @@ public class Sonido {
     public void SonidoDeMuerte() {
     	ReproducirSonidoDeAccion("src/Sonido/SonidoDeMuerte.wav");
     }
-    //comente la musica solo para no estar escuchandola simpre que abro el juego
+    
+    public void SonidoRomperLadrillo() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoRomperLadrillo.wav");
+    }
+    
+    public void SonidoBloqueSueltaPowerUp() {
+    	ReproducirSonidoDeAccion("src/Sonido/BloqueSueltaPowerUp.wav");
+    }
+    
+    public void SonidoBloqueSolido() {
+    	ReproducirSonidoDeAccion("src/Sonido/BloqueSolido.wav");
+    }
+    
+    public void SonidoPierdePowerUp() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoPierdePowerUp.wav");
+    }
+    
     public void IniciarReproducirCancionDelJuegoOriginal() {
     	reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
 	}

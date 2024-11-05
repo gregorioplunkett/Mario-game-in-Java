@@ -41,6 +41,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
         personajeJugableRecibido.setEstadoDelPersonaje(miEstadoAnterior);
         personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
         personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
+        personajeJugableRecibido.getJuego().getReproductorSonido().SonidoPierdePowerUp();
         personajeJugableRecibido.setEstoyEnModoEstrella(false);
         tiempoEnEstadoEstrella.stop();
     }
@@ -92,7 +93,11 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case ABAJO :{
 				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
 					if(!bloquedepregunta.fueGolpeadoBloqueDePregunta()) {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSueltaPowerUp();
 						bloquedepregunta.pasarABloqueSolido();
+					}
+					else {
+						miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSolido();
 					}
 				}
 				break;
@@ -108,6 +113,18 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 	}
 
 	public void visitarLadrilloSolido(LadrilloSolido ladrillosolido, DireccionColision direccion) {
+		switch(direccion) {
+			case IZQUIERDA:
+			case DERECHA:
+			case ARRIBA:
+				break;
+			case ABAJO :{
+				if(miPersonajeJugable.getControladorDeMovimientoPersonaje().getVelocidadVertical()<=0) {
+					miPersonajeJugable.getJuego().getReproductorSonido().SonidoBloqueSolido();
+				}
+				break;
+			}
+		}	
 	}
 
 	public void visitarTuberia(Tuberia tuberia, DireccionColision direccion) {
