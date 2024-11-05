@@ -57,31 +57,31 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 		EstadoDelPersonajeJugable nuevoEstadoDelPersonaje = new PersonajeEstrella(miPersonajeJugable, this);
 		reajustarPosXYParaNuevoEstado(nuevoEstadoDelPersonaje);
 		miPersonajeJugable.setEstadoDelPersonaje(nuevoEstadoDelPersonaje);
-		miPersonajeJugable.AgregarPuntos(30);	
+		miPersonajeJugable.agregarPuntos(30);	
 		miPersonajeJugable.eliminarPowerUp(estrella);
 
 	}
 
 	public void visitarFlorDeFuego(FlorDeFuego flordefuego,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(50);
+		miPersonajeJugable.agregarPuntos(50);
 		miPersonajeJugable.eliminarPowerUp(flordefuego);
 	}
 
 	public void visitarHongo(Hongo hongo,DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(50);
+		miPersonajeJugable.agregarPuntos(50);
 		miPersonajeJugable.eliminarPowerUp(hongo);
 
 	}
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
-		miPersonajeJugable.AgregarPuntos(100);
+		miPersonajeJugable.agregarPuntos(100);
 		miPersonajeJugable.eliminarPowerUp(hongodevida);
 
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(5);	
+		miPersonajeJugable.agregarPuntos(5);	
 		miPersonajeJugable.acumularMonedas();
 		miPersonajeJugable.eliminarPowerUp(moneda);
 	}
@@ -139,7 +139,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 				break;
 			case ARRIBA:{
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
-				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.agregarPuntos(-15);
 				break;
 			}
 		}		
@@ -151,7 +151,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:{
-				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.agregarPuntos(-15);
 				pasarAlModoInvencible();
 				break;
 			}
@@ -159,7 +159,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case ARRIBA:{      
 				buzzybeetle.recibirUnGolpe();	
 				if(buzzybeetle.estaVivo() == false) {
-					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
 				break;
@@ -174,14 +174,14 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:{
-				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.agregarPuntos(-30);
 				pasarAlModoInvencible();
 				break;
 			}
 			
 			case ARRIBA: {
 				goomba.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
@@ -194,7 +194,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ABAJO:	{
-				miPersonajeJugable.AgregarPuntos(-45);
+				miPersonajeJugable.agregarPuntos(-45);
 				pasarAlModoInvencible();
 				break;
 			}
@@ -202,7 +202,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case ARRIBA:{
 				koopatroopa.recibirUnGolpe();
 				if(koopatroopa.estaVivo()==false) {
-					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				}
 				break;
@@ -222,7 +222,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			}
 			case ARRIBA:{ 
 				lakitu.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(lakitu);
 				break;
 			}
@@ -236,7 +236,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:				
 			case ARRIBA:{
-				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.agregarPuntos(-30);
 				pasarAlModoInvencible();
 				break;
 			}
@@ -250,7 +250,7 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable{
 			case DERECHA:
 			case ABAJO:
 			case ARRIBA:{
-				miPersonajeJugable.AgregarPuntos(-30);
+				miPersonajeJugable.agregarPuntos(-30);
 				pasarAlModoInvencible();
 				break;	
 			}

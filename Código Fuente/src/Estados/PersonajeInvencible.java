@@ -58,12 +58,12 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 
 	public void visitarHongoDeVida(HongoDeVida hongodevida, DireccionColision direccion) {
 		miPersonajeJugable.AumentarUnaVidaDelPersonajeJugable();
-		miPersonajeJugable.AgregarPuntos(100);
+		miPersonajeJugable.agregarPuntos(100);
 		miPersonajeJugable.eliminarPowerUp(hongodevida);
 	}
 
 	public void visitarMoneda(Moneda moneda, DireccionColision direccion) {
-		miPersonajeJugable.AgregarPuntos(5);
+		miPersonajeJugable.agregarPuntos(5);
 		miPersonajeJugable.eliminarPowerUp(moneda);
 
 	}
@@ -112,7 +112,7 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 			case ABAJO: 				
 			case ARRIBA:{
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
-				miPersonajeJugable.AgregarPuntos(-15);
+				miPersonajeJugable.agregarPuntos(-15);
 				break;
 			}
 		}		
@@ -129,7 +129,7 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 			case ARRIBA:{			
 				buzzybeetle.recibirUnGolpe();	
 				if(buzzybeetle.estaVivo()==false) {
-					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(buzzybeetle);
 				}
 				break;
@@ -147,7 +147,7 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 				
 			case ARRIBA:{
 				goomba.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(goomba);
 				break;
 			}
@@ -165,7 +165,7 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 			case ARRIBA:{	
 				koopatroopa.recibirUnGolpe();	
 				if(koopatroopa.estaVivo()==false) {
-					miPersonajeJugable.AgregarPuntos(90);
+					miPersonajeJugable.agregarPuntos(90);
 					miPersonajeJugable.eliminarEnemigo(koopatroopa);
 				}
 				break;
@@ -183,7 +183,7 @@ public class PersonajeInvencible extends EstadoDelPersonajeJugable{
 				
 			case ARRIBA:{
 				lakitu.morir(); 
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 				miPersonajeJugable.eliminarEnemigo(lakitu);
 				break;
 			}
