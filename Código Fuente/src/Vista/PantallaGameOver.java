@@ -25,7 +25,7 @@ public class PantallaGameOver extends JPanel{
 	
 	private void cargarPantallaDeGameOver() {  
 		imagenDeGameOver = new JLabel();
-		ImageIcon iconoDeImagenDePausa = new ImageIcon(this.getClass().getResource("/Imagenes/PantallaDeGameOver.png"));
+		ImageIcon iconoDeImagenDePausa = new ImageIcon(this.getClass().getResource("/ImagenesModoOriginal/PantallaDeGameOver.png"));
 		Image imagenEscalada = iconoDeImagenDePausa.getImage().getScaledInstance(1200, 670, Image.SCALE_SMOOTH);
 		Icon iconoDeimagenEscalado = new ImageIcon(imagenEscalada);
 		imagenDeGameOver.setIcon(iconoDeimagenEscalado);

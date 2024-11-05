@@ -40,7 +40,7 @@ public class PantallaDeRanking extends JPanel {
 	}
     
 	 private void cargarImagenFondo() {
-		ImageIcon iconoImagen = new ImageIcon(getClass().getClassLoader().getResource("Imagenes/fondomarioranking4.jpg"));
+		ImageIcon iconoImagen = new ImageIcon(getClass().getClassLoader().getResource("ImagenesModoOriginal/fondomarioranking4.jpg"));
 		imagenFondo = iconoImagen.getImage().getScaledInstance(1500, 700, Image.SCALE_SMOOTH);
 		setLayout(new BorderLayout());
         JLabel titulo = new JLabel("RANKING JUGADORES ", SwingConstants.CENTER);

@@ -3,7 +3,7 @@ package Fabricas;
 public class FabricaOriginal extends FabricaDeSprite{
 	
   public FabricaOriginal() {
-	  super("/Imagenes/");
+	  super("/ImagenesModoOriginal/");
   }	
   
 }

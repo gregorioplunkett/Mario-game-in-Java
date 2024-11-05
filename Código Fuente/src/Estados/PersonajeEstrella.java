@@ -12,7 +12,7 @@ import PowerUps.*;
 public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 	    
     private EstadoDelPersonajeJugable miEstadoAnterior;
-    private Timer tiempoLanzamientoBolaDeFuego;
+    private Timer tiempoEnEstadoEstrella;
     
     public PersonajeEstrella(PersonajeJugable personajeJugableRecibido, EstadoDelPersonajeJugable estadoAnteriorRecibido) {
         super(personajeJugableRecibido);
@@ -24,7 +24,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 
         personajeJugableRecibido.setSprite(personajeJugableRecibido.getFabricaSprite().getPersonajeJugableInvencibleOrientacionAderecha());
         personajeJugableRecibido.setEstoyEnModoEstrella(true);
-        tiempoLanzamientoBolaDeFuego = new Timer(15000, new ActionListener() {
+        tiempoEnEstadoEstrella = new Timer(15000, new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
                 if (personajeJugableRecibido.estoyEnModoEstrella()) {
                 	volverAEstadoAnterior(personajeJugableRecibido);
@@ -32,7 +32,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
             } 
         }); 
         
-        tiempoLanzamientoBolaDeFuego.start();
+        tiempoEnEstadoEstrella.start();
         
     }
 
@@ -42,7 +42,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
         personajeJugableRecibido.setAncho(miEstadoAnterior.getAnchoDelEstado());
         personajeJugableRecibido.setAlto(miEstadoAnterior.getAltoDelEstado());
         personajeJugableRecibido.setEstoyEnModoEstrella(false);
-        tiempoLanzamientoBolaDeFuego.stop();
+        tiempoEnEstadoEstrella.stop();
     }
     
 	public void tirarBolaDeFuego() {
@@ -120,7 +120,7 @@ public class PersonajeEstrella extends EstadoDelPersonajeJugable{
 			case IZQUIERDA:
 			case DERECHA:
 			case ARRIBA:{
-				tiempoLanzamientoBolaDeFuego.stop();
+				tiempoEnEstadoEstrella.stop();
 				miPersonajeJugable.PerderUnaVidaDelPersonajeJugable();
 				miPersonajeJugable.agregarPuntos(-15);
 				break;
