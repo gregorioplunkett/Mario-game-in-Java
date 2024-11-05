@@ -82,7 +82,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				buzzybeetle.morir();
-				miPersonajeJugable.AgregarPuntos(30);
+				miPersonajeJugable.agregarPuntos(30);
 			}
 		}
 	}
@@ -95,7 +95,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				goomba.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 			}
 		}
 	}
@@ -108,7 +108,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:{
 				koopatroopa.morir();
-				miPersonajeJugable.AgregarPuntos(90);
+				miPersonajeJugable.agregarPuntos(90);
 			}
 		}
 	}
@@ -121,7 +121,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				lakitu.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 			}
 	}
 	
@@ -133,7 +133,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				piranhaplant.morir();
-				miPersonajeJugable.AgregarPuntos(30);
+				miPersonajeJugable.agregarPuntos(30);
 			}
 	}
 	
@@ -145,7 +145,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje{
 			case ABAJO:
 			case ARRIBA:
 				spiny.morir();
-				miPersonajeJugable.AgregarPuntos(60);
+				miPersonajeJugable.agregarPuntos(60);
 			}
 	}
 }
