@@ -126,6 +126,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 	
 	public void PerderUnaVidaDelPersonajeJugable() {
 		vidasDelPersonaje--;
+		juego.getReproductorSonido().SonidoDeMuerte();
 		if(vidasDelPersonaje==0) {
 			juego.gameOver();
 		}
@@ -206,6 +207,7 @@ public class PersonajeJugable extends Entidad implements VisitorPersonaje{
 		estadoPersonajeJugable.visitarMoneda(moneda,direccion);
 	}
 	public void visitarBandera(Bandera bandera, DireccionColision direccion) {
+		juego.getReproductorSonido().SonidoDeBandera();
 		bandera.realziarCaidaDeBandera();
 		setPosX(60);
 		setPosY(540);

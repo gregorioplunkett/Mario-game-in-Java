@@ -9,7 +9,7 @@ public class ControladorDeColisionesParaPersonajeInvencible extends ControladorD
 	}
 
 	public boolean buscarYAplicarColisionConEnemigos(int x, int y, int anchoJugador, int altoJugador) {
-	//	super.buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador); implicito? es necesario?
+		super.buscarYAplicarColisionConEnemigos(x, y, anchoJugador, altoJugador); 
 		return false;
 	}
 

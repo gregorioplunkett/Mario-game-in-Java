@@ -72,6 +72,13 @@ public class Sonido {
     	ReproducirSonidoDeAccion("src/Sonido/SonidoHongoDeVida.wav");
     }
     
+    public void SonidoDeBandera() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoDeBandera.wav");
+    }
+    
+    public void SonidoDeMuerte() {
+    	ReproducirSonidoDeAccion("src/Sonido/SonidoDeMuerte.wav");
+    }
     //comente la musica solo para no estar escuchandola simpre que abro el juego
     public void IniciarReproducirCancionDelJuegoOriginal() {
     	reproducirMusicaDelJuegoEnBucle("src/Sonido/CancionDelJuego.wav");
@@ -103,4 +110,5 @@ public class Sonido {
             reproducirSonido.close();
         }
     }
+ 
 }
