@@ -94,7 +94,7 @@ public class MoverJugador extends MoverEntidad implements Runnable {
 		controlInput.chequeoBolaDeFuego();		
 		
 		for (BolaDeFuego bf : miMapa.getBolasDeFuego()) {
-			bf.getMovimientoDeBolaDeFuego().mover();
+			bf.moverEntidad();
 			bf.notificarObserver();
 			controlInput.getOyenteTeclas().setTirandoBolas(false);
 		}		
