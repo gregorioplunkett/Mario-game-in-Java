@@ -31,7 +31,7 @@ public abstract class ControladorDeColisiones {
     public abstract boolean procesarEfectosColisionPlataformasYDevolverDeteccion(int x, int y, int ancho, int alto);
     public abstract boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int ancho, int alto);
     public abstract boolean procesarEfectosColisionConPowerUpsYDevolverDeteccion(int x, int y, int ancho, int alto);
-    public abstract boolean procesarEfectosColisionConPiso(int x, int y, int ancho, int alto);
+    public abstract boolean procesarEfectosColisionConPisoYDevolverDeteccion(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConPlataformas(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConEnemigos(int x, int y, int ancho, int alto);
     public abstract boolean hayColisionConPowerUps(int x, int y, int ancho, int alto);

@@ -6,6 +6,7 @@ import ControladoraDeColisiones.ControladorDeColisionesParaPersonajeJugable.Dire
 import Entidades.BolaDeFuego;
 import Entidades.Enemigo;
 import Logica.Mapa;
+import Plataformas.BloquePiso;
 import Plataformas.Plataforma;
 
 public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones {
@@ -99,8 +100,21 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
 		return false;
 	}
 
-	public boolean procesarEfectosColisionConPiso(int x, int y, int ancho, int alto) {
-		return false;
+	public boolean procesarEfectosColisionConPisoYDevolverDeteccion(int x, int y, int ancho, int alto) {
+		boolean hayColision = false; 
+	    Iterator<BloquePiso> itPiso = miPiso.iterator();
+	        Rectangle futuraHitbox = new Rectangle(x, y, ancho, alto);        
+	        while (itPiso.hasNext() && !hayColision) {
+	            Plataforma piso = itPiso.next();
+	            Rectangle hitboxPiso = new Rectangle(piso.getX(), piso.getY(), piso.getAncho(), piso.getAlto()); 
+	            if (futuraHitbox.intersects(hitboxPiso)) {
+	            	hayColision = true;
+	            	if(this.esColisionDesdeArriba(futuraHitbox, hitboxPiso)) {
+	            		piso.accept(miBola, DireccionColision.ARRIBA);
+	            	}
+	            }
+	        }
+	    return false; //no hace falta que la bola de fuego detenga su movimiento al chocar con el piso, por eso se devuelve falsa la deteccion
 	}
 	    
 }

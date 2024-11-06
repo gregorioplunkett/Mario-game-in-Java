@@ -36,10 +36,10 @@ public class PersonajeFuego extends EstadoDelPersonajeJugable {
 			
 			if (miPersonajeJugable.getOrientacion() == 1) {
 				bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() + 20, miPersonajeJugable.getY() + 20);
-				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(6, 0);
+				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(7, 0);
 			} else {
 				bolaDeFuegoCreada = getBolaDeFuego(miPersonajeJugable.getX() - 20, miPersonajeJugable.getY() + 20);
-				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-6, 0);
+				bolaDeFuegoCreada.getMovimientoDeBolaDeFuego().setVelocidad(-7, 0);
 			}
 			
 			miPersonajeJugable.getJuego().getReproductorSonido().SonidoDeLanzarBolaDeFuego();

@@ -19,14 +19,14 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     
     public boolean  procesarEfectosColisionYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
         boolean hayColision = false;
-        hayColision = procesarEfectosColisionConPiso(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.procesarEfectosColisionPlataformasYDevolverDeteccion(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+        hayColision = procesarEfectosColisionConPisoYDevolverDeteccion(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo)||this.procesarEfectosColisionPlataformasYDevolverDeteccion(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
         return hayColision; 
     }
     
   
          
     
-    public boolean procesarEfectosColisionConPiso(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
+    public boolean procesarEfectosColisionConPisoYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
     	boolean hayColision = false;
     	Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
     	Iterator<BloquePiso> itBloquePiso = miPiso.iterator();   	        

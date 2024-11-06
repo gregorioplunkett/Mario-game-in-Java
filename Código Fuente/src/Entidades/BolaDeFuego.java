@@ -24,7 +24,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 
 	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY, PersonajeJugable personajeJugableRecibido) {
 		super(spriteBolaDeFuego, PosicionX, PosicionY, 18, 25);
-		movimientoBolaDeFuego = new MovimientoEntidad(10, 0, this.miHitbox);
+		movimientoBolaDeFuego = new MovimientoEntidad(0, 0, this.miHitbox);
 		miPersonajeJugable = personajeJugableRecibido;
 	}
 
@@ -34,6 +34,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 
 	public void moverEntidad() {
 		movimientoBolaDeFuego.mover();
+		movimientoBolaDeFuego.aplicarGravedad();
 	}
 
 	public void visitarEstrella(Estrella estrella, DireccionColision direccion) {
@@ -65,7 +66,15 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarBloquePiso(BloquePiso bloquepiso, DireccionColision direccion) {
-
+		switch (direccion) {
+			case IZQUIERDA:
+			case DERECHA:
+			case ABAJO:
+				break;
+			case ARRIBA: {
+				this.getMovimientoDeBolaDeFuego().setVelocidadVertical(-10); //rebota
+			}
+		}
 	}
 
 	public void visitarBloqueSolido(BloqueSolido bloquesolido, DireccionColision direccion) {
