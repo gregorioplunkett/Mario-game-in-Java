@@ -61,8 +61,7 @@ public class PantallaGameOver extends JPanel{
 			}
 		});
 	}
-	
-	
+		
 	public void hacerVisible() {
 		this.setVisible(true);
 	}
@@ -71,9 +70,4 @@ public class PantallaGameOver extends JPanel{
 		this.setVisible(false);
 	}
 	
-	
-	private void reiniciarJuego() {
-		controladorDeVistasAsociado.setPantallaDeJuego();
-		controladorDeVistasAsociado.mostrarPantallaDeInicio();
-	}
 }
