@@ -61,27 +61,26 @@ public class ControladorDeColisionesParaEnemigo extends ControladorDeColisiones 
     
     
     public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int xDeEnemigo, int yDeEnemigo, int anchoEnemigo, int altoEnemigo) {
-        boolean hayColision = false;
-        Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
-        Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
-        while (itEnemigo.hasNext() && !hayColision) {
-            Enemigo enemigo = itEnemigo.next();
+       boolean hayColision = false;
+       Rectangle futuraHitbox = new Rectangle(xDeEnemigo, yDeEnemigo, anchoEnemigo, altoEnemigo);
+       Iterator<Enemigo> itEnemigo = misEnemigos.iterator();
+       while (itEnemigo.hasNext() && !hayColision) {
+    	   Enemigo enemigo = itEnemigo.next();
 
-            if (enemigo == enemigoActual) {
+           if (enemigo == enemigoActual) {
                 continue;
-            }
+           }
 
-            Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
+           Rectangle hitboxEnemigo = new Rectangle(enemigo.getX(),enemigo.getY(), enemigo.getAncho(), enemigo.getAlto());
 
-            if (futuraHitbox.intersects(hitboxEnemigo)) { 
-                hayColision = true;
-                if((esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo) || (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) && !(esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ //de esta forma no se apilan, queda feo visualmente igual
-        			enemigoActual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
-        			enemigoActual.cambiarOrientacion();
-        		
-                }
-            }
-        }
+           if (futuraHitbox.intersects(hitboxEnemigo)) { 
+               hayColision = true;
+               if((esColisionDesdeDerecha(futuraHitbox, hitboxEnemigo) || (esColisionDesdeIzquierda(futuraHitbox, hitboxEnemigo)) && !(esColisionDesdeArriba(futuraHitbox, hitboxEnemigo)))){ 
+            	   enemigoActual.getControladorDeMovimientoEnemigo().setVelocidadHorizontal(-1*enemigoActual.getControladorDeMovimientoEnemigo().getVelocidadHorizontal());
+            	   enemigoActual.cambiarOrientacion();
+               }
+           }
+       }
        return hayColision;
     }
     

@@ -114,7 +114,7 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
 	            	}
 	            }
 	        }
-	    return false; //no hace falta que la bola de fuego detenga su movimiento al chocar con el piso, por eso se devuelve falsa la deteccion
+	    return false; //No hace falta que la bola de fuego detenga su movimiento al chocar con el piso, por eso se devuelve falsa la deteccion
 	}
 	    
 }

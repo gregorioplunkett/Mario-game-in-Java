@@ -9,8 +9,8 @@ public class ControladorDeColisionesParaPersonajeInvencible extends ControladorD
 	}
 
 	public boolean procesarEfectosColisionEnemigosYDevolverDeteccion(int x, int y, int anchoJugador, int altoJugador) {
-		super.procesarEfectosColisionEnemigosYDevolverDeteccion(x, y, anchoJugador, altoJugador); //se procesan los efectos de colisionar
-		return false; // se devuelve falso para que durante su tiempo de invencibilidad pueda atravesar a los enemigos al moverse
+		super.procesarEfectosColisionEnemigosYDevolverDeteccion(x, y, anchoJugador, altoJugador); //Se procesan los efectos de colisionar
+		return false; // Se devuelve falso para que durante su tiempo de invencibilidad pueda atravesar a los enemigos al moverse
 	}
 
 

@@ -72,7 +72,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 			case ABAJO:
 				break;
 			case ARRIBA: {
-				this.getMovimientoDeBolaDeFuego().setVelocidadVertical(-10); //rebota
+				this.getMovimientoDeBolaDeFuego().setVelocidadVertical(-10); //Rebota al chocar por arriba con el piso
 			}
 		}
 	}
