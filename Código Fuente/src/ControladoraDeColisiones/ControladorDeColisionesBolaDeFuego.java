@@ -60,19 +60,19 @@ public class ControladorDeColisionesBolaDeFuego extends ControladorDeColisiones 
     
     
     public boolean esColisionDesdeArriba(Rectangle enemigo, Rectangle objeto) {     	
-        return enemigo.y + enemigo.height <= objeto.y + 10;         
+        return enemigo.y + enemigo.height <= objeto.y + miBola.getMovimientoDeBolaDeFuego().getVelocidadVertical();         
     }
     
     public boolean esColisionDesdeAbajo(Rectangle enemigo, Rectangle objeto) {    	
-        return enemigo.y >= objeto.y + objeto.height - 10;        
+        return enemigo.y >= objeto.y + objeto.height + miBola.getMovimientoDeBolaDeFuego().getVelocidadVertical();        
     }
     
     public boolean esColisionDesdeIzquierda(Rectangle enemigo, Rectangle objeto) {    	
-        return enemigo.x + enemigo.width <= objeto.x + 10;       
+        return enemigo.x + enemigo.width <= objeto.x + miBola.getMovimientoDeBolaDeFuego().getVelocidadHorizontal();       
     }
     
     public boolean esColisionDesdeDerecha(Rectangle enemigo, Rectangle objeto) {    	
-        return enemigo.x >= objeto.x + objeto.width - 10;        
+        return enemigo.x >= objeto.x + objeto.width + miBola.getMovimientoDeBolaDeFuego().getVelocidadHorizontal();        
     }
     
     public void setMapa(Mapa mapa) {

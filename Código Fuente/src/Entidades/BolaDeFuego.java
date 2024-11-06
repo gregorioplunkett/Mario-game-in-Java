@@ -22,8 +22,7 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	private MovimientoEntidad movimientoBolaDeFuego;
 	private PersonajeJugable miPersonajeJugable;
 
-	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY,
-			PersonajeJugable personajeJugableRecibido) {
+	public BolaDeFuego(Sprite spriteBolaDeFuego, int PosicionX, int PosicionY, PersonajeJugable personajeJugableRecibido) {
 		super(spriteBolaDeFuego, PosicionX, PosicionY, 18, 25);
 		movimientoBolaDeFuego = new MovimientoEntidad(10, 0, this.miHitbox);
 		miPersonajeJugable = personajeJugableRecibido;
@@ -99,7 +98,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarGoomba(Goomba goomba, DireccionColision direccion) {
-
 		switch (direccion) {
 			case IZQUIERDA:
 			case DERECHA:
@@ -112,7 +110,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarKoopaTroopa(KoopaTroopa koopatroopa, DireccionColision direccion) {
-
 		switch (direccion) {
 			case IZQUIERDA:
 			case DERECHA:
@@ -125,7 +122,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarLakitu(Lakitu lakitu, DireccionColision direccion) {
-
 		switch (direccion) {
 			case IZQUIERDA:
 			case DERECHA:
@@ -137,7 +133,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarPiranhaPlant(PiranhaPlant piranhaplant, DireccionColision direccion) {
-
 		switch (direccion) {
 			case IZQUIERDA:
 			case DERECHA:
@@ -149,7 +144,6 @@ public class BolaDeFuego extends Entidad implements VisitorPersonaje {
 	}
 
 	public void visitarSpiny(Spiny spiny, DireccionColision direccion) {
-
 		switch (direccion) {
 			case IZQUIERDA:
 			case DERECHA:
